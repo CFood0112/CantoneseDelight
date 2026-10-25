@@ -1,0 +1,27 @@
+package dev.cfood.cantonesedelight.audit.neoforge;
+
+import dev.cfood.cantonesedelight.CantoneseDelight;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+@EventBusSubscriber(modid = "cantonesedelight", value = Dist.CLIENT)
+public final class Gate1NeoForgeClient {
+    private static int titleTicks;
+    @SubscribeEvent
+    public static void tick(ClientTickEvent.Post event) {
+        var client = Minecraft.getInstance();
+        if (client.screen instanceof AccessibilityOnboardingScreen && client.getOverlay() == null) {
+            client.options.onboardAccessibility = false;
+            client.setScreen(new TitleScreen());
+        }
+        if (client.screen instanceof TitleScreen && client.getOverlay() == null && ++titleTicks == 40) {
+            CantoneseDelight.LOGGER.info("GATE1 CLIENT TITLE SCREEN SUCCESS platform=neoforge");
+            client.stop();
+        }
+    }
+}

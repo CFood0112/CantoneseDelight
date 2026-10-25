@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="cantonesedelight"
+version="${version}"
+displayName="Cantonese Delight / 粤菜乐事"
+authors="CFood"
+description='''Gate 1 dual-loader bootstrap.'''
+[[dependencies.cantonesedelight]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.cantonesedelight]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.265,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.cantonesedelight]]
+modId="architectury"
+type="required"
+versionRange="[13.0.11,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.cantonesedelight]]
+modId="farmersdelight"
+type="required"
+versionRange="[1.3.4]"
+ordering="AFTER"
+side="BOTH"

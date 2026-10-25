@@ -1,5 +1,7 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate 1 更新：所有者已批准基础工程与依赖验证。以下正文保留 Gate 0 历史快照；实际锁定版本和验证结果以 [GATE1_VALIDATION.md](GATE1_VALIDATION.md) 为准。Gate 2 尚未批准。
+
 日期：2026-10-25。分支：`dev/v1-implementation`，从 `main` 的 `a5d4850e9d992ca385c53f93423e10c441357175` 创建。
 权威：`CANTONESE_DELIGHT_V1_SPEC.md` 第 0–26 节已完整阅读。本文是技术方案，不修改 Gameplay 基线。Gate 1 尚未批准。
 

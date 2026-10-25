@@ -1,5 +1,7 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate 1 更新：下表是 Gate 0 初始状态，并非目前所有项目仍未验证。NV-01/02 的 Gate 1 基础验证已完成；NV-03/04/05/08/09/14 的部分技术问题已有运行证据。完整关闭边界、剩余问题和来源见 [GATE1_VALIDATION.md](GATE1_VALIDATION.md)。Gameplay 决策与后续系统验收没有自动关闭。
+
 日期：2026-10-25。关联：[实施计划](IMPLEMENTATION_PLAN.md)、[规格冲突](SPEC_CONFLICTS.md)。本阶段为静态仓库/上游源码审计，无编译或游戏运行结果。下列项目全部处于 **NEEDS VERIFICATION**；“源码已确认”不等于“项目运行通过”。
 
 ## 风险与全部待验证项

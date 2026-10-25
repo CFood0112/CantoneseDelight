@@ -1,0 +1,23 @@
+package dev.cfood.cantonesedelight.audit;
+
+import dev.cfood.cantonesedelight.CantoneseDelight;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
+
+public final class Gate1FabricClient implements ClientModInitializer {
+    private int titleTicks;
+    public void onInitializeClient() {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.screen instanceof AccessibilityOnboardingScreen && client.getOverlay() == null) {
+                client.options.onboardAccessibility = false;
+                client.setScreen(new TitleScreen());
+            }
+            if (client.screen instanceof TitleScreen && client.getOverlay() == null && ++titleTicks == 40) {
+                CantoneseDelight.LOGGER.info("GATE1 CLIENT TITLE SCREEN SUCCESS platform=fabric");
+                client.stop();
+            }
+        });
+    }
+}

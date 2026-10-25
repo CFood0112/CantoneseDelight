@@ -2,13 +2,13 @@
 .gradle/
 build/
 out/
-!gradle/wrapper/gradle-wrapper.jar
 
 # Java
 *.class
 *.jar
 *.war
 *.ear
+!gradle/wrapper/gradle-wrapper.jar
 hs_err_pid*
 replay_pid*
 
@@ -35,7 +35,12 @@ local/
 .cache/
 bin/
 classes/
-generated/
+# Keep src/generated/resources tracked; only build output is disposable.
+.tools/
+.gradle-home/
+/1.21.1-*/
+/audit-output/
+/local.properties
 
 # OS files
 .DS_Store

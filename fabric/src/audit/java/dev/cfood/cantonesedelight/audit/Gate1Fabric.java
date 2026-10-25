@@ -1,0 +1,13 @@
+package dev.cfood.cantonesedelight.audit;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+
+public final class Gate1Fabric implements ModInitializer {
+    public void onInitialize() {
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> Gate1Audit.run(server, "fabric"));
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            if (Boolean.getBoolean("cantonesedelight.auditStop")) Gate1Audit.exitAfterServerThread();
+        });
+    }
+}

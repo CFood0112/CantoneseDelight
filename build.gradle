@@ -1,0 +1,108 @@
+plugins {
+    id 'architectury-plugin' version '3.5.170'
+    id 'dev.architectury.loom' version '1.17.493' apply false
+}
+
+architectury { minecraft = minecraft_version }
+if (JavaVersion.current() != JavaVersion.VERSION_21) {
+    throw new GradleException('Run Gradle with Java 21. On Windows use tools/gradle21.ps1.')
+}
+
+allprojects {
+    group = rootProject.maven_group
+    version = rootProject.mod_version
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.architectury.dev/'; content { includeGroupByRegex 'dev\\.architectury.*' } }
+        maven { url = 'https://maven.fabricmc.net/'; content { includeGroupByRegex 'net\\.fabricmc.*' } }
+        maven { url = 'https://maven.neoforged.net/releases/' }
+        exclusiveContent {
+            forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+            filter { includeGroup 'maven.modrinth' }
+        }
+    }
+}
+
+configurations { gate1Artifacts { transitive = false } }
+dependencies {
+    gate1Artifacts "dev.architectury:architectury-fabric:${architectury_version}"
+    gate1Artifacts "dev.architectury:architectury-neoforge:${architectury_version}"
+    gate1Artifacts "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    gate1Artifacts "maven.modrinth:farmers-delight-refabricated:${fd_fabric_version}"
+    gate1Artifacts "maven.modrinth:farmers-delight:${fd_neoforge_version}"
+}
+tasks.register('verifyPinnedModArtifacts') {
+    description = 'Verify resolved third-party mods match the audited local environment.'
+    inputs.files configurations.gate1Artifacts
+    doLast {
+        def expected = [
+            'architectury-fabric': '659016af3d85f3cf68bafe0e28bc80036779ff3d346f8c632d1e738075745678',
+            'architectury-neoforge': '1295bfb3e23149904dd12da025319a9764fb2806dfd6f2f816753a61144cae46',
+            'fabric-api': '79ac44b40780acbd884b34c50be1e39af682847e5f5cb3b1fddeeaa768dce800',
+            'farmers-delight-refabricated': 'c719a1e92f1e16f953265069afa9b5d52f2119b434e1f6e0ad4d7a1e449941dc',
+            'farmers-delight': '139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c'
+        ]
+        def records = configurations.gate1Artifacts.resolvedConfiguration.resolvedArtifacts.collect { artifact ->
+            def hash = java.security.MessageDigest.getInstance('SHA-256').digest(artifact.file.bytes).encodeHex().toString()
+            if (hash != expected[artifact.name]) throw new GradleException("Artifact hash mismatch: ${artifact.moduleVersion.id}")
+            logger.lifecycle("PINNED MOD PASS ${artifact.moduleVersion.id} SHA256=${hash}")
+            [coordinate: artifact.moduleVersion.id.toString(), sha256: hash]
+        }
+        def report = layout.buildDirectory.file('reports/gate1/mod-artifacts.json').get().asFile
+        report.parentFile.mkdirs()
+        report.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(records))
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'architectury-plugin'
+    apply plugin: 'dev.architectury.loom'
+    base { archivesName = "${rootProject.archives_name}-${project.name}" }
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+        withSourcesJar()
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 21
+    }
+    tasks.withType(AbstractArchiveTask).configureEach {
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+    dependencies {
+        minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+        mappings loom.officialMojangMappings()
+    }
+    if (rootProject.hasProperty('gate1Audit')) {
+        sourceSets.main.java.srcDir 'src/audit/java'
+        sourceSets.main.resources.srcDir 'src/audit/resources'
+        loom.runs.configureEach {
+            vmArg '-Dcantonesedelight.auditStop=true'
+            if (name == 'server') { runDir 'run/server-audit' }
+        }
+    }
+    tasks.withType(ProcessResources).configureEach {
+        inputs.property 'gate1Audit', rootProject.hasProperty('gate1Audit')
+        inputs.property 'version', project.version
+        filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+            expand version: project.version
+        }
+        if (project.name == 'fabric' && rootProject.hasProperty('gate1Audit')) {
+            doLast {
+                def metadata = new File(destinationDir, 'fabric.mod.json')
+                def json = new groovy.json.JsonSlurper().parse(metadata)
+                json.entrypoints.main.add('dev.cfood.cantonesedelight.audit.Gate1Fabric')
+                json.entrypoints.client = ['dev.cfood.cantonesedelight.audit.Gate1FabricClient']
+                json.mixins = ['cantonesedelight-gate1-audit.mixins.json']
+                metadata.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+            }
+        }
+        if (project.name == 'neoforge' && rootProject.hasProperty('gate1Audit')) {
+            doLast {
+                new File(destinationDir, 'META-INF/neoforge.mods.toml').append('\n[[mixins]]\nconfig="cantonesedelight-gate1-audit.mixins.json"\n')
+            }
+        }
+    }
+}

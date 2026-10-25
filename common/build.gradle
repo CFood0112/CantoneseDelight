@@ -1,0 +1,9 @@
+architectury {
+    // Gate 1 has no @ExpectPlatform bridges; avoid unused generated injectables.
+    injectInjectables = false
+    common 'fabric', 'neoforge'
+}
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    modApi "dev.architectury:architectury:${rootProject.architectury_version}"
+}
