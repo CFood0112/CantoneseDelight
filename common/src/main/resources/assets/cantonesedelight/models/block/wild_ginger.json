@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "cantonesedelight:block/ginger_stage7"
+  }
+}

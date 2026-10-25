@@ -3,10 +3,11 @@
   "id": "cantonesedelight",
   "version": "${version}",
   "name": "Cantonese Delight / 粤菜乐事",
-  "description": "Gate 1 dual-loader bootstrap.",
+  "description": "Cantonese ingredients, crops and natural acquisition for Farmer's Delight.",
   "authors": ["CFood"],
   "environment": "*",
-  "entrypoints": {"main": ["dev.cfood.cantonesedelight.fabric.CantoneseDelightFabric"]},
+  "entrypoints": {"main": ["dev.cfood.cantonesedelight.fabric.CantoneseDelightFabric"], "client": ["dev.cfood.cantonesedelight.fabric.CantoneseDelightFabricClient"]},
+  "mixins": ["cantonesedelight.mixins.json"],
   "depends": {
     "java": ">=21",
     "minecraft": "1.21.1",

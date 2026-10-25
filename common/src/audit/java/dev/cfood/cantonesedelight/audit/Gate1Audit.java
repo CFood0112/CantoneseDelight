@@ -47,6 +47,11 @@ public final class Gate1Audit {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void run(MinecraftServer server, String platform) {
         try {
+            if (Boolean.getBoolean("cantonesedelight.gate3Audit")) {
+                Gate3Audit.run(server, platform);
+                passed = true;
+                return;
+            }
             if (Boolean.getBoolean("cantonesedelight.gate2Preflight") || Boolean.getBoolean("cantonesedelight.gate2Audit")) {
                 Gate2Audit.run(server, platform);
                 passed = true;

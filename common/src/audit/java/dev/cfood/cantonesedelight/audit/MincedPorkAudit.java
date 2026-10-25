@@ -61,7 +61,7 @@ public final class MincedPorkAudit {
             RecipeInput input = (RecipeInput) inputConstructor.newInstance(new ItemStack(bacon), new ItemStack(wrongTool));
             Gate1Audit.require(!approved.matches(input, level), "Reject non-knife tool " + BuiltInRegistries.ITEM.getKey(wrongTool));
         }
-        var pos = new BlockPos(8, 100, 8);
+        var pos = new BlockPos(16, 300, 16);
         var previous = level.getBlockState(pos);
         var previousSupport = level.getBlockState(pos.below());
         var box = new AABB(pos).inflate(3);
@@ -83,7 +83,7 @@ public final class MincedPorkAudit {
             add.invoke(board, new ItemStack(Items.PORKCHOP));
             Gate1Audit.require((boolean) process.invoke(board, knife, null), "FD board processes original raw pork");
             int baconCount = level.getEntitiesOfClass(ItemEntity.class, box).stream().filter(e -> e.getItem().is(bacon)).mapToInt(e -> e.getItem().getCount()).sum();
-            Gate1Audit.require(baconCount == 2, "Unchanged FD board yields two bacon");
+            Gate1Audit.require(baconCount == 2, "Unchanged FD board yields two bacon; observed=" + baconCount);
             actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(bacon, 2));
             Gate1Audit.require(level.getBlockEntity(pos) == board, "Cutting Board remains on valid solid support");
             level.getBlockState(pos).useItemOn(actor.getMainHandItem(), level, actor, InteractionHand.MAIN_HAND,

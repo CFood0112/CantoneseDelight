@@ -39,5 +39,17 @@
   "item.cantonesedelight.burnt_mess": "Burnt Mess",
   "item.cantonesedelight.cantonese_cookbook": "The God of Cookery's Cookbook",
   "item.cantonesedelight.wok_spatula": "Wok Spatula",
-  "tag.item.cantonesedelight.bottled_ingredients": "Bottled Ingredients"
+  "tag.item.cantonesedelight.bottled_ingredients": "Bottled Ingredients",
+  "block.cantonesedelight.soybean_crop": "Soybean Crop",
+  "block.cantonesedelight.wild_soybeans": "Wild Soybeans",
+  "block.cantonesedelight.scallion_crop": "Scallion Crop",
+  "block.cantonesedelight.wild_scallions": "Wild Scallions",
+  "block.cantonesedelight.ginger_crop": "Ginger Crop",
+  "block.cantonesedelight.wild_ginger": "Wild Ginger",
+  "block.cantonesedelight.garlic_crop": "Garlic Crop",
+  "block.cantonesedelight.wild_garlic": "Wild Garlic",
+  "block.cantonesedelight.water_spinach_crop": "Water Spinach Crop",
+  "block.cantonesedelight.wild_water_spinach": "Wild Water Spinach",
+  "block.cantonesedelight.bell_pepper_crop": "Bell Pepper Crop",
+  "block.cantonesedelight.wild_bell_peppers": "Wild Bell Peppers"
 }

@@ -84,7 +84,10 @@ subprojects {
             if (rootProject.hasProperty('mincedPorkAudit')) { vmArg '-Dcantonesedelight.mincedPorkAudit=true' }
             if (rootProject.hasProperty('gate2Preflight')) { vmArg '-Dcantonesedelight.gate2Preflight=true' }
             if (rootProject.hasProperty('gate2Audit')) { vmArg '-Dcantonesedelight.gate2Audit=true' }
+            if (rootProject.hasProperty('gate3Audit')) { vmArg '-Dcantonesedelight.gate3Audit=true' }
+            if (rootProject.hasProperty('gate3Reload')) { vmArg '-Dcantonesedelight.gate3Reload=true' }
             if (name == 'server') { runDir 'run/server-audit' }
+            if (name == 'server' && rootProject.hasProperty('gate3Audit')) { runDir 'run/gate3-audit' }
         }
     }
     tasks.withType(ProcessResources).configureEach {
@@ -98,8 +101,8 @@ subprojects {
                 def metadata = new File(destinationDir, 'fabric.mod.json')
                 def json = new groovy.json.JsonSlurper().parse(metadata)
                 json.entrypoints.main.add('dev.cfood.cantonesedelight.audit.Gate1Fabric')
-                json.entrypoints.client = ['dev.cfood.cantonesedelight.audit.Gate1FabricClient']
-                json.mixins = ['cantonesedelight-gate1-audit.mixins.json']
+                json.entrypoints.client.add('dev.cfood.cantonesedelight.audit.Gate1FabricClient')
+                json.mixins.add('cantonesedelight-gate1-audit.mixins.json')
                 metadata.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
             }
         }

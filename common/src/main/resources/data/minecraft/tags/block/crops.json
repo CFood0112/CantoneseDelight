@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "cantonesedelight:soybean_crop",
+    "cantonesedelight:scallion_crop",
+    "cantonesedelight:ginger_crop",
+    "cantonesedelight:garlic_crop",
+    "cantonesedelight:water_spinach_crop",
+    "cantonesedelight:bell_pepper_crop"
+  ]
+}

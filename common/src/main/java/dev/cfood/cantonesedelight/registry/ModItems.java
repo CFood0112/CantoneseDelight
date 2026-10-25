@@ -19,13 +19,13 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
     private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
 
-    public static final RegistrySupplier<Item> SOYBEAN = food("soybean", 1);
+    public static final RegistrySupplier<Item> SOYBEAN = crop("soybean", 1);
     public static final RegistrySupplier<Item> BEAN_SPROUTS = food("bean_sprouts", 1);
-    public static final RegistrySupplier<Item> SCALLION = food("scallion", 1);
-    public static final RegistrySupplier<Item> GINGER = food("ginger", 1);
-    public static final RegistrySupplier<Item> GARLIC = food("garlic", 1);
-    public static final RegistrySupplier<Item> WATER_SPINACH = food("water_spinach", 1);
-    public static final RegistrySupplier<Item> BELL_PEPPER = food("bell_pepper", 2);
+    public static final RegistrySupplier<Item> SCALLION = crop("scallion", 1);
+    public static final RegistrySupplier<Item> GINGER = crop("ginger", 1);
+    public static final RegistrySupplier<Item> GARLIC = crop("garlic", 1);
+    public static final RegistrySupplier<Item> WATER_SPINACH = crop("water_spinach", 1);
+    public static final RegistrySupplier<Item> BELL_PEPPER = crop("bell_pepper", 2);
     public static final RegistrySupplier<Item> PINEAPPLE = food("pineapple", 3);
     public static final RegistrySupplier<Item> SHRIMP = food("shrimp", 2);
     public static final RegistrySupplier<Item> PEELED_SHRIMP = food("peeled_shrimp", 2);
@@ -64,6 +64,7 @@ public final class ModItems {
     private static Item.Properties bottleProperties() { return new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE); }
     private static RegistrySupplier<Item> plain(String id) { return add(id, () -> new Item(new Item.Properties())); }
     private static RegistrySupplier<Item> food(String id, int amount) { return add(id, () -> new Item(new Item.Properties().food(nutrition(amount)))); }
+    private static RegistrySupplier<Item> crop(String id, int amount) { return add(id, () -> new dev.cfood.cantonesedelight.item.CropFoodItem(ModBlocks.crop(id).get(), new Item.Properties().food(nutrition(amount)))); }
     private static RegistrySupplier<Item> bottle(String id) { return add(id, () -> new Item(bottleProperties())); }
     private static RegistrySupplier<Item> add(String id, java.util.function.Supplier<Item> factory) {
         RegistrySupplier<Item> result = ITEMS.register(id, factory);

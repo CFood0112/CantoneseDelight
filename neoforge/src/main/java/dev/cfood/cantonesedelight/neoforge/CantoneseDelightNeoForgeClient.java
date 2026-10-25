@@ -1,0 +1,12 @@
+package dev.cfood.cantonesedelight.neoforge;
+
+import dev.cfood.cantonesedelight.client.ClientSetup;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+
+@EventBusSubscriber(modid="cantonesedelight",bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+public final class CantoneseDelightNeoForgeClient {
+    @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(ClientSetup::init);}
+}

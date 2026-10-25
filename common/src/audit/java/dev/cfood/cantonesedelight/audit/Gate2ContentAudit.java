@@ -28,7 +28,7 @@ public final class Gate2ContentAudit {
         player.connection = new net.minecraft.server.network.ServerGamePacketListenerImpl(level.getServer(),
             new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND), player,
             net.minecraft.server.network.CommonListenerCookie.createInitial(profile, false));
-        player.setPos(16.5,100,16.5);
+        player.setPos(16.5,300,16.5);
         return player;
     }
     static void fill(Player player) { for (int i=0; i<player.getInventory().getContainerSize(); i++) player.getInventory().setItem(i, new ItemStack(Items.STONE,64)); }
@@ -58,7 +58,7 @@ public final class Gate2ContentAudit {
 
     @SuppressWarnings({"rawtypes","unchecked"})
     static void cutting(MinecraftServer server,String source,String output) throws Exception {
-        var level=server.overworld(); var pos=new BlockPos(16,100,16); var box=new AABB(pos).inflate(4);
+        var level=server.overworld(); var pos=new BlockPos(16,300,16); var box=new AABB(pos).inflate(4);
         var old=level.getBlockState(pos); var support=level.getBlockState(pos.below());
         var previous=new HashSet<>(level.getEntitiesOfClass(ItemEntity.class,box).stream().map(ItemEntity::getUUID).toList());
         try {
@@ -106,7 +106,7 @@ public final class Gate2ContentAudit {
         return false;
     }
     static void pot(MinecraftServer server,String output)throws Exception{
-        var level=server.overworld(); var pos=new BlockPos(16,100,16);var box=new AABB(pos).inflate(4);
+        var level=server.overworld(); var pos=new BlockPos(16,300,16);var box=new AABB(pos).inflate(4);
         var old=level.getBlockState(pos);var support=level.getBlockState(pos.below());
         var previous=new HashSet<>(level.getEntitiesOfClass(ItemEntity.class,box).stream().map(ItemEntity::getUUID).toList());
         String input=switch(output){case "vermicelli"->"starch";case "rice_noodles"->"farmersdelight:rice";case "soy_milk"->"soybean";default->"soy_milk";};
@@ -153,7 +153,7 @@ public final class Gate2ContentAudit {
         expected.put("raw_roast_chicken",List.of("minecraft:chicken","five_spice_powder","minecraft:sugar","salt","soy_sauce","oyster_sauce","maltose"));
         expected.put("raw_crispy_roast_pork",List.of("minecraft:porkchop","five_spice_powder","minecraft:sugar","salt","soy_sauce","oyster_sauce","white_vinegar"));
         expected.put("raw_char_siu",List.of("minecraft:porkchop","five_spice_powder","minecraft:sugar","salt","soy_sauce","oyster_sauce","fermented_bean_curd","maltose"));
-        var level=server.overworld();var box=new AABB(new BlockPos(16,100,16)).inflate(5);
+        var level=server.overworld();var box=new AABB(new BlockPos(16,300,16)).inflate(5);
         var previous=new HashSet<>(level.getEntitiesOfClass(ItemEntity.class,box).stream().map(ItemEntity::getUUID).toList());
         try{for(var entry:expected.entrySet())for(int count:List.of(1,2)){
             Player player=actor(level);fill(player);
@@ -179,7 +179,7 @@ public final class Gate2ContentAudit {
         }}finally{clearDrops(level,box,previous);}
     }
     static void drinking(MinecraftServer server){
-        var level=server.overworld();var box=new AABB(new BlockPos(16,100,16)).inflate(5);
+        var level=server.overworld();var box=new AABB(new BlockPos(16,300,16)).inflate(5);
         var previous=new HashSet<>(level.getEntitiesOfClass(ItemEntity.class,box).stream().map(ItemEntity::getUUID).toList());
         try{for(boolean full:List.of(false,true))for(int count:List.of(1,2)){
             Player player=actor(level);if(full)fill(player);player.getFoodData().setFoodLevel(10);
@@ -198,7 +198,7 @@ public final class Gate2ContentAudit {
     @SuppressWarnings({"rawtypes","unchecked"})
     static void bowlRemainder(MinecraftServer server)throws Exception{
         var manager=server.getRecipeManager();var original=new ArrayList<RecipeHolder<?>>(manager.getRecipes());
-        var level=server.overworld();var pos=new BlockPos(16,100,16);var box=new AABB(pos).inflate(4);
+        var level=server.overworld();var pos=new BlockPos(16,300,16);var box=new AABB(pos).inflate(4);
         var old=level.getBlockState(pos);var support=level.getBlockState(pos.below());
         var previous=new HashSet<>(level.getEntitiesOfClass(ItemEntity.class,box).stream().map(ItemEntity::getUUID).toList());
         try{

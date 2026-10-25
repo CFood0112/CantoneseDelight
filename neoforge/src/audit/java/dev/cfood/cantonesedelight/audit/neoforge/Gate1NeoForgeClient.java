@@ -20,7 +20,9 @@ public final class Gate1NeoForgeClient {
             client.setScreen(new TitleScreen());
         }
         if (client.screen instanceof TitleScreen && client.getOverlay() == null && ++titleTicks == 40) {
-            dev.cfood.cantonesedelight.audit.Gate2ClientAudit.verify(client, "neoforge");
+            dev.cfood.cantonesedelight.audit.Gate2ClientAudit.verify(client, "neoforge", state -> client.getBlockRenderer().getBlockModel(state)
+                .getRenderTypes(state,net.minecraft.util.RandomSource.create(0),net.neoforged.neoforge.client.model.data.ModelData.EMPTY)
+                .contains(net.minecraft.client.renderer.RenderType.cutout()));
             CantoneseDelight.LOGGER.info("GATE1 CLIENT TITLE SCREEN SUCCESS platform=neoforge");
             client.stop();
         }

@@ -1,0 +1,68 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "cantonesedelight:bean_sprouts",
+              "conditions": [
+                {
+                  "condition": "minecraft:any_of",
+                  "terms": [
+                    {
+                      "condition": "minecraft:block_state_property",
+                      "block": "cantonesedelight:soybean_crop",
+                      "properties": {
+                        "age": "3"
+                      }
+                    },
+                    {
+                      "condition": "minecraft:block_state_property",
+                      "block": "cantonesedelight:soybean_crop",
+                      "properties": {
+                        "age": "4"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "cantonesedelight:soybean",
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "min": 2,
+                    "max": 3
+                  },
+                  "conditions": [
+                    {
+                      "condition": "minecraft:block_state_property",
+                      "block": "cantonesedelight:soybean_crop",
+                      "properties": {
+                        "age": "7"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

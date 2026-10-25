@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "cantonesedelight:block/bell_pepper_stage7"
+  }
+}

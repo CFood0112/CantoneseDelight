@@ -3,6 +3,8 @@ package dev.cfood.cantonesedelight;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import dev.cfood.cantonesedelight.registry.ModItems;
+import dev.cfood.cantonesedelight.registry.ModBlocks;
+import dev.cfood.cantonesedelight.world.NaturalAcquisition;
 
 /** Shared initialization for both Loaders. */
 public final class CantoneseDelight {
@@ -12,7 +14,9 @@ public final class CantoneseDelight {
     private CantoneseDelight() {}
 
     public static void init() {
+        ModBlocks.register();
         ModItems.register();
+        NaturalAcquisition.init();
         LOGGER.info("Cantonese Delight initialized; Java {}", Runtime.version());
     }
 }

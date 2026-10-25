@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "cantonesedelight:block/water_spinach_stage4"
+  }
+}

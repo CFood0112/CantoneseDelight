@@ -1,6 +1,6 @@
 # Gate 0 — Repository Audit / 实施计划
 
-> Gate 2 更新（2026-10-26）：所有者已批准 Registry / 基础内容与基础加工。当前范围为 40 个基础 Item、3 切板 + 4 煮锅 + 6 普通合成配方，见 [Gate 2 验收](GATE2_VALIDATION.md) 和 [Item 清单](GATE2_ITEM_MANIFEST.md)。Gate 3 尚未批准。以下正文保留 Gate 0 历史快照；实际锁定版本以 [GATE1_VALIDATION.md](GATE1_VALIDATION.md) 为准。
+> Gate 3 更新（2026-10-26）：所有者已批准 Crops / Natural Acquisition，见 [Gate 3 验收](GATE3_VALIDATION.md) 和 [Survival 来源清单](SURVIVAL_ACQUISITION.md)。六种作物及野生植物、村庄农田、Farmer/Fisherman 保底交易与追加钓鱼 Loot 已实施；Gate 4 未批准。40 Item / 13 Recipe 基础沿用 Gate 2。以下正文保留 Gate 0 历史快照；实际锁定版本以 [GATE1_VALIDATION.md](GATE1_VALIDATION.md) 为准。
 
 > 猪肉馅固定为 `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`，每片培根初始产 2 个肉馅；禁止覆盖 FD 培根配方。Gate 2 再次对两端锁定 JAR 的运行时配方核查，不采用任何直接猪肉加工为肉馅的替代链。
 

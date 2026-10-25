@@ -39,5 +39,17 @@
   "item.cantonesedelight.burnt_mess": "一坨黑糊糊",
   "item.cantonesedelight.cantonese_cookbook": "《食神食谱》",
   "item.cantonesedelight.wok_spatula": "锅铲",
-  "tag.item.cantonesedelight.bottled_ingredients": "瓶装原料"
+  "tag.item.cantonesedelight.bottled_ingredients": "瓶装原料",
+  "block.cantonesedelight.soybean_crop": "黄豆植株",
+  "block.cantonesedelight.wild_soybeans": "野生黄豆",
+  "block.cantonesedelight.scallion_crop": "葱植株",
+  "block.cantonesedelight.wild_scallions": "野生葱",
+  "block.cantonesedelight.ginger_crop": "姜植株",
+  "block.cantonesedelight.wild_ginger": "野生姜",
+  "block.cantonesedelight.garlic_crop": "蒜植株",
+  "block.cantonesedelight.wild_garlic": "野生蒜",
+  "block.cantonesedelight.water_spinach_crop": "通菜植株",
+  "block.cantonesedelight.wild_water_spinach": "野生通菜",
+  "block.cantonesedelight.bell_pepper_crop": "彩椒植株",
+  "block.cantonesedelight.wild_bell_peppers": "野生彩椒"
 }

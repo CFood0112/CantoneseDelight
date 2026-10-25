@@ -6,7 +6,9 @@ modId="cantonesedelight"
 version="${version}"
 displayName="Cantonese Delight / 粤菜乐事"
 authors="CFood"
-description='''Gate 1 dual-loader bootstrap.'''
+description='''Cantonese ingredients, crops and natural acquisition for Farmer's Delight.'''
+[[mixins]]
+config="cantonesedelight.mixins.json"
 [[dependencies.cantonesedelight]]
 modId="minecraft"
 type="required"
