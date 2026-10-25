@@ -7,5 +7,16 @@ public final class CantoneseDelightFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         CantoneseDelight.init();
+        net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY.register((key,builder,source,registries)->{
+            if(source.isBuiltin()&&key.equals(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING_FISH)){
+                var added=new java.util.concurrent.atomic.AtomicBoolean();
+                builder.modifyPools(pool->{
+                    if(!added.get()&&dev.cfood.cantonesedelight.world.FishingCandidates.isFishPool(pool.build())){
+                        dev.cfood.cantonesedelight.world.FishingCandidates.append(pool);added.set(true);
+                    }
+                });
+                if(!added.get())throw new IllegalStateException("No recognizable fish pool; refusing loot replacement");
+            }
+        });
     }
 }

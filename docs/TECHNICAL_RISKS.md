@@ -1,5 +1,7 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate 3.1：钓鱼改为同一候选池追加。Fabric 使用公开 builder API；NeoForge 在加载事件冻结前使用仅追加 entries 的窄访问适配。兼容夹具验证其他 Mod 条目/池、原权重/条件/函数保留及幂等；4000 次实际根表结算没有新增第二份水产。六种 Farmer 作物不再整体保证，Wild/Farming 主获取链不变。
+
 > Gate 3：NV-10 六种作物及野生获取已完成双端实际验证；NV-12 的 Farmer/Fisherman 与钓鱼部分、NV-13 的通菜缺水骨粉边界已验证。Grocer/POI/海水判断、大型系统与经济闭环未自动关闭。证据见 [GATE3_VALIDATION.md](GATE3_VALIDATION.md)；当前完整获取缺口见 [Survival 来源](SURVIVAL_ACQUISITION.md)。
 
 > Gate 2 状态见 [GATE2_VALIDATION.md](GATE2_VALIDATION.md)：40 项注册、13 条基础配方、切板数量/耐久、Cooking Pot 输入瓶/桶余留物、装瓶、满输出、普通合成满背包和饮用返瓶均按实际两端版本验证。FD meal 内部容量至少 64，不能用豆浆物品堆叠上限 16 代表它。其余系统风险仍保留；海水制盐未在本 Gate 实现。

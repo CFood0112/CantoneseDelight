@@ -2,7 +2,7 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: Gate 3 crops and natural acquisition: 40 items, 12 crop/wild blocks, 13 processing recipes, farming, wild discovery, village farms, guaranteed fallback trades and additive fishing loot. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 3 verification](docs/GATE3_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork` (two minced pork per bacon). Later gameplay systems await approval.
+Current milestone: Gate 3 crops and natural acquisition: 40 items, 12 crop/wild blocks, 13 processing recipes, farming, wild discovery, village farms, guaranteed pineapple/seafood trades, limited random crop conveniences and weighted fishing candidates. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 3 verification](docs/GATE3_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork` (two minced pork per bacon). Later gameplay systems await approval.
 
 ## Build
 
@@ -17,8 +17,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate3.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate3.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate3.1.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate3.1.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 
@@ -49,9 +49,9 @@ Cooking Pot water is one water bucket per batch (the empty bucket is returned). 
 
 ## Gate 3 verification
 
-Plant each of the six crop food items directly on farmland. Soybeans yield sprouts at AGE 3–4 or soybeans at AGE 7 when broken. Ginger and garlic are whole-plant harvests. Mature scallion/water spinach can be cut with any `c:tools/knife` (two produce, AGE 7→3, one durability). Mature bell pepper yields two fruit on right-click (AGE 7→4); knives and ordinary held items work too, while bone meal retains growth behavior. Dry spinach pauses without popping off, even if farmland becomes dirt; new planting still needs farmland.
+Plant each of the six crop food items directly on farmland. Soybeans yield sprouts at AGE 3–4 or soybeans at AGE 7 when broken. Ginger and garlic are whole-plant harvests. Mature scallion/water spinach can be cut with any `c:tools/knife` (two produce, AGE 7→3, one durability). Mature bell pepper yields two fruit only on empty-main-hand right-click (AGE 7→4). Knives and other held items do not pick it; bone meal retains growth behavior. Dry spinach pauses without popping off, even if farmland becomes dirt; new planting still needs farmland.
 
-Wild plants and village crops occur in newly generated chunks. Existing villagers gain missing unlocked fallback offers when their offer list is accessed; existing offers remain. Fishing appends a 15% bonus pool to the normal fish subtable (shrimp/sea bass equally likely), retaining original catches and entries. Pineapple is sold by Apprentice Farmers, never planted.
+Wild plants and village crops occur in newly generated chunks. Pineapple and both seafood trades remain guaranteed at their tiers. Each Farmer has two stable 50% crop convenience draws (soybean/scallion/ginger; garlic/water spinach/bell pepper), selecting at most one crop from each group. UUID-based choices persist across reopening, restock and save/load; exact legacy crop offers migrate to the limited selection, retaining Vanilla/FD offers. Fishing appends shrimp and sea bass (weight 10 each) to the existing one-roll fish candidate pool, retaining its original entries, functions and conditions. It adds no bonus pool. Pineapple is sold by Apprentice Farmers, never planted.
 
 ```powershell
 ./tools/Prepare-Gate3AuditServers.ps1

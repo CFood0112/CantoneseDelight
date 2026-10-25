@@ -53,15 +53,15 @@ public final class DelightCropBlock extends CropBlock {
     @Override protected ItemInteractionResult useItemOn(ItemStack held,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit) {
         boolean knife=held.is(TagKey.create(Registries.ITEM,ResourceLocation.parse("c:tools/knife")));
         boolean cut=knife&&(kind==CropKind.SCALLION||kind==CropKind.WATER_SPINACH);
-        boolean pick=kind==CropKind.BELL_PEPPER&&!held.is(Items.BONE_MEAL);
-        if(isMaxAge(state)&&(cut||pick)){
+        if(isMaxAge(state)&&cut){
             harvest(state,level,pos,player,hand,cut);
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
+        if(kind==CropKind.BELL_PEPPER&&!held.isEmpty())return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
     @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit) {
-        if(kind==CropKind.BELL_PEPPER&&isMaxAge(state)&&!player.getMainHandItem().is(Items.BONE_MEAL)){
+        if(kind==CropKind.BELL_PEPPER&&isMaxAge(state)&&player.getMainHandItem().isEmpty()){
             harvest(state,level,pos,player,InteractionHand.MAIN_HAND,false);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

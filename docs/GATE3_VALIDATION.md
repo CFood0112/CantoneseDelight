@@ -1,6 +1,6 @@
 # Gate 3 — Crops / Natural Acquisition 验收
 
-日期：2026-10-26；版本 `0.1.0-gate3`；分支 `dev/v1-implementation`。本阶段按所有者粘贴的 Gate 3 授权实施，完成后停止，不进入 Gate 4。
+日期：2026-10-26；修订版本 `0.1.0-gate3.1`（三项 Gameplay 修正）；分支 `dev/v1-implementation`。本阶段按所有者粘贴的 Gate 3 授权实施，完成后停止，不进入 Gate 4。
 
 ## 本轮交付
 
@@ -8,7 +8,7 @@
 - 注册规格中的 6 个 Crop Block + 6 个 Wild Crop Block；仍为原来的 40 个 Item，没有新 BlockItem / BE / Entity / Menu / Recipe Type。
 - 三类收获：整株破坏、Knife 割取再生、彩椒摘果再生；通菜水环境暂停与恢复。
 - 六种野生植物的追加世界生成；原版村庄农田少量追加黄豆、葱、蒜。
-- Farmer 7 种、Fisherman 2 种按等级保证追加的兜底交易；正常钓鱼追加虾/海鲈鱼。
+- Farmer 菠萝和 Fisherman 两种海产保证出现；六种可种植作物为最多两项的稳定随机便利交易；钓鱼同一 fish 池追加普通加权候选。
 - 48 个作物 AGE 模型、6 个野生模型、48 张基础阶段纹理、12 个方块名称、blockstates、loot、biome tags、configured/placed features。美术为简单可用的开发资源。
 - 同步权威规格 §13.5，删除旧“全作物仅破坏收获”的规则。既有猪肉链保持 `raw pork → farmersdelight:bacon → minced_pork`。
 
@@ -23,7 +23,7 @@
 | 姜 | 破坏整株收获，需重新种植；没有 Knife 保根收获 | 正常生长/骨粉 |
 | 蒜 | 破坏整株收获，需重新种植；没有 Knife 保根收获 | 正常生长/骨粉 |
 | 通菜 | 成熟持 Knife 右键落出 2 通菜，AGE 7→3；保留植株；普通破坏仍可收获 | 有湿润耕地，或土层/上一层水平半径 4 内有水才生长；缺水暂停、不弹出、不消耗骨粉；恢复水后继续成长 |
-| 彩椒 | 成熟空手右键落出 2 彩椒，AGE 7→4；普通持物或 Knife 也可摘果，不消耗持物/刀耐久 | 骨粉仍为生长操作；成熟时持骨粉不误摘果 |
+| 彩椒 | 仅成熟空手右键落出 2 彩椒，AGE 7→4；普通持物和 Knife 均不摘果；普通破坏收获不变 | 骨粉仍为生长操作；成熟时持骨粉不误摘果 |
 
 Knife 仅对成熟葱/通菜做割取，必须匹配实际 `c:tools/knife` Tag。每次有效割取扣 1 耐久；在服务端先回退 AGE 再产出，所以重复点击未成熟状态不会再次掉物。掉落物直接放入世界，满背包不会吞掉；没有新增 Shift 交互。
 
@@ -50,23 +50,32 @@ Wild Crop 静态无 AGE，破坏掉 1–2 份对应可种植食材。Biome featu
 
 ## 交易与钓鱼
 
-| 职业 / 等级 | 保证追加商品 | 初始价格 |
+| 职业 / 等级 | 商品及分配模式 | 初始价格 |
 |---|---|---|
-| Farmer 新手 | soybean、scallion | 各 2 emerald → 1 |
-| Farmer 学徒 | ginger | 2 emerald → 1 |
-| Farmer 学徒 | pineapple | 3 emerald → 2 |
-| Farmer 老手 | garlic、water_spinach | 各 2 emerald → 1 |
-| Farmer 专家 | bell_pepper | 2 emerald → 1 |
+| Farmer 新手 | soybean、scallion（随机便利） | 各 2 emerald → 1 |
+| Farmer 学徒 | ginger（随机便利） | 2 emerald → 1 |
+| Farmer 学徒 | pineapple（保证） | 3 emerald → 2 |
+| Farmer 老手 | garlic、water_spinach（随机便利） | 各 2 emerald → 1 |
+| Farmer 专家 | bell_pepper（随机便利） | 2 emerald → 1 |
 | Fisherman 新手 | shrimp | 2 emerald → 2 |
 | Fisherman 学徒 | sea_bass | 3 emerald → 2 |
 
 每条初始 12 次库存，价格/数量/等级是平衡初值。食材采购定位为首次种植和便利兜底；成熟作物可多产或再生，持续种植更合适。菠萝没有种植路线，学徒 Farmer 是其主要稳定来源。
 
-一个服务端限定的窄 Mixin 在实际 Villager offer list 读取后追加已达到等级但尚缺的商品；保留原有列表，按结果 Item 防重复。已有存档村民也可补齐，不要求更换 NPC。原版随机抽取池与 FD listing 未被覆盖，因此不会让这些关键商品去竞争原来的两个随机名额。没有更改 POI、职业分配或补货算法。
+一个服务端限定的窄 Mixin 保证菠萝/海产，追加已解锁的随机便利作物，保留 Vanilla/FD 原列表并防重复。每个 Farmer 两组各独立 50% 抽选：黄豆/葱/姜三选一、蒜/通菜/彩椒三选一，终身合计 0–2 种便利作物，加上菠萝最多 3 项本模组商品。按原等级解锁。UUID 决定选择，开关界面、升级、补货和存档重载不重抽，不扰动 Vanilla 随机池。旧版六项保证交易仅对本模组原始精确签名做迁移，去掉未选中的本模组作物交易，保留原版/FD 交易与保留下来的使用记录。没有改 POI、职业或补货算法。
 
-钓鱼使用 Architectury LootEvent 向内建 `minecraft:gameplay/fishing/fish` **添加**一个独立奖励 pool：鱼类结果 15% 机会额外 1 虾或海鲈鱼，各半。不删除原条目，不替换 fishing loot table；用户数据包显式覆写表时遵循 API 的 builtin 语义。原有其他 Mod pool/entry 留在原表中。
+钓鱼向 `minecraft:gameplay/fishing/fish` 原有单次抽选池末尾追加两个普通 LootItem 候选，虾/海鲈鱼权重各 10。原 cod 60、salmon 25、pufferfish 13、tropical_fish 2 不变；无其他扩展时总权重 120，虾/海鲈鱼各占鱼类结果约 8.33%。不增加 pool，不把新水产作为第二份 Bonus。
 
-两端相同的 4,000 次真实根表 `minecraft:gameplay/fishing` 结算：虾 250、海鲈鱼 254，同时仍获得 cod 2040、salmon 858，以及 pufferfish、tropical_fish、junk、treasure 等原产物。测试使用真实 FishingHook/rod loot 参数；本阶段没有用实体来代表新鱼类。
+两端相同的 4,000 次真实根表结算全部只返回一个主要结果：虾 282、海鲈鱼 286、cod 1699、salmon 707，并保留 pufferfish、tropical_fish、junk、treasure 等。Ink sac 的原版数量函数照常保留。测试使用真实 FishingHook/rod 参数，新增水产每次恰为 1 个。
+
+## 三项修正的兼容实现与回归证据
+
+- Fabric 使用 LootTableEvents.MODIFY + modifyPools，在原 fish pool builder 追加条目；不使用 REPLACE。
+- NeoForge 在 LootTableLoadEvent 的 LOWEST 阶段、pool 冻结前，使用窄 Accessor 仅给 entries 追加不可变列表副本；保留原 table/pool 对象及全部旧 entry 对象，不调用 setTable/removePool，不替换整表。选择同时包含原 cod/salmon 的池，只修改一次。Architectury 原接口仅可追加 pool，因此不再用于这个操作。
+- 两条路径均验证幂等，原始 entry、权重、条件、函数、rolls 和 bonusRolls 的序列化内容不变；模拟其他 Mod 的 Diamond entry 仍被实际抽中，额外 pool 对象也保持不变。
+- 512 个固定 UUID Farmer：0 项便利作物 125 个、1 项 260 个、2 项 127 个，六种作物都有出现；所有达到等级者保持菠萝，Fisherman 仍保证两种水产。反复开界面、升级、补货、带 UUID 的完整 NBT 重载及旧版保证交易迁移均通过。
+- Bell Pepper 连续两轮空手采摘、AGE 4 回退与再生、Knife/Stick/Bone Meal 不触发摘果、普通成熟破坏均通过。其他五种作物、世界生成、13 条 Gate 2 配方及容器边界完整回归通过。
+- 本轮没有进入 Gate 4，没有变更依赖版本或新增加工系统。
 
 ## Survival 闭环与明确未做项
 
@@ -81,13 +90,13 @@ Wild Crop 静态无 AGE，破坏掉 1–2 份对应可种植食材。Biome featu
 | Java 21 干净构建正式 JAR / 原制品 hash | 通过 | 通过 |
 | Dedicated Server 启动、12 Block / 40 Item / 13 Recipe | 通过 | 通过 |
 | 六种食材真实种植、自然 randomTick、骨粉、成熟破坏 | 通过 | 通过 |
-| 豆芽阶段、两种 Knife 再生、彩椒空手/普通持物/Knife 摘果 | 通过 | 通过 |
+| 豆芽阶段、两种 Knife 再生、彩椒仅空手摘果、持物/Knife 拒绝 | 通过 | 通过 |
 | 错误工具拒绝、重复点击不重复产出、两轮再生 | 通过 | 通过 |
 | 通菜缺水、Dirt 存活、不耗骨粉、恢复水后自然/骨粉生长 | 通过 | 通过 |
 | 六种 AGE NBT 及实际停服/重启后 AGE 1–6 | 通过 | 通过 |
 | 六种 Wild Crop 真实自然生成与破坏掉落 | 通过 | 通过 |
 | 三种自然村庄农田作物、其他作物保留 | 通过 | 通过 |
-| 达级保证交易、旧列表补齐、实际升级/补货方法、NBT 重载 | 通过 | 通过 |
+| 菠萝/海产保证、最多两项稳定随机作物、旧列表迁移、实际升级/补货方法、NBT 重载 | 通过 | 通过 |
 | 原版与 FD 随机交易保留 | 通过 | 通过 |
 | 根钓鱼 Loot 获得新海产并保留原产物 | 通过 | 通过 |
 | 全部 64 biome 的 feature 注入范围精确符合本模组 opt-in tags | 通过 | 通过 |
@@ -100,7 +109,7 @@ Wild Crop 静态无 AGE，破坏掉 1–2 份对应可种植食材。Biome featu
 
 为支持正常地形世界，旧切板/煮锅测试夹具统一移至 `(16,300,16)`；远处新生成 chunk 的落物尚未进入跟踪索引时，在自然位置核对真实 loot，再在已加载的同类型方块上验证实际破坏落物。测试区明确加载相邻 chunk，满足 NeoForge Vanilla 作物 hook 的已加载区域条件。NeoForge 透明渲染检查读取模型的实际 render-type 集合，不能套用旧 Vanilla 单层查询。没有为了通过测试改动收获玩法。
 
-日志标记：`GATE3 CONTENT AUDIT SUCCESS`（两端约 01:52）、`GATE3 DISK RELOAD SUCCESS`（约 01:54）、`GATE3 CLIENT RESOURCES SUCCESS ... cropStates=48 wildStates=6 cutout=true`（约 01:59）。完整本地日志/测试包保留在被 Git 忽略的 `.tools/gate3-evidence/`。注入本地安装的自有审计 JAR 已移出；不提交任何第三方 JAR 或完整游戏目录。
+主体验收历史证据保留在 `.tools/gate3-evidence/`。三项修正的本轮证据见 `.tools/gate3-corrections-evidence/`：两端 `GATE3 CONTENT AUDIT SUCCESS`、`GATE3 CORRECTION FISHING SUCCESS` 和 `CORRECTION TRADE DISTRIBUTION`，以及停服重启和客户端资源成功标记。注入本地安装的自有审计 JAR 已移出；不提交任何第三方 JAR 或完整游戏目录。
 
 ## 复现、制品与风险
 
@@ -116,8 +125,8 @@ Wild Crop 静态无 AGE，破坏掉 1–2 份对应可种植食材。Biome featu
 
 依赖版本、Maven 坐标及 verification metadata 未更换，仍为 [Gate 1 锁定版本](GATE1_VALIDATION.md)。正式输出：
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate3.jar`，SHA-256 `a44a0d299f9c8889168b772fb4df011d99a794d6ebb67dd6745bdbe568e15959`。
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate3.jar`，SHA-256 `2de47814ff52107d6b2aa2991d7b19ff55c49ee6fda0232e245698bdbaec61a9`。
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate3.1.jar`，SHA-256 `f2ca38b8682367f582807ba7fdc281847f8dac3f9128e68b468e4e8cd0d92da9`。
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate3.1.jar`，SHA-256 `9914c2681eea32a88b3a0ef95e1f29de69f02ac870c57677416c6e3cce44e50f`。
 
 NV-10 / C-06 按本阶段范围关闭；NV-12 的 Farmer/Fisherman/Fishing 部分已验证，Grocer/POI/海水仍未做。世界生成只作用于新区域；额外数据包、交易/收获类 Mod 或依赖升级后应重测。价格、产量与生成稀有度仍为初值，无需现在更改 Gameplay 决策。
 
@@ -125,4 +134,4 @@ NV-10 / C-06 按本阶段范围关闭；NV-12 的 Farmer/Fisherman/Fishing 部�
 
 本阶段修改：作物/野生 Block 注册与交互、六个种植食材类型、追加 biome/loot/村庄农田/交易接入、两端客户端 cutout 初始化、基础阶段资源和 loot/worldgen/tag 数据、隔离验收及脚本、版本/metadata、规格/README/计划/风险/冲突与本报告和 Survival 清单。
 
-Git 提交使用 `feat: add Gate 3 crops and survival acquisition`；仅推送 `origin/dev/v1-implementation`，不合并 main。最终 SHA 和推送结果见本轮交付回复与 Git 日志。Gate 3 完成后停止，等待批准。
+本轮修正 Git 提交使用 `fix: refine Gate 3 harvest fishing and trades`；仅推送 `origin/dev/v1-implementation`，不合并 main。最终 SHA 和推送结果见本轮交付回复与 Git 日志。Gate 3 完成后停止，等待批准。

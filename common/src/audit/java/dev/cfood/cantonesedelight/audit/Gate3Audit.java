@@ -113,30 +113,33 @@ public final class Gate3Audit {
                 player.setItemInHand(InteractionHand.MAIN_HAND,knife);
             }
             var result=level.getBlockState(pos).useItemOn(knife,level,player,InteractionHand.MAIN_HAND,hit);
-            if(kind==CropKind.SCALLION||kind==CropKind.WATER_SPINACH||kind==CropKind.BELL_PEPPER){
-                int retreat=kind==CropKind.BELL_PEPPER?4:3;
-                check(level.getBlockState(pos).is(block)&&block.getAge(level.getBlockState(pos))==retreat&&countDrops(level,pos,item(kind.id))==2,"right-click harvest retains "+kind.id+" at AGE "+retreat);
-                check(knife.getCount()==1&&knife.getDamageValue()==(kind==CropKind.BELL_PEPPER?0:1),"correct knife durability for "+kind.id);
-                level.getBlockState(pos).useItemOn(knife,level,player,InteractionHand.MAIN_HAND,hit);
-                check(countDrops(level,pos,item(kind.id))==2,"repeat click cannot harvest immature crop: "+kind.id);
-                cleanDrops(level,pos);
-                while(!block.isMaxAge(level.getBlockState(pos)))block.performBonemeal(level,random,pos,level.getBlockState(pos));
-                if(kind==CropKind.BELL_PEPPER){
-                    player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.BONE_MEAL,2));
+            if(kind==CropKind.BELL_PEPPER){
+                check(!result.consumesAction()&&block.getAge(level.getBlockState(pos))==7&&countDrops(level,pos,item(kind.id))==0,"knife does not pick pepper");
+                for(Item held:List.of(Items.STICK,knife.getItem(),Items.BONE_MEAL)){
+                    player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(held,2));
                     level.getBlockState(pos).useItemOn(player.getMainHandItem(),level,player,InteractionHand.MAIN_HAND,hit);
+                    // Also exercise the default handler directly: a held main-hand item must still reject it.
                     level.getBlockState(pos).useWithoutItem(level,player,hit);
-                    check(block.getAge(level.getBlockState(pos))==7&&countDrops(level,pos,item(kind.id))==0,"bone meal on mature pepper does not accidentally pick fruit");
-                    player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
-                    level.getBlockState(pos).useWithoutItem(level,player,hit);
-                    check(countDrops(level,pos,item(kind.id))==2&&block.getAge(level.getBlockState(pos))==4,"empty hand pepper picking and second fruit cycle");
-                    cleanDrops(level,pos);level.setBlockAndUpdate(pos,block.getStateForAge(7));
-                    player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.STICK));
-                    level.getBlockState(pos).useItemOn(player.getMainHandItem(),level,player,InteractionHand.MAIN_HAND,hit);
-                    check(countDrops(level,pos,item(kind.id))==2&&player.getMainHandItem().is(Items.STICK),"ordinary held item picks pepper without being consumed");
-                }else{
-                    level.getBlockState(pos).useItemOn(knife,level,player,InteractionHand.MAIN_HAND,hit);
-                    check(countDrops(level,pos,item(kind.id))==2&&knife.getDamageValue()==2,"second knife harvest after regrowth: "+kind.id);
+                    check(block.getAge(level.getBlockState(pos))==7&&countDrops(level,pos,item(kind.id))==0&&player.getMainHandItem().getCount()==2,
+                        "held item cannot pick pepper: "+BuiltInRegistries.ITEM.getKey(held));
                 }
+                for(int cycle=0;cycle<2;cycle++){
+                    while(!block.isMaxAge(level.getBlockState(pos)))block.performBonemeal(level,random,pos,level.getBlockState(pos));
+                    player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                    level.getBlockState(pos).useItemOn(ItemStack.EMPTY,level,player,InteractionHand.MAIN_HAND,hit);
+                    level.getBlockState(pos).useWithoutItem(level,player,hit);
+                    check(countDrops(level,pos,item(kind.id))==2&&level.getBlockState(pos).is(block)&&block.getAge(level.getBlockState(pos))==4,"empty-hand pepper picks two and retains AGE 4, cycle="+cycle);
+                    level.getBlockState(pos).useWithoutItem(level,player,hit);
+                    check(countDrops(level,pos,item(kind.id))==2,"repeat empty click cannot duplicate pepper");cleanDrops(level,pos);
+                }
+            }else if(kind==CropKind.SCALLION||kind==CropKind.WATER_SPINACH){
+                check(level.getBlockState(pos).is(block)&&block.getAge(level.getBlockState(pos))==3&&countDrops(level,pos,item(kind.id))==2,"knife harvest retains "+kind.id+" at AGE 3");
+                check(knife.getCount()==1&&knife.getDamageValue()==1,"knife consumes exactly one durability for "+kind.id);
+                level.getBlockState(pos).useItemOn(knife,level,player,InteractionHand.MAIN_HAND,hit);
+                check(countDrops(level,pos,item(kind.id))==2,"repeat click cannot harvest immature crop: "+kind.id);cleanDrops(level,pos);
+                while(!block.isMaxAge(level.getBlockState(pos)))block.performBonemeal(level,random,pos,level.getBlockState(pos));
+                level.getBlockState(pos).useItemOn(knife,level,player,InteractionHand.MAIN_HAND,hit);
+                check(countDrops(level,pos,item(kind.id))==2&&knife.getDamageValue()==2,"second knife harvest after regrowth: "+kind.id);
             }else check(!result.consumesAction()&&block.getAge(level.getBlockState(pos))==7&&countDrops(level,pos,item(kind.id))==0,"no knife root-preserving harvest for "+kind.id);
         }finally{level.setBlockAndUpdate(pos,old);level.setBlockAndUpdate(pos.below(),soil);cleanDrops(level,pos);}
     }
@@ -167,18 +170,21 @@ public final class Gate3Audit {
             Villager villager=new Villager(EntityType.VILLAGER,level);villager.setVillagerData(villager.getVillagerData().setProfession(profession));
             for(int rank=1;rank<=5;rank++){
                 var offers=villager.getOffers();int expectedLevel=rank;
-                for(var entry:AcquisitionTrades.ENTRIES)if(entry.profession()==profession&&entry.level()<=rank)
+                for(var entry:AcquisitionTrades.unlocked(villager.getUUID(),profession,rank))
                     check(offers.stream().filter(o->o.getResult().is(item(entry.item()))).count()==1,"guaranteed unique trade rank "+rank+": "+entry.item());
                 check(offers.stream().anyMatch(o->!BuiltInRegistries.ITEM.getKey(o.getResult().getItem()).getNamespace().equals("cantonesedelight")),"vanilla/FD offer list retained at rank "+rank);
-                var own=offers.stream().filter(o->BuiltInRegistries.ITEM.getKey(o.getResult().getItem()).getNamespace().equals("cantonesedelight")).findFirst().orElseThrow();
+                var own=offers.stream().filter(o->BuiltInRegistries.ITEM.getKey(o.getResult().getItem()).getNamespace().equals("cantonesedelight")).findFirst().orElse(offers.getFirst());
                 for(int n=0;n<own.getMaxUses();n++)own.increaseUses();check(own.isOutOfStock(),"trade stock exhausted normally");
                 int size=offers.size();villager.restock();check(!own.isOutOfStock()&&villager.getOffers().size()==size,"real villager restock restores stock without duplicate offers");
-                CompoundTag tag=new CompoundTag();villager.addAdditionalSaveData(tag);var reloaded=new Villager(EntityType.VILLAGER,level);reloaded.readAdditionalSaveData(tag);
+                CompoundTag tag=villager.saveWithoutId(new CompoundTag());var reloaded=new Villager(EntityType.VILLAGER,level);reloaded.load(tag);
                 check(reloaded.getOffers().size()==size,"villager save/load preserves appended offers");
                 var legacy=new net.minecraft.world.item.trading.MerchantOffers();
                 reloaded.getOffers().stream().filter(o->!BuiltInRegistries.ITEM.getKey(o.getResult().getItem()).getNamespace().equals("cantonesedelight")).forEach(legacy::add);
+                if(profession==VillagerProfession.FARMER)for(var entry:AcquisitionTrades.ENTRIES)
+                    if(entry.profession()==profession&&entry.level()<=rank&&!entry.item().equals("pineapple"))legacy.add(AcquisitionTrades.create(entry));
                 reloaded.setOffers(legacy);
-                check(reloaded.getOffers().size()==size,"existing saved villager receives missing unlocked offers without losing vanilla ones");
+                check(reloaded.getOffers().size()==size,"legacy all-guaranteed crop offers migrate to stable limited selection without losing vanilla ones");
+                check(reloaded.getOffers().stream().filter(o->BuiltInRegistries.ITEM.getKey(o.getResult().getItem()).getNamespace().equals("cantonesedelight")&&!o.getResult().is(item("pineapple"))).count()<=2,"at most two convenience crops per farmer/fisherman");
                 if(rank<5){promote.invoke(villager);check(villager.getVillagerData().getLevel()==expectedLevel+1,"actual merchant promotion succeeds");}
             }
             for(int trial=0;trial<80;trial++){
@@ -186,17 +192,9 @@ public final class Gate3Audit {
                 for(var offer:sample.getOffers())if(BuiltInRegistries.ITEM.getKey(offer.getResult().getItem()).getNamespace().equals("farmersdelight")||BuiltInRegistries.ITEM.getKey(offer.getBaseCostA().getItem()).getNamespace().equals("farmersdelight"))fdObserved=true;
             }
         }
-        check(fdObserved,"original FD villager offers still observed in actual random selection");log("TRADES SUCCESS");
+        check(fdObserved,"original FD villager offers still observed in actual random selection");Gate3CorrectionsAudit.tradeDistribution(level);log("TRADES SUCCESS");
     }
-    static void testFishing(MinecraftServer server){
-        var level=server.overworld();var player=Gate2ContentAudit.actor(level);var hook=new FishingHook(player,level,0,0);
-        var params=new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN,player.position()).withParameter(LootContextParams.TOOL,new ItemStack(Items.FISHING_ROD))
-            .withParameter(LootContextParams.THIS_ENTITY,hook).create(LootContextParamSets.FISHING);
-        var table=server.reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);var counts=new TreeMap<String,Integer>();
-        for(int roll=0;roll<4000;roll++)for(var result:table.getRandomItems(params,roll))counts.merge(BuiltInRegistries.ITEM.getKey(result.getItem()).toString(),result.getCount(),Integer::sum);
-        check(counts.getOrDefault("cantonesedelight:shrimp",0)>0&&counts.getOrDefault("cantonesedelight:sea_bass",0)>0,"actual root fishing loot yields shrimp and sea bass");
-        check(counts.getOrDefault("minecraft:cod",0)>0&&counts.getOrDefault("minecraft:salmon",0)>0,"vanilla fishing entries retained");log("FISHING COUNTS "+counts);hook.discard();
-    }
+    static void testFishing(MinecraftServer server){Gate3CorrectionsAudit.fishing(server);}
     static Map<Block,List<BlockPos>> scan(LevelChunk chunk,Set<Block> targets){
         var found=new HashMap<Block,List<BlockPos>>();var sections=chunk.getSections();
         for(int index=0;index<sections.length;index++){

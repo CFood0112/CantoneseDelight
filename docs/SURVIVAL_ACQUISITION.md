@@ -1,6 +1,6 @@
 # 当前 Survival 获取清单 — Gate 3
 
-2026-10-26；对应 `0.1.0-gate3`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-26；对应 `0.1.0-gate3.1`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
 
 ## 获取类别
 
@@ -8,11 +8,11 @@
 |---|---|
 | Farming | 六种食材直接种耕地；黄豆中期可收豆芽；成熟普通破坏按作物掉落处理 |
 | Knife Harvest | 成熟葱、通菜，任意 `c:tools/knife`；保留植株并退 AGE 3 |
-| Fruit Picking | 成熟彩椒空手/普通物品/Knife 右键；保留植株并退 AGE 4 |
+| Fruit Picking | 成熟彩椒仅空手右键；保留植株并退 AGE 4 |
 | Wild Crop | 六种静态野生植物；掉对应可种植食材 |
 | Village Farmland | 新生成的原版村庄农田中低概率出现黄豆、葱、蒜 |
-| Farmer Trade | 六种作物＋菠萝；分四个等级，达到等级保证追加，不挤掉原交易 |
-| Fishing | 正常钓鱼的鱼类分支追加虾/海鲈鱼奖励，不替换原表 |
+| Farmer Trade | 菠萝学徒保证；六种可种植作物按 UUID 稳定随机，每个 Farmer 最多 2 种，不挤掉 Vanilla/FD 交易 |
+| Fishing | 正常钓鱼 fish 池追加虾/海鲈鱼加权候选，不加 Bonus Pool，不替换原表 |
 | Fisherman Trade | 新手虾、学徒海鲈鱼 |
 | 基础加工 | 沿用 Gate 2 切板/煮锅/普通合成；逐项核对前置材料 |
 
@@ -20,13 +20,13 @@
 
 | Item ID | 当前 Survival 状态 | 来源或缺口 |
 |---|---|---|
-| `soybean` | 有获取链 | Farming：成熟整株收获；Wild Crop；Village Farmland；Farmer Trade（新手） |
+| `soybean` | 有获取链 | Farming：成熟整株收获；Wild Crop；Village Farmland；Farmer Trade（随机，新手） |
 | `bean_sprouts` | 有获取链 | Farming：黄豆 AGE 3–4 破坏收获，植株消失 |
-| `scallion` | 有获取链 | Farming：破坏/重种；Knife Harvest；Wild Crop；Village Farmland；Farmer Trade（新手） |
-| `ginger` | 有获取链 | Farming：成熟整株收获；Wild Crop；Farmer Trade（学徒） |
-| `garlic` | 有获取链 | Farming：成熟整株收获；Wild Crop；Village Farmland；Farmer Trade（老手） |
-| `water_spinach` | 有获取链 | Farming：破坏/重种；Knife Harvest；Wild Crop（水边）；Farmer Trade（老手） |
-| `bell_pepper` | 有获取链 | Farming：破坏/重种；Fruit Picking；Wild Crop；Farmer Trade（专家） |
+| `scallion` | 有获取链 | Farming：破坏/重种；Knife Harvest；Wild Crop；Village Farmland；Farmer Trade（随机，新手） |
+| `ginger` | 有获取链 | Farming：成熟整株收获；Wild Crop；Farmer Trade（随机，学徒） |
+| `garlic` | 有获取链 | Farming：成熟整株收获；Wild Crop；Village Farmland；Farmer Trade（随机，老手） |
+| `water_spinach` | 有获取链 | Farming：破坏/重种；Knife Harvest；Wild Crop（水边）；Farmer Trade（随机，老手） |
+| `bell_pepper` | 有获取链 | Farming：破坏/重种；Fruit Picking；Wild Crop；Farmer Trade（随机，专家） |
 | `pineapple` | 有获取链 | Farmer Trade（学徒），不种植、无野生菠萝 |
 | `shrimp` | 有获取链 | Fishing；Fisherman Trade（新手） |
 | `peeled_shrimp` | 有获取链 | 基础加工：shrimp + Knife + FD Cutting Board |
@@ -63,4 +63,4 @@
 
 17 项已有直接或基础加工获取链；23 项保留为后续系统内容或因缺前置材料而未闭环。尤其 Salt 尚未实现，所以黄豆已有来源并不等于酱醅、腊肠胚和烧味生坯现在已经能在纯 Survival 完成。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
 
-新世界生成只影响新 chunk/新村庄，不回填旧区域。旧世界可探索新区域，或使用已有村民达到等级后的追加商品作为兜底。没有为了补齐本表而实现 Goose、Grocer、Salt、发酵、榨油或晾晒。
+新世界生成只影响新 chunk/新村庄，不回填旧区域。旧世界可探索新区域；菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。没有为了补齐本表而实现 Goose、Grocer、Salt、发酵、榨油或晾晒。

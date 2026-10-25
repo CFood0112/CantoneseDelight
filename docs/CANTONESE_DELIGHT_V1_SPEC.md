@@ -1107,7 +1107,7 @@ Exact water-radius detection is an implementation detail.
 
 ## 13.5 Harvest model
 
-Gate 3 owner amendment (2026-10-26): harvest behavior is deliberately different across the six crops. Soybean, ginger and garlic use whole-plant break-and-replant harvesting. Mature scallion and water spinach can be right-clicked with `c:tools/knife`, yielding produce while retaining the plant and returning it to an intermediate AGE (initial value: 3 of 7), never AGE 0. Mature bell pepper supports empty-hand fruit picking, retaining the plant at a pre-fruiting AGE (initial value: 4 of 7); ordinary held items and knives may also pick it, while bone meal retains its growth interaction. Normal breaking still uses crop loot rules. This amendment replaces the former break-only rule.
+Gate 3 owner amendment (2026-10-26): harvest behavior is deliberately different across the six crops. Soybean, ginger and garlic use whole-plant break-and-replant harvesting. Mature scallion and water spinach can be right-clicked with `c:tools/knife`, yielding produce while retaining the plant and returning it to an intermediate AGE (initial value: 3 of 7), never AGE 0. Mature bell pepper supports empty-hand fruit picking, retaining the plant at a pre-fruiting AGE (initial value: 4 of 7); Gate 3.1 owner correction: only an empty main hand may trigger fruit picking; ordinary held items and knives must not pick it. Bone meal retains its growth interaction. Normal breaking still uses crop loot rules. This amendment replaces the former break-only rule.
 
 Soybean's bean-sprout harvest window initially uses AGE 3–4; breaking then drops bean sprouts and removes the plant, while AGE 7 yields soybeans. Bone meal may skip the intermediate window. Water spinach growth requires moist farmland or water within a simple four-block horizontal radius, at the soil level or the block above. Dry plants remain in place even if farmland dries into dirt; both random growth and bone meal pause until water returns. Initial planting still requires farmland. There is no separate seed item or bean-sprout crop.
 
@@ -1148,7 +1148,7 @@ Vanilla Farmer handles crop/plant products and farming fallback, including:
 
 These trades should complement, not replace, wild discovery and farming.
 
-Gate 3 baseline: guaranteed additional offers at the reached tier, retaining the original Vanilla/FD offer list. Novice: soybean/scallion; Apprentice: ginger/pineapple; Journeyman: garlic/water spinach; Expert: bell pepper. Crop starters cost 2 emeralds per item; pineapple costs 3 emeralds for 2. Stock is initially 12 per restock. These balance values may be tuned.
+Gate 3.1 baseline: pineapple is guaranteed from Apprentice Farmer; the six growable crops are random conveniences, retaining original Vanilla/FD trades. Each Farmer has two independent 50% opportunities: choose one of soybean/scallion/ginger, and choose one of garlic/water spinach/bell pepper. This gives zero to two crop offers per Farmer, stable by UUID across reopening/restock/save/load. Chosen items retain unlock tiers: soybean/scallion Novice, ginger Apprentice, garlic/water spinach Journeyman, bell pepper Expert. Crop starters cost 2 emeralds per item; pineapple costs 3 emeralds for 2. Stock is initially 12. Exact legacy all-guaranteed crop offers migrate to this limited selection. These balance values may be tuned.
 
 **Pineapple is not growable in V1**, so Farmer trade is a primary stable acquisition route.
 
@@ -1161,7 +1161,7 @@ Vanilla Fisherman handles:
 
 Fishing remains another acquisition route.
 
-Gate 3 baseline: Novice Fisherman sells 2 shrimp for 2 emeralds; Apprentice sells 2 sea bass for 3 emeralds, initially 12 uses each. Fishing adds a 15% bonus roll to the fish subtable, equally split between shrimp and sea bass, without removing existing entries or replacing a loot table. Both remain items, with no fish entities.
+Gate 3 baseline: Novice Fisherman sells 2 shrimp for 2 emeralds; Apprentice sells 2 sea bass for 3 emeralds, initially 12 uses each. Both seafood trades are guaranteed at their reached tiers. Fishing appends shrimp and sea bass as ordinary weighted candidates in the existing one-roll fish pool (initial weight 10 each), retaining all existing entries/weights/functions/conditions and not replacing the table. No extra bonus pool or second aquatic result is added. Both remain items, with no fish entities.
 
 ## 14.3 Grocer
 
