@@ -5,15 +5,78 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import dev.cfood.cantonesedelight.CantoneseDelight;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.food.FoodProperties;
+import dev.architectury.registry.CreativeTabRegistry;
+import dev.cfood.cantonesedelight.item.SoyMilkItem;
+import dev.cfood.cantonesedelight.item.BurntMessItem;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
 public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
+    private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
 
-    public static final RegistrySupplier<Item> MINCED_PORK = ITEMS.register("minced_pork", () -> new Item(new Item.Properties()));
+    public static final RegistrySupplier<Item> SOYBEAN = food("soybean", 1);
+    public static final RegistrySupplier<Item> BEAN_SPROUTS = food("bean_sprouts", 1);
+    public static final RegistrySupplier<Item> SCALLION = food("scallion", 1);
+    public static final RegistrySupplier<Item> GINGER = food("ginger", 1);
+    public static final RegistrySupplier<Item> GARLIC = food("garlic", 1);
+    public static final RegistrySupplier<Item> WATER_SPINACH = food("water_spinach", 1);
+    public static final RegistrySupplier<Item> BELL_PEPPER = food("bell_pepper", 2);
+    public static final RegistrySupplier<Item> PINEAPPLE = food("pineapple", 3);
+    public static final RegistrySupplier<Item> SHRIMP = food("shrimp", 2);
+    public static final RegistrySupplier<Item> PEELED_SHRIMP = food("peeled_shrimp", 2);
+    public static final RegistrySupplier<Item> SEA_BASS = food("sea_bass", 2);
+    public static final RegistrySupplier<Item> RAW_GOOSE = food("raw_goose", 2);
+    public static final RegistrySupplier<Item> RICE_NOODLES = plain("rice_noodles");
+    public static final RegistrySupplier<Item> VERMICELLI = plain("vermicelli");
+    public static final RegistrySupplier<Item> STARCH = plain("starch");
+    public static final RegistrySupplier<Item> MINCED_PORK = plain("minced_pork");
+    public static final RegistrySupplier<Item> SOY_MILK = add("soy_milk", () -> new SoyMilkItem(bottleProperties().food(nutrition(2))));
+    public static final RegistrySupplier<Item> TOFU = food("tofu", 2);
+    public static final RegistrySupplier<Item> SOY_SAUCE_MASH = plain("soy_sauce_mash");
+    public static final RegistrySupplier<Item> FERMENTED_BEAN_CURD = food("fermented_bean_curd", 2);
+    public static final RegistrySupplier<Item> SOY_SAUCE = bottle("soy_sauce");
+    public static final RegistrySupplier<Item> COOKING_OIL = bottle("cooking_oil");
+    public static final RegistrySupplier<Item> SOYBEAN_MEAL = plain("soybean_meal");
+    public static final RegistrySupplier<Item> SALT = plain("salt");
+    public static final RegistrySupplier<Item> SEAWATER_BOTTLE = bottle("seawater_bottle");
+    public static final RegistrySupplier<Item> RAW_CANTONESE_SAUSAGE = plain("raw_cantonese_sausage");
+    public static final RegistrySupplier<Item> CANTONESE_SAUSAGE = food("cantonese_sausage", 6);
+    public static final RegistrySupplier<Item> OYSTER_SAUCE = bottle("oyster_sauce");
+    public static final RegistrySupplier<Item> SHRIMP_PASTE = plain("shrimp_paste");
+    public static final RegistrySupplier<Item> FIVE_SPICE_POWDER = plain("five_spice_powder");
+    public static final RegistrySupplier<Item> WHITE_VINEGAR = bottle("white_vinegar");
+    public static final RegistrySupplier<Item> MALTOSE = bottle("maltose");
+    public static final RegistrySupplier<Item> RAW_ROAST_GOOSE = plain("raw_roast_goose");
+    public static final RegistrySupplier<Item> RAW_ROAST_CHICKEN = plain("raw_roast_chicken");
+    public static final RegistrySupplier<Item> RAW_CRISPY_ROAST_PORK = plain("raw_crispy_roast_pork");
+    public static final RegistrySupplier<Item> RAW_CHAR_SIU = plain("raw_char_siu");
+    public static final RegistrySupplier<Item> CRISPY_RICE = food("crispy_rice", 2);
+    public static final RegistrySupplier<Item> BURNT_MESS = add("burnt_mess", () -> new BurntMessItem(new Item.Properties()));
+    public static final RegistrySupplier<Item> CANTONESE_COOKBOOK = add("cantonese_cookbook", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new Item(new Item.Properties().durability(256)));
+
+    private static FoodProperties nutrition(int amount) { return new FoodProperties.Builder().nutrition(amount).saturationModifier(0.2F).build(); }
+    private static Item.Properties bottleProperties() { return new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE); }
+    private static RegistrySupplier<Item> plain(String id) { return add(id, () -> new Item(new Item.Properties())); }
+    private static RegistrySupplier<Item> food(String id, int amount) { return add(id, () -> new Item(new Item.Properties().food(nutrition(amount)))); }
+    private static RegistrySupplier<Item> bottle(String id) { return add(id, () -> new Item(bottleProperties())); }
+    private static RegistrySupplier<Item> add(String id, java.util.function.Supplier<Item> factory) {
+        RegistrySupplier<Item> result = ITEMS.register(id, factory);
+        ENTRIES.put(id, result);
+        return result;
+    }
+
+    public static Set<String> ids() { return java.util.Collections.unmodifiableSet(ENTRIES.keySet()); }
 
     private ModItems() {}
 
     public static void register() {
         ITEMS.register();
+        ENTRIES.values().forEach(item -> CreativeTabRegistry.append(CreativeModeTabs.INGREDIENTS, item));
     }
 }

@@ -1337,6 +1337,8 @@ Real tofu coagulation/pressing is abstracted. Do not add nigari or gypsum.
 
 `soy_milk` visually uses a normal Vanilla glass bottle and returns a glass bottle when consumed/processed as appropriate.
 
+Gate 2 implementation record (2026-10-26): these four Cooking Pot recipes use one output per batch and an initial cooking time of 200 ticks. `water` is supplied as one Vanilla water bucket per batch, returning its empty bucket. Soy milk requires one empty glass bottle in the existing FD container slot; processing that bottled soy milk into tofu returns one glass bottle. No new coagulating ingredient is added. These are implementation/balance details, not new cookware mechanics.
+
 ## 17.3 No custom noodle item
 
 The Wok dish 豉油皇炒面 uses Farmer's Delight's existing raw pasta/noodle abstraction. Do not register `cantonesedelight:noodles`.

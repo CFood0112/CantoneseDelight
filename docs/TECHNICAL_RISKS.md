@@ -1,5 +1,7 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate 2 状态见 [GATE2_VALIDATION.md](GATE2_VALIDATION.md)：40 项注册、13 条基础配方、切板数量/耐久、Cooking Pot 输入瓶/桶余留物、装瓶、满输出、普通合成满背包和饮用返瓶均按实际两端版本验证。FD meal 内部容量至少 64，不能用豆浆物品堆叠上限 16 代表它。其余系统风险仍保留；海水制盐未在本 Gate 实现。
+
 > Gate 1 更新：下表是 Gate 0 初始状态，并非目前所有项目仍未验证。NV-01/02 的 Gate 1 基础验证已完成；NV-03/04/05/08/09/14 的部分技术问题已有运行证据。完整关闭边界、剩余问题和来源见 [GATE1_VALIDATION.md](GATE1_VALIDATION.md)。Gameplay 决策与后续系统验收没有自动关闭。
 
 > 2026-10-26：NV-03 的 Gameplay 决定已明确，改为猪肉→FD 培根→肉馅；预检查确认两端 FD 均没有培根+刀的竞争配方。该项验收以 [定向修改记录](MINCED_PORK_AMENDMENT.md) 为准。

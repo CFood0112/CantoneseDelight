@@ -47,6 +47,11 @@ public final class Gate1Audit {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void run(MinecraftServer server, String platform) {
         try {
+            if (Boolean.getBoolean("cantonesedelight.gate2Preflight") || Boolean.getBoolean("cantonesedelight.gate2Audit")) {
+                Gate2Audit.run(server, platform);
+                passed = true;
+                return;
+            }
             require(Runtime.version().feature() == 21, "Java 21 on " + platform);
             for (String path : List.of("rice", "raw_pasta", "onion", "tomato_sauce", "iron_knife")) {
                 require(BuiltInRegistries.ITEM.containsKey(fd(path)), "FD item " + path);
@@ -120,8 +125,9 @@ public final class Gate1Audit {
             RecipeHolder<?> selected = (RecipeHolder<?>) isolated.getRecipeFor((RecipeType) original.getType(), input, server.overworld()).orElseThrow();
             CantoneseDelight.LOGGER.info("GATE1 CUTTING CONFLICT: two matching recipes; single lookup selected {}", selected.id());
             runContainerProbes(server, ops);
-            require(BuiltInRegistries.ITEM.keySet().stream().filter(id -> id.getNamespace().equals(CantoneseDelight.MOD_ID)).toList()
-                .equals(List.of(ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID, "minced_pork"))), "Only owner-approved minced pork is registered");
+            require(BuiltInRegistries.ITEM.keySet().stream().filter(id -> id.getNamespace().equals(CantoneseDelight.MOD_ID))
+                .map(ResourceLocation::getPath).collect(java.util.stream.Collectors.toSet())
+                .equals(dev.cfood.cantonesedelight.registry.ModItems.ids()), "Only owner-approved items are registered");
             CantoneseDelight.LOGGER.info("GATE1 SERVER AUDIT SUCCESS platform={}", platform);
             passed = true;
         } catch (Throwable failure) {

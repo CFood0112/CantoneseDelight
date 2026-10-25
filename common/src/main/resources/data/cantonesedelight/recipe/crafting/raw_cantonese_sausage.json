@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:minced_pork"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:raw_cantonese_sausage",
+    "count": 1
+  }
+}

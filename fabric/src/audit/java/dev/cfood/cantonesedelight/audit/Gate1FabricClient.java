@@ -15,6 +15,7 @@ public final class Gate1FabricClient implements ClientModInitializer {
                 client.setScreen(new TitleScreen());
             }
             if (client.screen instanceof TitleScreen && client.getOverlay() == null && ++titleTicks == 40) {
+                Gate2ClientAudit.verify(client, "fabric");
                 CantoneseDelight.LOGGER.info("GATE1 CLIENT TITLE SCREEN SUCCESS platform=fabric");
                 client.stop();
             }

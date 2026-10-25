@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:soy_milk"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:tofu",
+    "count": 1
+  },
+  "cookingtime": 200,
+  "experience": 0.1
+}

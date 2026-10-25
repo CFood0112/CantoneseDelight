@@ -2,7 +2,7 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: Gate 1 baseline plus the owner's approved minced-pork processing amendment. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). The implemented processing chain is `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`; one bacon yields two minced pork. Other gameplay systems await approval.
+Current milestone: Gate 2 basic registry and processing: 40 items and 13 recipes. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). The processing chain is `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`; one bacon yields two minced pork. [Item manifest](docs/GATE2_ITEM_MANIFEST.md) · [Gate 2 verification](docs/GATE2_VALIDATION.md). Later gameplay systems await approval.
 
 ## Build
 
@@ -17,8 +17,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate1.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate1.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate2.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate2.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 
@@ -38,3 +38,11 @@ Success requires both `GATE1 SERVER AUDIT SUCCESS` log markers and exit code 0. 
 Always rebuild **without** `-Pgate1Audit` before distribution. Gate 1 evidence, known limitations and dependency versions are recorded in [the validation report](docs/GATE1_VALIDATION.md).
 
 The separately approved bacon-to-minced-pork chain and its two-Loader verification are recorded in [the amendment](docs/MINCED_PORK_AMENDMENT.md). To repeat that focused runtime check, use `-Pgate1Audit -PmincedPorkAudit :fabric:runServer :neoforge:runServer`; `-Pgate1Audit -PbaconPreflight` checks upstream recipes while excluding this mod's approved recipe.
+
+## Gate 2 verification
+
+Run `./tools/gradle21.ps1 -Pgate1Audit -Pgate2Audit :fabric:runServer :neoforge:runServer` in disposable worlds. Both `GATE2 CONTENT AUDIT SUCCESS` markers and exit code 0 are required. `-Pgate2Preflight` checks the three cutting inputs against upstream recipes before adding new recipes. Gate 2 fixtures operate at `(16,100,16)`, restore blocks and recipes, and remove only test-created drops. They invoke real FD block entities, cached cutting lookup and vanilla crafting ResultSlot; the temporary bowl fixture never ships.
+
+Audit client builds check all 40 baked models, textures and translation keys after reaching the title screen. Always run `clean build verifyPinnedModArtifacts` without audit properties afterwards, followed by `./tools/Verify-ReleaseJars.ps1`. No audit classes or third-party JARs belong in release artifacts.
+
+Cooking Pot water is one water bucket per batch (the empty bucket is returned). Soy milk requires an empty glass bottle in FD's container slot. Cooking tofu from soy milk returns the ingredient's glass bottle as a world drop, following FD behavior. Each pot recipe cooks for an initial 200 ticks and yields one item; balance values remain tunable.

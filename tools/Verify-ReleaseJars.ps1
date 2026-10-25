@@ -1,8 +1,9 @@
 param([string]$Root = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+$modVersion = ((Get-Content (Join-Path $Root 'gradle.properties') | Where-Object { $_ -match '^mod_version=' }) -split '=', 2)[1]
 foreach ($side in @('fabric', 'neoforge')) {
-    $path = Join-Path $Root "$side/build/libs/cantonesedelight-$side-0.1.0-gate1.jar"
+    $path = Join-Path $Root "$side/build/libs/cantonesedelight-$side-$modVersion.jar"
     $zip = [IO.Compression.ZipFile]::OpenRead($path)
     try {
         $names = @($zip.Entries.FullName)

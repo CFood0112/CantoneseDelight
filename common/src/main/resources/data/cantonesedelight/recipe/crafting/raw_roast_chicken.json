@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "item": "cantonesedelight:five_spice_powder"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "cantonesedelight:oyster_sauce"
+    },
+    {
+      "item": "cantonesedelight:maltose"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:raw_roast_chicken",
+    "count": 1
+  }
+}

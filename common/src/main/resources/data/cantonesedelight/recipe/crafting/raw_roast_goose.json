@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:raw_goose"
+    },
+    {
+      "item": "cantonesedelight:five_spice_powder"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "cantonesedelight:oyster_sauce"
+    },
+    {
+      "item": "cantonesedelight:maltose"
+    },
+    {
+      "item": "cantonesedelight:white_vinegar"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:raw_roast_goose",
+    "count": 1
+  }
+}

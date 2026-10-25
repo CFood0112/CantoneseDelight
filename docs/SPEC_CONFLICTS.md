@@ -1,5 +1,7 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
+> Gate 2（2026-10-26）：三种切板输入再次通过两端五种刀具预检查；新加工配方未发现竞争匹配。四种烧味生坯按 §18 完整配料实现。Cooking Pot 的水以原版水桶输入并返桶，豆浆使用 FD 容器槽装瓶、豆腐返玻璃瓶；没有增加凝固剂或改动 FD 交互。后续 C-02–07 不因基础加工通过而自动关闭。
+
 > 2026-10-26 更新：所有者已批准 C-01 使用二次加工链，当前方案为 `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`。C-03 的窄 Mixin 可行性已验证，正式海水瓶全生命周期仍待实现。Gate 1 历史证据见 [GATE1_VALIDATION.md](GATE1_VALIDATION.md)。
 
 初审日期：2026-10-25；修订日期：2026-10-26。C-01 已按所有者明确决定同步修改权威规格并实施；其余技术约束与未决交互未因此改变。

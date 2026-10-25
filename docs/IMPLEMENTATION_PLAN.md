@@ -1,8 +1,8 @@
 # Gate 0 — Repository Audit / 实施计划
 
-> Gate 1 更新：所有者已批准基础工程与依赖验证。以下正文保留 Gate 0 历史快照；实际锁定版本和验证结果以 [GATE1_VALIDATION.md](GATE1_VALIDATION.md) 为准。Gate 2 尚未批准。
+> Gate 2 更新（2026-10-26）：所有者已批准 Registry / 基础内容与基础加工。当前范围为 40 个基础 Item、3 切板 + 4 煮锅 + 6 普通合成配方，见 [Gate 2 验收](GATE2_VALIDATION.md) 和 [Item 清单](GATE2_ITEM_MANIFEST.md)。Gate 3 尚未批准。以下正文保留 Gate 0 历史快照；实际锁定版本以 [GATE1_VALIDATION.md](GATE1_VALIDATION.md) 为准。
 
-> 2026-10-26 定向授权：猪肉馅固定为 `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`，每片培根初始产 2 个肉馅。该项单独获准实施，其他 Gate 2 范围仍等待批准。
+> 猪肉馅固定为 `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`，每片培根初始产 2 个肉馅；禁止覆盖 FD 培根配方。Gate 2 再次对两端锁定 JAR 的运行时配方核查，不采用任何直接猪肉加工为肉馅的替代链。
 
 日期：2026-10-25。分支：`dev/v1-implementation`，从 `main` 的 `a5d4850e9d992ca385c53f93423e10c441357175` 创建。
 权威：`CANTONESE_DELIGHT_V1_SPEC.md` 第 0–26 节已完整阅读。本文是技术方案，不修改 Gameplay 基线。Gate 1 尚未批准。
@@ -83,7 +83,7 @@ Cantonese_Delight/
 | §14 交易/获取 | 平台交易注入、职业/POI 注册；关键货物确保可售，不能仅塞进随机二选池；fishing loot 分平台接入 | 农夫/渔夫/杂货商职责；职业补货、工作站识别、关键调料和食谱可靠可得 |
 | §15 食谱 | 独立客户端书屏，无 MenuType；从已验证配方生成烹饪说明/图标 | 获取后完整；不锁烹饪；不主动向 viewer 暴露炒锅顺序 |
 | §16 盐/海水 | 玻璃瓶交互按水体+海洋 biome 判定；Cooking Pot 复用输入余留物；熔炉仅 sea-water recipe 的窄适配候选 | 河湖不采海水；熔炉产盐+瓶原子结算；漏斗/满槽/重启不吞瓶、复制瓶 |
-| §17、19–21 基础加工 | 淀粉、虾仁切板；肉馅按猪肉→FD 培根→肉馅二次切板；粉丝/河粉/豆奶/豆腐 Cooking Pot；豆粕喂养/堆肥；菠萝兼容可选 | 每片培根产 2 肉馅；不覆盖 FD；瓶装豆奶输入水瓶与输出空瓶分别算账 |
+| §17、19–21 基础加工 | 淀粉、虾仁切板；肉馅按猪肉→FD 培根→肉馅二次切板；粉丝/河粉/豆浆/豆腐 Cooking Pot；豆粕喂养/堆肥后续实现；菠萝兼容可选 | 每片培根产 2 肉馅；不覆盖 FD；Cooking Pot 水桶返桶，豆浆由容器槽空瓶装盛，豆浆加工豆腐返瓶 |
 
 ## 6. Gate 1 建议范围与出门条件
 

@@ -82,6 +82,8 @@ subprojects {
             vmArg '-Dcantonesedelight.auditStop=true'
             if (rootProject.hasProperty('baconPreflight')) { vmArg '-Dcantonesedelight.baconPreflight=true' }
             if (rootProject.hasProperty('mincedPorkAudit')) { vmArg '-Dcantonesedelight.mincedPorkAudit=true' }
+            if (rootProject.hasProperty('gate2Preflight')) { vmArg '-Dcantonesedelight.gate2Preflight=true' }
+            if (rootProject.hasProperty('gate2Audit')) { vmArg '-Dcantonesedelight.gate2Audit=true' }
             if (name == 'server') { runDir 'run/server-audit' }
         }
     }

@@ -100,8 +100,9 @@ public final class MincedPorkAudit {
             Gate1Audit.require((boolean) empty.invoke(board), "Board empties after two cutting operations");
             int mincedCount = level.getEntitiesOfClass(ItemEntity.class, box).stream().filter(e -> e.getItem().is(minced)).mapToInt(e -> e.getItem().getCount()).sum();
             Gate1Audit.require(mincedCount == 4, "Two bacon yield four minced pork through real cached board lookup");
-            Gate1Audit.require(BuiltInRegistries.ITEM.keySet().stream().filter(key -> key.getNamespace().equals(CantoneseDelight.MOD_ID)).toList()
-                .equals(List.of(id(CantoneseDelight.MOD_ID, "minced_pork"))), "Only approved minced pork item exists");
+            Gate1Audit.require(BuiltInRegistries.ITEM.keySet().stream().filter(key -> key.getNamespace().equals(CantoneseDelight.MOD_ID))
+                .map(ResourceLocation::getPath).collect(java.util.stream.Collectors.toSet())
+                .equals(dev.cfood.cantonesedelight.registry.ModItems.ids()), "Only owner-approved item registry exists");
         } finally {
             level.setBlockAndUpdate(pos, previous);
             level.setBlockAndUpdate(pos.below(), previousSupport);
