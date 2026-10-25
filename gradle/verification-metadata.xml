@@ -3,6 +3,9 @@
    <configuration>
       <verify-metadata>true</verify-metadata>
       <verify-signatures>false</verify-signatures>
+      <trusted-artifacts>
+         <trust group="^remapped\..*$" regex="true" reason="Loom-generated local transformed artifacts; original downloaded artifacts remain SHA-256 verified."/>
+      </trusted-artifacts>
    </configuration>
    <components>
       <component group="architectury-plugin" name="architectury-plugin.gradle.plugin" version="3.5.170">
