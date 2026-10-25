@@ -1,6 +1,6 @@
 # Gate 1 — 双 Loader 基础工程与依赖验证
 
-审计日期：2026-10-25，Asia/Hong_Kong。分支 `dev/v1-implementation`。范围为已获批准的基础工程、依赖和隔离验证；权威规格文件未修改。Gate 2 尚未批准。
+审计日期：2026-10-25 至 2026-10-26，Asia/Hong_Kong。分支 `dev/v1-implementation`。范围为已获批准的基础工程、依赖和隔离验证；权威规格文件未修改。Gate 2 尚未批准。
 
 ## 最终版本基线
 
@@ -19,7 +19,7 @@
 | FD Fabric | 1.21.1-3.3.6+refabricated；`maven.modrinth:farmers-delight-refabricated:wbVXT4Ua` |
 | FD NeoForge | 1.3.4；`maven.modrinth:farmers-delight:XTVZDOol` |
 
-上述 Gradle 版本均为确定值，没有 `+` 或 SNAPSHOT 选择器。`gradle/verification-metadata.xml` 保存实际解析的构建、游戏库与运行依赖 SHA-256（包括 metadata）；`verifyPinnedModArtifacts` 单独检查五个关键 Mod 制品。Modrinth version ID 为固定发布坐标，项目没有使用本地第三方 JAR 的 files()/flatDir 依赖。校验记录由本轮官方仓库解析生成，不等同第三方签名认证。
+上述 Gradle 版本均为确定值，没有动态 `+` 或 SNAPSHOT 选择器（Fabric API 版本里的 `+1.21.1` 是固定版本字符串的一部分）。`gradle/verification-metadata.xml` 保存实际解析的构建、游戏库与运行依赖 SHA-256（包括 metadata）；`verifyPinnedModArtifacts` 单独检查五个关键 Mod 制品。Loom 本地生成的 `remapped.*` 派生产物不做外部制品哈希校验，其原始下载 JAR 仍须通过校验。Modrinth version ID 为固定发布坐标，项目没有使用本地第三方 JAR 的 files()/flatDir 依赖。校验记录由本轮官方仓库解析生成，不等同第三方签名认证。
 
 本地基线盘点、全部 Mod 哈希和与 Gate 0 候选的版本差异详见 [GATE1_LOCAL_ENVIRONMENT.md](GATE1_LOCAL_ENVIRONMENT.md)。Fabric FD、NeoForge FD 和 Fabric API 与本地文件逐字节一致；Architectury Maven 与本地同版本的 ZIP 封装不同，但解压后所有条目名称/内容一致，已记录不同文件级哈希。
 
@@ -66,7 +66,7 @@
 
 | Gate 0 项目 | Gate 1 后状态 |
 |---|---|
-| NV-01 | 基础工具链/精确版本/构建/四种启动已验证；干净检出复现记录在下节完成后闭环 |
+| NV-01 | 关闭：基础工具链/精确版本/构建/四种启动与独立干净检出复现全部通过；原有两个 gitignore 问题已修复 |
 | NV-02 | 关闭本轮关键 FD Registry / Recipe / Tag 与 JAR 一致性验证；未来新增 API 调用另行测试 |
 | NV-03 | 同条件冲突技术行为已验证；Gameplay 选择仍待所有者决定，整个条目不关闭 |
 | NV-04 | 双端窄 hook 的技术可行性已验证；正式海水瓶生命周期保持待验证 |
@@ -84,12 +84,38 @@
 - 用户 NeoForge manifest 列出重复 library；自建测试 launcher 必须去重 classpath，否则 BootstrapLauncher 在 mod 初始化前报 Duplicate key。已修正脚本，没有编辑用户 manifest。
 - 初版测试在 server thread 的 stopped 回调直接 `System.exit` 会与 JVM shutdown hook 等待形成退出阻塞；改由独立线程等待 server thread 结束后退出，最终两个专服任务均正常退出。
 - Gradle 当前存在面向 Gradle 10 的弃用提示，锁定 9.5.0 下构建通过；不能未经验证升级 Gradle 10。NeoForge dev log 的 URI/union scheme、generated 临时 mod 差异等提示未阻止本轮启动。
+- 独立检出发现 Loom 的 `remapped.*` 本地派生产物无法按原工作目录哈希校验；已仅对该生成组设置 trust exception，继续验证原始 Maven/Modrinth JAR 和 metadata。没有禁用依赖校验或宽泛信任外部下载组；修正后干净检出通过。
 
 ## 构建复现记录
 
 普通 `clean build verifyPinnedModArtifacts` 已通过，依赖校验启用；`Verify-ReleaseJars.ps1` 确认两端正式 JAR 包含 common 启动类、所有项目 class 为 Java 21、没有 audit 或第三方类。
 
-独立干净 Git 检出与最终产物哈希将在完成该检查后补充。本报告此时不把“原工作区 clean”误称为“独立检出验证”。
+独立 Git clone 位于忽略的 `.tools/clean-checkout`，从提交 `709b35d` 创建，再 fast-forward 至 `dff6968`（后者仅修正生成制品的校验范围）。clone 中没有用户本地游戏目录，没有复制原工作区 `.gradle` / build 输出。
+
+在该检出目录使用已提交 Wrapper 执行：
+
+```powershell
+./tools/gradle21.ps1 -UseSystemProxy clean build verifyPinnedModArtifacts --no-build-cache --console=plain
+./tools/Verify-ReleaseJars.ps1
+```
+
+结果：`BUILD SUCCESSFUL in 10s`，26 个任务中 24 个实际执行、2 个 up-to-date，没有 FROM-CACHE 任务；两端正式包内容验证通过。复用的是用户级 Maven/Minecraft 下载缓存，不是原工作区构建产物，也没有把本地第三方 JAR 当成依赖。
+
+| 最终 JAR | 原工作区与独立检出共同 SHA-256 |
+|---|---|
+| cantonesedelight-fabric-0.1.0-gate1.jar | `7075be2b04f1ee2a8a02bffec7e002c987ee993b09a6951259ddbdd5f974b712` |
+| cantonesedelight-neoforge-0.1.0-gate1.jar | `1b12941ea6e0b430b7436ead4eba86cd82391df5b988c60f4592b1ad3d187fbf` |
+
+本轮在两条独立目录路径下得到逐字节一致的两个 JAR；没有声称已覆盖所有操作系统/JDK 补丁版本的位级重现。
+
+## 文件与提交记录
+
+- `0f0d4f2` — `docs: record Gate 0 repository audit`：保存已获审核的三份 Gate 0 文档。
+- `709b35d` — `build: establish Gate 1 dual-loader bootstrap`：三模块、入口/metadata、固定依赖、Wrapper、校验清单、隔离测试与脚本、README、gitignore/gitattributes、本地环境与阶段验证文档。
+- `dff6968` — `build: verify original artifacts across clean checkouts`：仅修正 Loom 本地派生制品的验证范围。
+- 最终验证文档另以 `docs: finalize Gate 1 validation evidence` 提交；可通过 `git log -1` 获取该文档提交的 hash。
+
+Gate 1 工程提交含 39 个文件变更，完整清单可用 `git show --stat 709b35d` 查看；本轮最终文档提交只更新本报告。Git 跟踪的唯一 JAR 是标准 Gradle Wrapper；Minecraft、FD、Architectury、Fabric API 等第三方游戏 JAR、测试世界、运行日志、临时 clone 与账户配置均未提交。权威规格与 `main` 保持一致。本轮仅创建本地提交，未推送开发分支。
 
 ## Gate 2 建议（等待批准）
 
