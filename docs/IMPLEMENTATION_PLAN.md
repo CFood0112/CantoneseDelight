@@ -1,0 +1,103 @@
+# Gate 0 — Repository Audit / 实施计划
+
+日期：2026-10-25。分支：`dev/v1-implementation`，从 `main` 的 `a5d4850e9d992ca385c53f93423e10c441357175` 创建。
+权威：`CANTONESE_DELIGHT_V1_SPEC.md` 第 0–26 节已完整阅读。本文是技术方案，不修改 Gameplay 基线。Gate 1 尚未批准。
+
+## 1. 仓库实际状态
+
+审计起点仅有 `.gitignore`、`docs/CANTONESE_DELIGHT_V1_SPEC.md` 两个受版本控制文件；远端为 `https://github.com/CFood0112/CantoneseDelight.git`。没有 Java 源码、Gradle Wrapper、settings/build 文件、版本目录、Loader 元数据、资源、测试、CI 或依赖锁。没有可运行的双 Loader 架构，不能运行构建或游戏验收。
+
+本阶段结束结构：
+
+```text
+Cantonese_Delight/
+├─ .gitignore
+└─ docs/
+   ├─ CANTONESE_DELIGHT_V1_SPEC.md
+   ├─ IMPLEMENTATION_PLAN.md
+   ├─ TECHNICAL_RISKS.md
+   └─ SPEC_CONFLICTS.md
+```
+
+`.gitignore` 实测问题：`git check-ignore` 命中 `gradle/wrapper/gradle-wrapper.jar`（后面的 `*.jar` 覆盖前面的例外），也命中 `common/src/generated/resources/example.json`（`generated/` 过宽）。留待批准 Gate 1 后修正。本阶段不修改该文件。
+
+## 2. 版本证据与边界
+
+“上游源码版本”不等于“本项目依赖”，分支 HEAD 不等于已发布 JAR。以下来源均于审计日读取；不承诺最新版本。
+
+| 组件 | 已确认事实 | 本项目状态 |
+|---|---|---|
+| Minecraft | 规格目标 1.21.1；两份 FD 源码均声明 1.21.1 | 未配置、未启动 |
+| Java | 本机 PATH 的 java/javac 为 Microsoft OpenJDK 25.0.3；NeoForge 1.21.1 官方要求 JDK 21、64 位 | 未配置 Java 21 toolchain；未排查所有安装目录 |
+| Architectury API | 官方发布项目 API 返回 13.0.11 的 Fabric/NeoForge 两种 1.21.1 版本（亦有 13.0.8） | 候选 13.0.11，未解析/锁定 |
+| Architectury Gradle Plugin / Loom / Gradle | 仓库均不存在 | 精确兼容组合 NEEDS VERIFICATION（NV-01） |
+| NeoForge | FD 固定源码声明 21.1.219，要求范围 `[21.1.219,)` | 候选 21.1.219，未锁定 |
+| FD NeoForge | `vectorwing/FarmersDelight` 的 `1.21` 分支，提交 `dd8b9b0bfec916a2da88a6d64e3a37f4a02c3259`；声明 1.3.4 | 未添加依赖 |
+| FD Fabric | `MehVahdJukaar/FarmersDelightRefabricated` 的 `fabric/1.21.1-3.4.0` 分支，提交 `eec29d68a62eb966c844c18a17796fd692ef9e9d`；声明 1.21.1-3.4.0 | 未添加依赖，不与 NeoForge 版本号混同 |
+| Fabric Loader / API | 上述 Fabric 源码声明 0.19.2 / 0.116.11+1.21.1；元数据要求 Loader >=0.19 | 候选值，未锁定 |
+| Mappings | NeoForge FD 使用 Parchment 1.21:2024.07.28；Fabric FD 使用 1.21.1:2024.11.17 | 本项目未选择；建议共用 Mojang mappings，按需一致叠加 Parchment |
+
+需要获取正式发布制品、POM/模组元数据和校验和，核实传递依赖；不能把 FD 自身的 JEI/EMI/REI/Cloth 开发依赖全部复制为本项目硬依赖。Java 25 的存在不证明 Java 21 工具链可用，也不证明选定 Gradle 支持用 Java 25 启动。
+
+## 3. Farmer's Delight API / Registry 审计
+
+以下结论对应上述固定提交，而非未安装的本项目运行环境。
+
+| 接口/内容 | 源码证据和实现建议 |
+|---|---|
+| 复用食材 | 两端 `ModItems` 均有 `farmersdelight:rice`、`raw_pasta`、`onion`、`tomato_sauce`；番茄酱 remainder 是 `minecraft:bowl`，不是玻璃瓶 |
+| 配方 | NeoForge `ModRecipeTypes` 注册 `farmersdelight:cooking`、`cutting`；Fabric 同名注册需随制品运行核验，见 NV-02 |
+| 热源 | 两端 `HeatableBlockEntity.isHeated(Level, BlockPos)` 检查 HEAT_SOURCES、LIT，并可跨一格 HEAT_CONDUCTORS；`requiresDirectHeat()` 默认 false。实际 Stove/营火 tag 成员、是否接受传热方块还需验证；不要只检查方块 ID 而忽略熄灭状态 |
+| Cooking Pot | NeoForge 六输入槽、内部 meal 槽、容器槽、输出槽。`CookingPotRecipe` 使用 MapCodec/StreamCodec；字段包括 ingredients/result/container/cookingtime/experience/recipe_book_tab。container 表示成品装盛需求，不是额外副产物 |
+| 返还容器 | NeoForge 使用 getCraftingRemainingItem 与硬编码 override map；Fabric 使用 getRecipeRemainder 与 CraftRemainderOverride data map。两端 Cooking Pot 均有弹出输入余留物的逻辑，不能认为所有语义完全一致 |
+| Cutting Board | NeoForge codec 仅一个输入 Ingredient，tool 独立，最多四种结果。Fabric 切菜板使用 cached recipe lookup；不提供已验证的同条件配方选择交互 |
+| 工具条件 | 两端上游猪肉配方 JSON 不同：NeoForge 有 `farmersdelight:item_ability`/`type`，Fabric 有 `fabric:any`、`fabric:type`。不能跨 Loader 原样复制特殊 Ingredient JSON。已观察到双方都使用 `c:tools/knife`，可作为简单方案候选，需完整工具覆盖验证 |
+| 现有猪肉用途 | 两端 `farmersdelight:cutting/porkchop`：minecraft:porkchop + knife → 2 farmersdelight:bacon。与规格 §17.1 冲突，见 C-01 |
+
+## 4. 建议架构（尚未创建）
+
+`common` 放游戏规则、纯状态机、配方 codec、存档、通用数据；`fabric` / `neoforge` 放启动、事件、交易、世界生成/掉落接入、平台燃料和 remainder 适配。客户端 screen/renderer 必须与专服加载路径隔离。通过 registry ID、Vanilla 类型与很薄的桥接访问 FD；禁止 common 直接依赖 NeoForge ItemStackHandler 等专属类型。相同 Java 包名不代表两端 FD 二进制兼容。
+
+仅注册规格清单内容：22 菜肴；62 独立物品 + 7 功能 BlockItem = 69 item entries；20 blocks、6 BE types、1 entity、6 recipe types/serializers、2 menus、1 profession、1 POI。技术必需的声音、数据组件、伤害类型、粒子等注册须单独列账。作物食物本身可承担种植用途，不新增种子物品。
+
+服务端负责物品扣除、结果产出和进度；客户端只请求交互和显示。交互包验证距离、方块、菜单会话、槽位与数量。只累计实际有效 tick，持久化剩余进度，不用世界时间差补算卸载时间。配方重载时重新核验缓存，已锁定批次采用明确一致的存档策略。
+
+## 5. 机制到技术方案的映射
+
+| 规格 | 拟议实现 | 关键验收 |
+|---|---|---|
+| §3–4、18 菜单/中间物 | 数据驱动注册清单、普通合成和逐 Loader FD 配方；烤制生坯最多八项材料可放普通 3×3 合成 | 22 道、ID 和排除清单一致；瓶碗守恒 |
+| §5 炒锅 | 无 GUI BE；阶段输入为多重集合+插入历史；保留候选集，完整阶段经锅铲触发，Stage 1 统一时长；阶段二完成再确定最终配方；油独立资源；DONE→警告→BURNT 只在有热时计时 | 所有八份阶段表逐项测试；拒绝不可能组合；暂停不重置；取消不得复制食材/容器；锅铲耐久见 NV-13 |
+| §6 砂煲 | 无 GUI BE；材料无序精确匹配，水独立 charge；自动开始；锁定一次消耗；分份剩余计数；煲仔饭取完转锅巴待取状态 | 水需求 0/1/3；多水不失败；粥逐份取；必有一次锅巴；无烧焦 |
+| §7 挂炉 | 单 BE 四个独立槽/计时器，共享 fuel budget；命中位置选槽，燃料交互优先级明确 | 四槽并行且不四倍扣燃料；未完成移除返生坯并清进度；燃料余留物；无过熟 |
+| §8 蒸笼 | 每层 BE 保存本层六输入/一输出；底层负责共享水/热；有界扫描至三层；菜单绑定塔位置和拓扑版本 | 任何层同一界面；1/2/3 层分别 8/15/22 机器槽（含唯一水槽）；拓扑变化安全重开/重建菜单，跨玩家不复制；拆底回收上层 |
+| §9 发酵坛 | 封口才锁定批次；server BE ticker 累计有效时间；完成后按剩余批量取出；酱油以空瓶换成品 | 3/5 日建议值分别 72000/120000 tick；卸载/重启/睡觉不追赶；提前打开规则见 NV-13 |
+| §10 榨油器 | 四槽 menu，模型把手触发一次；输入及输出容量预留/锁定；无流体 API | 黄豆双产物，瓜子仅油；运行中不能改批次；破坏返输入；堵塞不开始 |
+| §11 腊肠 | AGE blockstate 表示外观；优先无 BE 的小步 scheduled tick+持久化技术进度方案评估；random tick 方案仅可作为概率平均时长候选 | 雨/雷全局暂停（屋顶无效）；水/通风检查；无离线追赶；拆未熟清进度；精确性取舍见 C-02 |
+| §12 鹅 | Animal 类基础+组合 Goal/导航，CALM/WARNING/ATTACK；有界群体响应、幼体保护、追逐超时和游泳行为 | 两 Loader 相同 AI；多人距离退场、繁殖、幼鹅、泳行；不继承鸡下蛋机制，无驯服命令 |
+| §13 作物 | 六种 CropBlock 风格实现；大豆 AGE 分段 loot；食物种植；通菜环境检查覆盖自然成长与骨粉；野生静态 feature | 普通破坏采收；中期豆芽移除植物；干旱暂停且不因耕地退化弹出；不生成菠萝作物 |
+| §14 交易/获取 | 平台交易注入、职业/POI 注册；关键货物确保可售，不能仅塞进随机二选池；fishing loot 分平台接入 | 农夫/渔夫/杂货商职责；职业补货、工作站识别、关键调料和食谱可靠可得 |
+| §15 食谱 | 独立客户端书屏，无 MenuType；从已验证配方生成烹饪说明/图标 | 获取后完整；不锁烹饪；不主动向 viewer 暴露炒锅顺序 |
+| §16 盐/海水 | 玻璃瓶交互按水体+海洋 biome 判定；Cooking Pot 复用输入余留物；熔炉仅 sea-water recipe 的窄适配候选 | 河湖不采海水；熔炉产盐+瓶原子结算；漏斗/满槽/重启不吞瓶、复制瓶 |
+| §17、19–21 基础加工 | 淀粉、肉馅、虾仁切板；粉丝/河粉/豆奶/豆腐 Cooking Pot；豆粕喂养/堆肥；菠萝兼容可选 | 不新增机器/豆芽配方/通用面条；瓶装豆奶的输入水瓶与输出空瓶分别算账；见 C-01 |
+
+## 6. Gate 1 建议范围与出门条件
+
+必须得到批准才开始。建议 Gate 1 仅做“可重复构建的双 Loader 空骨架与依赖兼容性验证”，不一次性注册全部 Gameplay 内容。
+
+1. 明确并锁定 Java 21、Gradle Wrapper、Architectury Plugin/Loom/API、Minecraft、双 Loader、双 FD 与传递依赖，记录发布 URL、制品 hash 和 mappings。
+2. 创建 common/fabric/neoforge 最小启动工程和元数据，修复两项 gitignore 问题；验证干净检出能构建两个 JAR。
+3. 分别验证客户端与专服启动；运行 registry/recipe/tag 只读断言、配方 codec round-trip。不要使用一端成功代替另一端。
+4. 经批准可在隔离测试夹具中验证熔炉返瓶、FD 配方冲突选择与两端 remainder；测试夹具不进入正式发布内容。
+5. Gate 1 通过标准：四种启动组合证据、精确依赖清单、制品可复现、无 common 平台类泄漏、关键 NV 项有结果；C-01 等设计选项由所有者决定后才能进入相关玩法实现。
+
+后续仅为路线建议：数据内容/基础加工 → 作物和获取 → 发酵/榨油/晾晒/盐 → 挂炉/砂煲/炒锅/蒸笼 → 鹅 → 杂货商/食谱 → 跨端、多人与持久化验收。每个系统逐条回溯规格 §25，不将本计划视作后续阶段授权。
+
+## 7. 来源索引
+
+- [NeoForge Java 21 要求](https://docs.neoforged.net/docs/1.21.1/gettingstarted/)
+- [Architectury 1.21.1 发布查询](https://api.modrinth.com/v2/project/architectury-api/version?game_versions=%5B%221.21.1%22%5D)
+- [NeoForge FD 固定源码](https://github.com/vectorwing/FarmersDelight/tree/dd8b9b0bfec916a2da88a6d64e3a37f4a02c3259)
+- [Fabric FD 固定源码](https://github.com/MehVahdJukaar/FarmersDelightRefabricated/tree/eec29d68a62eb966c844c18a17796fd692ef9e9d)
+
+两份固定源码下核查路径：`gradle.properties`；`src/main/java/vectorwing/farmersdelight/common/registry/ModItems.java`；`common/block/entity/HeatableBlockEntity.java`、`CookingPotBlockEntity.java`、`CuttingBoardBlockEntity.java`（后三项相对同一 Java 包）；`src/generated/resources/data/farmersdelight/recipe/cutting/porkchop.json`。额外核查 NeoForge `common/crafting/CookingPotRecipe.java`、`CuttingBoardRecipe.java`、`common/registry/ModRecipeTypes.java`；Fabric `src/main/resources/fabric.mod.json`。需以 Gate 1 最终锁定 JAR 对照这些源码，避免分支源码与发布制品漂移。
