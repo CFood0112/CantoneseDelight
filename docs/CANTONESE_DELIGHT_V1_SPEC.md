@@ -1,0 +1,1584 @@
+# Cantonese Delight V1 — Authoritative Gameplay Specification
+
+> **Status:** Gameplay design baseline for implementation  
+> **Target:** Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon  
+> **Design freeze date:** 2026-10-25  
+> **Namespace:** `cantonesedelight`
+
+## 0. Authority and implementation rule
+
+**This document is the authoritative gameplay specification for Cantonese Delight V1. Implementation must not alter gameplay behavior for technical convenience.**
+
+If any requirement conflicts with Minecraft 1.21.1, Farmer's Delight, Architectury, Fabric, NeoForge, mappings, APIs, or an existing project constraint, the implementation agent must **report the conflict before changing the gameplay design**.
+
+The document separates two kinds of decisions:
+
+- **Frozen gameplay rule:** must be preserved unless the project owner explicitly changes it.
+- **Balancing parameter / TBD:** values such as exact ticks, output counts, emerald prices, probabilities and attack damage may be tuned without changing the underlying mechanic.
+
+The implementation agent may choose class hierarchies, inventory abstractions, networking, codecs, data components, renderer architecture and platform bridges. Those are implementation details, not gameplay authority.
+
+---
+
+# 1. V1 scope
+
+Cantonese Delight V1 contains **22 finished dishes** across four new cooking systems:
+
+- Wok / 炒锅 — 8 dishes
+- Clay Pot / 砂煲 — 6 dishes
+- Roasting Oven / 挂炉 — 4 dishes
+- Steamer / 蒸笼 — 4 dishes
+
+V1 also contains:
+
+- 6 growable crops
+- 1 new mob: Goose / 鹅
+- Fermentation Crock / 发酵坛
+- Manual Oil Press / 手动榨油器
+- Natural Cantonese sausage drying
+- Sea-salt production
+- A Grocer villager profession
+- A purchasable in-game cookbook: **《食神食谱》**
+
+V1 intentionally reuses Vanilla and Farmer's Delight systems wherever reasonable.
+
+## 1.1 Explicitly out of scope
+
+Do **not** re-add the following to V1 unless explicitly requested later:
+
+- 炒时蔬
+- 韭黄
+- 豆豉
+- 扇贝
+- 豉汁蒸排骨
+- 炖汤 category
+- 甜品 category
+- A Cantonese Delight-specific generic noodle item
+- Growable pineapple
+- Shrimp entity
+- Sea bass entity
+- Goose egg system
+- 盐卤 / nigari item
+- Shrimp shells
+- Sea bass fillets
+- Mandatory drying rack / drying machine
+- A generic drying Recipe Type
+- Generic Wok compatibility for arbitrary Vanilla / FD / third-party ingredients
+- Wok recipe-viewer integration that reveals stage order
+- Industrial-style steamer water gauges, mB readouts, pressure or temperature UI
+- Chunk forcing / chunk loader behavior
+- Offline catch-up for fermentation or drying
+- Rain-proof sausage drying under a roof
+
+---
+
+# 2. Core design principles
+
+1. **Reuse before duplication.** If Vanilla or Farmer's Delight already provides a suitable abstraction, reuse it.
+2. **No single-use realism items unless they materially improve gameplay.** Avoid item-chain inflation.
+3. **New systems should feel different from one another.**
+   - Wok = order + active stirring + timing
+   - Clay Pot = water amount + slow cooking
+   - Roasting Oven = prepared blanks + shared-fuel batch roasting
+   - Steamer = multi-layer parallel cooking + shared water/heat
+   - Fermentation Crock = sealing + long loaded-chunk time
+   - Oil Press = load + manual lever start + dual output
+4. **Failure should be playful, not punitive.** Only the Wok has a deliberate overcooking failure in V1.
+5. **World feedback over industrial telemetry.** Use models, particles, sounds and simple progress arrows instead of numeric dashboards.
+6. **No forced chunk loading.** Long processes progress only while their chunks are normally loaded.
+7. **V1 is deliberately bounded.** Do not build generic future-proof frameworks unless current V1 content requires them.
+
+---
+
+# 3. Authoritative dish list
+
+The following 22 dishes are the V1 menu baseline from the latest spreadsheet. Where later design decisions override spreadsheet wording, the override is noted.
+
+## 3.1 Wok — 8 dishes
+
+| Dish | Ingredients | Seasonings |
+|---|---|---|
+| 干炒牛河 | 河粉、牛肉、葱、豆芽 | 酱油、盐、糖 |
+| 滑蛋虾仁 | 虾仁、鸡蛋、葱 | 盐 |
+| 菠萝咕噜肉 | 猪肉、菠萝、彩椒、鸡蛋、淀粉 | 盐、糖、白醋、番茄酱 |
+| 豉油皇大虾 | 虾、葱、姜、蒜 | 酱油、糖、蚝油 |
+| 豉油皇炒面 | **Farmer's Delight existing raw pasta / noodle abstraction**、洋葱、葱、豆芽 | 酱油、蚝油 |
+| 姜葱炒牛肉 | 牛肉、葱、姜 | 酱油、蚝油、盐 |
+| 虾酱炒通菜 | 通菜、蒜 | 虾酱 |
+| 腐乳炒通菜 | 通菜、蒜 | 腐乳 |
+
+**Override:** The spreadsheet's generic “面条” does **not** become a new Cantonese Delight item. Reuse Farmer's Delight's existing raw pasta/noodle item. The exact upstream registry ID must be verified against the target FD dependency during implementation.
+
+## 3.2 Clay Pot — 6 dishes
+
+| Dish | Ingredients | Seasonings |
+|---|---|---|
+| 啫啫鸡煲 | 鸡肉、葱、姜、蒜 | 酱油、糖、盐、蚝油 |
+| 客家酿豆腐煲 | 豆腐、猪肉馅、葱 | 盐、酱油 |
+| 腊味煲仔饭 | FD 米、广式腊肠、水 | 酱油、糖、蚝油 |
+| 腐乳焖鸡 | 鸡肉、葱、姜、蒜 | 腐乳、酱油、糖 |
+| 鲜虾砂锅粥 | FD 米、虾、姜、葱 | 盐 |
+| 蒜蓉粉丝虾煲 | 粉丝、虾、蒜、葱 | 酱油、盐 |
+
+**Override:** “米” means Farmer's Delight rice; do not add a duplicate rice item.
+
+## 3.3 Roasting Oven — 4 dishes
+
+| Dish | Base ingredient | Seasonings used to create the raw roasting blank |
+|---|---|---|
+| 烧鹅 | 生鹅 | 五香粉、糖、盐、酱油、蚝油、麦芽糖、白醋 |
+| 烧鸡 | 原版鸡肉 | 五香粉、糖、盐、酱油、蚝油、麦芽糖 |
+| 脆皮烧肉 | 原版猪肉 | 五香粉、糖、盐、酱油、蚝油、白醋 |
+| 叉烧 | 原版猪肉 | 五香粉、糖、盐、酱油、蚝油、腐乳、麦芽糖 |
+
+The Roasting Oven receives **prepared raw blanks**, not loose seasonings.
+
+## 3.4 Steamer — 4 dishes
+
+| Dish | Ingredients | Seasonings |
+|---|---|---|
+| 清蒸鲈鱼 | 鲈鱼、姜、葱 | 酱油 |
+| 酿彩椒 | 彩椒、猪肉馅 | 酱油、蚝油 |
+| 蒜蓉粉丝蒸虾 | 虾、粉丝、蒜、葱 | 酱油、蚝油 |
+| 蒸水蛋 | 鸡蛋、水 | 盐 |
+
+---
+
+# 4. Registry and content manifest
+
+## 4.1 Naming rules
+
+- Namespace: `cantonesedelight`
+- Registry paths: `snake_case`
+- Prefer clear English over unnecessary transliteration.
+- Registry IDs should be treated as stable once publicly released.
+
+## 4.2 Finished dish item IDs — 22
+
+### Wok
+
+```text
+cantonesedelight:beef_chow_fun
+cantonesedelight:shrimp_scrambled_eggs
+cantonesedelight:pineapple_sweet_and_sour_pork
+cantonesedelight:soy_sauce_shrimp
+cantonesedelight:soy_sauce_fried_noodles
+cantonesedelight:ginger_scallion_beef
+cantonesedelight:shrimp_paste_water_spinach
+cantonesedelight:fermented_bean_curd_water_spinach
+```
+
+### Clay Pot
+
+```text
+cantonesedelight:sizzling_chicken_claypot
+cantonesedelight:hakka_stuffed_tofu_claypot
+cantonesedelight:cantonese_sausage_claypot_rice
+cantonesedelight:fermented_bean_curd_chicken
+cantonesedelight:shrimp_congee
+cantonesedelight:garlic_vermicelli_shrimp_claypot
+```
+
+### Roasting Oven
+
+```text
+cantonesedelight:roast_goose
+cantonesedelight:roast_chicken
+cantonesedelight:crispy_roast_pork
+cantonesedelight:char_siu
+```
+
+### Steamer
+
+```text
+cantonesedelight:steamed_sea_bass
+cantonesedelight:stuffed_bell_pepper
+cantonesedelight:steamed_garlic_vermicelli_shrimp
+cantonesedelight:steamed_egg_custard
+```
+
+## 4.3 Crop and base ingredient items — 12
+
+```text
+cantonesedelight:soybean
+cantonesedelight:bean_sprouts
+cantonesedelight:scallion
+cantonesedelight:ginger
+cantonesedelight:garlic
+cantonesedelight:water_spinach
+cantonesedelight:bell_pepper
+cantonesedelight:pineapple
+cantonesedelight:shrimp
+cantonesedelight:peeled_shrimp
+cantonesedelight:sea_bass
+cantonesedelight:raw_goose
+```
+
+## 4.4 Processed ingredient items — 15
+
+```text
+cantonesedelight:rice_noodles
+cantonesedelight:vermicelli
+cantonesedelight:starch
+cantonesedelight:minced_pork
+cantonesedelight:soy_milk
+cantonesedelight:tofu
+cantonesedelight:soy_sauce_mash
+cantonesedelight:fermented_bean_curd
+cantonesedelight:soy_sauce
+cantonesedelight:cooking_oil
+cantonesedelight:soybean_meal
+cantonesedelight:salt
+cantonesedelight:raw_cantonese_sausage
+cantonesedelight:cantonese_sausage
+cantonesedelight:seawater_bottle
+```
+
+## 4.5 Merchant/special seasoning items — 5
+
+```text
+cantonesedelight:oyster_sauce
+cantonesedelight:shrimp_paste
+cantonesedelight:five_spice_powder
+cantonesedelight:white_vinegar
+cantonesedelight:maltose
+```
+
+## 4.6 Roasting blanks — 4
+
+```text
+cantonesedelight:raw_roast_goose
+cantonesedelight:raw_roast_chicken
+cantonesedelight:raw_crispy_roast_pork
+cantonesedelight:raw_char_siu
+```
+
+All roasting blanks are non-edible intermediate items.
+
+## 4.7 Other special items — 4
+
+```text
+cantonesedelight:wok_spatula
+cantonesedelight:cantonese_cookbook
+cantonesedelight:crispy_rice
+cantonesedelight:burnt_mess
+```
+
+Display name of `cantonese_cookbook`: **《食神食谱》**.
+
+## 4.8 Functional blocks — 7
+
+```text
+cantonesedelight:wok
+cantonesedelight:clay_pot
+cantonesedelight:roasting_oven
+cantonesedelight:steamer
+cantonesedelight:fermentation_crock
+cantonesedelight:manual_oil_press
+cantonesedelight:grocery_shelf
+```
+
+These seven have corresponding BlockItems.
+
+## 4.9 Crop blocks — 6
+
+```text
+cantonesedelight:soybean_crop
+cantonesedelight:scallion_crop
+cantonesedelight:ginger_crop
+cantonesedelight:garlic_crop
+cantonesedelight:water_spinach_crop
+cantonesedelight:bell_pepper_crop
+```
+
+There is no `bean_sprouts_crop`. Bean sprouts are harvested from an intermediate soybean growth stage.
+
+## 4.10 Wild crop blocks — 6
+
+```text
+cantonesedelight:wild_soybeans
+cantonesedelight:wild_scallions
+cantonesedelight:wild_ginger
+cantonesedelight:wild_garlic
+cantonesedelight:wild_water_spinach
+cantonesedelight:wild_bell_peppers
+```
+
+These are static wild discovery plants, not full farmland crops. They do not require BlockItems.
+
+## 4.11 Drying block — 1
+
+```text
+cantonesedelight:hanging_cantonese_sausage
+```
+
+No BlockItem. `raw_cantonese_sausage` places this block in the world.
+
+## 4.12 Block Entity Types — 6
+
+```text
+cantonesedelight:wok
+cantonesedelight:clay_pot
+cantonesedelight:roasting_oven
+cantonesedelight:steamer
+cantonesedelight:fermentation_crock
+cantonesedelight:manual_oil_press
+```
+
+No Block Entity is required for crops, wild crops, Grocery Shelf or hanging sausage.
+
+## 4.13 Entity Type — 1
+
+```text
+cantonesedelight:goose
+```
+
+## 4.14 Custom Recipe Types and Serializers — 6 + 6
+
+```text
+cantonesedelight:wok_cooking
+cantonesedelight:clay_pot_cooking
+cantonesedelight:roasting
+cantonesedelight:steaming
+cantonesedelight:fermenting
+cantonesedelight:oil_pressing
+```
+
+Use the same path names for the corresponding Recipe Serializers.
+
+## 4.15 Menu Types — 2
+
+```text
+cantonesedelight:steamer_menu
+cantonesedelight:oil_press_menu
+```
+
+The cookbook uses a reading screen, not a container MenuType.
+
+## 4.16 Villager Profession and POI
+
+```text
+cantonesedelight:grocer
+cantonesedelight:grocery_shelf
+```
+
+## 4.17 Current count baseline
+
+At this design freeze:
+
+- Independent items: **62**
+- Functional BlockItems: **7**
+- Total Item registry entries: **69**
+- Blocks: **20**
+- Block Entity Types: **6**
+- Entity Types: **1**
+- Recipe Types: **6**
+- Recipe Serializers: **6**
+- Menu Types: **2**
+- Villager Professions: **1**
+- POI Types: **1**
+
+Counts are a baseline. If implementation discovers an unavoidable technical-only registration object, report it separately rather than silently changing gameplay content.
+
+---
+
+# 5. Wok / 炒锅 — Frozen Gameplay Spec
+
+## 5.1 Player loop
+
+```text
+Place Wok over valid heat
+→ add cooking oil reserve
+→ add Stage 1 ingredients
+→ use Wok Spatula to stir-fry
+→ add Stage 2 ingredients
+→ use Wok Spatula again
+→ dish completes
+→ take it out before it burns
+```
+
+The Wok has **no GUI**.
+
+## 5.2 Heat
+
+Initial valid heat sources should include Farmer's Delight Stove and suitable Vanilla lit campfire-type heat sources. Exact upstream heat-detection APIs/tags are implementation details to verify.
+
+- No heat: no progress.
+- Heat disappears during cooking: pause, do not reset.
+
+## 5.3 Cooking oil
+
+Cooking oil is a **Wok resource**, not an ingredient repeated in every Wok recipe JSON.
+
+- `cooking_oil` is bottled in a Vanilla glass bottle.
+- Adding oil returns the empty glass bottle.
+- One completed dish consumes one oil charge.
+- Suggested initial balance: 1 bottle = 4 charges; maximum reserve = 8 charges.
+- Exact charge count is tunable.
+- Cancelling before cooking starts must not consume the oil charge.
+
+## 5.4 Two-stage recipe model
+
+Stage order matters. Item order **within the same stage does not**.
+
+The Wok should not assume “main ingredient first.” Each recipe defines its own culinary sequence.
+
+### Frozen stage table
+
+| Dish | Stage 1 | Stage 2 |
+|---|---|---|
+| 干炒牛河 | 牛肉 | 河粉、葱、豆芽、酱油、盐、糖 |
+| 滑蛋虾仁 | 虾仁 | 鸡蛋、葱、盐 |
+| 菠萝咕噜肉 | 猪肉、鸡蛋、淀粉 | 菠萝、彩椒、盐、糖、白醋、番茄酱 |
+| 豉油皇大虾 | 姜、蒜 | 虾、葱、酱油、糖、蚝油 |
+| 豉油皇炒面 | FD raw pasta/noodle item | 洋葱、葱、豆芽、酱油、蚝油 |
+| 姜葱炒牛肉 | 姜、葱 | 牛肉、酱油、蚝油、盐 |
+| 虾酱炒通菜 | 蒜、虾酱 | 通菜 |
+| 腐乳炒通菜 | 蒜、腐乳 | 通菜 |
+
+Stage 1 should use a uniform/compatible first-stage duration so shared partial combinations do not prematurely lock the wrong final recipe. Final recipe identity may be resolved after Stage 2 is complete.
+
+## 5.5 Ingredient acceptance and cancellation
+
+- A clearly impossible item should be rejected without consumption.
+- A combination may be accepted while at least one valid Wok recipe remains possible.
+- Before active cooking, **sneak + empty hand** removes the most recently inserted item.
+- During active cooking, inputs cannot be removed.
+- Wrong experimentation should not immediately destroy ingredients.
+
+## 5.6 Wok Spatula
+
+`cantonesedelight:wok_spatula`
+
+- Required to start Stage 1 and Stage 2.
+- One deliberate interaction per stage; no click-spam minigame.
+- Fun low-damage, faster-attack melee tool/weapon with light knockback flavor.
+- Cooking durability cost should be low; suggested baseline: 1 durability per finished dish.
+- Metal clang / stir-fry sound feedback is desirable.
+
+## 5.7 Burnt food easter egg / failure
+
+The Wok is the **only V1 core cookware with an overcooking failure**.
+
+After a dish finishes, if the Wok remains on valid heat for too long:
+
+```text
+DONE
+→ safe pickup window
+→ OVERCOOKING (black smoke / warning feedback)
+→ BURNT
+```
+
+Burnt result:
+
+```text
+cantonesedelight:burnt_mess
+```
+
+Display name: **一坨黑糊糊**.
+
+Suggested initial timing:
+
+- ~15 s safe pickup window
+- then ~10 s warning/overcook window
+- then burnt
+
+Exact timing is tunable.
+
+Eating `burnt_mess` should be intentionally bad but funny:
+
+- very low hunger restoration
+- very low saturation
+- short Hunger effect
+- about 1 point of direct damage (half a heart)
+
+Do not add poison/blindness stacks unless explicitly requested later.
+
+If the heat source is removed, overcooking stops.
+
+## 5.8 Container remainders
+
+Bottled seasonings consumed by cooking must return glass bottles. If inventory insertion fails, drop the remainder next to the Wok rather than deleting it.
+
+## 5.9 World feedback
+
+No numeric HUD is required.
+
+- Cooking: sizzling sound + light steam/oil-smoke particles
+- Nearly burnt: noticeable black smoke / changed audio
+- Burnt: short obvious smoke/sound event
+- Complete: visibly calmer than active cooking
+
+## 5.10 Wok recipe-viewer policy
+
+V1 should **not** actively integrate Wok stage-order recipes into JEI/REI/EMI-style recipe viewing if that would trivially reveal the exploration puzzle. The cookbook is the intended in-game guide.
+
+---
+
+# 6. Clay Pot / 砂煲 — Frozen Gameplay Spec
+
+## 6.1 Player loop
+
+```text
+Place ingredients in world-interaction Clay Pot
+→ add water if required
+→ valid heat automatically starts cooking
+→ wait
+→ take finished dish
+```
+
+No GUI. No staged ingredient order. No Wok Spatula.
+
+## 6.2 Water model
+
+Water is a Clay Pot resource, not a normal ingredient slot.
+
+- Water bottle adds a small water charge and returns glass bottle.
+- Water bucket fills to the allowed maximum and returns bucket.
+- The player does not see numeric mB values.
+- Extra water does not invalidate a recipe; only the required amount is consumed.
+
+Frozen initial water requirements:
+
+| Dish | Water requirement |
+|---|---:|
+| 啫啫鸡煲 | 0 |
+| 客家酿豆腐煲 | 0 |
+| 腐乳焖鸡 | 0 |
+| 腊味煲仔饭 | 1 |
+| 蒜蓉粉丝虾煲 | 1 |
+| 鲜虾砂锅粥 | 3 |
+
+The numeric charge scale is an internal abstraction and may be implemented differently if gameplay behavior stays equivalent.
+
+## 6.3 Cooking behavior
+
+- Ingredients + sufficient water + heat = automatic start.
+- Heat loss pauses, does not reset.
+- No overcooking/burning failure in V1.
+- Completion may remain indefinitely until collected.
+- Typical cooking times should be significantly longer than Wok cooking; exact ticks are tunable.
+
+Suggested relative timing:
+
+- dry/braised pots: 15–20 s
+- vermicelli shrimp pot: ~20 s
+- claypot rice: ~25 s
+- congee: ~30 s
+
+## 6.4 Multi-serving congee
+
+`shrimp_congee` is a multi-serving dish.
+
+Suggested initial balance: **3 servings per pot**.
+
+Each interaction takes one serving until the pot is empty. A separate empty bowl requirement is **not** required in V1 unless explicitly changed later.
+
+## 6.5 Crispy rice / 锅巴
+
+`cantonese_sausage_claypot_rice` deterministically produces:
+
+```text
+cantonesedelight:crispy_rice
+```
+
+After taking the claypot rice, crispy rice remains at the bottom. A subsequent interaction collects the crispy rice and clears the pot.
+
+This is a reward, not a failure state.
+
+## 6.6 Ingredient cancellation
+
+Before active cooking, sneak + empty hand removes the most recently added ingredient. Impossible ingredients should be rejected rather than destroyed.
+
+## 6.7 Recipe data requirements
+
+Clay Pot recipes need at least:
+
+- ingredients
+- water requirement
+- cooking time
+- servings
+- crispy-rice flag
+- result
+
+---
+
+# 7. Roasting Oven / 挂炉 — Frozen Gameplay Spec
+
+## 7.1 Core behavior
+
+The Roasting Oven has **no GUI**.
+
+It contains **4 visible hanging slots**, each with an independent recipe and progress state, while the whole oven shares one fuel system.
+
+Different roast types may be cooked together.
+
+## 7.2 Allowed inputs
+
+V1 accepts only:
+
+```text
+raw_roast_goose
+raw_roast_chicken
+raw_crispy_roast_pork
+raw_char_siu
+```
+
+The oven does not accept ordinary raw meat plus loose seasonings.
+
+## 7.3 Fuel
+
+Use normal valid fuel behavior; do not introduce a custom charcoal/fuel item.
+
+- One shared fuel source drives all occupied roasting slots.
+- Four occupied slots roast in parallel while fuel burns.
+- Fuel exhaustion pauses all active slots without resetting them.
+
+## 7.4 Visual progress
+
+Each hanging slot should visually communicate at least:
+
+```text
+RAW → ROASTING → DONE
+```
+
+Do not create separate inventory items for intermediate roast stages. Use renderer/state changes.
+
+## 7.5 Removal
+
+- Finished roast: normal empty-hand interaction removes the result.
+- Unfinished roast: sneak + empty hand may return the original raw roasting blank.
+- Removing an unfinished blank resets its roasting progress.
+
+## 7.6 No overcooking
+
+Finished roast remains stable indefinitely. No burnt-roast failure in V1.
+
+## 7.7 Door behavior
+
+A visual door may exist, but V1 does **not** require a gameplay loop of open door / close door / heat loss. Do not add that complexity unless explicitly requested.
+
+---
+
+# 8. Steamer / 蒸笼 — Frozen Gameplay Spec
+
+## 8.1 Physical stack
+
+- One Steamer block represents one layer.
+- Maximum stack height: **3 layers**.
+- No separate base block, lid item or dedicated water-pot item.
+- The top layer may automatically render a lid.
+- Upper layers must be directly supported by the layer below.
+- Removing a supporting lower layer should not leave floating upper layers; preserve/return their contents safely.
+
+## 8.2 One shared dynamic GUI
+
+**All layers in one stack share one GUI.** Clicking any layer opens the same tower interface.
+
+The GUI dynamically expands by current layer count:
+
+### 1 layer
+
+- 6 ingredient input slots
+- 1 output slot
+- 1 progress arrow
+
+### 2 layers
+
+- two independent copies of the above layer section
+
+### 3 layers
+
+- three independent copies of the above layer section
+
+The whole tower has **one shared water-container input slot**, shown once.
+
+Each layer still owns:
+
+- its own six ingredient slots
+- its own result slot
+- its own recipe
+- its own cooking progress
+
+## 8.3 Shared resources
+
+All layers share:
+
+- heat source
+- water reserve
+- steam system
+
+Water may be supplied from the shared water slot using Vanilla water bottles / water buckets; empty containers are returned.
+
+Do not display:
+
+- numeric water amount
+- mB
+- temperature
+- pressure
+- explicit heat-source text
+- steam-status text
+
+## 8.4 Water consumption
+
+Water is continuously consumed while layers are actively steaming.
+
+More simultaneously active layers consume water faster. The exact internal rate is a balancing parameter.
+
+If water runs out:
+
+```text
+STEAMING → PAUSED
+```
+
+Refilling water resumes previous progress.
+
+Loss of heat behaves the same way.
+
+## 8.5 Independent parallel cooking
+
+All layers cook independently. A completed layer does not block other layers. Layer position does not change cooking speed or recipe validity.
+
+There is no “lower layer gets more steam” simulation in V1.
+
+## 8.6 Start and finish behavior
+
+- Valid ingredients + shared water + shared heat = automatic start.
+- No start button, no lid-closing minigame.
+- Finished dishes do not oversteam or spoil.
+
+## 8.7 World feedback
+
+- Steam should visually emerge primarily from the top of the stack.
+- More active layers may make the steam slightly more noticeable.
+- No industrial telemetry is required.
+
+## 8.8 Recipe data
+
+Steaming recipes require:
+
+- ingredients
+- cooking time
+- result
+
+Water, heat and layer position are handled by the Steamer system, not repeated in each recipe.
+
+---
+
+# 9. Fermentation Crock / 发酵坛 — Frozen Gameplay Spec
+
+## 9.1 No GUI
+
+World-interaction flow:
+
+```text
+insert ingredients
+→ add water if required
+→ seal crock
+→ wait while chunk is loaded
+→ fermentation completes
+→ open/collect
+```
+
+Visual state should clearly distinguish open/unsealed and sealed.
+
+## 9.2 V1 recipes
+
+### Soy sauce
+
+```text
+soybean + wheat + salt
+→ soy_sauce_mash
+
+soy_sauce_mash + water
+→ Fermentation Crock
+→ soy_sauce batch
+```
+
+### Fermented bean curd
+
+```text
+tofu + salt
+→ Fermentation Crock
+→ fermented_bean_curd batch
+```
+
+Do not add nigari, koji, mold starter, red yeast rice or other realism-only ingredients in V1.
+
+## 9.3 Long fermentation and chunk rule
+
+Fermentation should be **long**, measured in multiple Minecraft days of **loaded-chunk time**.
+
+Starting balance target:
+
+- fermented bean curd: ~3 Minecraft days
+- soy sauce: ~5 Minecraft days
+
+These exact times are tunable, but the long-duration character is frozen.
+
+**No forced chunk loading. No offline catch-up.**
+
+- Chunk loaded: progress advances.
+- Chunk unloaded: progress pauses.
+- Chunk loaded again: resume from saved progress.
+
+## 9.4 Batch output
+
+Fermentation produces batches. It should not take several Minecraft days to yield only one tiny unit.
+
+Exact output counts are balancing parameters.
+
+Soy sauce should be bottled with Vanilla glass bottles from the completed crock. Fermented bean curd may be collected as a batch without repeated bottle interaction.
+
+## 9.5 Early opening
+
+Opening an unfinished crock may return ingredients and reset fermentation progress. Do not create half-fermented failure items in V1.
+
+## 9.6 Completion
+
+Completed fermentation remains stable indefinitely. No spoilage system.
+
+---
+
+# 10. Manual Oil Press / 手动榨油器 — Frozen Gameplay Spec
+
+## 10.1 GUI
+
+The Oil Press has one simple GUI:
+
+- 1 oil-source input slot
+- 1 glass-bottle input slot
+- 1 cooking-oil output slot
+- 1 byproduct output slot
+- 1 simple progress arrow
+
+Do not display pressure, RPM, energy, mB or numeric percentages.
+
+## 10.2 Manual world start
+
+The GUI prepares the batch, but the player starts pressing by interacting with the world model's lever/handle.
+
+One interaction starts one full cycle. No repeated clicking minigame.
+
+## 10.3 V1 oil sources
+
+V1 supports at least:
+
+- soybean
+- pumpkin seeds
+- melon seeds
+
+Do not add automatic third-party oil-source compatibility in V1 unless explicitly requested later.
+
+## 10.4 Outputs
+
+Soybean pressing yields:
+
+- `cooking_oil`
+- `soybean_meal`
+
+Pumpkin/melon seed recipes may yield only cooking oil. Do not add seed-cake items merely for symmetry.
+
+`soybean_meal` has real uses:
+
+- feed/breed geese
+- composting
+
+## 10.5 Container simplification
+
+The press does **not** need an internal fluid tank. A valid batch requires the necessary oil source plus a glass bottle; completion directly yields a bottled `cooking_oil` item.
+
+This avoids unnecessary fluid APIs and storage UI.
+
+## 10.6 Progress and interruption
+
+- Suggested cycle: 4–6 seconds; tunable.
+- Output slot blockage prevents start.
+- Once started, the batch is locked until completion.
+- Chunk unload pauses and later resumes normal Block Entity progress; no chunk forcing.
+- Breaking the block before completion returns inputs; processing progress is not preserved as a portable state.
+- Finished output remains stable indefinitely.
+
+---
+
+# 11. Cantonese sausage natural drying — Frozen Gameplay Spec
+
+## 11.1 Chain
+
+```text
+minced_pork + sugar + salt
+→ raw_cantonese_sausage
+→ place/hang in world
+→ hanging_cantonese_sausage
+→ natural drying
+→ cantonese_sausage
+```
+
+No drying machine is required.
+
+## 11.2 Placement
+
+`raw_cantonese_sausage` is the player's inventory item. Placing it creates `hanging_cantonese_sausage` in a suitable hanging position.
+
+No separate hanging-sausage BlockItem.
+
+A future drying rack may be decorative/QoL only; it is not required for V1 and must never be a mandatory gate unless the design changes.
+
+## 11.3 Growth state
+
+Use block state aging, conceptually:
+
+```text
+AGE 0 → AGE 1 → AGE 2 → AGE 3 mature
+```
+
+Do not register separate half-dried inventory items.
+
+## 11.4 Drying conditions
+
+Drying progresses only when all conditions are satisfied:
+
+1. World/weather is **not raining**.
+2. The sausage is not submerged / waterlogged / actively in water.
+3. It has the required basic surrounding air exposure.
+4. Its chunk is normally loaded.
+
+**Important rain rule:** if the world is in rain/thunder weather, drying pauses **regardless of roof, sky visibility or indoor placement**.
+
+Weather returning to clear resumes previous progress; it does not reset.
+
+## 11.5 Duration
+
+Starting balance target: roughly **2 Minecraft days of effective loaded, valid drying time**. Exact duration is tunable.
+
+## 11.6 Harvest
+
+- Mature: collect `cantonese_sausage`.
+- Unfinished: removing it returns `raw_cantonese_sausage` and loses drying progress.
+- No rot, mold or over-drying failure in V1.
+
+---
+
+# 12. Goose / 鹅 — Frozen Gameplay Spec
+
+## 12.1 Identity
+
+The Goose is a **neutral but territorial animal**, not a passive chicken clone and not a hostile monster.
+
+Core personality:
+
+- water-affine
+- social/group behavior
+- warning behavior before aggression
+- territorial attacks
+- stronger protection around goslings
+- nearby adults may join retaliation
+- breedable
+- not truly tameable
+
+## 12.2 Behavioral states
+
+Conceptual states:
+
+```text
+CALM → WARNING → ATTACK
+```
+
+### Calm
+Normal wandering, grouping and water-seeking.
+
+### Warning
+At close player proximity, an adult goose may face the player, vocalize, spread wings / posture and approach slightly.
+
+If the player backs away, it should de-escalate.
+
+### Attack
+Continuing to invade its space or attacking the goose can trigger pursuit and peck/body-check attacks.
+
+## 12.3 Aggression character
+
+- Normal warning range should be close, not ten blocks away.
+- Adults near goslings become more protective and easier to trigger.
+- Attacking one adult may aggro nearby adults within a bounded local radius.
+- Pursuit must end after the player escapes sufficiently; geese must not chase like zombies across huge distances.
+
+Exact radii and timers are balancing parameters.
+
+## 12.4 Combat
+
+- Low damage; threat comes from annoyance and group pressure, not lethal DPS.
+- Suggested baseline: ~1–2 damage.
+- Light knockback is desirable.
+
+## 12.5 Breeding and food
+
+Preferred food/breeding items:
+
+- soybean
+- soybean_meal
+
+Vanilla seeds may also attract/breed geese for intuitive compatibility.
+
+Player-bred geese may be slightly less aggressive toward the breeder, but they remain geese: no sit/follow/pet-command system.
+
+## 12.6 Generation
+
+Natural groups should favor open, water-adjacent environments such as river/lake edges, plains near water and swamp edges.
+
+Suggested group size: 2–5, sometimes with goslings.
+
+## 12.7 Water behavior
+
+The Goose should swim properly, seek nearby water reasonably, and not behave like a land mob sinking to the bottom.
+
+## 12.8 Drops
+
+Adult goose drops:
+
+- `raw_goose`
+- optional Vanilla feathers
+
+Do not add goose breast/leg/wing/fat/liver item fragmentation.
+
+No goose egg system in V1.
+
+## 12.9 Optional polish
+
+Optional advancement ideas, not core blockers:
+
+- **“惹鹅干什么？”** — first time attacked by a goose; description: “它已经警告过你了。”
+- Group-aggro advancement may be added later if desired.
+
+---
+
+# 13. Crops — Frozen Gameplay Spec
+
+## 13.1 New growable crops
+
+- soybean
+- scallion
+- ginger
+- garlic
+- water spinach
+- bell pepper
+
+All should remain recognizably Minecraft-like. No seasons, soil fertility, temperature simulation or crop death system.
+
+All six support bone meal.
+
+## 13.2 Soybean and bean sprouts
+
+Soybean uses the soybean item itself as planting material. No separate soybean seed item.
+
+Growth concept:
+
+```text
+seedling
+→ young plant
+→ bean-sprout harvest stage
+→ podding stage
+→ mature soybean
+```
+
+At the designated intermediate stage:
+
+- harvesting yields `bean_sprouts`
+- the crop is removed and must be replanted
+
+At maturity:
+
+- harvesting yields soybeans
+- soybeans can be replanted
+
+This creates a real choice between early bean-sprout harvest and mature soybean production.
+
+## 13.3 Scallion, ginger, garlic, bell pepper
+
+Each food item itself serves as planting material. Do not add separate seed items unless implementation proves absolutely necessary and the design owner approves it.
+
+## 13.4 Water spinach
+
+Water spinach is the only other crop with a meaningful environmental rule.
+
+- It requires wet farmland / nearby water to continue growing.
+- If the water condition is not met, it should stop growing rather than die or pop off.
+
+Exact water-radius detection is an implementation detail.
+
+## 13.5 Harvest model
+
+Use normal break-and-replant crop behavior. Do not add a special right-click harvest system for V1.
+
+## 13.6 Wild acquisition
+
+Wild crop blocks provide first discovery sources.
+
+Suggested environments:
+
+- soybean — plains / forest-ish areas
+- scallion — plains / village-adjacent areas
+- ginger — warmer forests / jungle direction
+- garlic — plains / forest
+- water spinach — riverbanks / swamps / water edges
+- bell pepper — warmer regions
+
+These biome choices are balancing/worldgen guidance, not an excuse to make any crop so rare that progression stalls.
+
+Farmer villagers provide a fallback source.
+
+---
+
+# 14. Villager trade division — Frozen Gameplay Spec
+
+## 14.1 Farmer
+
+Vanilla Farmer handles crop/plant products and farming fallback, including:
+
+- pineapple
+- soybean
+- scallion
+- ginger
+- garlic
+- water spinach
+- bell pepper
+
+These trades should complement, not replace, wild discovery and farming.
+
+**Pineapple is not growable in V1**, so Farmer trade is a primary stable acquisition route.
+
+## 14.2 Fisherman
+
+Vanilla Fisherman handles:
+
+- shrimp
+- sea bass
+
+Fishing remains another acquisition route.
+
+## 14.3 Grocer
+
+New profession:
+
+```text
+cantonesedelight:grocer
+```
+
+Workstation:
+
+```text
+cantonesedelight:grocery_shelf
+```
+
+Grocer sells seasonings and the cookbook, including:
+
+- salt
+- white vinegar
+- oyster sauce
+- soy sauce
+- fermented bean curd
+- maltose
+- shrimp paste
+- five-spice powder
+- 《食神食谱》
+
+Soy sauce and fermented bean curd may be purchased for convenience, but self-production via fermentation should be more economical for sustained use.
+
+### Suggested tier baseline
+
+| Tier | Core goods |
+|---|---|
+| Novice | salt, white vinegar, soy sauce |
+| Apprentice | oyster sauce, fermented bean curd, **《食神食谱》** |
+| Journeyman | maltose, shrimp paste, five-spice powder |
+| Expert | bulk/convenience seasoning trades |
+| Master | higher-value buyback / bulk economy trades |
+
+Exact prices, stock counts and buyback items are balancing parameters.
+
+Important seasonings at a reached tier should not be hidden behind frustrating random-roll trade availability.
+
+## 14.4 Grocery Shelf
+
+V1 Grocery Shelf is a workstation/decorative block. No storage GUI is required.
+
+---
+
+# 15. 《食神食谱》 / Cantonese Cookbook — Frozen Gameplay Spec
+
+Registry ID:
+
+```text
+cantonesedelight:cantonese_cookbook
+```
+
+Display name: **《食神食谱》**.
+
+## 15.1 Acquisition
+
+- Purchased from Grocer at a mid-early profession tier (baseline: Apprentice).
+- Not free at spawn.
+- Not rare dungeon loot.
+- No fragment/page collection system.
+- Suggested initial price: roughly 12–16 emeralds; tunable.
+
+## 15.2 Purpose
+
+The cookbook is a **complete guide once acquired**, not a separate unlock tree.
+
+Players may cook without owning it and can discover recipes themselves.
+
+It teaches the gameplay language of each system:
+
+- Wok: stage order
+- Clay Pot: water amount / special results
+- Roasting Oven: how to prepare raw blanks
+- Steamer: multi-layer operation
+- Fermentation: prepare, seal, wait
+- Oil Press: load oil source + bottle, operate lever
+- Sausage drying: hang, clear weather, air, wait
+
+## 15.3 Writing style
+
+Prefer culinary guidance + iconography over technical language such as “Stage 1 JSON array.”
+
+Example concept for 虾酱炒通菜:
+
+> 先以蒜蓉与虾酱爆香，香气起来之后，再下通菜猛火快炒。
+
+The Wok chapter may include the joke/warning that leaving a finished dish over heat too long produces **一坨黑糊糊**.
+
+## 15.4 UI
+
+A custom book-like reading screen is allowed. It is not a container and does not require its own MenuType.
+
+---
+
+# 16. Salt and seawater — Frozen Gameplay Spec
+
+## 16.1 Seawater acquisition
+
+Use a Vanilla glass bottle on valid ocean seawater to obtain:
+
+```text
+cantonesedelight:seawater_bottle
+```
+
+River/lake water should not count as seawater.
+
+`seawater_bottle` is an ingredient, not a drinkable beverage mechanic.
+
+## 16.2 Salt routes
+
+Three routes exist:
+
+### Furnace — early/basic route
+
+```text
+seawater_bottle → Furnace → small salt output + returned glass bottle
+```
+
+### Farmer's Delight Cooking Pot — efficient route
+
+```text
+seawater_bottle → Cooking Pot → better/batch salt output + returned glass bottle
+```
+
+### Grocer — convenience route
+
+Buy salt directly.
+
+The Cooking Pot should be more efficient than the Furnace. Suggested initial ratio:
+
+- Furnace: 1 seawater bottle → 1 salt
+- Cooking Pot: 1 seawater bottle → 2 salt
+
+Exact output is tunable.
+
+## 16.3 Technical implementation warning
+
+A Vanilla furnace recipe does not automatically behave like a normal crafting-container remainder recipe. **The furnace route must still return the glass bottle.**
+
+Codex must verify a clean cross-loader implementation. If this requirement is technically problematic, report the conflict rather than silently consuming bottles.
+
+---
+
+# 17. Basic ingredient processing — Frozen Gameplay Spec
+
+Reuse Vanilla/FD systems. Do not create new machines for these.
+
+## 17.1 Cutting Board
+
+```text
+potato + knife → starch
+raw pork + knife → minced_pork
+shrimp + knife → peeled_shrimp
+```
+
+Do not create potato mash, shrimp shells, fish mince, meat grinders, etc.
+
+## 17.2 Cooking Pot
+
+```text
+starch + water → vermicelli
+FD rice + water → rice_noodles
+soybean + water + bottle/container logic → soy_milk
+soy_milk → tofu
+```
+
+Real tofu coagulation/pressing is abstracted. Do not add nigari or gypsum.
+
+`soy_milk` visually uses a normal Vanilla glass bottle and returns a glass bottle when consumed/processed as appropriate.
+
+## 17.3 No custom noodle item
+
+The Wok dish 豉油皇炒面 uses Farmer's Delight's existing raw pasta/noodle abstraction. Do not register `cantonesedelight:noodles`.
+
+## 17.4 Bean sprouts
+
+Bean sprouts come from soybean crop growth, not from a soybean + water crafting recipe.
+
+---
+
+# 18. Pre-processing intermediates — Frozen Gameplay Spec
+
+Use normal crafting/mixing for simple seasoning/preparation. Do not create extra machines.
+
+## 18.1 Soy sauce mash
+
+```text
+soybean + wheat + salt → soy_sauce_mash
+```
+
+Then ferment with water.
+
+## 18.2 Cantonese sausage blank
+
+```text
+minced_pork + sugar + salt → raw_cantonese_sausage
+```
+
+Then hang in the world to dry.
+
+## 18.3 Roast goose blank
+
+```text
+raw_goose + five_spice_powder + sugar + salt + soy_sauce + oyster_sauce + maltose + white_vinegar
+→ raw_roast_goose
+```
+
+## 18.4 Roast chicken blank
+
+```text
+chicken + five_spice_powder + sugar + salt + soy_sauce + oyster_sauce + maltose
+→ raw_roast_chicken
+```
+
+## 18.5 Crispy roast pork blank
+
+```text
+pork + five_spice_powder + sugar + salt + soy_sauce + oyster_sauce + white_vinegar
+→ raw_crispy_roast_pork
+```
+
+## 18.6 Char siu blank
+
+```text
+pork + five_spice_powder + sugar + salt + soy_sauce + oyster_sauce + fermented_bean_curd + maltose
+→ raw_char_siu
+```
+
+Bottled seasoning containers must be returned by these crafting processes.
+
+---
+
+# 19. Soybean production tree
+
+The soybean is a central V1 resource and should remain worth farming.
+
+```text
+Soybean crop
+├─ intermediate harvest → bean_sprouts
+├─ mature soybean + water → soy_milk → tofu → fermented_bean_curd
+├─ soybean + wheat + salt → soy_sauce_mash → fermentation → soy_sauce
+└─ soybean → Manual Oil Press → cooking_oil + soybean_meal
+```
+
+`soybean_meal` feeds/helps breed geese and is compostable.
+
+---
+
+# 20. Container/remainder consistency
+
+The mod should apply consistent container behavior:
+
+- soy sauce bottle consumed → return glass bottle where appropriate
+- white vinegar bottle consumed → return glass bottle
+- oyster sauce / maltose if represented as bottled items → return their defined container
+- cooking oil added to Wok → return glass bottle
+- seawater processing → return glass bottle
+- soy milk consumption/processing → return glass bottle
+- Steamer / Clay Pot water bottles → return glass bottle
+- Oil Press bottle input becomes bottled cooking oil rather than disappearing
+
+If a returned container cannot enter the player's inventory, safely drop it in the world rather than deleting it.
+
+Exact item-component implementation is technical, but container preservation is a gameplay requirement.
+
+---
+
+# 21. Third-party compatibility policy for V1
+
+V1 deliberately avoids broad generic compatibility systems that increase implementation complexity.
+
+### Do not build in V1
+
+- generic Wok vegetable/meat compatibility
+- generic third-party oil-source recognition
+- generic drying framework
+
+### Pineapple compatibility
+
+A lightweight pineapple-tag compatibility may be supported **only if a stable public/common tag is verified for the exact 1.21.1 ecosystem**. Do not guess tag names and do not add a hard dependency on another pineapple mod merely for compatibility.
+
+This is non-blocking: Cantonese Delight must work standalone with its Farmer-sold pineapple.
+
+---
+
+# 22. Balancing parameters — explicitly tunable
+
+The following are not gameplay-authority values and may be tuned during playtesting:
+
+- food hunger/saturation values
+- cooking times in ticks
+- Wok oil charges per bottle / maximum reserve
+- Wok burn safe-window durations
+- `burnt_mess` exact Hunger duration
+- Clay Pot serving count
+- fermentation output batch counts
+- exact 3-day / 5-day fermentation timings
+- oil pressing input quantities and cycle time
+- sausage drying duration
+- goose aggression radii, chase duration, damage and knockback
+- crop drop counts and growth speeds
+- wild crop generation frequency
+- villager emerald prices, stock and XP
+- fishing loot probabilities
+- Farmer/Fisherman trade quantities
+- salt output counts
+
+Changing these values is allowed without redesigning the mechanic.
+
+---
+
+# 23. Implementation non-goals
+
+Codex should not spend V1 scope on:
+
+- elaborate fluid capability systems where a charge/container abstraction is enough
+- custom technology-style energy networks
+- separate classes/items for every visual intermediate state
+- custom container UI for systems intentionally designed as world interactions
+- premature cross-mod abstraction layers
+- body-part meat fragmentation
+- advanced food spoilage
+- temperature/humidity simulation
+- recipes or dishes that are not in the authoritative 22-dish list
+
+---
+
+# 24. Recommended implementation order (non-normative)
+
+This section is a suggested build sequence, not gameplay authority.
+
+### Phase A — project skeleton and dependency verification
+
+1. Confirm Minecraft 1.21.1 Architectury project structure.
+2. Confirm Fabric + NeoForge targets.
+3. Pin Farmer's Delight dependency per loader.
+4. Verify exact upstream registry IDs/API surfaces for rice, raw pasta/noodles, tomato sauce, Stove heat detection, Cutting Board and Cooking Pot recipe integration.
+
+### Phase B — registries and data-only content
+
+1. Register items/blocks/entities/recipe types/menu types/profession/POI.
+2. Add lang entries and placeholder assets.
+3. Add normal crafting and FD-reused recipes.
+
+### Phase C — crops, wild crops and basic acquisition
+
+1. Six crops.
+2. Soybean intermediate bean-sprout harvest.
+3. Water spinach water condition.
+4. Wild crops/worldgen.
+5. Fishing loot for shrimp/sea bass.
+6. Farmer/Fisherman trades.
+
+### Phase D — core processing systems
+
+1. Fermentation Crock.
+2. Manual Oil Press + GUI.
+3. Sausage drying.
+4. Salt routes.
+
+### Phase E — cooking systems
+
+Suggested order from simpler to more complex:
+
+1. Roasting Oven
+2. Clay Pot
+3. Wok
+4. Steamer + dynamic tower GUI
+
+### Phase F — Goose
+
+Implement AI, spawning, breeding, drops and aggression behavior.
+
+### Phase G — Grocer and cookbook
+
+Implement trades and the cookbook screen/content.
+
+### Phase H — polish and acceptance
+
+- particles/sounds/models/animations
+- recipe/data validation
+- container remainder tests
+- chunk unload/reload tests
+- Fabric/NeoForge parity
+- multiplayer/server-authority tests
+- balance pass
+
+---
+
+# 25. Acceptance checklist
+
+V1 should not be considered gameplay-complete until all of the following are true:
+
+- [ ] Exactly the authoritative 22 finished dishes are implemented.
+- [ ] No deleted legacy dish has silently returned.
+- [ ] Wok has two-stage cooking, spatula activation, oil reserve and burnt-mess overcooking.
+- [ ] Wok Stage 1/Stage 2 assignments match this document.
+- [ ] Clay Pot supports dry/low-water/high-water recipes, congee servings and guaranteed crispy rice.
+- [ ] Roasting Oven has four independent hanging slots sharing fuel.
+- [ ] Steamer supports 1–3 physical layers and one shared dynamic GUI displaying every layer.
+- [ ] Steamer layers have independent progress but shared water/heat.
+- [ ] Fermentation only progresses in normally loaded chunks; no force-load/offline catch-up exists.
+- [ ] Soy sauce and fermented bean curd take multiple Minecraft days by default.
+- [ ] Oil Press uses a simple GUI plus manual world lever start.
+- [ ] Sausage drying pauses globally whenever it is raining, even under a roof.
+- [ ] Sausage drying does not use a mandatory machine.
+- [ ] Goose is territorial, social, protective, breedable and not tameable as a pet.
+- [ ] Soybean intermediate growth can be harvested as bean sprouts.
+- [ ] Water spinach requires nearby water to grow.
+- [ ] Farmer handles pineapple/crops; Fisherman handles shrimp/sea bass; Grocer handles seasonings/cookbook.
+- [ ] Grocer may sell soy sauce and fermented bean curd without making self-production economically pointless.
+- [ ] Salt can come from Furnace, Cooking Pot or Grocer.
+- [ ] Furnace seawater route returns the glass bottle.
+- [ ] No Cantonese Delight duplicate generic noodle item exists.
+- [ ] Glass/container remainders are preserved consistently.
+- [ ] No forced chunk loading is introduced.
+- [ ] Fabric and NeoForge behavior is functionally equivalent.
+
+---
+
+# 26. Final implementation instruction to Codex
+
+> Treat this file as the authoritative V1 gameplay specification. Do not simplify, expand or reinterpret gameplay behavior merely because another implementation is easier. You may choose the technical architecture. If a specification requirement is incompatible with Minecraft 1.21.1, Farmer's Delight, Architectury, Fabric or NeoForge, report the conflict and propose options before altering gameplay. Do not add out-of-scope content without explicit approval.
