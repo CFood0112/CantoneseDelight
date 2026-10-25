@@ -2,8 +2,9 @@ package dev.cfood.cantonesedelight;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import dev.cfood.cantonesedelight.registry.ModItems;
 
-/** Gate 1 bootstrap. No gameplay registrations. */
+/** Shared initialization for both Loaders. */
 public final class CantoneseDelight {
     public static final String MOD_ID = "cantonesedelight";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -11,6 +12,7 @@ public final class CantoneseDelight {
     private CantoneseDelight() {}
 
     public static void init() {
-        LOGGER.info("Cantonese Delight Gate 1 bootstrap initialized; Java {}", Runtime.version());
+        ModItems.register();
+        LOGGER.info("Cantonese Delight initialized; Java {}", Runtime.version());
     }
 }

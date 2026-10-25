@@ -1310,11 +1310,19 @@ Reuse Vanilla/FD systems. Do not create new machines for these.
 
 ```text
 potato + knife → starch
-raw pork + knife → minced_pork
+farmersdelight:bacon + knife → 2 cantonesedelight:minced_pork
 shrimp + knife → peeled_shrimp
 ```
 
 Do not create potato mash, shrimp shells, fish mince, meat grinders, etc.
+
+**Owner-approved amendment — 2026-10-26:** Minced pork uses the two-step chain
+`minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`.
+Keep Farmer's Delight's existing raw-pork-to-bacon Cutting Board recipe unchanged.
+The new Cutting Board recipe consumes one FD bacon and initially yields two minced pork.
+Use existing knife interaction; do not add a Cleaver, Shift selection, recipe overrides or alternate board controls.
+Check both locked FD versions for overlapping bacon + knife recipes before implementation;
+report any actual API or lookup conflict before changing this approved chain.
 
 ## 17.2 Cooking Pot
 

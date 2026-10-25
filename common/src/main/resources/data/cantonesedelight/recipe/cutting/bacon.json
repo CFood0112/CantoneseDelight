@@ -1,0 +1,10 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    { "item": "farmersdelight:bacon" }
+  ],
+  "tool": { "tag": "c:tools/knife" },
+  "result": [
+    { "item": { "id": "cantonesedelight:minced_pork", "count": 2 } }
+  ]
+}

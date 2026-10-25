@@ -1,15 +1,14 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
-> Gate 1 更新：两个 Loader 的运行验证确认了 C-01 同条件配方重合，选择策略仍待所有者决定；C-03 的窄 Mixin 技术可行性已用隔离代理配方验证，正式海水瓶全生命周期尚未实现。权威 Gameplay 规格未改变。详见 [GATE1_VALIDATION.md](GATE1_VALIDATION.md)。
+> 2026-10-26 更新：所有者已批准 C-01 使用二次加工链，当前方案为 `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`。C-03 的窄 Mixin 可行性已验证，正式海水瓶全生命周期仍待实现。Gate 1 历史证据见 [GATE1_VALIDATION.md](GATE1_VALIDATION.md)。
 
-日期：2026-10-25。权威规格未修改。以下区分已确认上游冲突、技术约束张力、未决交互；任何选项均未实施。
+初审日期：2026-10-25；修订日期：2026-10-26。C-01 已按所有者明确决定同步修改权威规格并实施；其余技术约束与未决交互未因此改变。
 
-## C-01 — 已确认：生猪肉切板配方与 FD 培根重合（阻塞该配方）
+## C-01 — 已批准解决：培根二次加工为猪肉馅
 
-规格 §17.1：raw pork + knife → minced_pork。
-两端已审计固定源码均存在 `farmersdelight:cutting/porkchop`：`minecraft:porkchop` + knife → 2 `farmersdelight:bacon`。证据：[NeoForge 配方](https://github.com/vectorwing/FarmersDelight/blob/dd8b9b0bfec916a2da88a6d64e3a37f4a02c3259/src/generated/resources/data/farmersdelight/recipe/cutting/porkchop.json)、[Fabric 配方](https://github.com/MehVahdJukaar/FarmersDelightRefabricated/blob/eec29d68a62eb966c844c18a17796fd692ef9e9d/src/generated/resources/data/farmersdelight/recipe/cutting/porkchop.json)。Fabric 切板 cached lookup 不证明有面向玩家的选择机制；不能声称另起 recipe ID 就能可靠解决同输入重合。
+所有者于 2026-10-26 决定：保留 `farmersdelight:cutting/porkchop` 的 `minecraft:porkchop + knife → 2 farmersdelight:bacon`，新增独立 `cantonesedelight:cutting/bacon`：`1 farmersdelight:bacon + knife → 2 cantonesedelight:minced_pork`。规格 §17.1 已同步更新，取消先前同输入加工设想。
 
-选项（需批准）：A 覆盖原配方会夺走 FD 培根路线；B 为肉馅增加明确选择动作/工具条件会补充玩法交互；C 改为另一食材或工序会修改 §17.1；D 同时产出两种物品会修改收益和平衡。建议先验证是否有可用、稳定的选择扩展点，再由所有者选方案；不默认覆盖、随机输出或靠 recipe ID 排序。
+实施前已检查锁定的 FD Fabric 3.3.6 与 NeoForge 1.3.4 JAR：每份包含 106 条 Cutting Board JSON（含条件配方）；两端运行时各加载 105 条，并对 5 种已注册刀具逐配方测试，培根输入均无匹配。无需覆盖、Cleaver、Shift 选择或交互修改。运行验收和数量守恒证据见 [MINCED_PORK_AMENDMENT.md](MINCED_PORK_AMENDMENT.md)。
 
 ## C-02 — 技术约束张力：无 BE 晾晒与累计有效时间
 
@@ -45,4 +44,4 @@
 
 22 菜肴与 8+6+4+4 分组一致；独立 items 22+12+15+5+4+4=62，加 7 BlockItems=69；blocks 7+6+6+1=20。四种生坯配方最多八项，不超过 3×3 crafting 容量。蒸笼单层最多六项配料（蒜蓉粉丝蒸虾为六项），不需扩槽。FD 番茄酱返碗符合“返还实际定义容器”，不应改成瓶。TBD 时长/数量/价格不属于必须改写 Gameplay 的冲突。
 
-结论：存在 C-01 的已确认上游玩法配方冲突；没有证据证明整个规格不可实现。C-02–07 需要验证或明确细节，禁止将它们悄悄转成 Gameplay 简化。
+结论：C-01 已通过所有者批准的二次加工方案解决；C-02–07 仍需对应验证或细节决定，禁止将它们悄悄转成 Gameplay 简化。

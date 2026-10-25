@@ -80,6 +80,8 @@ subprojects {
         sourceSets.main.resources.srcDir 'src/audit/resources'
         loom.runs.configureEach {
             vmArg '-Dcantonesedelight.auditStop=true'
+            if (rootProject.hasProperty('baconPreflight')) { vmArg '-Dcantonesedelight.baconPreflight=true' }
+            if (rootProject.hasProperty('mincedPorkAudit')) { vmArg '-Dcantonesedelight.mincedPorkAudit=true' }
             if (name == 'server') { runDir 'run/server-audit' }
         }
     }

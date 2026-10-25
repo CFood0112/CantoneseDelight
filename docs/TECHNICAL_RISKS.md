@@ -2,7 +2,9 @@
 
 > Gate 1 更新：下表是 Gate 0 初始状态，并非目前所有项目仍未验证。NV-01/02 的 Gate 1 基础验证已完成；NV-03/04/05/08/09/14 的部分技术问题已有运行证据。完整关闭边界、剩余问题和来源见 [GATE1_VALIDATION.md](GATE1_VALIDATION.md)。Gameplay 决策与后续系统验收没有自动关闭。
 
-日期：2026-10-25。关联：[实施计划](IMPLEMENTATION_PLAN.md)、[规格冲突](SPEC_CONFLICTS.md)。本阶段为静态仓库/上游源码审计，无编译或游戏运行结果。下列项目全部处于 **NEEDS VERIFICATION**；“源码已确认”不等于“项目运行通过”。
+> 2026-10-26：NV-03 的 Gameplay 决定已明确，改为猪肉→FD 培根→肉馅；预检查确认两端 FD 均没有培根+刀的竞争配方。该项验收以 [定向修改记录](MINCED_PORK_AMENDMENT.md) 为准。
+
+初审日期：2026-10-25。关联：[实施计划](IMPLEMENTATION_PLAN.md)、[规格冲突](SPEC_CONFLICTS.md)。Gate 0 初审仅有静态证据；后续 Gate 1 及 2026-10-26 定向实施的实际验证状态见顶部更新及对应报告。“源码已确认”不等于“项目运行通过”，NV-03 当前已由双端运行验收关闭。
 
 ## 风险与全部待验证项
 
@@ -10,7 +12,7 @@
 |---|---|---|---|
 | NV-01 / P0 | Java 21 toolchain、Gradle/Architectury Plugin/Loom/API/mappings/双 Loader/FD 精确制品与传递依赖 | 锁定 release 坐标、来源、hash；检查 metadata/POM；干净环境构建双 JAR，双客户端+双专服启动；修复 gitignore Wrapper/生成资源忽略问题。13.0.11 等为候选，不是已测试组合 | Gate 1 |
 | NV-02 / P0 | FD 源码与所选发布 JAR 一致性、registry/serializer/tag/工具条件 | 两 Loader 运行时枚举 rice/raw_pasta/onion/tomato_sauce/stove、cooking/cutting、knife tag、heat tags；加载实际最小配方，验证网络同步和数据重载。不得假设同包名同 ABI | Gate 1 |
-| NV-03 / P0 | 猪肉切板与培根同条件重合（C-01） | 复现默认结果、缓存/重载后选择；调查稳定扩展点；得到所有者方案批准并保证培根/肉馅路径符合批准结果 | 相关加工实现前 |
+| NV-03 / 已关闭 | 猪肉→FD 培根→肉馅（C-01） | 两端均保留 FD 猪肉配方；培根+五种刀唯一匹配，每次消耗 1 培根产 2 肉馅，实际切板交互与缓存查找验收通过 | 2026-10-26 定向实施 |
 | NV-04 / P0 | 熔炉返瓶（C-03） | 查锁定版本 AbstractFurnaceBlockEntity 及两 Loader hook；隔离测试单个/堆叠海水、满输出、漏斗、燃料耗尽、拆块、存档恢复；每消费一海水瓶准确增加盐和一空瓶，无重复结算，普通熔炼不受影响 | Gate 1 技术可行性；玩法验收复测 |
 | NV-05 / P1 | 所有容器的守恒与 Cooking Pot 容器语义 | 分别验证合成、FD 输入余留物/成品容器、豆奶、酱油取瓶、水桶、油、番茄酱碗；满背包落物；取消/破坏/重入不重复；水药水 Ingredient 不能误收其他药水 | 基础加工实现前 |
 | NV-06 / P1 | 晾晒无 BE 的有效时间持久化（C-02）及 chunk tick 边界（C-05） | 比较短 scheduled tick/细粒度 blockstate 与概率方案；跨雨雷、屋顶、进水、卸载、重启、/time、睡觉、randomTickSpeed 测试；保存有效进度、不补算离线、不加载邻区。若误差/架构改变需报告 | 晾晒实现前 |
@@ -29,7 +31,7 @@
 
 1. 仓库尚无构建基础。当前不能声称双 Loader 可用，也不能把本机 Java 25 自动等同目标 Java 21。
 2. FD 两个移植分支具有不同扩展 API：NeoForge 的 remainder 方法/override map 与 Fabric 的 remainder/data map 不同；特殊 Ingredient JSON 结构也不同。需要有界平台桥接或分 Loader 数据生成。
-3. 生猪肉切板是已经发现的具体冲突，不能留给配方管理器碰运气。所有者决定之前，相关功能不得定稿。
+3. 猪肉馅现采用所有者批准的二次加工链；已经排除上游培根+刀重合。后续数据包若新增同条件配方仍需重新审查，不能依赖 recipe ID 排序解决。
 4. 熔炉多结果、蒸笼拓扑变更、可取消瓶装输入是物品丢失/复制高风险点。每次消费与返还需要单一服务端事务边界。
 5. 长计时必须按有效运行累计。以时间戳相减、长间隔补算、跨未加载区扫描都可能违反规格。避免给发酵 72000/120000 tick 直接使用仅传输低 16 位的菜单字段。
 

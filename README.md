@@ -2,7 +2,7 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: Gate 1 bootstrap and dependency validation. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). Gameplay systems have not been implemented.
+Current milestone: Gate 1 baseline plus the owner's approved minced-pork processing amendment. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). The implemented processing chain is `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`; one bacon yields two minced pork. Other gameplay systems await approval.
 
 ## Build
 
@@ -24,7 +24,7 @@ Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft
 
 ## Isolated Gate 1 probes
 
-`src/audit/` is included **only** with `-Pgate1Audit`. That build is a test artifact, not a distributable. It registers no Cantonese Delight gameplay items. Temporary honey-bottle/sugar recipes and a gated furnace Mixin test technical behavior, then restore the recipe manager. Use only disposable test worlds: the probes operate at `(0, 100, 0)` and clear item entities within three blocks.
+`src/audit/` is included **only** with `-Pgate1Audit`. That build is a test artifact, not a distributable. The probes add no gameplay registrations beyond the separately approved main content. Temporary honey-bottle/sugar recipes and a gated furnace Mixin test technical behavior, then restore the recipe manager. Use only disposable test worlds: probes operate at `(0, 100, 0)` and `(8, 100, 8)` and clean up nearby test item entities.
 
 After reviewing and accepting the Minecraft EULA:
 
@@ -36,3 +36,5 @@ After reviewing and accepting the Minecraft EULA:
 Success requires both `GATE1 SERVER AUDIT SUCCESS` log markers and exit code 0. Client probes built with `-Pgate1Audit build` can be tested against existing installations using `tools/Start-LocalClient.ps1`; supply `-Environment`, `-ModJar`, and optionally `-MinecraftRoot` / `-JavaHome`. They use a development identity without reading account files, dismiss initial accessibility onboarding in memory, verify the title screen, and exit. Move the injected `mods/cantonesedelight-gate1-audit.jar` out afterwards.
 
 Always rebuild **without** `-Pgate1Audit` before distribution. Gate 1 evidence, known limitations and dependency versions are recorded in [the validation report](docs/GATE1_VALIDATION.md).
+
+The separately approved bacon-to-minced-pork chain and its two-Loader verification are recorded in [the amendment](docs/MINCED_PORK_AMENDMENT.md). To repeat that focused runtime check, use `-Pgate1Audit -PmincedPorkAudit :fabric:runServer :neoforge:runServer`; `-Pgate1Audit -PbaconPreflight` checks upstream recipes while excluding this mod's approved recipe.

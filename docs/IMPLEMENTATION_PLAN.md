@@ -2,6 +2,8 @@
 
 > Gate 1 更新：所有者已批准基础工程与依赖验证。以下正文保留 Gate 0 历史快照；实际锁定版本和验证结果以 [GATE1_VALIDATION.md](GATE1_VALIDATION.md) 为准。Gate 2 尚未批准。
 
+> 2026-10-26 定向授权：猪肉馅固定为 `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`，每片培根初始产 2 个肉馅。该项单独获准实施，其他 Gate 2 范围仍等待批准。
+
 日期：2026-10-25。分支：`dev/v1-implementation`，从 `main` 的 `a5d4850e9d992ca385c53f93423e10c441357175` 创建。
 权威：`CANTONESE_DELIGHT_V1_SPEC.md` 第 0–26 节已完整阅读。本文是技术方案，不修改 Gameplay 基线。Gate 1 尚未批准。
 
@@ -54,7 +56,7 @@ Cantonese_Delight/
 | 返还容器 | NeoForge 使用 getCraftingRemainingItem 与硬编码 override map；Fabric 使用 getRecipeRemainder 与 CraftRemainderOverride data map。两端 Cooking Pot 均有弹出输入余留物的逻辑，不能认为所有语义完全一致 |
 | Cutting Board | NeoForge codec 仅一个输入 Ingredient，tool 独立，最多四种结果。Fabric 切菜板使用 cached recipe lookup；不提供已验证的同条件配方选择交互 |
 | 工具条件 | 两端上游猪肉配方 JSON 不同：NeoForge 有 `farmersdelight:item_ability`/`type`，Fabric 有 `fabric:any`、`fabric:type`。不能跨 Loader 原样复制特殊 Ingredient JSON。已观察到双方都使用 `c:tools/knife`，可作为简单方案候选，需完整工具覆盖验证 |
-| 现有猪肉用途 | 两端 `farmersdelight:cutting/porkchop`：minecraft:porkchop + knife → 2 farmersdelight:bacon。与规格 §17.1 冲突，见 C-01 |
+| 猪肉二次加工 | 保留 FD 猪肉切培根原配方；新增 `farmersdelight:bacon + knife → 2 cantonesedelight:minced_pork`。两端已完成无重合预检查，见 C-01 |
 
 ## 4. 建议架构（尚未创建）
 
@@ -81,7 +83,7 @@ Cantonese_Delight/
 | §14 交易/获取 | 平台交易注入、职业/POI 注册；关键货物确保可售，不能仅塞进随机二选池；fishing loot 分平台接入 | 农夫/渔夫/杂货商职责；职业补货、工作站识别、关键调料和食谱可靠可得 |
 | §15 食谱 | 独立客户端书屏，无 MenuType；从已验证配方生成烹饪说明/图标 | 获取后完整；不锁烹饪；不主动向 viewer 暴露炒锅顺序 |
 | §16 盐/海水 | 玻璃瓶交互按水体+海洋 biome 判定；Cooking Pot 复用输入余留物；熔炉仅 sea-water recipe 的窄适配候选 | 河湖不采海水；熔炉产盐+瓶原子结算；漏斗/满槽/重启不吞瓶、复制瓶 |
-| §17、19–21 基础加工 | 淀粉、肉馅、虾仁切板；粉丝/河粉/豆奶/豆腐 Cooking Pot；豆粕喂养/堆肥；菠萝兼容可选 | 不新增机器/豆芽配方/通用面条；瓶装豆奶的输入水瓶与输出空瓶分别算账；见 C-01 |
+| §17、19–21 基础加工 | 淀粉、虾仁切板；肉馅按猪肉→FD 培根→肉馅二次切板；粉丝/河粉/豆奶/豆腐 Cooking Pot；豆粕喂养/堆肥；菠萝兼容可选 | 每片培根产 2 肉馅；不覆盖 FD；瓶装豆奶输入水瓶与输出空瓶分别算账 |
 
 ## 6. Gate 1 建议范围与出门条件
 
@@ -91,7 +93,7 @@ Cantonese_Delight/
 2. 创建 common/fabric/neoforge 最小启动工程和元数据，修复两项 gitignore 问题；验证干净检出能构建两个 JAR。
 3. 分别验证客户端与专服启动；运行 registry/recipe/tag 只读断言、配方 codec round-trip。不要使用一端成功代替另一端。
 4. 经批准可在隔离测试夹具中验证熔炉返瓶、FD 配方冲突选择与两端 remainder；测试夹具不进入正式发布内容。
-5. Gate 1 通过标准：四种启动组合证据、精确依赖清单、制品可复现、无 common 平台类泄漏、关键 NV 项有结果；C-01 等设计选项由所有者决定后才能进入相关玩法实现。
+5. Gate 1 通过标准：四种启动组合证据、精确依赖清单、制品可复现、无 common 平台类泄漏、关键 NV 项有结果。C-01 现已由所有者决定并单独授权实施，其他设计事项仍按各 Gate 审批。
 
 后续仅为路线建议：数据内容/基础加工 → 作物和获取 → 发酵/榨油/晾晒/盐 → 挂炉/砂煲/炒锅/蒸笼 → 鹅 → 杂货商/食谱 → 跨端、多人与持久化验收。每个系统逐条回溯规格 §25，不将本计划视作后续阶段授权。
 

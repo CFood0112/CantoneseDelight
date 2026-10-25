@@ -25,7 +25,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.AABB;
 import java.util.ArrayList;
 
-/** Only compiled with -Pgate1Audit; no Cantonese gameplay registrations. */
+/** Only compiled with -Pgate1Audit; probes do not register gameplay content. */
 public final class Gate1Audit {
     public static boolean passed;
     public static void exitAfterServerThread() {
@@ -68,6 +68,33 @@ public final class Gate1Audit {
             RecipeHolder<?> pork = server.getRecipeManager().byKey(fd("cutting/porkchop")).orElseThrow();
             require(pork.value().getResultItem(server.registryAccess()).is(BuiltInRegistries.ITEM.get(fd("bacon"))), "Existing pork cutting result is bacon");
             require(pork.value().getResultItem(server.registryAccess()).getCount() == 2, "Existing pork cutting result count is two");
+            if (Boolean.getBoolean("cantonesedelight.mincedPorkAudit")) {
+                MincedPorkAudit.run(server, platform);
+                passed = true;
+                return;
+            }
+            if (Boolean.getBoolean("cantonesedelight.baconPreflight")) {
+                Class<?> baconInputClass = Class.forName("vectorwing.farmersdelight.common.crafting.CuttingBoardRecipeInput");
+                var knifeTag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "tools/knife"));
+                var knives = BuiltInRegistries.ITEM.stream().filter(item -> new ItemStack(item).is(knifeTag)).toList();
+                require(!knives.isEmpty(), "Bacon preflight has real tagged knives");
+                int cuttingCount = 0;
+                for (var holder : server.getRecipeManager().getRecipes()) {
+                    if (holder.value().getType() != BuiltInRegistries.RECIPE_TYPE.get(fd("cutting"))) continue;
+                    if (holder.id().getNamespace().equals(CantoneseDelight.MOD_ID)) continue;
+                    cuttingCount++;
+                    for (Item knife : knives) {
+                        RecipeInput probe = (RecipeInput) baconInputClass.getConstructor(ItemStack.class, ItemStack.class).newInstance(
+                            new ItemStack(BuiltInRegistries.ITEM.get(fd("bacon"))), new ItemStack(knife));
+                        if (((Recipe) holder.value()).matches(probe, server.overworld())) {
+                            throw new IllegalStateException("Bacon collision: " + holder.id() + " / " + BuiltInRegistries.ITEM.getKey(knife));
+                        }
+                    }
+                }
+                CantoneseDelight.LOGGER.info("BACON PREFLIGHT SUCCESS platform={} cuttingRecipes={} taggedKnives={}", platform, cuttingCount, knives.size());
+                passed = true;
+                return;
+            }
             var ops = RegistryOps.create(JsonOps.INSTANCE, server.registryAccess());
             for (String type : List.of("cutting", "cooking")) {
                 Recipe recipe = server.getRecipeManager().getRecipes().stream().map(RecipeHolder::value)
@@ -93,7 +120,8 @@ public final class Gate1Audit {
             RecipeHolder<?> selected = (RecipeHolder<?>) isolated.getRecipeFor((RecipeType) original.getType(), input, server.overworld()).orElseThrow();
             CantoneseDelight.LOGGER.info("GATE1 CUTTING CONFLICT: two matching recipes; single lookup selected {}", selected.id());
             runContainerProbes(server, ops);
-            require(BuiltInRegistries.ITEM.keySet().stream().noneMatch(id -> id.getNamespace().equals(CantoneseDelight.MOD_ID)), "No Cantonese Delight gameplay items registered");
+            require(BuiltInRegistries.ITEM.keySet().stream().filter(id -> id.getNamespace().equals(CantoneseDelight.MOD_ID)).toList()
+                .equals(List.of(ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID, "minced_pork"))), "Only owner-approved minced pork is registered");
             CantoneseDelight.LOGGER.info("GATE1 SERVER AUDIT SUCCESS platform={}", platform);
             passed = true;
         } catch (Throwable failure) {
