@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "age=0": {"model":"cantonesedelight:block/hanging_cantonese_sausage_0"},
+    "age=1": {"model":"cantonesedelight:block/hanging_cantonese_sausage_1"},
+    "age=2": {"model":"cantonesedelight:block/hanging_cantonese_sausage_2"},
+    "age=3": {"model":"cantonesedelight:block/hanging_cantonese_sausage_3"}
+  }
+}

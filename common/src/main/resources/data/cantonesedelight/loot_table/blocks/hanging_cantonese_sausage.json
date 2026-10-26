@@ -1,0 +1,9 @@
+{
+  "type":"minecraft:block",
+  "pools":[{"rolls":1,"conditions":[{"condition":"minecraft:survives_explosion"}],"entries":[
+    {"type":"minecraft:alternatives","children":[
+      {"type":"minecraft:item","name":"cantonesedelight:cantonese_sausage","conditions":[{"condition":"minecraft:block_state_property","block":"cantonesedelight:hanging_cantonese_sausage","properties":{"age":"3"}}]},
+      {"type":"minecraft:item","name":"cantonesedelight:raw_cantonese_sausage"}
+    ]}
+  ]}]
+}

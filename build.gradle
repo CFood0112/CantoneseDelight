@@ -92,9 +92,13 @@ subprojects {
             if (rootProject.hasProperty('gate5Audit')) { vmArg '-Dcantonesedelight.gate5Audit=true' }
             if (rootProject.hasProperty('gate5Reload')) { vmArg '-Dcantonesedelight.gate5Reload=true' }
             if (rootProject.hasProperty('gate5UiServer')) { vmArg '-Dcantonesedelight.gate5UiServer=true' }
+            if (rootProject.hasProperty('gate6Audit')) { vmArg '-Dcantonesedelight.gate6Audit=true' }
+            if (rootProject.hasProperty('gate6Reload')) { vmArg '-Dcantonesedelight.gate6Reload=true' }
+            if (rootProject.hasProperty('gate6ClientServer')) { vmArg '-Dcantonesedelight.gate6ClientServer=true' }
             if (name == 'server') { runDir 'run/server-audit' }
             if (name == 'server' && (rootProject.hasProperty('gate3Audit') || rootProject.hasProperty('gate4Audit'))) { runDir 'run/gate3-audit' }
             if (name == 'server' && rootProject.hasProperty('gate5Audit')) { runDir 'run/gate5-audit' }
+            if (name == 'server' && rootProject.hasProperty('gate6Audit')) { runDir 'run/gate6-audit' }
         }
     }
     tasks.withType(ProcessResources).configureEach {

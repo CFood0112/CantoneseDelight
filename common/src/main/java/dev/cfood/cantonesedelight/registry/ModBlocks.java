@@ -11,6 +11,7 @@ public final class ModBlocks {
     private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create("cantonesedelight",Registries.BLOCK);
     public static final RegistrySupplier<Block> CROCK=BLOCKS.register("fermentation_crock",()->new FermentationCrockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).strength(2.5F).noOcclusion()));
     public static final RegistrySupplier<Block> OIL_PRESS=BLOCKS.register("manual_oil_press",()->new ManualOilPressBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()));
+    public static final RegistrySupplier<Block> HANGING_SAUSAGE=BLOCKS.register("hanging_cantonese_sausage",()->new HangingCantoneseSausageBlock(BlockBehaviour.Properties.of().strength(.2F).sound(SoundType.WOOL).noCollission().noOcclusion()));
     private static final Map<String,RegistrySupplier<Block>> CROPS=new LinkedHashMap<>(),WILD=new LinkedHashMap<>();
     static {
         for(CropKind kind:CropKind.values()){

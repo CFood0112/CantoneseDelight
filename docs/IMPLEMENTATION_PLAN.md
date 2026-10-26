@@ -1,5 +1,7 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate 6 更新（2026-10-26）：仅实现广式腊肠自然风干。原料 Item ID 放置技术性悬挂方块，无独立悬挂 Item；最小 BE 保存 48000 tick 的阶段内进度，四档 AGE 模型，全局雨/雷与水浸暂停、未熟拆回原料且清进度、成熟只收成品。当前 42 Item / 15 Block / 3 BE / 2 Recipe Type & Serializer / 1 Menu / 22 Recipe。见 [Gate 6 验收](GATE6_VALIDATION.md)。后续 Gate 未批准；以下旧 Gate 状态保留为历史。
+
 > Gate 5 更新（2026-10-26）：已按所有者批准完成手动榨油器、GUI、三种油源与豆粕堆肥。当前 42 Item / 14 Block / 2 BE / 2 Recipe Type & Serializer / 1 Menu / 22 Recipe。见 [Gate 5 验收](GATE5_VALIDATION.md)；Gate 6 尚未批准。下方旧 Gate 状态为历史记录。
 
 > Gate 4 更新（2026-10-26）：所有者已批准 Salt / Fermentation。当前为 40 独立 Item + 发酵坛 BlockItem、13 Block、1 BE、18 Recipe、1 Recipe Type / Serializer。盐、酱油、腐乳与腊肠胚的 Survival 链已补齐，见 [Gate 4 验收](GATE4_VALIDATION.md)。Gate 5 未批准；下方旧 Gate 状态均为历史记录，不能代替本段当前状态。依赖版本未变。

@@ -10,6 +10,8 @@ public final class ModBlockEntities {
     public static final RegistrySupplier<BlockEntityType<FermentationCrockBlockEntity>> CROCK=TYPES.register("fermentation_crock",
         ()->BlockEntityType.Builder.of(FermentationCrockBlockEntity::new,ModBlocks.CROCK.get()).build(null));
     public static void register(){TYPES.register();}
+    public static final RegistrySupplier<BlockEntityType<dev.cfood.cantonesedelight.block.entity.HangingCantoneseSausageBlockEntity>> HANGING_SAUSAGE=TYPES.register("hanging_cantonese_sausage",
+        ()->BlockEntityType.Builder.of(dev.cfood.cantonesedelight.block.entity.HangingCantoneseSausageBlockEntity::new,ModBlocks.HANGING_SAUSAGE.get()).build(null));
     public static final RegistrySupplier<BlockEntityType<dev.cfood.cantonesedelight.block.entity.ManualOilPressBlockEntity>> OIL_PRESS=TYPES.register("manual_oil_press",
         ()->BlockEntityType.Builder.of(dev.cfood.cantonesedelight.block.entity.ManualOilPressBlockEntity::new,ModBlocks.OIL_PRESS.get()).build(null));
     private ModBlockEntities(){}

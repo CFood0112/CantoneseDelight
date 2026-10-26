@@ -65,8 +65,8 @@ public final class Gate5Audit {
     static void fail(MinecraftServer server,String platform,Throwable failure){forcePlots(server.overworld(),false);server.overworld().setChunkForced(REMOTE.getX()>>4,REMOTE.getZ()>>4,false);pending=false;Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("GATE5 FAIL platform="+platform,failure);server.halt(false);}
     static void registryAndCodec(MinecraftServer server){
         check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==42,"42 approved items, no extra oil containers");
-        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==14,"14 approved blocks");
-        check(BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==2,"only crock and press block entities");
+        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==15,"15 approved blocks including Gate 6 technical hanging sausage");
+        check(BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3,"crock, press and Gate 6 technical drying clock block entities");
         check(BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==1,"only oil press menu");
         check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==22,"22 own recipes including exactly four Gate 5 additions");
         var recipes=server.getRecipeManager().getAllRecipesFor(ModRecipes.OIL_PRESSING.get());check(recipes.size()==3,"exactly three oil-source recipes");

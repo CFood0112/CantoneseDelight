@@ -1,0 +1,9 @@
+{
+  "textures":{"meat":"minecraft:block/pink_terracotta","tie":"minecraft:block/brown_wool","particle":"#meat"},
+  "elements":[
+    {"from":[7.5,14,7.5],"to":[8.5,16,8.5],"faces":{"north":{"texture":"#tie"},"south":{"texture":"#tie"},"east":{"texture":"#tie"},"west":{"texture":"#tie"},"up":{"texture":"#tie"},"down":{"texture":"#tie"}}},
+    {"from":[5,12,7.5],"to":[11,14,8.5],"faces":{"north":{"texture":"#tie"},"south":{"texture":"#tie"},"east":{"texture":"#tie"},"west":{"texture":"#tie"},"up":{"texture":"#tie"},"down":{"texture":"#tie"}}},
+    {"from":[4.5,2,6.5],"to":[7.5,12,9.5],"faces":{"north":{"texture":"#meat"},"south":{"texture":"#meat"},"east":{"texture":"#meat"},"west":{"texture":"#meat"},"up":{"texture":"#meat"},"down":{"texture":"#meat"}}},
+    {"from":[8.5,3,6.5],"to":[11.5,12,9.5],"faces":{"north":{"texture":"#meat"},"south":{"texture":"#meat"},"east":{"texture":"#meat"},"west":{"texture":"#meat"},"up":{"texture":"#meat"},"down":{"texture":"#meat"}}}
+  ]
+}

@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate 5
+# 当前 Survival 获取清单 — Gate 6
 
-2026-10-26；对应 `0.1.0-gate5`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-26；对应 `0.1.0-gate6`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
 
 ## 获取类别
 
@@ -18,6 +18,7 @@
 | 海水 / 盐 | 海洋 biome 水源玻璃瓶取水；熔炉每瓶 1 盐 / 200 tick，FD 煮锅每瓶 2 盐 / 100 tick；两者都返空瓶 |
 | 发酵 | 酱醅 + 水 → 8 酱油 / 120000 tick；豆腐 + 盐 → 4 腐乳 / 72000 tick；仅正常加载 ticking 累计 |
 | 手动榨油 | 4 黄豆 / 8 南瓜种子 / 8 西瓜种子 + 1 空瓶 → 1 瓶烹调用油；黄豆另产 2 豆粕；手动把手启动，每批 100 tick |
+| 自然风干 | 1 腊肠胚挂在方块底面，48000 有效晴天/非水浸服务器 tick → 1 广式腊肠；雨/雷、水浸、卸载暂停，内部阶段进度保存 |
 
 ## 全部 40 个独立 Item + 2 个功能 BlockItem
 
@@ -49,7 +50,7 @@
 | `salt` | 有获取链 | 海水瓶熔炉 / FD Cooking Pot；Grocer 尚未实现 |
 | `seawater_bottle` | 有获取链 | 空瓶对 `minecraft:is_ocean` biome 内水源取水 |
 | `raw_cantonese_sausage` | 有获取链 | 肉馅 + 糖 + 盐，普通合成 |
-| `cantonese_sausage` | 本阶段尚未闭环 | 腊肠胚已闭环；晾晒未实现 |
+| `cantonese_sausage` | 有获取链 | 腊肠胚挂晾 48000 有效 tick，成熟右键或破坏只掉 1 成品；未熟拆除返 1 腊肠胚并清进度 |
 | `oyster_sauce` | 本阶段尚未闭环 | Grocer 未实现 |
 | `shrimp_paste` | 本阶段尚未闭环 | Grocer 未实现 |
 | `five_spice_powder` | 本阶段尚未闭环 | Grocer 未实现 |
@@ -66,6 +67,6 @@
 | `fermentation_crock` | 有获取链 | 7 个原版 terracotta 按 U 形普通合成 |
 | `manual_oil_press` | 有获取链 | 2 铁锭 + 1 木棍 + 5 木板 + 1 木桶，普通合成 |
 
-25 个独立 Item + 2 个功能 BlockItem 已有 Survival 获取链；15 个独立 Item 留待后续系统。盐使酱醅、腊肠胚、酱油与腐乳闭环；榨油使油与豆粕闭环。四种烧味生坯仍受 Goose / 商人调味料缺口限制。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
+26 个独立 Item ID + 2 个功能 BlockItem 已有 Survival 获取链；14 个独立 Item 留待后续系统。盐使酱醅、腊肠胚、酱油与腐乳闭环；榨油使油与豆粕闭环；风干补齐广式腊肠。腊肠胚沿用原 ID，技术方块没有新增 Item ID。四种烧味生坯仍受 Goose / 商人调味料缺口限制。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
 
-新世界生成只影响新 chunk/新村庄，不回填旧区域。旧世界可探索新区域；菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 5 未实现 Goose、Grocer、晾晒、大型炊具或 Wok 用油 Charge。
+新世界生成只影响新 chunk/新村庄，不回填旧区域。旧世界可探索新区域；菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 6 未实现 Goose、Grocer、大型炊具或 Wok 用油 Charge。

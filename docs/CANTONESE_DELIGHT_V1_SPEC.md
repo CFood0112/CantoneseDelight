@@ -312,9 +312,9 @@ These are static wild discovery plants, not full farmland crops. They do not req
 cantonesedelight:hanging_cantonese_sausage
 ```
 
-No BlockItem. `raw_cantonese_sausage` places this block in the world.
+No separately registered hanging-sausage BlockItem. The existing `raw_cantonese_sausage` item ID places this block using Vanilla ItemNameBlockItem placement; there is no `hanging_cantonese_sausage` Item registry entry.
 
-## 4.12 Block Entity Types — 6
+## 4.12 Block Entity Types — 7 (including one Gate 6 technical clock)
 
 ```text
 cantonesedelight:wok
@@ -323,9 +323,10 @@ cantonesedelight:roasting_oven
 cantonesedelight:steamer
 cantonesedelight:fermentation_crock
 cantonesedelight:manual_oil_press
+cantonesedelight:hanging_cantonese_sausage
 ```
 
-No Block Entity is required for crops, wild crops, Grocery Shelf or hanging sausage.
+No Block Entity is required for crops, wild crops or Grocery Shelf. Gate 6 adds a minimal hanging-sausage BlockEntity solely to persist exact effective drying ticks within AGE stages. It has no inventory, GUI or generic drying framework. The owner-approved Gate 6 precision/unload/restart requirements supersede the earlier no-BE assumption.
 
 ## 4.13 Entity Type — 1
 
@@ -370,7 +371,7 @@ At this design freeze:
 - Functional BlockItems: **7**
 - Total Item registry entries: **69**
 - Blocks: **20**
-- Block Entity Types: **6**
+- Block Entity Types: **7**, including the separately reported technical hanging-sausage clock added in Gate 6
 - Entity Types: **1**
 - Recipe Types: **6**
 - Recipe Serializers: **6**
@@ -952,6 +953,8 @@ No drying machine is required.
 
 `raw_cantonese_sausage` is the player's inventory item. Placing it creates `hanging_cantonese_sausage` in a suitable hanging position.
 
+Gate 6: use it on the underside of a block that supports the hanging center (e.g. a plank/log beam). One input places one hanging unit. Top/side or unsupported/occupied placement fails without consuming it. Removing the support drops the same raw-or-mature result as removing the sausage. No rack is needed.
+
 No separate hanging-sausage BlockItem.
 
 A future drying rack may be decorative/QoL only; it is not required for V1 and must never be a mandatory gate unless the design changes.
@@ -972,8 +975,9 @@ Drying progresses only when all conditions are satisfied:
 
 1. World/weather is **not raining**.
 2. The sausage is not submerged / waterlogged / actively in water.
-3. It has the required basic surrounding air exposure.
-4. Its chunk is normally loaded.
+3. Its chunk is normally server-ticking.
+
+Gate 6 freezes these as the complete validity checks: no additional sky, roof, indoor or neighboring-air exposure restriction. A normal source/flowing-water placement is waterlogged, retains the sausage and pauses it; filling/draining with a Vanilla water bucket pauses/resumes the same stored progress.
 
 **Important rain rule:** if the world is in rain/thunder weather, drying pauses **regardless of roof, sky visibility or indoor placement**.
 
@@ -983,11 +987,15 @@ Weather returning to clear resumes previous progress; it does not reset.
 
 Starting balance target: roughly **2 Minecraft days of effective loaded, valid drying time**. Exact duration is tunable.
 
+Gate 6 initial implementation: **48000 effective server ticks** (40 minutes at 20 TPS with continuously valid conditions). AGE 0 is 0–15999, AGE 1 is 16000–31999, AGE 2 is 32000–47999, AGE 3 is 48000/completed. A minimal technical BE saves one NBT int `DryingTicks`; no short-integer menu sync, scheduled-delay accounting, world/day-time difference or offline catch-up. Random tick speed and daylight cycle do not determine progress. Rain/thunder uses the world's weather flags, even during visual weather transitions and in a dry biome.
+
 ## 11.6 Harvest
 
 - Mature: collect `cantonese_sausage`.
 - Unfinished: removing it returns `raw_cantonese_sausage` and loses drying progress.
 - No rot, mold or over-drying failure in V1.
+
+Gate 6 collection: mature right-click or Survival breaking removes the hanging unit and drops exactly **one** `cantonese_sausage`; immature Survival breaking/support loss drops exactly **one** `raw_cantonese_sausage`. Nothing copies BE progress onto the item. Drops remain in the world if inventory is full. Mature units can remain hanging indefinitely without further changes.
 
 ---
 

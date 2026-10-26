@@ -2,7 +2,7 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: Gate 5 manual oil pressing: 40 independent items plus two machine BlockItems, 14 blocks, two BEs, one menu and 22 recipes. Cooking oil and soybean meal now have Survival production chains; meal is compostable at 65%. Gate 2/3 crops, fishing and processing and Gate 4 salt/fermentation remain available. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 5 verification](docs/GATE5_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`. Gate 6 awaits approval.
+Current milestone: Gate 6 natural Cantonese sausage drying. There are 42 item IDs, 15 blocks, three BEs, one menu and 22 recipes. The existing raw sausage item hangs from a supporting block's underside and becomes one finished sausage after 48000 valid server ticks. Global rain/thunder, water and unloaded chunks pause progress. A minimal technical BE saves exact progress within four visual AGE stages; there is no separate hanging-sausage item, rack, GUI or drying recipe type. Earlier approved content remains available. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 6 verification](docs/GATE6_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`. The next Gate awaits approval.
 
 ## Build
 
@@ -17,8 +17,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate5.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate5.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate6.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate6.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 
@@ -94,3 +94,19 @@ Inputs enter a locked server batch at start. Both output capacities must fit; se
 ```
 
 Both `GATE5 SERVER AUDIT SUCCESS` and `GATE5 DISK RESTART AUDIT SUCCESS` markers are required per Loader. Dedicated GUI audit servers use `-Pgate5UiServer` with `-Pgate1Audit -Pgate5Audit`; connect the matching existing client using `Start-LocalClient.ps1 -Gate5Audit -AuditServerPort 25585` (Fabric) or `25586` (NeoForge). These isolated localhost-only servers use development identities and temporary gameplay fixtures. Both real network GUI clients must report `GATE5 CLIENT NETWORK GUI SUCCESS`. Move injected audit JARs out and rebuild without audit properties before release. Full Gate 2/3/4 suites are not needed for this stage; the targeted tests cover shared registrations and the accepted four-serving bean-curd balance.
+
+## Gate 6: natural sausage drying
+
+Use a raw Cantonese sausage on the underside of a supporting plank/log beam. One raw item places one hanging unit. AGE changes at 16000, 32000 and 48000 effective ticks. Rain or thunder pauses every hanging sausage, including roofs, indoors and dry biomes. Waterlogging retains the block and progress; drain the water to resume. No sky or extra air-neighbor check, heat or offline catch-up.
+
+Right-click a mature unit or break it to drop one finished sausage. Breaking an immature unit or removing its support drops one raw sausage with no retained progress. Drops stay in the world when inventory is full. The finished unit can hang indefinitely.
+
+For manual testing, run `./tools/Start-ManualClient.ps1 -Loader Fabric` or `-Loader NeoForge`; the entry follows `mod_version` automatically. In a new creative world with commands enabled, use `/give @s cantonesedelight:raw_cantonese_sausage 4`, build a beam with space below, and use the raw item on its underside. Mature collection returns the finished item. `/time` cannot accelerate drying; `/weather rain` pauses it.
+
+```powershell
+./tools/Prepare-Gate6AuditServers.ps1
+./tools/gradle21.ps1 -UseSystemProxy -Pgate1Audit -Pgate6Audit :fabric:runServer :neoforge:runServer
+./tools/gradle21.ps1 -UseSystemProxy -Pgate1Audit -Pgate6Audit -Pgate6Reload :fabric:runServer :neoforge:runServer build
+```
+
+Require `GATE6 SERVER AUDIT SUCCESS` and `GATE6 DISK RESTART SUCCESS` per Loader. Actual client tests use `-Pgate6ClientServer` plus `-Pgate1Audit -Pgate6Audit`; connect an isolated local client with `Start-LocalClient.ps1 -Gate6Audit -AuditServerPort 25587` (Fabric) or `25588` (NeoForge), supplying its environment and matching audit JAR. Require `GATE6 CLIENT NETWORK SUCCESS` and `GATE6 NETWORK CLIENT SERVER SUCCESS`. Rebuild without audit properties before manual play or distribution.

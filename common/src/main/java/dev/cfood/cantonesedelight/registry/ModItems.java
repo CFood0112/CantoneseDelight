@@ -46,7 +46,7 @@ public final class ModItems {
     public static final RegistrySupplier<Item> SOYBEAN_MEAL = plain("soybean_meal");
     public static final RegistrySupplier<Item> SALT = plain("salt");
     public static final RegistrySupplier<Item> SEAWATER_BOTTLE = bottle("seawater_bottle");
-    public static final RegistrySupplier<Item> RAW_CANTONESE_SAUSAGE = plain("raw_cantonese_sausage");
+    public static final RegistrySupplier<Item> RAW_CANTONESE_SAUSAGE = add("raw_cantonese_sausage", () -> new net.minecraft.world.item.ItemNameBlockItem(ModBlocks.HANGING_SAUSAGE.get(),new Item.Properties()));
     public static final RegistrySupplier<Item> CANTONESE_SAUSAGE = food("cantonese_sausage", 6);
     public static final RegistrySupplier<Item> OYSTER_SAUCE = bottle("oyster_sauce");
     public static final RegistrySupplier<Item> SHRIMP_PASTE = plain("shrimp_paste");

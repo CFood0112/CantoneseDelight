@@ -22,7 +22,9 @@ $game = (Resolve-Path -LiteralPath (Join-Path $repo $Environment)).Path
 if (-not $game.StartsWith($repo + [IO.Path]::DirectorySeparatorChar)) { throw 'Environment must be inside the repository.' }
 if (-not $JavaHome) { $JavaHome = Join-Path $env:USERPROFILE '.jdks/corretto-21.0.5' }
 if ((Get-Content "$JavaHome/release" -Raw) -notmatch 'JAVA_VERSION="21\.') { throw 'Java 21 required.' }
-$jar = if ($Loader -eq 'Fabric') { Join-Path $repo 'fabric/build/libs/cantonesedelight-fabric-0.1.0-gate5.jar' } else { Join-Path $repo 'neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate5.jar' }
+$modVersion=((Get-Content -LiteralPath (Join-Path $repo 'gradle.properties') | Where-Object {$_ -match '^mod_version='}) -split '=',2)[1].Trim()
+$side=$Loader.ToLowerInvariant()
+$jar=Join-Path $repo "$side/build/libs/cantonesedelight-$side-$modVersion.jar"
 if (-not (Test-Path -LiteralPath $jar)) { throw "Production JAR not found: $jar. Run a clean build first." }
 $manifestFile = Get-ChildItem -LiteralPath $game -Filter '*.json' -File | Select-Object -First 1
 $manifest = Get-Content -LiteralPath $manifestFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
