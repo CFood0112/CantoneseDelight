@@ -1,5 +1,7 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate 5 更新（2026-10-26）：已按所有者批准完成手动榨油器、GUI、三种油源与豆粕堆肥。当前 42 Item / 14 Block / 2 BE / 2 Recipe Type & Serializer / 1 Menu / 22 Recipe。见 [Gate 5 验收](GATE5_VALIDATION.md)；Gate 6 尚未批准。下方旧 Gate 状态为历史记录。
+
 > Gate 4 更新（2026-10-26）：所有者已批准 Salt / Fermentation。当前为 40 独立 Item + 发酵坛 BlockItem、13 Block、1 BE、18 Recipe、1 Recipe Type / Serializer。盐、酱油、腐乳与腊肠胚的 Survival 链已补齐，见 [Gate 4 验收](GATE4_VALIDATION.md)。Gate 5 未批准；下方旧 Gate 状态均为历史记录，不能代替本段当前状态。依赖版本未变。
 
 > Gate 3 更新（2026-10-26）：所有者已批准 Crops / Natural Acquisition，见 [Gate 3 验收](GATE3_VALIDATION.md) 和 [Survival 来源清单](SURVIVAL_ACQUISITION.md)。六种作物及野生植物、村庄农田、菠萝/海产保证与可种植作物随机便利交易与追加钓鱼 Loot 已实施；Gate 4 未批准。40 Item / 13 Recipe 基础沿用 Gate 2。以下正文保留 Gate 0 历史快照；实际锁定版本以 [GATE1_VALIDATION.md](GATE1_VALIDATION.md) 为准。

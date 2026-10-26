@@ -15,6 +15,7 @@ public final class Gate1NeoForgeClient {
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         var client = Minecraft.getInstance();
+        if(Boolean.getBoolean("cantonesedelight.gate5ClientAudit")){dev.cfood.cantonesedelight.audit.Gate5ClientAudit.tick(client,"neoforge");return;}
         if (client.screen instanceof AccessibilityOnboardingScreen && client.getOverlay() == null) {
             client.options.onboardAccessibility = false;
             client.setScreen(new TitleScreen());

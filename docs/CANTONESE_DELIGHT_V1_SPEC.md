@@ -876,7 +876,7 @@ One interaction starts one full cycle. No repeated clicking minigame.
 
 ## 10.3 V1 oil sources
 
-V1 supports at least:
+V1 supports only these three sources (Gate 5 owner approval):
 
 - soybean
 - pumpkin seeds
@@ -912,6 +912,24 @@ This avoids unnecessary fluid APIs and storage UI.
 - Chunk unload pauses and later resumes normal Block Entity progress; no chunk forcing.
 - Breaking the block before completion returns inputs; processing progress is not preserved as a portable state.
 - Finished output remains stable indefinitely.
+
+## 10.7 Gate 5 initial balance and implementation
+
+| Source | Source count | Glass bottles | Output | Byproduct | Time |
+|---|---:|---:|---|---|---:|
+| `soybean` | 4 | 1 | 1 bottled `cooking_oil` | 2 `soybean_meal` | 100 effective server ticks |
+| `minecraft:pumpkin_seeds` | 8 | 1 | 1 bottled `cooking_oil` | none | 100 effective server ticks |
+| `minecraft:melon_seeds` | 8 | 1 | 1 bottled `cooking_oil` | none | 100 effective server ticks |
+
+- Craft one press with two iron ingots, one stick, five planks and one barrel: `ISI / PBP / PPP` (I iron, S stick, P planks, B barrel).
+- Right-click the body to open the four-slot GUI. Right-click the upper horizontal handle to start exactly one batch. The handle stays down during processing and rebounds when both outputs settle. Processing is independent of whether a menu remains open; the player may reopen it to watch progress or another player may start the handle while a viewer's menu stays open.
+- At start, the server validates the three-source whitelist, ingredient amount, one empty glass bottle, a unique recipe and both needed output capacities. A full unused byproduct slot does not block seed recipes with no byproduct.
+- Exactly one batch's original ingredients and glass bottle move into server-only escrow; spare input stacks remain visible but both input slots are locked until settlement. Normal clicks, shift-merge, swaps, throws and container removals cannot access the reserved batch. No automatic next batch.
+- Completion checks both output capacities again and commits oil/byproduct together. If an external change unexpectedly blocks output mid-batch, retain the complete escrow and wait; never settle only one product.
+- Unloading or restarting preserves progress, input escrow, unused inputs, processing flag and output snapshots. No world/wall-time catch-up and no chunk forcing. Breaking an unfinished machine drops escrow and unused inputs, losing only progress; breaking after completion drops stored outputs, without returning already consumed inputs.
+- Soybean meal has **65%** Vanilla Composter probability. Fabric uses the Vanilla compostability table; NeoForge uses its native `compostables` data map. `cantonesedelight:goose_food` includes soybean meal as data preparation only; no Goose implementation in Gate 5.
+- Register only `oil_pressing` Type / Serializer and `oil_press_menu` Menu Type for this system. JSON carries source ingredient/count, time, bottled oil result and optional counted byproduct. One bottle yields exactly one bottled oil; no extra container type or fluid.
+- Screen layout remains four machine slots plus player inventory and one progress arrow. No fuel, water, energy, fluid gauge, numerical percentage or GUI start button. The server alone consumes, progresses and settles; the client receives Vanilla slot/data synchronization.
 
 ---
 

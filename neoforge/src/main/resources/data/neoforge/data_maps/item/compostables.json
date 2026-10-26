@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": {
+    "cantonesedelight:soybean_meal": { "chance": 0.65 }
+  }
+}

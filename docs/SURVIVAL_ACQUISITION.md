@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate 4
+# 当前 Survival 获取清单 — Gate 5
 
-2026-10-26；对应 `0.1.0-gate4`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-26；对应 `0.1.0-gate5`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
 
 ## 获取类别
 
@@ -17,8 +17,9 @@
 | 基础加工 | 沿用 Gate 2 切板/煮锅/普通合成；逐项核对前置材料 |
 | 海水 / 盐 | 海洋 biome 水源玻璃瓶取水；熔炉每瓶 1 盐 / 200 tick，FD 煮锅每瓶 2 盐 / 100 tick；两者都返空瓶 |
 | 发酵 | 酱醅 + 水 → 8 酱油 / 120000 tick；豆腐 + 盐 → 4 腐乳 / 72000 tick；仅正常加载 ticking 累计 |
+| 手动榨油 | 4 黄豆 / 8 南瓜种子 / 8 西瓜种子 + 1 空瓶 → 1 瓶烹调用油；黄豆另产 2 豆粕；手动把手启动，每批 100 tick |
 
-## 全部 40 个独立 Item + 1 个功能 BlockItem
+## 全部 40 个独立 Item + 2 个功能 BlockItem
 
 | Item ID | 当前 Survival 状态 | 来源或缺口 |
 |---|---|---|
@@ -43,8 +44,8 @@
 | `soy_sauce_mash` | 有获取链 | 黄豆 + 小麦 + 海盐，普通合成 |
 | `fermented_bean_curd` | 有获取链 | 豆腐 + 盐 → 发酵坛，每批 4 份 / 3 天有效 tick |
 | `soy_sauce` | 有获取链 | 酱醅 + 水 → 发酵坛，每批 8 份 / 5 天有效 tick；逐份供玻璃瓶装瓶 |
-| `cooking_oil` | 本阶段尚未闭环 | Manual Oil Press 未实现 |
-| `soybean_meal` | 本阶段尚未闭环 | Manual Oil Press 未实现 |
+| `cooking_oil` | 有获取链 | 手动榨油器：4 黄豆 / 8 南瓜种子 / 8 西瓜种子 + 1 空瓶，产 1 瓶油 |
+| `soybean_meal` | 有获取链 | 每次黄豆压榨产 2；65% 概率堆肥；未来鹅饲料 tag 已准备，鹅未实现 |
 | `salt` | 有获取链 | 海水瓶熔炉 / FD Cooking Pot；Grocer 尚未实现 |
 | `seawater_bottle` | 有获取链 | 空瓶对 `minecraft:is_ocean` biome 内水源取水 |
 | `raw_cantonese_sausage` | 有获取链 | 肉馅 + 糖 + 盐，普通合成 |
@@ -63,7 +64,8 @@
 | `cantonese_cookbook` | 本阶段尚未闭环 | Grocer 获取未实现；无 Cookbook UI |
 | `wok_spatula` | 本阶段尚未闭环 | 本 Gate 未增加工具合成，仍只有基础物品 |
 | `fermentation_crock` | 有获取链 | 7 个原版 terracotta 按 U 形普通合成 |
+| `manual_oil_press` | 有获取链 | 2 铁锭 + 1 木棍 + 5 木板 + 1 木桶，普通合成 |
 
-23 个独立 Item + 发酵坛 BlockItem 已有 Survival 获取链；17 个独立 Item 留待后续系统。盐使酱醅、腊肠胚、酱油与腐乳闭环；四种烧味生坯仍受 Goose / 商人调味料缺口限制。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
+25 个独立 Item + 2 个功能 BlockItem 已有 Survival 获取链；15 个独立 Item 留待后续系统。盐使酱醅、腊肠胚、酱油与腐乳闭环；榨油使油与豆粕闭环。四种烧味生坯仍受 Goose / 商人调味料缺口限制。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
 
-新世界生成只影响新 chunk/新村庄，不回填旧区域。旧世界可探索新区域；菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 4 未实现 Goose、Grocer、榨油或晾晒。
+新世界生成只影响新 chunk/新村庄，不回填旧区域。旧世界可探索新区域；菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 5 未实现 Goose、Grocer、晾晒、大型炊具或 Wok 用油 Charge。

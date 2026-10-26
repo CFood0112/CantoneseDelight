@@ -2,7 +2,7 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: Gate 4 salt and fermentation: 40 independent items plus the fermentation crock BlockItem, 13 blocks, one BE, and 18 recipes. Ocean source collection, furnace/FD Cooking Pot salt, soy sauce and fermented bean curd now have Survival acquisition chains. Gate 2/3 crops, fishing, trades and processing remain available. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 4 verification](docs/GATE4_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork` (two minced pork per bacon). Gate 5 awaits approval.
+Current milestone: Gate 5 manual oil pressing: 40 independent items plus two machine BlockItems, 14 blocks, two BEs, one menu and 22 recipes. Cooking oil and soybean meal now have Survival production chains; meal is compostable at 65%. Gate 2/3 crops, fishing and processing and Gate 4 salt/fermentation remain available. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 5 verification](docs/GATE5_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`. Gate 6 awaits approval.
 
 ## Build
 
@@ -17,8 +17,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate4.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate4.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate5.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate5.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 
@@ -75,4 +75,20 @@ Empty hand opens an unfinished batch early, refunds solids and resets progress; 
 ./tools/gradle21.ps1 -Pgate1Audit -Pgate4Audit -Pgate4Reload :fabric:runServer :neoforge:runServer build
 ```
 
-Require two `GATE4 SERVER AUDIT SUCCESS` and two `GATE4 DISK RESTART AUDIT SUCCESS` markers. The first pass includes Gate 2/3 regression and genuine ticking/unload tests; the second checks a new JVM's saved batches, water, partial output, furnace state and container/codec boundaries. Audit clients also check three crock models. See [the Gate 4 report](docs/GATE4_VALIDATION.md) for balance, test limits and production build verification. Gate 5 is not started.
+Require two `GATE4 SERVER AUDIT SUCCESS` and two `GATE4 DISK RESTART AUDIT SUCCESS` markers. The first pass includes Gate 2/3 regression and genuine ticking/unload tests; the second checks a new JVM's saved batches, water, partial output, furnace state and container/codec boundaries. Audit clients also check three crock models. See [the Gate 4 report](docs/GATE4_VALIDATION.md) for balance, test limits and its production build verification.
+
+## Gate 5: manual oil press
+
+Craft the press with `ISI / PBP / PPP`: iron ingots, stick, planks and a barrel. Right-click the body for its four-slot GUI. Load source and empty glass bottles, then right-click the physical upper handle to start one batch. The lowered handle and progress arrow show processing; the machine continues with the GUI closed or reopened. No fuel, water, fluid tank or automatic power.
+
+Each batch takes 100 effective server ticks (5 seconds at 20 TPS): four soybeans produce one bottled cooking oil and two soybean meal; eight pumpkin seeds or eight melon seeds produce one bottled oil with no byproduct. Every batch consumes one glass bottle. Soybean meal composts at 65%; its `cantonesedelight:goose_food` tag prepares for later Goose implementation only.
+
+Inputs enter a locked server batch at start. Both output capacities must fit; settlement commits both products together. Chunk unload/restart pauses and preserves progress. Breaking unfinished equipment returns the original batch and unused inputs, with no partial products; finished equipment drops its stored results. There is no automatic next batch or offline catch-up.
+
+```powershell
+./tools/Prepare-Gate5AuditServers.ps1
+./tools/gradle21.ps1 -Pgate1Audit -Pgate5Audit :fabric:runServer :neoforge:runServer
+./tools/gradle21.ps1 -Pgate1Audit -Pgate5Audit -Pgate5Reload :fabric:runServer :neoforge:runServer build
+```
+
+Both `GATE5 SERVER AUDIT SUCCESS` and `GATE5 DISK RESTART AUDIT SUCCESS` markers are required per Loader. Dedicated GUI audit servers use `-Pgate5UiServer` with `-Pgate1Audit -Pgate5Audit`; connect the matching existing client using `Start-LocalClient.ps1 -Gate5Audit -AuditServerPort 25585` (Fabric) or `25586` (NeoForge). These isolated localhost-only servers use development identities and temporary gameplay fixtures. Both real network GUI clients must report `GATE5 CLIENT NETWORK GUI SUCCESS`. Move injected audit JARs out and rebuild without audit properties before release. Full Gate 2/3/4 suites are not needed for this stage; the targeted tests cover shared registrations and the accepted four-serving bean-curd balance.

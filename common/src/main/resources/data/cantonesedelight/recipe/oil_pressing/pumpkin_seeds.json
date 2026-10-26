@@ -1,0 +1,12 @@
+{
+  "type": "cantonesedelight:oil_pressing",
+  "ingredient": {
+    "item": "minecraft:pumpkin_seeds"
+  },
+  "ingredient_count": 8,
+  "processing_time": 100,
+  "oil_result": {
+    "id": "cantonesedelight:cooking_oil",
+    "count": 1
+  }
+}

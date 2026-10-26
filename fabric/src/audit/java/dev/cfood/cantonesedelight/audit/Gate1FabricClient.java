@@ -10,6 +10,7 @@ public final class Gate1FabricClient implements ClientModInitializer {
     private int titleTicks;
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if(Boolean.getBoolean("cantonesedelight.gate5ClientAudit")){Gate5ClientAudit.tick(client,"fabric");return;}
             if (client.screen instanceof AccessibilityOnboardingScreen && client.getOverlay() == null) {
                 client.options.onboardAccessibility = false;
                 client.setScreen(new TitleScreen());

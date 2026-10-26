@@ -19,6 +19,7 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
     private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
     public static final RegistrySupplier<Item> FERMENTATION_CROCK = add("fermentation_crock", () -> new net.minecraft.world.item.BlockItem(ModBlocks.CROCK.get(),new Item.Properties()));
+    public static final RegistrySupplier<Item> MANUAL_OIL_PRESS = add("manual_oil_press", () -> new net.minecraft.world.item.BlockItem(ModBlocks.OIL_PRESS.get(),new Item.Properties()));
 
     public static final RegistrySupplier<Item> SOYBEAN = crop("soybean", 1);
     public static final RegistrySupplier<Item> BEAN_SPROUTS = food("bean_sprouts", 1);

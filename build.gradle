@@ -89,8 +89,12 @@ subprojects {
             if (rootProject.hasProperty('gate4Audit')) { vmArg '-Dcantonesedelight.gate4Audit=true' }
             if (rootProject.hasProperty('gate4Reload')) { vmArg '-Dcantonesedelight.gate4Reload=true' }
             if (rootProject.hasProperty('beanCurdAudit')) { vmArg '-Dcantonesedelight.beanCurdAudit=true' }
+            if (rootProject.hasProperty('gate5Audit')) { vmArg '-Dcantonesedelight.gate5Audit=true' }
+            if (rootProject.hasProperty('gate5Reload')) { vmArg '-Dcantonesedelight.gate5Reload=true' }
+            if (rootProject.hasProperty('gate5UiServer')) { vmArg '-Dcantonesedelight.gate5UiServer=true' }
             if (name == 'server') { runDir 'run/server-audit' }
             if (name == 'server' && (rootProject.hasProperty('gate3Audit') || rootProject.hasProperty('gate4Audit'))) { runDir 'run/gate3-audit' }
+            if (name == 'server' && rootProject.hasProperty('gate5Audit')) { runDir 'run/gate5-audit' }
         }
     }
     tasks.withType(ProcessResources).configureEach {

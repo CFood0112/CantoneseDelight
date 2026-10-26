@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "processing=false": {
+      "model": "cantonesedelight:block/manual_oil_press_idle"
+    },
+    "processing=true": {
+      "model": "cantonesedelight:block/manual_oil_press_pressed"
+    }
+  }
+}

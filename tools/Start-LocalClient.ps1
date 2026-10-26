@@ -2,7 +2,9 @@ param(
     [Parameter(Mandatory=$true)][string]$Environment,
     [Parameter(Mandatory=$true)][string]$ModJar,
     [string]$MinecraftRoot = 'D:/工具箱/.minecraft',
-    [string]$JavaHome = $env:JAVA21_HOME
+    [string]$JavaHome = $env:JAVA21_HOME,
+    [switch]$Gate5Audit,
+    [int]$AuditServerPort = 25585
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -66,6 +68,7 @@ $jvm = [Collections.Generic.List[string]]::new()
 $jvm.Add('-Xmx2G')
 $jvm.Add('-Dfile.encoding=UTF-8')
 $jvm.Add('-Dcantonesedelight.gate1Audit=true')
+if($Gate5Audit){$jvm.Add('-Dcantonesedelight.gate5ClientAudit=true');$jvm.Add("-Dcantonesedelight.auditServerPort=$AuditServerPort")}
 foreach ($arg in $manifest.arguments.jvm) {
     if ($arg -isnot [string]) { continue }
     foreach ($key in $values.Keys) { $arg = $arg.Replace('${' + $key + '}', $values[$key]) }

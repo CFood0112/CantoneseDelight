@@ -1,4 +1,13 @@
 {
+  "block.cantonesedelight.manual_oil_press": "手动榨油器",
+  "item.cantonesedelight.manual_oil_press": "手动榨油器",
+  "gui.cantonesedelight.oil_press.source": "原料",
+  "gui.cantonesedelight.oil_press.bottle": "空瓶",
+  "gui.cantonesedelight.oil_press.oil": "油",
+  "gui.cantonesedelight.oil_press.meal": "豆粕",
+  "gui.cantonesedelight.oil_press.handle": "右键上方把手启动",
+  "message.cantonesedelight.oil_press.cannot_start": "无法启动：检查原料、空瓶和输出空间，或等待当前批次结束。",
+  "tag.item.cantonesedelight.goose_food": "鹅饲料",
   "block.cantonesedelight.fermentation_crock": "发酵坛",
   "item.cantonesedelight.fermentation_crock": "发酵坛",
   "message.cantonesedelight.crock.bottle": "使用空玻璃瓶分装酱油。",

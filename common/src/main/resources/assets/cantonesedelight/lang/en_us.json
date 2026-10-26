@@ -1,4 +1,13 @@
 {
+  "block.cantonesedelight.manual_oil_press": "Manual Oil Press",
+  "item.cantonesedelight.manual_oil_press": "Manual Oil Press",
+  "gui.cantonesedelight.oil_press.source": "Seed",
+  "gui.cantonesedelight.oil_press.bottle": "Bottle",
+  "gui.cantonesedelight.oil_press.oil": "Oil",
+  "gui.cantonesedelight.oil_press.meal": "Meal",
+  "gui.cantonesedelight.oil_press.handle": "Use the top handle to start",
+  "message.cantonesedelight.oil_press.cannot_start": "Cannot start: check inputs and output space; wait for the current batch.",
+  "tag.item.cantonesedelight.goose_food": "Goose Food",
   "block.cantonesedelight.fermentation_crock": "Fermentation Crock",
   "item.cantonesedelight.fermentation_crock": "Fermentation Crock",
   "message.cantonesedelight.crock.bottle": "Use an empty glass bottle to collect soy sauce.",

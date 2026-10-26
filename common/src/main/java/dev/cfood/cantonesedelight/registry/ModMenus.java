@@ -1,0 +1,14 @@
+package dev.cfood.cantonesedelight.registry;
+
+import dev.architectury.registry.menu.MenuRegistry;
+import dev.architectury.registry.registries.*;
+import dev.cfood.cantonesedelight.menu.ManualOilPressMenu;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.MenuType;
+
+public final class ModMenus {
+    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create("cantonesedelight",Registries.MENU);
+    public static final RegistrySupplier<MenuType<ManualOilPressMenu>> OIL_PRESS=MENUS.register("oil_press_menu",()->MenuRegistry.of(ManualOilPressMenu::new));
+    public static void register(){MENUS.register();}
+    private ModMenus(){}
+}

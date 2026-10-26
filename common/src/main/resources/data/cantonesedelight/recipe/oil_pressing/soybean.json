@@ -1,0 +1,16 @@
+{
+  "type": "cantonesedelight:oil_pressing",
+  "ingredient": {
+    "item": "cantonesedelight:soybean"
+  },
+  "ingredient_count": 4,
+  "processing_time": 100,
+  "oil_result": {
+    "id": "cantonesedelight:cooking_oil",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "cantonesedelight:soybean_meal",
+    "count": 2
+  }
+}
