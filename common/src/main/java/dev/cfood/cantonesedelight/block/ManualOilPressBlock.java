@@ -26,7 +26,7 @@ public final class ManualOilPressBlock extends BaseEntityBlock {
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.or(BODY,state.getValue(PROCESSING)?box(2,10,6,14,12,10):box(2,14,6,14,16,10));}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new ManualOilPressBlockEntity(pos,state);}
-    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide?null:createTickerHelper(type,ModBlockEntities.OIL_PRESS.get(),ManualOilPressBlockEntity::tick);}
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return createTickerHelper(type,ModBlockEntities.OIL_PRESS.get(),level.isClientSide?ManualOilPressBlockEntity::clientTick:ManualOilPressBlockEntity::tick);}
     public static boolean isHandle(BlockPos pos,BlockHitResult hit){var v=hit.getLocation().subtract(pos.getX(),pos.getY(),pos.getZ());return v.y>=.625&&v.x>=.125&&v.x<=.875&&v.z>=.375&&v.z<=.625;}
     private InteractionResult interact(Level level,BlockPos pos,Player player,BlockHitResult hit){
         if(!level.isClientSide&&player instanceof ServerPlayer serverPlayer&&level.getBlockEntity(pos) instanceof ManualOilPressBlockEntity press){

@@ -8,6 +8,9 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 @EventBusSubscriber(modid="cantonesedelight",bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class CantoneseDelightNeoForgeClient {
+    @SubscribeEvent public static void renderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event){
+        event.registerBlockEntityRenderer(dev.cfood.cantonesedelight.registry.ModBlockEntities.OIL_PRESS.get(),dev.cfood.cantonesedelight.client.ManualOilPressRenderer::new);
+    }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(ClientSetup::init);}
     @SubscribeEvent public static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event){
         event.register(dev.cfood.cantonesedelight.registry.ModMenus.OIL_PRESS.get(),dev.cfood.cantonesedelight.client.ManualOilPressScreen::new);

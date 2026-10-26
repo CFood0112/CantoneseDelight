@@ -21,6 +21,15 @@ public final class ManualOilPressBlockEntity extends BlockEntity implements Cont
     private ItemStack batchSource=ItemStack.EMPTY,batchBottle=ItemStack.EMPTY,oil=ItemStack.EMPTY,meal=ItemStack.EMPTY;
     private int progress,duration;
     private boolean processing;
+    // Transient visual samples only. Never saved and never used for processing or settlement.
+    private float previousHandleHeight=1,handleHeight=1;
+    private boolean visualInitialized;
+    public float handleHeight(float partialTick){return processing?net.minecraft.util.Mth.lerp(Math.clamp(partialTick,0F,1F),previousHandleHeight,handleHeight):1F;}
+    public static void clientTick(Level level,BlockPos pos,BlockState state,ManualOilPressBlockEntity press){
+        float target=press.processing&&press.duration>0?(float)press.progress/press.duration:1F;
+        press.previousHandleHeight=press.visualInitialized?press.handleHeight:target;
+        press.handleHeight=target;press.visualInitialized=true;
+    }
     public final ContainerData data=new ContainerData(){
         public int get(int index){return switch(index){case 0->progress;case 1->duration;case 2->processing?1:0;default->0;};}
         public void set(int index,int value){} // Server-owned; client uses SimpleContainerData.
@@ -62,12 +71,18 @@ public final class ManualOilPressBlockEntity extends BlockEntity implements Cont
             press.addOutput(2,press.oil);press.addOutput(3,press.meal);
             press.batchSource=press.batchBottle=press.oil=press.meal=ItemStack.EMPTY;
             press.processing=false;press.progress=press.duration=0;press.changed();
-        }else press.setChanged();
+        }else {press.setChanged();press.syncVisual();}
     }
     private void changed(){
         setChanged();
         if(level!=null&&getBlockState().getValue(ManualOilPressBlock.PROCESSING)!=processing)
             level.setBlock(worldPosition,getBlockState().setValue(ManualOilPressBlock.PROCESSING,processing),3);
+        syncVisual();
+    }
+    private void syncVisual(){if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);}
+    @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket(){return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);}
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup){
+        var tag=new CompoundTag();tag.putBoolean("Processing",processing);tag.putInt("Progress",progress);tag.putInt("Duration",duration);return tag;
     }
     public void dropContents(){
         for(var stack:items)drop(stack);
@@ -102,6 +117,15 @@ public final class ManualOilPressBlockEntity extends BlockEntity implements Cont
     private static void saveStack(CompoundTag tag,String name,ItemStack stack,HolderLookup.Provider lookup){if(!stack.isEmpty())tag.put(name,stack.save(lookup));}
     private static ItemStack readStack(CompoundTag tag,String name,HolderLookup.Provider lookup){return ItemStack.parseOptional(lookup,tag.getCompound(name));}
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
+        if(level!=null&&level.isClientSide){
+            boolean wasProcessing=processing;
+            processing=tag.getBoolean("Processing");duration=Math.clamp(tag.getInt("Duration"),0,32767);progress=Math.clamp(tag.getInt("Progress"),0,duration);
+            // Join/reload starts at the server's current fraction, not at the beginning of a batch.
+            if(!visualInitialized||wasProcessing!=processing){
+                previousHandleHeight=handleHeight=processing&&duration>0?(float)progress/duration:1F;visualInitialized=true;
+            }
+            return;
+        }
         super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);
         processing=tag.getBoolean("Processing");duration=Math.clamp(tag.getInt("Duration"),0,32767);progress=Math.clamp(tag.getInt("Progress"),0,duration);
         batchSource=readStack(tag,"BatchSource",lookup);batchBottle=readStack(tag,"BatchBottle",lookup);oil=readStack(tag,"Oil",lookup);meal=readStack(tag,"Meal",lookup);

@@ -4,7 +4,7 @@
 
 ## 实际操作和数值
 
-机身右键打开 GUI，只有四个机器槽（油源、空瓶、瓶装油输出、副产物输出）与一个进度箭头，另附玩家背包。放好材料后，右键世界中的上方横向把手启动一次完整批次；不需连点、不自动接下一批。加工中把手保持压下，完成回弹；可以重新打开 GUI 查看加工，另一位玩家也可在观看者保持 GUI 时启动把手。GUI 中没有额外启动按钮。
+机身右键打开 GUI，只有四个机器槽（油源、空瓶、瓶装油输出、副产物输出）与一个进度箭头，另附玩家背包。放好材料后，右键世界中的上方横向把手启动一次完整批次；不需连点、不自动接下一批。把手启动时快速下压至最低位置，随后按现有批次进度平滑回升，完成时恢复初始位置；可以重新打开 GUI 查看加工，另一位玩家也可在观看者保持 GUI 时启动把手。GUI 中没有额外启动按钮。
 
 | 油源 | 每批原料 | 空玻璃瓶 | 瓶装油 | 豆粕 | 时间 |
 |---|---:|---:|---:|---:|---|
@@ -97,10 +97,20 @@ GUI 两端均需 `GATE5 CLIENT NETWORK GUI SUCCESS ... outputOil=1 outputMeal=2`
 
 | 正式包 | SHA-256 |
 |---|---|
-| `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate5.jar` | `a8dd100de16e59c0896edeb6e017d64fdff231e1fb453b7f30fb5be97cde43ad` |
-| `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate5.jar` | `f5cb9ed56aa77be299dc6aaa9421332b69a6fb71cfbabbe8865056f88b81109e` |
+| `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate5.jar`（含把手动画修正） | `f22f0e16ab898ce9bd081ad6c43f155d38fa66ea9ac73c9ba7b75691f68cb7f1` |
+| `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate5.jar`（含把手动画修正） | `c674409501e5db542e990710a4fe1ebf4a1b91dfe1b3c907c6572df532458aea` |
 
 ## 修改范围与后续
+
+### Gate 5 把手视觉修正（2026-10-26）
+
+旧实现是 `processing` 切换两套静态模型。现改为静态机身 + 原生 `ManualOilPressRenderer` 绘制横把手与伸缩压杆；物品栏图标保留完整的静态抬起模型。Fabric 客户端初始化、NeoForge 原生 RegisterRenderers 事件分别注册 Renderer，不增加库。
+
+服务端仅在启动、推进和完成时，通过原生 BlockEntity update packet 同步现有 `Processing / Progress / Duration` 三个值给正在追踪该区块的客户端，首次区块加载也发送当前快照，不发送库存或锁定批次内容。客户端只暂存前后两帧 tick 的高度，并用 partial tick 插值：高度由 `progress / duration` 得出，横把手在原模型最低 Y=10 到初始 Y=14 间移动，压杆随之伸缩。启动快速下压；完成精确回到最高点；无离线预测或独立 Gameplay 计时。存档字段、服务端推进/结算、Recipe、100 tick 时长、交互判定与碰撞保持原规则。
+
+本次仅跑两端实际客户端连接专服的一批黄豆 GUI/动画定向验证，没有重新运行 Gate 2–4 或 Gate 5 全套。Fabric、NeoForge 都通过：Renderer 注册、关 GUI 时服务端进度同步、100 tick 时长、启动低位、中途和临近完成的递增高度、partial tick 连续插值、完成高度恰为 1，以及重新打开 GUI 后的输入锁定、输出 1 油 + 2 豆粕与准确耗 1 瓶。两端均记录 72 个动画样本，`GATE5 HANDLE ANIMATION SUCCESS`、`GATE5 CLIENT NETWORK GUI SUCCESS`、`GATE5 NETWORK UI SERVER SUCCESS` 和 exit 0。
+
+隔离客户端在 `.tools/gate5-animation-fabric/` 与 `.tools/gate5-animation-neoforge/`，没有替换用户手动客户端的运行文件。early / middle / late 三阶段世界截图已目视检查；客户端日志在这些目录内，专服与启动日志在 `.tools/gate5-animation-*-server.log` / `*-client.log`。随后重建不带 audit 参数的正式双包并检查无 audit 泄漏。上述原始 Gate 5 全套结果保留作为历史验收记录。
 
 新增油机 Block/BE/Menu/Screen、Type/Serializer、三条压榨与一条机器合成 Recipe、两种把手模型/loot/标签/三语言、NeoForge 堆肥数据映射；增加专用服务器/真实 GUI 审计、准备脚本与客户端可选审计开关；版本、注册清单、规格/规划/风险/Survival/README 同步。没有实现鹅、晾晒、Wok、其他炊具、商人、食谱书或 22 道菜。
 

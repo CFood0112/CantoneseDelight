@@ -81,7 +81,7 @@ Require two `GATE4 SERVER AUDIT SUCCESS` and two `GATE4 DISK RESTART AUDIT SUCCE
 
 ## Gate 5: manual oil press
 
-Craft the press with `ISI / PBP / PPP`: iron ingots, stick, planks and a barrel. Right-click the body for its four-slot GUI. Load source and empty glass bottles, then right-click the physical upper handle to start one batch. The lowered handle and progress arrow show processing; the machine continues with the GUI closed or reopened. No fuel, water, fluid tank or automatic power.
+Craft the press with `ISI / PBP / PPP`: iron ingots, stick, planks and a barrel. Right-click the body for its four-slot GUI. Load source and empty glass bottles, then right-click the physical upper handle to start one batch. The handle quickly drops, then smoothly rises with batch progress and reaches its starting position at completion. The machine continues with the GUI closed or reopened. No fuel, water, fluid tank or automatic power.
 
 Each batch takes 100 effective server ticks (5 seconds at 20 TPS): four soybeans produce one bottled cooking oil and two soybean meal; eight pumpkin seeds or eight melon seeds produce one bottled oil with no byproduct. Every batch consumes one glass bottle. Soybean meal composts at 65%; its `cantonesedelight:goose_food` tag prepares for later Goose implementation only.
 
