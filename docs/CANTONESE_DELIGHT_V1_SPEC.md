@@ -643,7 +643,22 @@ Empty-hand right-click takes one serving. Congee permits exactly3 claims without
 
 Breaking IDLE returns stored inputs; COOKING/PAUSED returns originals and loses progress/spent water; READY returns remaining servings; rice READY also returns its guaranteed unclaimed crispy rice entitlement; CRISPY_RICE_READY returns one remaining crispy rice. Already-emitted remainders never drop again. All stored water is lost on breaking without container reconstruction. No GUI, Container automation, pipes, external Fluid API, auto-filling or auto-collection.
 
-Owner TBD: six dishes' Nutrition, Saturation and Food Effects; `crispy_rice` FoodProperties/Effect; Clay Pot Survival crafting. Six new results and existing crispy rice have **no FoodProperties** until approved; the old temporary crispy-rice value is removed. Do not invent a crafting recipe. Current Gate10 counts: **65 Item (60 independent +5 BlockItems),18 Blocks,6 BE types,1 Entity,5 Recipe Types/Serializers,3 Menus,46 own Recipes**. These replace the historical implementation snapshots below, without changing the full planned V1 manifest.
+Gate10.1 closes all five former Owner TBDs. The following food values are Owner-frozen. All six dishes require normal hunger (no always-eat). Each grants exactly the existing Farmer's Delight `farmersdelight:comfort` plus the single Vanilla effect below, guaranteed (100%), amplifier0. No Nourishment, extra buffs or custom effect registration. Reuse the existing consumption path, minimally generalized to select one existing FD effect; roast portions and steamed dishes retain Nourishment.
+
+| Item | Nutrition | Saturation modifier | Actual saturation | Comfort ticks | Vanilla effect / ticks |
+|---|---:|---:|---:|---:|---|
+| `sizzling_chicken_claypot` | 6 | 0.8 | 9.6 | 4800 | Strength I /400 |
+| `hakka_stuffed_tofu_claypot` | 5 | 0.8 | 8.0 | 4800 | Resistance I /400 |
+| `cantonese_sausage_claypot_rice` | 7 | 0.8 | 11.2 | 6000 | Haste I /900 |
+| `fermented_bean_curd_chicken` | 6 | 0.8 | 9.6 | 4800 | Fire Resistance /600 |
+| `shrimp_congee` (per serving; still3 servings) | 3 | 0.6 | 3.6 | 2400 | Regeneration I /100 |
+| `garlic_vermicelli_shrimp_claypot` | 5 | 0.8 | 8.0 | 4800 | Speed I /600 |
+
+`crispy_rice`: nutrition2, saturation modifier0.6 (actual2.4), normal hunger; no Comfort, Nourishment, Vanilla/custom effects or always-eat. Its fixed extra-reward state machine is unchanged.
+
+Clay Pot Survival crafting is shaped **`B B / B B / BBB`**, B=`minecraft:brick`: **7 Brick →1 `cantonesedelight:clay_pot`**. No alternate shapeless/temporary recipe or new intermediary. The Owner's abbreviated output namespace refers to this existing Clay Pot item.
+
+Current Gate10.1 counts: **65 Item (60 independent +5 BlockItems),18 Blocks,6 BE types,1 Entity,5 Recipe Types/Serializers,3 Menus,47 own Recipes**. Six original Clay Pot recipe JSONs, all servings, water, heat and machine/persistence logic are unchanged. These replace historical implementation snapshots below without changing the full planned V1 manifest. Four Clay Pot dishes now have complete Survival chains; sizzling chicken, claypot rice and crispy rice still depend on future Grocer oyster sauce.
 
 ---
 
@@ -1644,7 +1659,7 @@ This is non-blocking: Cantonese Delight must work standalone with its Farmer-sol
 
 The following are not gameplay-authority values and may be tuned during playtesting:
 
-Exception: Gate 8.1 portion values in §7.8 and Gate 9.1 steamed-food nutrition/saturation/effect values and durations in §8.9 are explicitly Owner-frozen. Do not tune those without a further Owner decision.
+Exception: Gate 8.1 portion values in §7.8, Gate 9.1 steamed-food values in §8.9, and Gate 10.1 Clay Pot dishes/crispy-rice nutrition, saturation, effects and durations in §6.8 are explicitly Owner-frozen. Do not tune those without a further Owner decision.
 
 - food hunger/saturation values
 - cooking times in ticks

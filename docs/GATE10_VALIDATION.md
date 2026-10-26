@@ -2,6 +2,10 @@
 
 2026-10-26 · `0.1.0-gate10` · `dev/v1-implementation`。本阶段只实现砂煲核心，未开始Wok，不合并main。
 
+## Gate10.1 收尾状态（2026-10-27）
+
+五项 Owner TBD 全部关闭，六道菜、锅巴和7 Brick有序合成已完成双端快速数据验收。当前65 Item /47 Recipe，最新正式包SHA见 [Gate10.1 Validation](GATE101_VALIDATION.md)。以下核心验收、数量对照和Gate10 JAR哈希为历史证据，本轮没有重跑这些长流程。
+
 ## 核心行为
 
 `cantonesedelight:clay_pot` 为单方块、无GUI手动厨具。8个内部位置各1件，主手右键加入下一个空位；第9件不消耗。加工前潜行+空手后进先出撤回。完整唯一无序Recipe+足够水+现有有效热源才自动开始；开始后快照并锁定原输入、Recipe ID、结果、总时长、余留物、份数和锅巴标志。失热进入PAUSED、恢复继续；不腐坏、不烧焦、不自动出菜。
@@ -107,15 +111,15 @@
 
 无audit/test类、测试metadata、临时Recipe、第三方类/JAR泄漏；Java21 bytecode65。五份锁定依赖SHA不变，无新第三方库。资源仅代码模型与Vanilla占位图标，没有引入第三方美术。
 
-## Owner TBD
+## 五项 Owner TBD — Gate10.1 全部关闭
 
-1. 六道砂煲菜Nutrition。
-2. 六道砂煲菜Saturation。
-3. 六道砂煲菜Food Effect。
-4. crispy_rice的FoodProperties/Effect。
-5. Clay Pot生存合成。
+1. 六菜Nutrition：6/5/7/6/3/5。
+2. 六菜Saturation Modifier：0.8/0.8/0.8/0.8/0.6/0.8。
+3. 六菜Effects：指定FD Comfort及单一Vanilla一级100%效果，类型/时长见 [Gate10.1](GATE101_VALIDATION.md)。无Nourishment/always-eat/额外效果。
+4. crispy_rice：2/0.6、实际饱和2.4，无任何效果。
+5. Clay Pot：有序 `B B / B B / BBB`，7个minecraft:brick→1砂煲。
 
-没有擅自填写临时值；六菜与锅巴现无FoodProperties，砂煲无Crafting Recipe。旧锅巴2饥饿临时值按本次明确TBD撤下。核心加工可验证不等于食品/Survival闭环；两道含蚝油菜还缺后续Grocer来源。没有其他需要Owner决定的新Gameplay冲突。
+六条加工Recipe及核心代码未修改，粥仍3份。四菜完整生存链；啫啫鸡煲、煲仔饭和锅巴仍有后续Grocer蚝油来源缺口。无新增待Owner决定的问题。
 
 ## 复现和文件
 
@@ -130,7 +134,7 @@
 
 GUI-free客户端专项专服另加 `-Pgate10ClientServer`，25603/25604端口；审计客户端用 `Start-LocalClient.ps1 -Gate10Audit` 和对应端口。仅用一次性测试世界。审计包已移出测试mods；正式包用无audit参数 `clean build verifyPinnedModArtifacts` 重建，再执行 `Verify-ReleaseJars.ps1`。
 
-手动入口：`./tools/Start-ManualClient.ps1 -Loader Fabric` 或NeoForge。新建可用指令的测试世界，`/give @s cantonesedelight:clay_pot`，在点燃营火上方放置；按表提供原料和水，空手取菜/潜行空手撤回。当前成品不可吃是Owner TBD状态，不是加工失败。
+手动入口：`./tools/Start-ManualClient.ps1 -Loader Fabric` 或NeoForge。新建可用指令的测试世界，`/give @s cantonesedelight:clay_pot`，在点燃营火上方放置；按表提供原料和水，空手取菜/潜行空手撤回。Gate10.1后六菜及锅巴均可在正常饥饿条件下食用，砂煲也可按7 Brick配方生存合成。
 
 文件分组：ClayPotBlock/ClayPotBlockEntity/ClayPotRecipe；注册/版本；6Recipe+宽泛tag+blockstate/2block模型/7item模型/loot/3语言/pickaxe tag；Gate10Audit/ClientAudit/ClientFixture、审计分发与脚本开关；本记录/权威规格/实施计划/风险冲突/Survival/README。冻结的Steamer、Roasting、Crock和Goose生产代码均无diff。
 

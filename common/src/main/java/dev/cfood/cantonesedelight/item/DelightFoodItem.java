@@ -1,0 +1,24 @@
+package dev.cfood.cantonesedelight.item;
+
+import net.minecraft.core.registries.*;
+import net.minecraft.resources.*;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
+
+/** Shared consumption path; resolve one existing FD effect after registry bootstrap. */
+public final class DelightFoodItem extends Item {
+    public static final ResourceKey<MobEffect> NOURISHMENT=ResourceKey.create(Registries.MOB_EFFECT,ResourceLocation.parse("farmersdelight:nourishment"));
+    public static final ResourceKey<MobEffect> COMFORT=ResourceKey.create(Registries.MOB_EFFECT,ResourceLocation.parse("farmersdelight:comfort"));
+    private final ResourceKey<MobEffect> effect;
+    private final int effectTicks;
+    public DelightFoodItem(Properties properties,ResourceKey<MobEffect> effect,int effectTicks){super(properties);this.effect=effect;this.effectTicks=effectTicks;}
+    public ResourceKey<MobEffect> delightEffect(){return effect;}
+    public int delightEffectTicks(){return effectTicks;}
+    @Override public ItemStack finishUsingItem(ItemStack stack,Level level,LivingEntity consumer){
+        var result=super.finishUsingItem(stack,level,consumer);
+        if(!level.isClientSide)consumer.addEffect(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.getHolderOrThrow(effect),effectTicks,0));
+        return result;
+    }
+}

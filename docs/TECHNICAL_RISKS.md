@@ -1,5 +1,7 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate10.1（2026-10-27）：原RoastPortionItem最小通用化为DelightFoodItem，仅参数化一个既有FD效果key/时长，食用回调路径不变；旧烧味/蒸菜保持Nourishment，新砂煲菜仅Comfort。双端实际加载注册/RecipeManager后、任何世界创建前断言精确食品配置、无额外Buff、自有Recipe47和7 Brick正确/错误图案；worlds=0/ticks=0。正式clean build、五依赖SHA及包纯净检查通过；没有机器/网络/存档变更，无新依赖。没有重跑GUI、专服长流程、卸载/重启或历史全量。见 [Gate10.1](GATE101_VALIDATION.md)。
+
 > Gate10：FoodProperties与实际存在于两端FD制品的c:foods、c:crops/grain、c:foods/dough、c:foods/pasta，加项目宽泛cooking_ingredients tag，独立于六Recipe候选。已验证胡萝卜等非Recipe食物可进、石头/钻石/工具拒绝、额外食物静默不启动。FD rice实际ID为farmersdelight:rice，未新增自有米。批次保存原输入/结果/remainder/份数/锅巴；完成先清返还队列再掉落，真实新JVM对暂停瓶装批次及READY已返瓶实体分别验证无重复。默认不实现Container或Fluid接口，复用现有热源函数，不扩大Steamer回归。新增系统其余守恒/客户端/持久化证据见 [Gate10](GATE10_VALIDATION.md)。
 
 > Gate 9.1：沿用 Gate8.1 的消费类（源码未改）施加现有FD Nourishment；FoodProperties仅含一个100% Vanilla一级效果。双端在世界加载前断言营养/饱和、非always-eat、效果类型/amplifier/时间、共享类的Nourishment配置、无自定义Effect注册、四条Steaming指向/时间及有序合成。检查后立即退出，worlds=0/ticks=0；未重跑机器、GUI、专服长流程或历史Gate。首次探针 System.exit 触发启动期 shutdown-hook 等待，仅修正审计退出逻辑为无世界数据需保存时直接退出，未改生产代码或扩大功能验证。见 [Gate9.1](GATE91_VALIDATION.md)。

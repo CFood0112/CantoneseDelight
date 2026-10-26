@@ -2,11 +2,11 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: **Gate10 — Clay Pot core**. A manual world-interaction pot has eight single-item ingredient positions, broad cooking-material acceptance, LIFO withdrawal, separate water reserve and six unordered recipes. Water is charged once at start; heat loss pauses locked batches. Congee gives exactly three servings; claypot rice then gives one guaranteed crispy rice. There are **65 Item IDs,18 blocks,6 BEs,1 Entity Type,5 Recipe Types/Serializers,3 menus and46 recipes**. [Authoritative spec](docs/CANTONESE_DELIGHT_V1_SPEC.md) · [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate10 validation](docs/GATE10_VALIDATION.md). No GUI, hopper/fluid automation or Wok implementation. Existing Steamer and Crock logic is unchanged.
+Current milestone: **Gate10.1 — Clay Pot Food Balance + Crafting**. A manual world-interaction pot has eight single-item ingredient positions, broad cooking-material acceptance, LIFO withdrawal, separate water reserve and six unordered recipes. Water is charged once at start; heat loss pauses locked batches. Congee gives exactly three servings; claypot rice then gives one guaranteed crispy rice. There are **65 Item IDs,18 blocks,6 BEs,1 Entity Type,5 Recipe Types/Serializers,3 menus and47 recipes**. [Authoritative spec](docs/CANTONESE_DELIGHT_V1_SPEC.md) · [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate10 validation](docs/GATE10_VALIDATION.md) · [Gate10.1 validation](docs/GATE101_VALIDATION.md). No GUI, hopper/fluid automation or Wok implementation. Existing Steamer and Crock logic is unchanged.
 
-Owner TBD: six Clay Pot dishes' nutrition/saturation/effects, crispy rice's FoodProperties/effects, and Clay Pot Survival crafting. Seven result/special Items currently have no FoodProperties; no Clay Pot crafting recipe is invented. Use creative/commands for core tests. GUI cookware may accept arbitrary items; world cookware may classify broad ingredients but never consult actual recipes for acceptance. Crock consistency migration is a later separate task.
+All five Clay Pot Owner TBDs are closed: six normally edible dishes each grant existing FD Comfort plus one approved Vanilla effect; crispy rice is plain 2 nutrition /0.6 saturation modifier. Craft one Clay Pot with seven minecraft:brick in B B / B B / BBB. Four dishes now have complete Survival chains; sizzling chicken, claypot rice and crispy rice still need future Grocer oyster sauce. Version: 0.1.0-gate10.1. Both data-only pre-world probes and release builds/checks pass; machine logic and its six recipe JSONs are unchanged. GUI cookware may accept arbitrary items; world cookware may classify broad ingredients but never consult actual recipes for acceptance. Crock consistency migration is a later separate task.
 
-Both former Steamer Owner TBDs are closed. Normal hunger is required to eat; there is no always-eat, Comfort or custom effect. Shift-right-click to stack on top; click any layer to open the shared GUI. Inserting below existing towers or joining towers remains prohibited. Sea bass and egg custard have complete acquisition chains; the other two dishes still depend on future Grocer oyster sauce.
+Both former Steamer Owner TBDs are closed. For the four steamed dishes, normal hunger is required to eat; there is no always-eat, Comfort or custom effect. Shift-right-click to stack on top; click any layer to open the shared GUI. Inserting below existing towers or joining towers remains prohibited. Sea bass and egg custard have complete acquisition chains; the other two dishes still depend on future Grocer oyster sauce.
 
 Manual Gate 8 test: `./tools/Start-ManualClient.ps1 -Loader Fabric` (or `NeoForge`), then use a new command-enabled test world. Give yourself `cantonesedelight:roasting_oven`, any of the four `raw_roast_*` / `raw_char_siu` blanks and Vanilla fuel. Use the GUI; each blank Shift-click moves one item and takes 60 seconds of active processing. See the Gate 8 report for exact IDs, restart tests and release hashes. Complete Survival access to the blanks still requires future Grocer seasonings.
 
@@ -25,8 +25,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate10.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate10.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate10.1.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate10.1.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 

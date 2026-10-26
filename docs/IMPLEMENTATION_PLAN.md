@@ -1,6 +1,8 @@
 # Gate 0 — Repository Audit / 实施计划
 
-> Gate10 当前状态：只实现无GUI Clay Pot。8个单件位置、广义料理原料分类、LIFO、0–3独立水、一次性扣水、唯一无序配方、锁定/失热暂停、份装粥和一次锅巴、完成返容器及各状态拆除守恒。当前 **65 Item（60独立+5 BlockItem）/18 Block/6 BE/1 Entity/5 Recipe Type及Serializer/3 Menu/46 Recipe**。六菜 Nutrition/Saturation/Effect、锅巴FoodProperties/Effect、砂煲生存合成仍Owner TBD；旧锅巴临时属性已移除。本轮复用已验证热源逻辑，未改Steamer/Wok/Crock生产代码、未跑历史全套。见 [Gate10](GATE10_VALIDATION.md)。本阶段完成后停止，不开始Wok、不合并main。
+> Gate10.1 当前状态（2026-10-27）：六菜及锅巴FoodProperties/Effects、7 Brick有序砂煲合成全部冻结完成，五项Owner TBD关闭。65 Item /47 Recipe，其余18 Block/6 BE/1 Entity/5 Type及Serializer/3 Menu不变。只做双端世界创建前定向数据检查、必要build及release JAR检查；六条砂煲加工JSON和核心逻辑无修改，粥仍3份。详情见 [Gate10.1](GATE101_VALIDATION.md)。本轮停止，不开始Wok，不合并main。下方阶段记录均为历史快照。
+
+> Gate10 历史状态：只实现无GUI Clay Pot。8个单件位置、广义料理原料分类、LIFO、0–3独立水、一次性扣水、唯一无序配方、锁定/失热暂停、份装粥和一次锅巴、完成返容器及各状态拆除守恒。当前 **65 Item（60独立+5 BlockItem）/18 Block/6 BE/1 Entity/5 Recipe Type及Serializer/3 Menu/46 Recipe**。六菜 Nutrition/Saturation/Effect、锅巴FoodProperties/Effect、砂煲生存合成仍Owner TBD；旧锅巴临时属性已移除。本轮复用已验证热源逻辑，未改Steamer/Wok/Crock生产代码、未跑历史全套。见 [Gate10](GATE10_VALIDATION.md)。本阶段完成后停止，不开始Wok、不合并main。
 
 > Gate 9.1 当前状态：四蒸菜 FoodProperties/效果和蒸笼合成已获 Owner 冻结，两个 TBD 关闭。复用 Gate 8.1 的 RoastPortionItem 食用实现，不另建效果架构；按最终选择有序6 Bamboo+2 String→1 Steamer。当前58 Item /40 Recipe，其余17 Block/5 BE/1 Entity/4 Type及Serializer/3 Menu不变。只做世界加载前的数据断言与正式build/release检查，未运行GUI、服务器长流程、并行/水/热/拆塔/存档/卸载/重启或旧Gate回归。见 [Gate 9.1](GATE91_VALIDATION.md)。完成后停止，不进入下一Gate；下方旧记录中的TBD为历史状态。
 

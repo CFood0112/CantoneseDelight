@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["B B", "B B", "BBB"],
+  "key": {"B": {"item": "minecraft:brick"}},
+  "result": {"id": "cantonesedelight:clay_pot", "count": 1}
+}

@@ -1,5 +1,7 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
+> Gate10.1（2026-10-27）：Owner明确六道砂煲菜使用现有FD Comfort，加各自指定的单一Vanilla效果；这只适用于砂煲菜，不改变烧味份装及蒸菜的Nourishment。锅巴无效果。7 Brick有序配方输出为现有cantonesedelight:clay_pot（Owner文字输出省略路径，按明确砂煲上下文执行）。五项TBD全部关闭，无新待决玩法冲突。见 [Gate10.1](GATE101_VALIDATION.md)。下方旧TBD为历史记录。
+
 > Gate10：Owner更新全局探索原则：GUI可允许任意物品，无GUI世界厨具可按广义料理原料粗分类，但绝不能以实际Recipe候选过滤。Clay Pot实施FoodProperties OR独立宽泛tag；Steamer任意输入保持，Wok/Crock仅更新未来规格/迁移说明、不改代码。锅巴旧临时2饥饿值不是本阶段冻结值，按Owner明确TBD撤去FoodProperties。六菜食物值/效果、锅巴食物值/效果、砂煲合成均保留TBD。READY米饭拆除返未取米饭及其保证锅巴；已返容器不重放，水不变回瓶桶。没有新增需要Owner决定的冲突，详见 [Gate10](GATE10_VALIDATION.md)。
 
 > Gate 9.1：两个蒸笼 Owner TBD 均已关闭，食品属性/效果见权威§8.9。合成图为6竹子而文字原写4，已询问 Owner 并最终选择按图有序 `BSB / B B / BSB`，即6 Bamboo+2 String→1，不保留4竹子方案。无未解决的新Gameplay冲突；蒸笼主体及既有系统未改。原先“通过后继续下一Gate”的不完整指令已被补充指令明确替换为“完成Gate9.1后停止”。

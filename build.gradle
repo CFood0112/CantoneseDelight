@@ -86,6 +86,7 @@ subprojects {
             if (rootProject.hasProperty('gate10Reload')) { vmArg '-Dcantonesedelight.gate10Reload=true' }
             if (rootProject.hasProperty('gate10ClientServer')) { vmArg '-Dcantonesedelight.gate10ClientServer=true' }
             if (rootProject.hasProperty('gate91Quick')) { vmArg '-Dcantonesedelight.gate91Quick=true' }
+            if (rootProject.hasProperty('gate101Quick')) { vmArg '-Dcantonesedelight.gate101Quick=true' }
             if (rootProject.hasProperty('gate9Audit')) { vmArg '-Dcantonesedelight.gate9Audit=true' }
             if (rootProject.hasProperty('gate9Reload')) { vmArg '-Dcantonesedelight.gate9Reload=true' }
             if (rootProject.hasProperty('gate9ClientServer')) { vmArg '-Dcantonesedelight.gate9ClientServer=true' }
@@ -118,6 +119,7 @@ subprojects {
             if (name == 'server') { runDir 'run/server-audit' }
             if (name == 'server' && rootProject.hasProperty('gate10Audit')) { runDir 'run/gate10-audit' }
             if (name == 'server' && rootProject.hasProperty('gate91Quick')) { runDir 'run/gate91-quick' }
+            if (name == 'server' && rootProject.hasProperty('gate101Quick')) { runDir 'run/gate101-quick' }
             if (name == 'server' && rootProject.hasProperty('gate9Audit')) { runDir 'run/gate9-audit' }
             if (name == 'server' && rootProject.hasProperty('gate81Audit')) { runDir 'run/gate81-audit' }
             if (name == 'server' && rootProject.hasProperty('gate8Audit')) { runDir 'run/gate8-audit' }
