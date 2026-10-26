@@ -9,6 +9,7 @@ import java.util.*;
 
 public final class ModBlocks {
     private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create("cantonesedelight",Registries.BLOCK);
+    public static final RegistrySupplier<Block> CROCK=BLOCKS.register("fermentation_crock",()->new FermentationCrockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).strength(2.5F).noOcclusion()));
     private static final Map<String,RegistrySupplier<Block>> CROPS=new LinkedHashMap<>(),WILD=new LinkedHashMap<>();
     static {
         for(CropKind kind:CropKind.values()){

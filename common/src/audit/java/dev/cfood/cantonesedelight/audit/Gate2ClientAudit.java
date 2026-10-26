@@ -28,6 +28,11 @@ public final class Gate2ClientAudit {
             verifyBlock(client,dev.cfood.cantonesedelight.registry.ModBlocks.wild(kind.wildId).get().defaultBlockState(),cutout);
         }
         CantoneseDelight.LOGGER.info("GATE3 CLIENT RESOURCES SUCCESS platform={} cropStates=48 wildStates=6 cutout=true",platform);
+        for(var state:dev.cfood.cantonesedelight.registry.ModBlocks.CROCK.get().getStateDefinition().getPossibleStates()) {
+            var model=client.getBlockRenderer().getBlockModel(state);
+            if(model==client.getModelManager().getMissingModel()||model.getParticleIcon().contents().name().getPath().equals("missingno"))throw new IllegalStateException("Missing crock state model "+state);
+        }
+        CantoneseDelight.LOGGER.info("GATE4 CLIENT RESOURCES SUCCESS platform={} items=41 crockStates=3",platform);
     }
     private static void verifyBlock(Minecraft client, net.minecraft.world.level.block.state.BlockState state,java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> cutout) {
         var model=client.getBlockRenderer().getBlockModel(state);

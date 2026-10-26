@@ -60,8 +60,8 @@ public final class Gate3Audit {
             }
             log("DISK RELOAD SUCCESS platform="+platform);return;
         }
-        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==12,"only six crop and six wild blocks registered");
-        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==40,"still 40 items; no seeds, pineapple crop or fish entities");
+        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==13,"six crop, six wild blocks and fermentation crock registered");
+        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==41,"40 independent items plus crock; no seeds, pineapple crop or fish entities");
         for(CropKind kind:CropKind.values())testCrop(level,kind);
         waterPause(level);
         testTrades(level);
@@ -84,7 +84,8 @@ public final class Gate3Audit {
             level.setBlockAndUpdate(pos.below(),Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE,7));
             player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item(kind.id),3));
             var hit=new BlockHitResult(Vec3.atCenterOf(pos.below()),Direction.UP,pos.below(),false);
-            item(kind.id).useOn(new UseOnContext(player,InteractionHand.MAIN_HAND,hit));
+            var planted=item(kind.id).useOn(new UseOnContext(player,InteractionHand.MAIN_HAND,hit));
+            if(!level.getBlockState(pos).is(block))log("PLANT FIXTURE diagnostic result="+planted+" state="+level.getBlockState(pos)+" below="+level.getBlockState(pos.below())+" above="+level.getBlockState(pos.above())+" sky="+level.canSeeSky(pos)+" light="+level.getRawBrightness(pos,0));
             check(level.getBlockState(pos).is(block)&&block.getAge(level.getBlockState(pos))==0&&player.getMainHandItem().getCount()==2,"real produce planting consumes one, no separate seeds: "+kind.id);
             var random=RandomSource.create(42);
             for(int i=0;i<3000&&!block.isMaxAge(level.getBlockState(pos));i++)block.randomTick(level.getBlockState(pos),level,pos,random);

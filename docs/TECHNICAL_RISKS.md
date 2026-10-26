@@ -1,5 +1,7 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate 4（2026-10-26）：NV-04 的正式海水瓶熔炉生命周期、NV-12 的海洋取水判定、NV-13 的发酵封坛/早开/取瓶、水与容器行为，以及 NV-14 的发酵长计数/卸载/重启部分已完成验证，见 [Gate 4 验收](GATE4_VALIDATION.md)。NV-05 的本阶段玻璃瓶/水桶/FD 输入 remainder 已验证，其余大型系统容器与网络项目不自动关闭。原表保留 Gate 0 历史状态，以最新 Gate 报告为准。
+
 > Gate 3.1：钓鱼改为同一候选池追加。Fabric 使用公开 builder API；NeoForge 在加载事件冻结前使用仅追加 entries 的窄访问适配。兼容夹具验证其他 Mod 条目/池、原权重/条件/函数保留及幂等；4000 次实际根表结算没有新增第二份水产。六种 Farmer 作物不再整体保证，Wild/Farming 主获取链不变。
 
 > Gate 3：NV-10 六种作物及野生获取已完成双端实际验证；NV-12 的 Farmer/Fisherman 与钓鱼部分、NV-13 的通菜缺水骨粉边界已验证。Grocer/POI/海水判断、大型系统与经济闭环未自动关闭。证据见 [GATE3_VALIDATION.md](GATE3_VALIDATION.md)；当前完整获取缺口见 [Survival 来源](SURVIVAL_ACQUISITION.md)。

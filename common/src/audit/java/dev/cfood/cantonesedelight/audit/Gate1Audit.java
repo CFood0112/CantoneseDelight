@@ -47,6 +47,10 @@ public final class Gate1Audit {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void run(MinecraftServer server, String platform) {
         try {
+            if (Boolean.getBoolean("cantonesedelight.gate4Audit")) {
+                Gate4Audit.run(server,platform);
+                return;
+            }
             if (Boolean.getBoolean("cantonesedelight.gate3Audit")) {
                 Gate3Audit.run(server, platform);
                 passed = true;
@@ -138,7 +142,7 @@ public final class Gate1Audit {
         } catch (Throwable failure) {
             CantoneseDelight.LOGGER.error("GATE1 SERVER AUDIT FAILED platform=" + platform, failure);
         } finally {
-            if (Boolean.getBoolean("cantonesedelight.auditStop")) server.halt(false);
+            if (Boolean.getBoolean("cantonesedelight.auditStop") && !Gate4Audit.pending) server.halt(false);
         }
     }
 

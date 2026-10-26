@@ -832,11 +832,25 @@ Soy sauce should be bottled with Vanilla glass bottles from the completed crock.
 
 ## 9.5 Early opening
 
-Opening an unfinished crock may return ingredients and reset fermentation progress. Do not create half-fermented failure items in V1.
+Opening an unfinished crock returns its original solid ingredients and resets fermentation progress. Water remains in the open crock because its container has already been returned; an empty glass bottle can recover that water. Do not create half-fermented failure items in V1.
 
 ## 9.6 Completion
 
 Completed fermentation remains stable indefinitely. No spoilage system.
+
+## 9.7 Gate 4 accepted implementation and initial balance
+
+- Craft one crock with seven terracotta in a U shape. No GUI, heat, external fluid API or chunk tickets.
+- Open: add one valid ingredient per right-click; sneak + empty hand withdraws the last solid ingredient. Impossible combinations are rejected. Water is a separate charge, not an ingredient slot.
+- One water potion or water bucket supplies the single required water charge and immediately returns its glass bottle/bucket. Only plain water potions qualify. A second charge or water for a bean-curd-only partial batch is rejected. An open crock's water can be recovered using one empty glass bottle.
+- Empty hand seals exactly one matching complete recipe; ambiguous recipe matches refuse sealing. Sealed batches reject additional inputs; empty hand opens them early and refunds solids, retaining water and clearing progress.
+- Initial soy sauce batch: **1 soy_sauce_mash + 1 water charge → 8 soy_sauce**, **120,000 server block-entity ticks** (5 Minecraft days at 20 TPS).
+- Initial bean curd batch: **1 tofu + 1 salt → 8 fermented_bean_curd**, **72,000 server block-entity ticks** (3 Minecraft days at 20 TPS), no extra water.
+- Ready soy sauce: each right-click with glass bottles consumes exactly one empty bottle and collects exactly one serving; remaining servings stay in the crock. Ready bean curd: empty hand collects up to four servings per interaction. Full inventories use the freed hand slot or world drops.
+- Open / sealed / ready use visibly different block models (open mouth / brown lid / green lid). No BlockEntityRenderer or custom GUI.
+- The locked output/count and remaining progress are saved with the original inputs and water. Recipe reloads cannot silently change an already sealed batch. Only normal server BE ticking decrements an `int` counter; world-time jumps, sleep, chunk unload and offline time do not add progress.
+- Breaking an open/sealed crock drops its solid inputs; breaking ready bean curd drops its remaining solid servings. Decanted water and unbottled soy sauce are lost on breaking; no empty bottle or bottled sauce is invented. Collect liquid before breaking the crock. The crock itself drops normally with an appropriate tool.
+- This Gate adds only the two specified fermentation recipes. No other fermentation foods or machines.
 
 ---
 
@@ -1273,6 +1287,8 @@ cantonesedelight:seawater_bottle
 
 River/lake water should not count as seawater.
 
+Gate 4 uses the water source block position's Vanilla `minecraft:is_ocean` biome tag, including deep/frozen ocean variants. Source-only raycast, normal interaction permission, and `hasChunkAt` guard are required. Water moved into an ocean biome qualifies; there is no separate seawater fluid or ocean-origin tracking. Ordinary river/swamp/plains water continues to produce Vanilla water bottles.
+
 `seawater_bottle` is an ingredient, not a drinkable beverage mechanic.
 
 ## 16.2 Salt routes
@@ -1297,8 +1313,8 @@ Buy salt directly.
 
 The Cooking Pot should be more efficient than the Furnace. Suggested initial ratio:
 
-- Furnace: 1 seawater bottle → 1 salt
-- Cooking Pot: 1 seawater bottle → 2 salt
+- Furnace: 1 seawater bottle → 1 salt, 200 ticks (plus normal fuel), and one returned glass bottle.
+- Cooking Pot: 1 seawater bottle → 2 salt, 100 ticks with normal FD heat, and one native ingredient glass remainder. No extra empty vessel is required for salt.
 
 Exact output is tunable.
 

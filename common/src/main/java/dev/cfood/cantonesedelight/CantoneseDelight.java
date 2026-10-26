@@ -16,6 +16,8 @@ public final class CantoneseDelight {
     public static void init() {
         ModBlocks.register();
         ModItems.register();
+        dev.cfood.cantonesedelight.registry.ModBlockEntities.register();
+        dev.cfood.cantonesedelight.registry.ModRecipes.register();
         NaturalAcquisition.init();
         LOGGER.info("Cantonese Delight initialized; Java {}", Runtime.version());
     }

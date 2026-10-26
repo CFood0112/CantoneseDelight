@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:seawater_bottle"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:salt",
+    "count": 2
+  },
+  "cookingtime": 100,
+  "experience": 0.1
+}

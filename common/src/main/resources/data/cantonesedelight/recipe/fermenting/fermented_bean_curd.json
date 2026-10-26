@@ -1,0 +1,17 @@
+{
+  "type": "cantonesedelight:fermenting",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:tofu"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    }
+  ],
+  "water": 0,
+  "fermentation_time": 72000,
+  "result": {
+    "id": "cantonesedelight:fermented_bean_curd",
+    "count": 8
+  }
+}

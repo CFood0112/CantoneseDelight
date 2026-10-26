@@ -1,4 +1,11 @@
 {
+  "block.cantonesedelight.fermentation_crock": "Fermentation Crock",
+  "item.cantonesedelight.fermentation_crock": "Fermentation Crock",
+  "message.cantonesedelight.crock.bottle": "Use an empty glass bottle to collect soy sauce.",
+  "message.cantonesedelight.crock.sealed": "This batch is sealed. Use an empty hand to open it early.",
+  "message.cantonesedelight.crock.incomplete": "The ingredients or water are not complete.",
+  "message.cantonesedelight.crock.conflict": "Multiple fermentation recipes match. Batch was not sealed.",
+  "message.cantonesedelight.crock.invalid": "This cannot be added to the current batch.",
   "item.cantonesedelight.soybean": "Soybean",
   "item.cantonesedelight.bean_sprouts": "Bean Sprouts",
   "item.cantonesedelight.scallion": "Scallion",

@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.cfood.cantonesedelight.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["VillagerTradesMixin", "VillageFarmTemplateMixin", "LootPoolAccess", "LootTableAccess", "LootItemAccess"],
+  "mixins": ["VillagerTradesMixin", "VillageFarmTemplateMixin", "LootPoolAccess", "LootTableAccess", "LootItemAccess", "BottleItemMixin", "SaltFurnaceMixin"],
   "injectors": {"defaultRequire": 1}
 }

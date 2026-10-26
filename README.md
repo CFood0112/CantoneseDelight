@@ -2,7 +2,7 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: Gate 3 crops and natural acquisition: 40 items, 12 crop/wild blocks, 13 processing recipes, farming, wild discovery, village farms, guaranteed pineapple/seafood trades, limited random crop conveniences and weighted fishing candidates. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 3 verification](docs/GATE3_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork` (two minced pork per bacon). Later gameplay systems await approval.
+Current milestone: Gate 4 salt and fermentation: 40 independent items plus the fermentation crock BlockItem, 13 blocks, one BE, and 18 recipes. Ocean source collection, furnace/FD Cooking Pot salt, soy sauce and fermented bean curd now have Survival acquisition chains. Gate 2/3 crops, fishing, trades and processing remain available. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 4 verification](docs/GATE4_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork` (two minced pork per bacon). Gate 5 awaits approval.
 
 ## Build
 
@@ -17,8 +17,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate3.1.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate3.1.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate4.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate4.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 
@@ -43,7 +43,7 @@ The separately approved bacon-to-minced-pork chain and its two-Loader verificati
 
 Run `./tools/gradle21.ps1 -Pgate1Audit -Pgate2Audit :fabric:runServer :neoforge:runServer` in disposable worlds. Both `GATE2 CONTENT AUDIT SUCCESS` markers and exit code 0 are required. `-Pgate2Preflight` checks the three cutting inputs against upstream recipes before adding new recipes. The shared cutting/cooking fixtures now operate at `(16,300,16)` to support normal-terrain worlds, restore blocks and recipes, and remove test-created drops. They invoke real FD block entities, cached cutting lookup and vanilla crafting ResultSlot; the temporary bowl fixture never ships.
 
-Audit client builds check all 40 baked models, textures and translation keys after reaching the title screen. Always run `clean build verifyPinnedModArtifacts` without audit properties afterwards, followed by `./tools/Verify-ReleaseJars.ps1`. No audit classes or third-party JARs belong in release artifacts.
+Audit client builds check all current item models, textures and translation keys after reaching the title screen. Always run `clean build verifyPinnedModArtifacts` without audit properties afterwards, followed by `./tools/Verify-ReleaseJars.ps1`. No audit classes or third-party JARs belong in release artifacts.
 
 Cooking Pot water is one water bucket per batch (the empty bucket is returned). Soy milk requires an empty glass bottle in FD's container slot. Cooking tofu from soy milk returns the ingredient's glass bottle as a world drop, following FD behavior. Each pot recipe cooks for an initial 200 ticks and yields one item; balance values remain tunable.
 
@@ -60,3 +60,19 @@ Wild plants and village crops occur in newly generated chunks. Pineapple and bot
 ```
 
 The normal-terrain disposable audit worlds use seed `8675309`. The first pass tests actual crops, trades, root fishing loot and new-chunk/village generation, then leaves six AGE fixtures for a real stop/restart check. Both passes must exit 0 with `GATE3 CONTENT AUDIT SUCCESS` / `GATE3 DISK RELOAD SUCCESS`. Crop tests use `(16,300,16)` and persistence fixtures `(32+3*i,300,32)`; never run in a valued world. Audit clients verify 48 growth-state models plus six wild models and platform-appropriate cutout layers. Rebuild without audit properties before distribution.
+
+## Gate 4: salt and fermentation
+
+Use glass bottles on ocean-biome water sources for seawater. Each bottle gives one salt in a furnace (200 ticks with fuel) or two in FD's Cooking Pot (100 ticks with heat); each returns one glass bottle as a world drop. Hopper output extracts salt; collect dropped bottles above the furnace separately.
+
+Craft the crock with seven terracotta in a U shape. Insert valid ingredients one at a time, add plain water if required, and use an empty hand to seal. Sneak with an empty hand withdraws the last solid ingredient before sealing. Soy sauce uses one mash and one water charge for eight servings after 120000 effective BE ticks; bean curd uses one tofu and one salt for eight servings after 72000 ticks. No heat or GUI. Water potion/bucket input returns its original container immediately.
+
+Empty hand opens an unfinished batch early, refunds solids and resets progress; water remains recoverable using an empty glass bottle. Ready sauce requires one empty bottle per serving; ready bean curd is collected four at a time with an empty hand. Collect liquids before breaking a crock: unbottled liquid is not converted into free glass containers. Chunk unload, offline time and day-time jumps add no progress.
+
+```powershell
+./tools/Prepare-Gate3AuditServers.ps1
+./tools/gradle21.ps1 -Pgate1Audit -Pgate4Audit :fabric:runServer :neoforge:runServer
+./tools/gradle21.ps1 -Pgate1Audit -Pgate4Audit -Pgate4Reload :fabric:runServer :neoforge:runServer build
+```
+
+Require two `GATE4 SERVER AUDIT SUCCESS` and two `GATE4 DISK RESTART AUDIT SUCCESS` markers. The first pass includes Gate 2/3 regression and genuine ticking/unload tests; the second checks a new JVM's saved batches, water, partial output, furnace state and container/codec boundaries. Audit clients also check three crock models. See [the Gate 4 report](docs/GATE4_VALIDATION.md) for balance, test limits and production build verification. Gate 5 is not started.

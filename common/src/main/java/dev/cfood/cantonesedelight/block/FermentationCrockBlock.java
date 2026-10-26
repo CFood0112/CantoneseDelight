@@ -1,0 +1,45 @@
+package dev.cfood.cantonesedelight.block;
+
+import com.mojang.serialization.MapCodec;
+import dev.cfood.cantonesedelight.block.entity.FermentationCrockBlockEntity;
+import dev.cfood.cantonesedelight.registry.ModBlockEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
+
+public final class FermentationCrockBlock extends BaseEntityBlock {
+    public enum Stage implements StringRepresentable {
+        OPEN,SEALED,READY;
+        @Override public String getSerializedName(){return name().toLowerCase(java.util.Locale.ROOT);}
+    }
+    public static final EnumProperty<Stage> STAGE=EnumProperty.create("stage",Stage.class);
+    public FermentationCrockBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(STAGE,Stage.OPEN));}
+    @Override public MapCodec<FermentationCrockBlock> codec(){return simpleCodec(FermentationCrockBlock::new);}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(STAGE);}
+    @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new FermentationCrockBlockEntity(pos,state);}
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
+        return level.isClientSide?null:createTickerHelper(type,ModBlockEntities.CROCK.get(),FermentationCrockBlockEntity::tick);
+    }
+    @Override protected ItemInteractionResult useItemOn(ItemStack held,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
+        if(level.isClientSide)return ItemInteractionResult.SUCCESS;
+        if(level.getBlockEntity(pos) instanceof FermentationCrockBlockEntity crock)crock.interact(player,hand);
+        return ItemInteractionResult.CONSUME; // Reject invalid inputs without placing/using them through the crock.
+    }
+    @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
+        if(!level.isClientSide&&level.getBlockEntity(pos) instanceof FermentationCrockBlockEntity crock)crock.interact(player,InteractionHand.MAIN_HAND);
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+    @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState replacement,boolean moving){
+        if(!state.is(replacement.getBlock())&&!level.isClientSide&&level.getBlockEntity(pos) instanceof FermentationCrockBlockEntity crock)crock.dropContents();
+        super.onRemove(state,level,pos,replacement,moving);
+    }
+}

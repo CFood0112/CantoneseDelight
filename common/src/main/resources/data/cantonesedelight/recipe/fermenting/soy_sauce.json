@@ -1,0 +1,14 @@
+{
+  "type": "cantonesedelight:fermenting",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:soy_sauce_mash"
+    }
+  ],
+  "water": 1,
+  "fermentation_time": 120000,
+  "result": {
+    "id": "cantonesedelight:soy_sauce",
+    "count": 8
+  }
+}

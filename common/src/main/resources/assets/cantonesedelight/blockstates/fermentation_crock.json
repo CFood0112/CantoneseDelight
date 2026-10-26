@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "stage=open": {
+      "model": "cantonesedelight:block/fermentation_crock_open"
+    },
+    "stage=sealed": {
+      "model": "cantonesedelight:block/fermentation_crock_sealed"
+    },
+    "stage=ready": {
+      "model": "cantonesedelight:block/fermentation_crock_ready"
+    }
+  }
+}

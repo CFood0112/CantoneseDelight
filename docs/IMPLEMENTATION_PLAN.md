@@ -1,5 +1,7 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate 4 更新（2026-10-26）：所有者已批准 Salt / Fermentation。当前为 40 独立 Item + 发酵坛 BlockItem、13 Block、1 BE、18 Recipe、1 Recipe Type / Serializer。盐、酱油、腐乳与腊肠胚的 Survival 链已补齐，见 [Gate 4 验收](GATE4_VALIDATION.md)。Gate 5 未批准；下方旧 Gate 状态均为历史记录，不能代替本段当前状态。依赖版本未变。
+
 > Gate 3 更新（2026-10-26）：所有者已批准 Crops / Natural Acquisition，见 [Gate 3 验收](GATE3_VALIDATION.md) 和 [Survival 来源清单](SURVIVAL_ACQUISITION.md)。六种作物及野生植物、村庄农田、菠萝/海产保证与可种植作物随机便利交易与追加钓鱼 Loot 已实施；Gate 4 未批准。40 Item / 13 Recipe 基础沿用 Gate 2。以下正文保留 Gate 0 历史快照；实际锁定版本以 [GATE1_VALIDATION.md](GATE1_VALIDATION.md) 为准。
 
 > 猪肉馅固定为 `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`，每片培根初始产 2 个肉馅；禁止覆盖 FD 培根配方。Gate 2 再次对两端锁定 JAR 的运行时配方核查，不采用任何直接猪肉加工为肉馅的替代链。

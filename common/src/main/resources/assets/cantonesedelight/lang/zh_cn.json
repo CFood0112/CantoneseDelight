@@ -1,4 +1,11 @@
 {
+  "block.cantonesedelight.fermentation_crock": "发酵坛",
+  "item.cantonesedelight.fermentation_crock": "发酵坛",
+  "message.cantonesedelight.crock.bottle": "使用空玻璃瓶分装酱油。",
+  "message.cantonesedelight.crock.sealed": "此批次已封坛。空手交互可提前开坛。",
+  "message.cantonesedelight.crock.incomplete": "材料或水尚未备齐。",
+  "message.cantonesedelight.crock.conflict": "存在多条相同条件的发酵配方，未封坛。",
+  "message.cantonesedelight.crock.invalid": "当前批次不能加入此材料。",
   "item.cantonesedelight.soybean": "黄豆",
   "item.cantonesedelight.bean_sprouts": "豆芽",
   "item.cantonesedelight.scallion": "葱",
