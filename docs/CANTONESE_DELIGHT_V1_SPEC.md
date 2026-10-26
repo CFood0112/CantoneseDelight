@@ -132,6 +132,7 @@ The following 22 dishes are the V1 menu baseline from the latest spreadsheet. Wh
 | 叉烧 | 原版猪肉 | 五香粉、糖、盐、酱油、蚝油、腐乳、麦芽糖 |
 
 The Roasting Oven receives **prepared raw blanks**, not loose seasonings.
+Gate 8.1: its four outputs are **non-edible whole cooked intermediates**. Each must be cut with a tagged knife on FD's Cutting Board into three final edible portions; those portions represent the same four menu dishes, not four extra dish types.
 
 ## 3.4 Steamer — 4 dishes
 
@@ -182,10 +183,10 @@ cantonesedelight:garlic_vermicelli_shrimp_claypot
 ### Roasting Oven
 
 ```text
-cantonesedelight:roast_goose
-cantonesedelight:roast_chicken
-cantonesedelight:crispy_roast_pork
-cantonesedelight:char_siu
+cantonesedelight:roast_goose_portion
+cantonesedelight:roast_chicken_portion
+cantonesedelight:crispy_roast_pork_portion
+cantonesedelight:char_siu_portion
 ```
 
 ### Steamer
@@ -256,6 +257,17 @@ cantonesedelight:raw_char_siu
 ```
 
 All roasting blanks are non-edible intermediate items.
+
+### 4.6a Whole cooked roasting intermediates — 4
+
+```text
+cantonesedelight:roast_goose
+cantonesedelight:roast_chicken
+cantonesedelight:crispy_roast_pork
+cantonesedelight:char_siu
+```
+
+These existing oven result IDs remain stable. Gate 8.1 removes their FoodProperties and moves the four final dish IDs to the `_portion` items in §4.2. Whole names: Whole Roast Goose / 整只烧鹅 / 原隻燒鵝; Whole Roast Chicken / 整只烧鸡 / 原隻燒雞; Whole Crispy Roast Pork / 整块脆皮烧肉 / 原塊脆皮燒肉; Whole Char Siu / 整条叉烧 / 原條叉燒. They have no food effects or cooked-meat food tag.
 
 ## 4.7 Other special items — 4
 
@@ -370,9 +382,9 @@ cantonesedelight:grocery_shelf
 
 At this design freeze:
 
-- Independent items: **64** (including two Gate 7 post-adjustment goose-meat items)
+- Independent items: **68** (including two Gate 7 post-adjustment goose-meat items and four Gate 8.1 portion items)
 - Functional BlockItems: **7**
-- Total Item registry entries: **71**
+- Total Item registry entries: **75**
 - Blocks: **20**
 - Block Entity Types: **7**, including the separately reported technical hanging-sausage clock added in Gate 6
 - Entity Types: **1**
@@ -662,12 +674,26 @@ No door gameplay, hopper automation, pipes, multiblock, half-cooked items, auto-
 Persist all seven inventories, three full-width progress/duration counters, remaining and total fuel time. Advance only during real server block ticking; no world-time or offline catch-up.
 Breaking drops inventory exactly once, with no progress or consumed-heat refund. Reinserted raw blanks start from zero.
 
-## 7.8 Gate 8 initial data
+## 7.8 Gate 8 / 8.1 roasting chain
 
 `raw_roast_goose → roast_goose`, `raw_roast_chicken → roast_chicken`, `raw_crispy_roast_pork → crispy_roast_pork`, `raw_char_siu → char_siu`: each consumes one blank, yields one roast, and takes 1200 effective ticks. Existing blank crafting ingredients remain frozen and unchanged.
 Oven crafting: `BBB / IFI / BBB`, B = Vanilla bricks block, I = iron bars, F = furnace, output one oven.
-Initial food nutrition / saturation: roast goose 12 / 19.2; roast chicken 10 / 16; crispy roast pork 10 / 16; char siu 8 / 12.8. No extra effects or serving containers. Ordinary goose meat retains its Gate 7.1 chicken-level values.
-Current implemented registry counts: 49 Item IDs (46 independent + 3 functional BlockItems), 16 Blocks, 4 BlockEntity types, 1 Entity type, 3 Recipe Types/Serializers, 2 Menu types, 31 own Recipes. The full V1 manifest above includes future systems; Gate 8 does not authorize them.
+Gate 8.1 replaces the original whole-food balance: **all four whole outputs have no FoodProperties, cannot be eaten and grant no effects**. The oven recipes, time, GUI, shared fuel, persistence and automation policy remain unchanged.
+
+`Raw Roast Item → Roasting Oven → Whole Cooked Roast → Cutting Board + c:tools/knife → 3 Portions`
+
+Each cut consumes exactly one whole item and yields exactly three matching `_portion` items; normal FD knife durability applies. No byproducts, reverse recipes or portions accepted as roasting blanks. No new cutting interaction, recipe type, tool or dependency.
+
+| Final item | English / zh_cn / zh_hk | Nutrition | Saturation modifier / actual | Existing FD Nourishment | Vanilla buff (amplifier 0) |
+|---|---|---:|---|---|---|
+| `roast_goose_portion` | Roast Goose Portion / 例牌烧鹅 / 例牌燒鵝 | 6 | 0.8 / 9.6 | 6000 tick / 5 min | Resistance I, 600 tick / 30 sec |
+| `roast_chicken_portion` | Roast Chicken Portion / 例牌烧鸡 / 例牌燒雞 | 5 | 0.8 / 8.0 | 3600 tick / 3 min | Speed I, 600 tick / 30 sec |
+| `crispy_roast_pork_portion` | Crispy Roast Pork / 脆皮烧肉 / 脆皮燒肉 | 5 | 0.8 / 8.0 | 3600 tick / 3 min | Strength I, 400 tick / 20 sec |
+| `char_siu_portion` | Char Siu / 叉烧 / 叉燒 | 4 | 0.8 / 6.4 | 3600 tick / 3 min | Haste I, 900 tick / 45 sec |
+
+These Gate 8.1 values are frozen. Effects apply after normal consumption, with no random effects, Comfort, regeneration, higher amplifiers or extra buffs. Reuse `farmersdelight:nourishment`; no new effect registration. `c:foods/cooked_meat` (`replace:false`) contains the portions and unchanged ordinary cooked goose meat, not the whole intermediates. Ordinary raw/cooked goose meat retains its Gate 7.1 properties and tags.
+
+Current implemented registry counts: 53 Item IDs (50 independent + 3 functional BlockItems), 16 Blocks, 4 BlockEntity types, 1 Entity type, 3 Recipe Types/Serializers, 2 Menu types, 35 own Recipes. The full V1 manifest above includes future systems; Gate 8.1 does not authorize them.
 
 ---
 
@@ -1549,6 +1575,8 @@ This is non-blocking: Cantonese Delight must work standalone with its Farmer-sol
 # 22. Balancing parameters — explicitly tunable
 
 The following are not gameplay-authority values and may be tuned during playtesting:
+
+Exception: the four Gate 8.1 portion nutrition, saturation and effect values/durations in §7.8 are explicitly Owner-frozen. Do not tune those without a further Owner decision.
 
 - food hunger/saturation values
 - cooking times in ticks

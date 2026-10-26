@@ -19,10 +19,14 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
     private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
     public static final RegistrySupplier<Item> ROASTING_OVEN = add("roasting_oven", () -> new net.minecraft.world.item.BlockItem(ModBlocks.ROASTING_OVEN.get(),new Item.Properties()));
-    public static final RegistrySupplier<Item> ROAST_GOOSE = roast("roast_goose",12);
-    public static final RegistrySupplier<Item> ROAST_CHICKEN = roast("roast_chicken",10);
-    public static final RegistrySupplier<Item> CRISPY_ROAST_PORK = roast("crispy_roast_pork",10);
-    public static final RegistrySupplier<Item> CHAR_SIU = roast("char_siu",8);
+    public static final RegistrySupplier<Item> ROAST_GOOSE = plain("roast_goose");
+    public static final RegistrySupplier<Item> ROAST_CHICKEN = plain("roast_chicken");
+    public static final RegistrySupplier<Item> CRISPY_ROAST_PORK = plain("crispy_roast_pork");
+    public static final RegistrySupplier<Item> CHAR_SIU = plain("char_siu");
+    public static final RegistrySupplier<Item> ROAST_GOOSE_PORTION = portion("roast_goose_portion",6,6000,net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,600);
+    public static final RegistrySupplier<Item> ROAST_CHICKEN_PORTION = portion("roast_chicken_portion",5,3600,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,600);
+    public static final RegistrySupplier<Item> CRISPY_ROAST_PORK_PORTION = portion("crispy_roast_pork_portion",5,3600,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,400);
+    public static final RegistrySupplier<Item> CHAR_SIU_PORTION = portion("char_siu_portion",4,3600,net.minecraft.world.effect.MobEffects.DIG_SPEED,900);
     public static final RegistrySupplier<Item> FERMENTATION_CROCK = add("fermentation_crock", () -> new net.minecraft.world.item.BlockItem(ModBlocks.CROCK.get(),new Item.Properties()));
     public static final RegistrySupplier<Item> MANUAL_OIL_PRESS = add("manual_oil_press", () -> new net.minecraft.world.item.BlockItem(ModBlocks.OIL_PRESS.get(),new Item.Properties()));
 
@@ -70,7 +74,9 @@ public final class ModItems {
     public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new Item(new Item.Properties().durability(256)));
 
     private static FoodProperties nutrition(int amount) { return new FoodProperties.Builder().nutrition(amount).saturationModifier(0.2F).build(); }
-    private static RegistrySupplier<Item> roast(String id,int amount){return add(id,()->new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(amount).saturationModifier(.8F).build())));}
+    private static RegistrySupplier<Item> portion(String id,int amount,int nourishmentTicks,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,int effectTicks){
+        return add(id,()->new dev.cfood.cantonesedelight.item.RoastPortionItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(amount).saturationModifier(.8F).effect(new net.minecraft.world.effect.MobEffectInstance(effect,effectTicks,0),1F).build()),nourishmentTicks));
+    }
     private static Item.Properties bottleProperties() { return new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE); }
     private static RegistrySupplier<Item> plain(String id) { return add(id, () -> new Item(new Item.Properties())); }
     private static RegistrySupplier<Item> food(String id, int amount) { return add(id, () -> new Item(new Item.Properties().food(nutrition(amount)))); }

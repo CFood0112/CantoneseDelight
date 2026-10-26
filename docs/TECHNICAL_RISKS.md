@@ -1,5 +1,7 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate 8.1：两端锁定 FD JAR 均提供现有 `farmersdelight:nourishment`。份装 Item 正常食用完成后在服务端解析该 Holder 并施加效果，避免 common 编译依赖任一 FD 平台类及注册先后问题；指定 Vanilla 效果由标准 FoodProperties 100% 应用。未注册新 Effect，未恢复 Comfort。四种食品实际食用回调的营养/饱和度、Nourishment 与指定一级增益精确 tick、仅两效果，四种斩件 × 当前五种合法刀具的唯一匹配/耗一产三/刀具耐久/无副产物，以及双端真实联网食用同步已定向验证。机器四 Recipe 与 1199/1200 输出边界不变；没有重跑旧 Gate 全量。见 [Gate 8.1](GATE81_VALIDATION.md)。
+
 > Gate 8：挂炉燃料接口采用 Fabric FuelRegistry / NeoForge ItemStack.getBurnTime(SMELTING)，各端 stack-aware remainder；煤 1600、岩浆桶 20000，空桶留燃料槽。若未来数据包引入“可堆叠且燃烧留下不同容器”的燃料，单槽无法同时保存原燃料和容器时安全拒绝点火，不吞物。三进度及余热全 int 保存，GUI 拆高低半字避免 signed-short 截断；原版 QUICK_MOVE 会循环调用，菜单按一次实际 clicked 限一个生坯。无 Hopper 面槽或额外物品 capability。NV-13/14 仅关闭本挂炉的 GUI/守恒/实际卸载/新 JVM 项，未来系统不自动关闭。精确证据见 [Gate 8](GATE8_VALIDATION.md)。
 
 > Gate 7 post-adjustment：五种实际合法刀具对整鹅新切板 Recipe 唯一匹配、正常耐久、耗一产三且无副产品；原烧鹅 ResultSlot 与返瓶、三种 Vanilla 烹饪、无逆向 Recipe 和整鹅死亡掉落均完成增量双端验证。公共食物 tag 采用当前 canonical singular `raw_meat/cooked_meat`（两端 API 已核对）。没有改 Goose AI 或引入新依赖，未重新执行 Gate 2–7 全量回归。

@@ -2,9 +2,11 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: **Gate 8 — Roasting Oven**. A dedicated GUI has three independent single-item roasting lanes and one shared fuel slot. Four frozen blanks roast in 1200 effective ticks each. Remaining heat pauses when idle; block ticking and disk persistence control progress. There are 49 item IDs, 16 blocks, four BEs, one Entity Type, three Recipe Types, two menus and 31 recipes. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 8 verification](docs/GATE8_VALIDATION.md). Goose and ordinary goose meat remain frozen. Next Gate awaits approval.
+Current milestone: **Gate 8.1 — Roast Portions and Effects**. `Raw Roast Item → Roasting Oven → Whole Cooked Roast → Cutting Board → 3 Portions`. Four existing oven outputs are now non-edible whole intermediates; final portions provide frozen nutrition, existing FD Nourishment and one specified Vanilla level-I buff. The oven's four 1200-tick recipes, three lanes, GUI, shared fuel and persistence are unchanged. There are 53 item IDs, 16 blocks, four BEs, one Entity Type, three Recipe Types, two menus and 35 recipes. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 8.1 verification](docs/GATE81_VALIDATION.md). Goose and ordinary goose meat remain frozen. Next Gate awaits approval.
 
 Manual Gate 8 test: `./tools/Start-ManualClient.ps1 -Loader Fabric` (or `NeoForge`), then use a new command-enabled test world. Give yourself `cantonesedelight:roasting_oven`, any of the four `raw_roast_*` / `raw_char_siu` blanks and Vanilla fuel. Use the GUI; each blank Shift-click moves one item and takes 60 seconds of active processing. See the Gate 8 report for exact IDs, restart tests and release hashes. Complete Survival access to the blanks still requires future Grocer seasonings.
+
+Gate 8.1: put a whole roast on FD's Cutting Board and use any legal tagged knife to receive exactly three matching `_portion` items. Only portions can be eaten; whole items have no FoodProperties. For effect testing, eat while hungry. Ordinary goose meat and its earlier processing chain remain unchanged.
 
 ## Build
 
@@ -19,8 +21,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate8.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate8.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate8.1.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate8.1.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 

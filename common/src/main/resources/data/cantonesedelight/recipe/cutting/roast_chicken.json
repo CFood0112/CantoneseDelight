@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:roast_chicken"
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  },
+  "result": [
+    {
+      "item": {
+        "id": "cantonesedelight:roast_chicken_portion",
+        "count": 3
+      }
+    }
+  ]
+}

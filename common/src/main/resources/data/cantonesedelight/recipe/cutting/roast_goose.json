@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:roast_goose"
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  },
+  "result": [
+    {
+      "item": {
+        "id": "cantonesedelight:roast_goose_portion",
+        "count": 3
+      }
+    }
+  ]
+}

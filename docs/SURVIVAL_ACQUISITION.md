@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate 8
+# 当前 Survival 获取清单 — Gate 8.1
 
-2026-10-26；对应 `0.1.0-gate8`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-26；对应 `0.1.0-gate8.1`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
 
 ## 获取类别
 
@@ -71,11 +71,15 @@
 | `fermentation_crock` | 有获取链 | 7 个原版 terracotta 按 U 形普通合成 |
 | `manual_oil_press` | 有获取链 | 2 铁锭 + 1 木棍 + 5 木板 + 1 木桶，普通合成 |
 | `roasting_oven` | 有获取链 | 6 砖块 + 2 铁栏杆 + 1 熔炉；GUI 三通道共享原版燃料 |
-| `roast_goose` | 生坯前置尚未闭环 | `raw_roast_goose` 挂炉 1200 tick → 1；仍缺商人调味料 |
-| `roast_chicken` | 生坯前置尚未闭环 | `raw_roast_chicken` 挂炉 1200 tick → 1；仍缺商人调味料 |
-| `crispy_roast_pork` | 生坯前置尚未闭环 | `raw_crispy_roast_pork` 挂炉 1200 tick → 1；仍缺商人调味料 |
-| `char_siu` | 生坯前置尚未闭环 | `raw_char_siu` 挂炉 1200 tick → 1；仍缺商人调味料 |
+| `roast_goose` | 生坯前置尚未闭环 | 挂炉 1200 tick → 1 整只熟制烧鹅；不可食用，须斩件 |
+| `roast_chicken` | 生坯前置尚未闭环 | 挂炉 1200 tick → 1 整只熟制烧鸡；不可食用，须斩件 |
+| `crispy_roast_pork` | 生坯前置尚未闭环 | 挂炉 1200 tick → 1 整块熟制烧肉；不可食用，须切件 |
+| `char_siu` | 生坯前置尚未闭环 | 挂炉 1200 tick → 1 整条熟制叉烧；不可食用，须切片 |
+| `roast_goose_portion` | 整件前置尚未闭环 | 1 整只烧鹅 + FD Knife 切板 → 3；食用 6/9.6、滋养 5 分钟、抗性 I 30 秒 |
+| `roast_chicken_portion` | 整件前置尚未闭环 | 1 整只烧鸡 + FD Knife 切板 → 3；食用 5/8.0、滋养 3 分钟、速度 I 30 秒 |
+| `crispy_roast_pork_portion` | 整件前置尚未闭环 | 1 整块脆皮烧肉 + FD Knife 切板 → 3；食用 5/8.0、滋养 3 分钟、力量 I 20 秒 |
+| `char_siu_portion` | 整件前置尚未闭环 | 1 整条叉烧 + FD Knife 切板 → 3；食用 4/6.4、滋养 3 分钟、急迫 I 45 秒 |
 
-29 个独立 Item ID + 3 个功能 BlockItem 已有 Survival 获取链；17 个已注册独立 Item 尚未完整闭环。挂炉本身已有原版合成，四种烧味已可实际烧制，但四种生坯仍受商人调味料缺口限制，不能宣称完整 Survival 菜肴链已闭环。盐、发酵、榨油、腊肠风干、整鹅/普通生熟鹅肉的既有获取方式不变。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
+29 个独立 Item ID + 3 个功能 BlockItem 已有 Survival 获取链；21 个已注册独立 Item 尚未完整闭环。当前总计 53 Item /35 Recipe。完整烧味链为 `Raw Roast Item → Roasting Oven → Whole Cooked Roast → Cutting Board → 3 Portions`，无逆向、无副产物，刀具按正常耐久。挂炉本身已有原版合成，烧制和斩件均可实际使用，但四种生坯仍受商人调味料缺口限制，不能宣称全部 Survival 前置已闭环。盐、发酵、榨油、腊肠风干、整鹅/普通生熟鹅肉的既有获取方式不变。
 
 植物/村庄世界生成只影响新 chunk/新村庄，不回填旧区域。Goose 同时进入原版新 chunk 生物生成与正常 Creature 生成名单，受原版动物数量上限、地形和水边条件约束；旧区域符合条件且有 cap 空间时也可正常生成。菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 7 未实现 Grocer、大型炊具或 Wok 用油 Charge。

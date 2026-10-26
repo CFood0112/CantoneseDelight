@@ -1,5 +1,7 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate 8.1 当前状态：`Raw Roast Item → Roasting Oven → Whole Cooked Roast → Cutting Board → 3 Portions`。四整件 ID 不变但取消 FoodProperties；新增四份装食品、四条 FD Knife 斩件 Recipe，严格应用 §7.8 冻结营养及现有 FD Nourishment / 指定 Vanilla 一级增益。当前 **53 Item（50 独立 + 3 BlockItem）/16 Block/4 BE/1 Entity/3 Recipe Type & Serializer/2 Menu/35 Recipe**。本轮只做增量和挂炉原输出最小检查，不改挂炉/Goose/普通鹅肉，也未进入下一 Gate。见 [Gate 8.1](GATE81_VALIDATION.md)。下方旧 Gate 条目是历史快照。
+
 > Gate 8 当前状态：所有者批准专用 GUI 单方块挂炉，替代旧“无 GUI / 四挂位”设计。三条独立单件通道、一个共享燃料槽、四条 1200 tick `roasting` Recipe；现有四种生坯配料、Goose 和普通鹅肉冻结不改。当前 49 Item（46 独立 + 3 BlockItem）/16 Block/4 BE/1 Entity/3 Recipe Type & Serializer/2 Menu/31 Recipe。仅做本系统增量验收，见 [Gate 8](GATE8_VALIDATION.md)。下方各旧 Gate 的“待批准”是历史快照，不表示当前状态；下一 Gate 仍须批准。
 
 > Gate 7 post-adjustment：`0.1.0-gate7.1` 新增普通生/熟鹅肉：1 Raw Goose → 3 Raw Goose Meat，三种 Vanilla 烹饪。整鹅仍供原烧鹅生坯；实体系统不改。当前 44 Item /26 Recipe，其余注册数不变；只运行增量验收。见 [Gate 7 验收末节](GATE7_VALIDATION.md)。Gate 8 仍待批准。
@@ -74,7 +76,7 @@ Cantonese_Delight/
 
 `common` 放游戏规则、纯状态机、配方 codec、存档、通用数据；`fabric` / `neoforge` 放启动、事件、交易、世界生成/掉落接入、平台燃料和 remainder 适配。客户端 screen/renderer 必须与专服加载路径隔离。通过 registry ID、Vanilla 类型与很薄的桥接访问 FD；禁止 common 直接依赖 NeoForge ItemStackHandler 等专属类型。相同 Java 包名不代表两端 FD 二进制兼容。
 
-仅注册规格清单内容：完整 V1 仍为 22 菜肴；含 Gate 7.1 两种普通鹅肉后，64 独立物品 + 7 功能 BlockItem = 71 item entries；20 blocks、6 BE types、1 entity、6 recipe types/serializers、3 menus（Gate 8 新增挂炉 menu）、1 profession、1 POI。技术必需的声音、数据组件、伤害类型、粒子等注册须单独列账。作物食物本身可承担种植用途，不新增种子物品。
+仅注册规格清单内容：完整 V1 仍为 22 菜肴；含 Gate 7.1 两种普通鹅肉和 Gate 8.1 四份装后，68 独立物品 + 7 功能 BlockItem = 75 item entries；20 blocks、7 BE types（含 Gate 6 技术风干时钟）、1 entity、6 recipe types/serializers、3 menus（含挂炉 menu）、1 profession、1 POI。烧味最终菜肴用四份装 ID，原四整件归加工中间品，不增加菜肴种类。技术必需的声音、数据组件、伤害类型、粒子等注册须单独列账。作物食物本身可承担种植用途，不新增种子物品。
 
 服务端负责物品扣除、结果产出和进度；客户端只请求交互和显示。交互包验证距离、方块、菜单会话、槽位与数量。只累计实际有效 tick，持久化剩余进度，不用世界时间差补算卸载时间。配方重载时重新核验缓存，已锁定批次采用明确一致的存档策略。
 

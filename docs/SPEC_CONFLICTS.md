@@ -1,5 +1,7 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
+> Gate 8.1：Owner 明确把四个既有可食挂炉成品改为不可食整件中间品，并新增四个最终份装 ID；原 12/10/10/8 数值已从当前规格取消。全链统一为 `Raw Roast Item → Roasting Oven → Whole Cooked Roast → Cutting Board → 3 Portions`。§4.2 四份装仍代表原四菜，整件另列中间品；完整 V1 75 Item /22 菜肴，本阶段 53 Item /35 Recipe。份装营养、倍率、Nourishment 与 Vanilla 效果为本轮冻结值，覆盖 §22 一般可调规则。两端技术验证无新 Gameplay 冲突，无需 Owner 新决策；不改挂炉、Goose、普通鹅肉或下一 Gate。
+
 > Gate 8：本轮 Owner 明确把旧 §7“无 GUI、四挂位、世界收取”改为“GUI、三通道七槽、全部菜单操作”。权威 §7、Menu manifest 和验收条目已统一替换。四种生坯及原配料不变。燃料余热暂停、单次 Shift 仅一生坯、容器余留物与单通道堵塞均按本轮规定实现；没有需要 Owner 决策的新 Gameplay 冲突。商人调味料仍留后续 Gate，不以新配方绕过。没有进入下一 Gate。
 
 > Gate 7 post-adjustment：所有者明确允许 generic 生/熟鹅肉两项，替代早期笼统“不分割”的理解；不增加胸/腿/骨/内脏等细分。`raw_goose` 为整只处理好的生鹅，保留原烧鹅生坯用途；1 整鹅不可逆切 3 生鹅肉，成年鹅不直接掉肉块。食品仅 Chicken/Cooked Chicken 级别，特色烧鹅仍属后续阶段；无待决冲突。

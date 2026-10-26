@@ -15,6 +15,7 @@ public final class Gate1NeoForgeClient {
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         var client = Minecraft.getInstance();
+        if(Boolean.getBoolean("cantonesedelight.gate81ClientAudit")){dev.cfood.cantonesedelight.audit.Gate81ClientAudit.tick(client,"neoforge");return;}
         if(Boolean.getBoolean("cantonesedelight.gate8ClientAudit")){dev.cfood.cantonesedelight.audit.Gate8ClientAudit.tick(client,"neoforge");return;}
         if(Boolean.getBoolean("cantonesedelight.gooseMeatClientAudit")){dev.cfood.cantonesedelight.audit.GooseMeatClientAudit.tick(client,"neoforge");return;}
         if(Boolean.getBoolean("cantonesedelight.gate7ClientAudit")){dev.cfood.cantonesedelight.audit.Gate7ClientAudit.tick(client,"neoforge");return;}
