@@ -1,13 +1,20 @@
 param(
     [Parameter(Mandatory=$true)][ValidateSet('Fabric','NeoForge')][string]$Loader,
     [string]$Environment,
-    [string]$MinecraftRoot = 'D:/工具箱/.minecraft',
+    [string]$MinecraftRoot,
     [string]$JavaHome = $env:JAVA21_HOME,
-    [switch]$KeepWindow
+    [switch]$KeepWindow,
+    [switch]$CheckOnly
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repo = Split-Path $PSScriptRoot -Parent
+# Keep this script ASCII so Windows PowerShell 5.1 can read it without a BOM.
+if (-not $MinecraftRoot) { $MinecraftRoot = 'D:/' + [char]0x5DE5 + [char]0x5177 + [char]0x7BB1 + '/.minecraft' }
+if (-not (Test-Path -LiteralPath (Join-Path $MinecraftRoot 'libraries'))) {
+    throw "Minecraft libraries directory not found: $MinecraftRoot. Supply -MinecraftRoot with your launcher game root."
+}
+$MinecraftRoot = (Resolve-Path -LiteralPath $MinecraftRoot).Path
 if (-not $Environment) {
     $Environment = if ($Loader -eq 'Fabric') { '1.21.1-Fabric 0.20.1' } else { '1.21.1-NeoForge_21.1.265' }
 }
@@ -18,7 +25,7 @@ if ((Get-Content "$JavaHome/release" -Raw) -notmatch 'JAVA_VERSION="21\.') { thr
 $jar = if ($Loader -eq 'Fabric') { Join-Path $repo 'fabric/build/libs/cantonesedelight-fabric-0.1.0-gate5.jar' } else { Join-Path $repo 'neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate5.jar' }
 if (-not (Test-Path -LiteralPath $jar)) { throw "Production JAR not found: $jar. Run a clean build first." }
 $manifestFile = Get-ChildItem -LiteralPath $game -Filter '*.json' -File | Select-Object -First 1
-$manifest = Get-Content -LiteralPath $manifestFile.FullName -Raw | ConvertFrom-Json
+$manifest = Get-Content -LiteralPath $manifestFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
 $nativeDir = Join-Path $game 'manual-natives'
 New-Item -ItemType Directory -Path $nativeDir -Force | Out-Null
 $cp = [Collections.Generic.List[string]]::new()
@@ -29,6 +36,8 @@ foreach ($lib in $manifest.libraries) {
         foreach ($rule in $lib.rules) {
             $matches = (-not $rule.os -or (-not $rule.os.name -or $rule.os.name -eq 'windows'))
             if ($rule.os.arch -and $rule.os.arch -notin @('amd64','x86_64')) { $matches = $false }
+            if ($rule.os.version -and [Environment]::OSVersion.Version.ToString() -notmatch $rule.os.version) { $matches = $false }
+            if ($rule.features) { $matches = $false }
             if ($matches) { $allowed = $rule.action -eq 'allow' }
         }
     }
@@ -40,7 +49,7 @@ foreach ($lib in $manifest.libraries) {
         $relative = $parts[0].Replace('.','/') + '/' + $parts[1] + '/' + $parts[2] + '/' + $parts[1] + '-' + $parts[2] + $classifier + '.jar'
         $path = Join-Path "$MinecraftRoot/libraries" $relative
     }
-    if (-not (Test-Path -LiteralPath $path)) { throw "Missing local library: $($lib.name)" }
+    if (-not (Test-Path -LiteralPath $path)) { throw "Missing local library: $($lib.name). Checked: $path" }
     if (-not $cp.Contains($path)) { $cp.Add($path) }
     if ($lib.name -match 'natives-windows') {
         $zip = [IO.Compression.ZipFile]::OpenRead($path)
@@ -49,6 +58,12 @@ foreach ($lib in $manifest.libraries) {
     }
 }
 $cp.Add((Join-Path $game ($manifest.id + '.jar')))
+foreach ($path in $cp) { if (-not (Test-Path -LiteralPath $path)) { throw "Missing classpath file: $path" } }
+$releaseZip = [IO.Compression.ZipFile]::OpenRead($jar)
+try {
+    if ($releaseZip.Entries.FullName -match '/audit/') { throw 'Audit classes found in JAR. Rebuild without audit properties before manual testing.' }
+} finally { $releaseZip.Dispose() }
+if ($CheckOnly) { Write-Output "Preflight OK: $Loader; $($cp.Count) classpath files; Minecraft root: $MinecraftRoot"; return }
 $mods = Join-Path $game 'mods'; New-Item -ItemType Directory -Path $mods -Force | Out-Null
 $installed = Join-Path $mods 'cantonesedelight-local-test.jar'
 Copy-Item -LiteralPath $jar -Destination $installed -Force
@@ -58,10 +73,9 @@ foreach ($arg0 in $manifest.arguments.jvm) { if ($arg0 -is [string]) { $arg=$arg
 $args.Add($manifest.mainClass)
 foreach ($arg0 in $manifest.arguments.game) { if ($arg0 -is [string]) { $arg=$arg0; foreach ($key in $values.Keys) { $arg=$arg.Replace('${'+$key+'}',$values[$key]) }; $args.Add($arg) } }
 $quoted = foreach ($arg in $args) { '"' + $arg.Replace('"','\"') + '"' }
-$window = if ($KeepWindow) { 'Normal' } else { 'Normal' }
 Write-Output "Starting $Loader manual client with $installed"
 Write-Output 'Offline development identity only; launcher account credentials are not read.'
-$p = Start-Process -FilePath "$JavaHome/bin/java.exe" -ArgumentList $quoted -WorkingDirectory $game -WindowStyle $window -PassThru
+$p = Start-Process -FilePath "$JavaHome/bin/java.exe" -ArgumentList $quoted -WorkingDirectory $game -WindowStyle Normal -RedirectStandardOutput "$game/manual-client.stdout.log" -RedirectStandardError "$game/manual-client.stderr.log" -PassThru
 Write-Output "Client PID=$($p.Id); close the game normally when finished."
-Wait-Process -Id $p.Id
+$p.WaitForExit()
 exit $p.ExitCode

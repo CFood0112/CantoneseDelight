@@ -24,6 +24,8 @@ Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft
 
 ## Isolated Gate 1 probes
 
+For interactive local testing with the production JAR and existing game libraries, run `./tools/Start-ManualClient.ps1 -Loader Fabric` or `-Loader NeoForge`. Use a new creative world with commands enabled. The script uses an offline `CantoneseTester` identity and leaves the game open; it does not read launcher credentials. `-CheckOnly` verifies local classpath files without starting Minecraft or installing the mod. Set `-MinecraftRoot` if the launcher libraries/assets live elsewhere. Windows PowerShell 5.1 is supported. Client logs are `manual-client.stdout.log` and `manual-client.stderr.log` inside the selected local environment.
+
 `src/audit/` is included **only** with `-Pgate1Audit`. That build is a test artifact, not a distributable. The probes add no gameplay registrations beyond the separately approved main content. Temporary honey-bottle/sugar recipes and a gated furnace Mixin test technical behavior, then restore the recipe manager. Use only disposable test worlds: probes operate at `(0, 100, 0)` and `(8, 100, 8)` and clean up nearby test item entities.
 
 After reviewing and accepting the Minecraft EULA:
