@@ -16,11 +16,13 @@ public final class CantoneseDelight {
     public static void init() {
         ModBlocks.register();
         ModItems.register();
+        dev.cfood.cantonesedelight.registry.ModEntities.register();
         dev.cfood.cantonesedelight.registry.ModBlockEntities.register();
         dev.cfood.cantonesedelight.registry.ModRecipes.register();
         dev.cfood.cantonesedelight.registry.ModMenus.register();
         dev.architectury.event.events.common.LifecycleEvent.SETUP.register(()->net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.put(ModItems.SOYBEAN_MEAL.get(),.65F));
         NaturalAcquisition.init();
+        dev.cfood.cantonesedelight.world.GooseSpawning.init();
         LOGGER.info("Cantonese Delight initialized; Java {}", Runtime.version());
     }
 }

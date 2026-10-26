@@ -1,0 +1,16 @@
+package dev.cfood.cantonesedelight.registry;
+
+import dev.architectury.registry.registries.*;
+import dev.architectury.registry.level.entity.*;
+import dev.cfood.cantonesedelight.entity.GooseEntity;
+import dev.cfood.cantonesedelight.world.GooseSpawning;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+public final class ModEntities {
+    private static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create("cantonesedelight",Registries.ENTITY_TYPE);
+    public static final RegistrySupplier<EntityType<GooseEntity>> GOOSE=TYPES.register("goose",()->EntityType.Builder.of(GooseEntity::new,MobCategory.CREATURE).sized(.8F,1.15F).eyeHeight(.95F).clientTrackingRange(8).updateInterval(3).build("cantonesedelight:goose"));
+    public static void register(){TYPES.register();EntityAttributeRegistry.register(GOOSE,GooseEntity::attributes);SpawnPlacementsRegistry.register(GOOSE,SpawnPlacementTypes.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,GooseSpawning::canSpawn);}
+    private ModEntities(){}
+}

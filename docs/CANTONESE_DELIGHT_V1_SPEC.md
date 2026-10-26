@@ -1059,13 +1059,13 @@ Preferred food/breeding items:
 
 Vanilla seeds may also attract/breed geese for intuitive compatibility.
 
-Player-bred geese may be slightly less aggressive toward the breeder, but they remain geese: no sit/follow/pet-command system.
+Gate 7: player-bred offspring records one persistent `Domestic` boolean, making normal territorial intrusion slightly less sensitive for all players. It does not identify a breeder/owner, grant taming or enable sit/follow/pet commands. Both wild and domestic geese retaliate when attacked and protect nearby goslings.
 
 ## 12.6 Generation
 
 Natural groups should favor open, water-adjacent environments such as river/lake edges, plains near water and swamp edges.
 
-Suggested group size: 2–5, sometimes with goslings.
+Gate 7 initial group size: **2–4**, sometimes with goslings through Vanilla AgeableMob group behavior. Spawn weight is **6**, appended to the Creature list. The `cantonesedelight:has_goose` biome tag initially includes river, swamp, mangrove swamp, plains, sunflower plains, forest, birch forest and meadow. Actual spawn positions must be bright dry shore land in the Overworld with water within five horizontal blocks (square) and two vertical blocks. Lakes are covered by these land biomes plus the water check. Ocean biomes, underwater positions, Nether and End are rejected; no existing spawn entries are replaced.
 
 ## 12.7 Water behavior
 
@@ -1082,12 +1082,32 @@ Do not add goose breast/leg/wing/fat/liver item fragmentation.
 
 No goose egg system in V1.
 
+Gate 7 balance: each adult drops **1 `raw_goose`** and **0–2 Vanilla feathers**; babies drop neither meat nor feathers. Fire does not create a new roasted item/recipe. Standard Animal experience and breeding behavior are reused.
+
 ## 12.9 Optional polish
 
 Optional advancement ideas, not core blockers:
 
 - **“惹鹅干什么？”** — first time attacked by a goose; description: “它已经警告过你了。”
 - Group-aggro advancement may be added later if desired.
+
+## 12.10 Gate 7 implementation and initial parameters
+
+Goose extends Vanilla `Animal`, not Chicken or TamableAnimal. It has no egg timer, owner, tame flag, commands, riding or inventory. Health starts at 10 HP, attack attribute at 2 HP with small Vanilla knockback (attribute 0.2); ordinary difficulty/armor rules still apply.
+
+| Rule | Wild adult | Domestic adult | Adult protecting a baby |
+|---|---:|---:|---:|
+| Warning range | 3 blocks | 2 blocks | 5 blocks |
+| Warning duration before closer intrusion can attack | 40 ticks | 60 ticks | 20 ticks |
+| Attack proximity after warning | 1.75 blocks | 1.25 blocks | 2.5 blocks |
+
+The protection check only searches babies within 6 blocks, at most once per 20 ticks. Calm player detection runs every 10 ticks with line of sight. Warning faces the player, stops wandering, vocalizes and spreads wings. Backing beyond warning range + 0.75 or breaking line of sight ends warning. Holding legal food allows normal approach/tempting for an unprovoked adult without nearby goslings; food does not cancel an existing attack or disable protection.
+
+Attacking an adult immediately provokes it and adults within **10 blocks** in one local query; propagation is not recursive. Hurting a gosling alerts nearby adults, but the gosling never attacks. Each pursuit lasts at most **200 ticks** and ends when player/Goose escapes **12 blocks** from its respective pursuit bounds, when the target is dead/creative/spectator, or after 40 ticks without line of sight. Repeated hits by the current target do not extend that pursuit. After de-escalation there is a 200-tick ordinary-intrusion grace period; a new explicit attack still provokes retaliation.
+
+Food uses `cantonesedelight:goose_food`: soybean, soybean meal, wheat seeds, pumpkin seeds, melon seeds and beetroot seeds. Vanilla TemptGoal, BreedGoal and FollowParentGoal provide attraction, two-parent breeding and gosling following. Parents receive 6000-tick cooldown; babies start at -24000 age ticks and grow normally. The custom `Domestic` flag plus Vanilla age/health/cooldown data persists; warning/attack targets and timers do not persist and restart calm. No owner UUID is introduced.
+
+One Vanilla `AmphibiousPathNavigation` handles land/water, with water path cost relaxed, server-side surface buoyancy and a small shore-collision lift only for dry navigation targets. Bounded local water/shore seeking and cohesion goals favor water and nearby companions without a migration or leader system. Development art is a code-native long-neck white model with orange bill/feet and black eyes, using Vanilla wool material; babies are half size. Temporary Vanilla parrot/goat/fox sounds distinguish calm, warning, attack and hurt. No new animation/sound library is required.
 
 ---
 

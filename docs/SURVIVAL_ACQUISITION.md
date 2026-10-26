@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate 6
+# 当前 Survival 获取清单 — Gate 7
 
-2026-10-26；对应 `0.1.0-gate6`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-26；对应 `0.1.0-gate7`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
 
 ## 获取类别
 
@@ -19,6 +19,7 @@
 | 发酵 | 酱醅 + 水 → 8 酱油 / 120000 tick；豆腐 + 盐 → 4 腐乳 / 72000 tick；仅正常加载 ticking 累计 |
 | 手动榨油 | 4 黄豆 / 8 南瓜种子 / 8 西瓜种子 + 1 空瓶 → 1 瓶烹调用油；黄豆另产 2 豆粕；手动把手启动，每批 100 tick |
 | 自然风干 | 1 腊肠胚挂在方块底面，48000 有效晴天/非水浸服务器 tick → 1 广式腊肠；雨/雷、水浸、卸载暂停，内部阶段进度保存 |
+| Goose | 主世界八类淡水岸边 biome、小群体 2–4；成年掉 1 生鹅肉及 0–2 羽毛，幼鹅无肉/羽毛；黄豆、豆粕及四种原版种子可繁殖 |
 
 ## 全部 40 个独立 Item + 2 个功能 BlockItem
 
@@ -35,7 +36,7 @@
 | `shrimp` | 有获取链 | Fishing；Fisherman Trade（新手） |
 | `peeled_shrimp` | 有获取链 | 基础加工：shrimp + Knife + FD Cutting Board |
 | `sea_bass` | 有获取链 | Fishing；Fisherman Trade（学徒） |
-| `raw_goose` | 本阶段尚未闭环 | Goose 未实现；不以鸡肉替代 |
+| `raw_goose` | 有获取链 | 成年 Goose 死亡掉 1，野生获取或合法食物繁殖养殖；幼鹅不掉肉 |
 | `rice_noodles` | 有获取链 | 基础加工：FD rice + water bucket → FD Cooking Pot；沿用 FD 自带米的获取 |
 | `vermicelli` | 有获取链 | 基础加工：starch + water bucket → FD Cooking Pot |
 | `starch` | 有获取链 | 基础加工：Vanilla potato + Knife + FD Cutting Board |
@@ -46,7 +47,7 @@
 | `fermented_bean_curd` | 有获取链 | 豆腐 + 盐 → 发酵坛，每批 4 份 / 3 天有效 tick |
 | `soy_sauce` | 有获取链 | 酱醅 + 水 → 发酵坛，每批 8 份 / 5 天有效 tick；逐份供玻璃瓶装瓶 |
 | `cooking_oil` | 有获取链 | 手动榨油器：4 黄豆 / 8 南瓜种子 / 8 西瓜种子 + 1 空瓶，产 1 瓶油 |
-| `soybean_meal` | 有获取链 | 每次黄豆压榨产 2；65% 概率堆肥；未来鹅饲料 tag 已准备，鹅未实现 |
+| `soybean_meal` | 有获取链 | 每次黄豆压榨产 2；65% 概率堆肥；Goose 食物/繁殖 tag 已生效 |
 | `salt` | 有获取链 | 海水瓶熔炉 / FD Cooking Pot；Grocer 尚未实现 |
 | `seawater_bottle` | 有获取链 | 空瓶对 `minecraft:is_ocean` biome 内水源取水 |
 | `raw_cantonese_sausage` | 有获取链 | 肉馅 + 糖 + 盐，普通合成 |
@@ -56,7 +57,7 @@
 | `five_spice_powder` | 本阶段尚未闭环 | Grocer 未实现 |
 | `white_vinegar` | 本阶段尚未闭环 | Grocer 未实现 |
 | `maltose` | 本阶段尚未闭环 | Grocer 未实现 |
-| `raw_roast_goose` | 本阶段尚未闭环 | 配方已有；raw_goose 与多种商人调味料无来源 |
+| `raw_roast_goose` | 本阶段尚未闭环 | 原有配方保留，raw_goose 现已可得；仍缺多种商人调味料，本 Gate 没有新增烧鹅 Recipe |
 | `raw_roast_chicken` | 本阶段尚未闭环 | 配方已有；五香粉、蚝油、麦芽糖等商人调味料无来源 |
 | `raw_crispy_roast_pork` | 本阶段尚未闭环 | 配方已有；五香粉、蚝油、白醋等商人调味料无来源 |
 | `raw_char_siu` | 本阶段尚未闭环 | 盐/酱油/腐乳已有来源；仍缺五香粉、蚝油、麦芽糖 |
@@ -67,6 +68,6 @@
 | `fermentation_crock` | 有获取链 | 7 个原版 terracotta 按 U 形普通合成 |
 | `manual_oil_press` | 有获取链 | 2 铁锭 + 1 木棍 + 5 木板 + 1 木桶，普通合成 |
 
-26 个独立 Item ID + 2 个功能 BlockItem 已有 Survival 获取链；14 个独立 Item 留待后续系统。盐使酱醅、腊肠胚、酱油与腐乳闭环；榨油使油与豆粕闭环；风干补齐广式腊肠。腊肠胚沿用原 ID，技术方块没有新增 Item ID。四种烧味生坯仍受 Goose / 商人调味料缺口限制。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
+27 个独立 Item ID + 2 个功能 BlockItem 已有 Survival 获取链；13 个独立 Item 留待后续系统。盐使酱醅、腊肠胚、酱油与腐乳闭环；榨油使油与豆粕闭环；风干补齐广式腊肠；Goose 补齐生鹅肉。腊肠胚沿用原 ID，技术方块没有新增 Item ID。四种烧味生坯仍受商人调味料缺口限制，正式烧制系统未实现。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
 
-新世界生成只影响新 chunk/新村庄，不回填旧区域。旧世界可探索新区域；菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 6 未实现 Goose、Grocer、大型炊具或 Wok 用油 Charge。
+植物/村庄世界生成只影响新 chunk/新村庄，不回填旧区域。Goose 同时进入原版新 chunk 生物生成与正常 Creature 生成名单，受原版动物数量上限、地形和水边条件约束；旧区域符合条件且有 cap 空间时也可正常生成。菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 7 未实现 Grocer、大型炊具或 Wok 用油 Charge。

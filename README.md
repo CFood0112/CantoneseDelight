@@ -2,7 +2,7 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: Gate 6 natural Cantonese sausage drying. There are 42 item IDs, 15 blocks, three BEs, one menu and 22 recipes. The existing raw sausage item hangs from a supporting block's underside and becomes one finished sausage after 48000 valid server ticks. Global rain/thunder, water and unloaded chunks pause progress. A minimal technical BE saves exact progress within four visual AGE stages; there is no separate hanging-sausage item, rack, GUI or drying recipe type. Earlier approved content remains available. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 6 verification](docs/GATE6_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`. The next Gate awaits approval.
+Current milestone: Gate 7 Goose. One neutral territorial Animal entity adds freshwater-shore spawning, warning before aggression, bounded adult group retaliation, gosling protection, breeding, swimming and raw-goose drops. There are still 42 item IDs, 15 blocks, three BEs, one menu and 22 recipes. Gate 6 finishing rejects placement into existing water while retaining later waterlogging and any suitable supporting underside. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 7 verification](docs/GATE7_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`. Gate 8 awaits approval.
 
 ## Build
 
@@ -17,8 +17,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate6.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate6.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate7.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate7.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 
@@ -110,3 +110,20 @@ For manual testing, run `./tools/Start-ManualClient.ps1 -Loader Fabric` or `-Loa
 ```
 
 Require `GATE6 SERVER AUDIT SUCCESS` and `GATE6 DISK RESTART SUCCESS` per Loader. Actual client tests use `-Pgate6ClientServer` plus `-Pgate1Audit -Pgate6Audit`; connect an isolated local client with `Start-LocalClient.ps1 -Gate6Audit -AuditServerPort 25587` (Fabric) or `25588` (NeoForge), supplying its environment and matching audit JAR. Require `GATE6 CLIENT NETWORK SUCCESS` and `GATE6 NETWORK CLIENT SERVER SUCCESS`. Rebuild without audit properties before manual play or distribution.
+
+## Gate 7: Goose
+
+Goose favors river/swamp and freshwater banks in eight selected Overworld biome types. Weight 6, target group 2–4; shore checks reject dry sites, underwater/ocean, Nether and End. Spawns append through Architectury without replacing existing lists. Adults have 10 HP, 2 HP attack damage and slight knockback. Wild adults warn inside 3 blocks; staying closer than 1.75 blocks for 40 ticks triggers attack. Domestic adults tolerate closer approach; adults near goslings are more protective. One local 10-block retaliation query alerts adults, never recursively. Pursuit ends within 200 ticks / 12 blocks; escaping clears it.
+
+Soybeans, soybean meal, wheat/pumpkin/melon/beetroot seeds attract and breed geese. Vanilla two-parent breeding produces a baby with a single `Domestic` flag, not an owner or pet. Age, health and breeding cooldown save normally; aggression does not persist. One amphibious navigator, buoyancy and small shore assistance handle water and land. Adults drop one raw goose and 0–2 feathers; babies drop neither. No eggs, taming, commands, riding or storage.
+
+Manual test: use the existing `Start-ManualClient.ps1 -Loader Fabric` / `NeoForge` entry. In a fresh test world with commands, `/summon cantonesedelight:goose ~ ~ ~` and `/give @s cantonesedelight:soybean 16`. Test territorial behavior in Survival with an empty hand; Creative/Spectator players are ignored. Legal held food can calm ordinary approach, but does not cancel provoked attacks or baby protection. A nearby pond allows swimming/shore testing. Development art and Vanilla sounds are temporary.
+
+```powershell
+./tools/Prepare-Gate7AuditServers.ps1
+./tools/gradle21.ps1 -UseSystemProxy -Pgate1Audit -Pgate7Audit :fabric:runServer :neoforge:runServer
+./tools/gradle21.ps1 -UseSystemProxy -Pgate1Audit -Pgate7Audit -Pgate7Reload :fabric:runServer :neoforge:runServer
+./tools/gradle21.ps1 -UseSystemProxy -Pgate1Audit -Pgate7Audit -Pgate7FoodAudit :fabric:runServer :neoforge:runServer build
+```
+
+Require `GATE7 SERVER AUDIT SUCCESS`, `GATE7 DISK RESTART SUCCESS` and `GATE7 FOOD FOLLOW SUCCESS` per Loader. Actual client tests add `-Pgate7ClientServer`; the matching isolated client uses `Start-LocalClient.ps1 -Gate7Audit -AuditServerPort 25589` (Fabric) / `25590` (NeoForge), supplying environment and audit JAR. Require `GATE7 CLIENT NETWORK SUCCESS` / `GATE7 NETWORK CLIENT SERVER SUCCESS`. Rebuild without audit properties for manual play or release. Do not run fixtures in valued worlds.

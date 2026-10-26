@@ -1,0 +1,7 @@
+{
+  "type":"minecraft:entity",
+  "pools":[
+    {"rolls":1,"conditions":[{"condition":"minecraft:entity_properties","entity":"this","predicate":{"flags":{"is_baby":false}}}],"entries":[{"type":"minecraft:item","name":"cantonesedelight:raw_goose"}]},
+    {"rolls":1,"conditions":[{"condition":"minecraft:entity_properties","entity":"this","predicate":{"flags":{"is_baby":false}}}],"entries":[{"type":"minecraft:item","name":"minecraft:feather","functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":0,"max":2}}]}]}
+  ]
+}

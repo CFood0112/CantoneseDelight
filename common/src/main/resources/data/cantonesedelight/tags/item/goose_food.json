@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "cantonesedelight:soybean_meal"
+    "cantonesedelight:soybean_meal",
+    "cantonesedelight:soybean",
+    "minecraft:wheat_seeds",
+    "minecraft:pumpkin_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:beetroot_seeds"
   ]
 }
