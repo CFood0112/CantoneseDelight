@@ -1,5 +1,7 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
+> Gate10：Owner更新全局探索原则：GUI可允许任意物品，无GUI世界厨具可按广义料理原料粗分类，但绝不能以实际Recipe候选过滤。Clay Pot实施FoodProperties OR独立宽泛tag；Steamer任意输入保持，Wok/Crock仅更新未来规格/迁移说明、不改代码。锅巴旧临时2饥饿值不是本阶段冻结值，按Owner明确TBD撤去FoodProperties。六菜食物值/效果、锅巴食物值/效果、砂煲合成均保留TBD。READY米饭拆除返未取米饭及其保证锅巴；已返容器不重放，水不变回瓶桶。没有新增需要Owner决定的冲突，详见 [Gate10](GATE10_VALIDATION.md)。
+
 > Gate 9.1：两个蒸笼 Owner TBD 均已关闭，食品属性/效果见权威§8.9。合成图为6竹子而文字原写4，已询问 Owner 并最终选择按图有序 `BSB / B B / BSB`，即6 Bamboo+2 String→1，不保留4竹子方案。无未解决的新Gameplay冲突；蒸笼主体及既有系统未改。原先“通过后继续下一Gate”的不完整指令已被补充指令明确替换为“完成Gate9.1后停止”。
 
 > Gate 9：Owner 冻结蒸笼共享水 1200/3600/7200、每实际推进层每 tick 耗 1、水瓶是蒸水蛋额外原料、任意待加工原料可进入、唯一完整匹配才开始、暂停保持锁定、结构变更关闭 GUI、拆主层水丢失。发现“插底/合塔会改变水归属甚至突破容量”的未定义边界后已询问；Owner 最终选择 **只允许顶部叠层，禁止插底及合塔**，实现为放置失败且不耗物/水。没有水迁移/合并机制。仍只保留两个原定 Owner TBD：四菜 Nutrition/Saturation/Buff；蒸笼 Survival 合成。发酵坛探索一致性另排小调整，本 Gate 不改代码。详见 [Gate 9](GATE9_VALIDATION.md)。

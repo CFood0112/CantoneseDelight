@@ -9,6 +9,7 @@ import java.util.*;
 
 public final class ModBlocks {
     private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create("cantonesedelight",Registries.BLOCK);
+    public static final RegistrySupplier<Block> CLAY_POT=BLOCKS.register("clay_pot",()->new ClayPotBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).strength(2.5F).noOcclusion()));
     public static final RegistrySupplier<Block> STEAMER=BLOCKS.register("steamer",()->new SteamerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_PLANKS).strength(2.5F).noOcclusion()));
     public static final RegistrySupplier<Block> ROASTING_OVEN=BLOCKS.register("roasting_oven",()->new RoastingOvenBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOKER).strength(3.5F).lightLevel(s->s.getValue(RoastingOvenBlock.LIT)?13:0)));
     public static final RegistrySupplier<Block> CROCK=BLOCKS.register("fermentation_crock",()->new FermentationCrockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).strength(2.5F).noOcclusion()));

@@ -88,11 +88,11 @@ Do **not** re-add the following to V1 unless explicitly requested later:
 6. **No forced chunk loading.** Long processes progress only while their chunks are normally loaded.
 7. **V1 is deliberately bounded.** Do not build generic future-proof frameworks unless current V1 content requires them.
 
-## 2.1 Global cooking exploration principle — Owner decision, Gate 9
+## 2.1 Global cooking exploration principle — Owner revision, Gate 10
 
-For Wok, Clay Pot, Steamer and Fermentation Crock, preparation must allow arbitrary items rather than reveal recipes through ingredient acceptance. Wrong ingredients, wrong seasonings, dirt and diamonds may be inserted before processing. Invalid/incomplete combinations remain available for withdrawal: no progress, processing resource cost or input lock; no red cross, missing-ingredient hints, correctness feedback or automatic ejection. Existing deliberate stage/start actions remain where specified; correct matching is checked internally without exposing candidate membership.
+GUI cooking equipment may accept arbitrary items (Steamer includes dirt/diamonds). No-GUI world-interaction cookware may restrict preparation to broad **cooking materials**, using FoodProperties and coarse data tags, but **must never use actual Recipe membership or candidate viability to decide acceptance**. Legitimate but incorrect ingredients remain withdrawable with no progress, cooking-resource cost or input lock; no red cross, missing/correct ingredient hints or automatic ejection. Non-food materials such as dirt/diamonds/tools may be rejected by coarse classification in world cookware. Existing deliberate stage/start actions remain where specified.
 
-Steamer implements this principle in Gate 9. Wok and Clay Pot future specifications below adopt it now. **Fermentation Crock code remains the accepted Gate 4 legacy implementation in this Gate; schedule a separate small consistency adjustment later.** Gate 9 does not authorize that code change. Dedicated roast-blank slots in Roasting Oven and dedicated oil-source/bottle slots in Oil Press remain explicit exceptions.
+Steamer keeps its accepted arbitrary-input GUI behavior. Clay Pot implements broad cooking-material preparation in Gate10. Wok future specs and Fermentation Crock migration targets adopt this distinction; **neither Wok nor Crock production code is changed in Gate10**. Crock still needs a separate consistency adjustment from its legacy candidate filtering. Dedicated roast-blank slots and Oil Press source/bottle slots remain explicit exceptions.
 
 ---
 
@@ -462,7 +462,7 @@ Stage 1 should use a uniform/compatible first-stage duration so shared partial c
 
 ## 5.5 Ingredient acceptance and cancellation
 
-- Before active cooking, allow arbitrary items without consulting recipe candidates for insertion acceptance (§2.1).
+- Future world-interaction Wok may use broad cooking-material classification per §2.1; never consult recipe candidates for insertion acceptance. No Wok implementation is authorized by Gate10.
 - Invalid/incomplete stage combinations remain in the Wok without hints, resource cost, progress or locking. Preserve the existing stage/start actions and shared Stage-1 candidate design; validate cooking internally rather than leak it through insertion.
 - Before active cooking, **sneak + empty hand** removes the most recently inserted item.
 - During active cooking, inputs cannot be removed.
@@ -551,14 +551,16 @@ Place ingredients in world-interaction Clay Pot
 
 No GUI. No staged ingredient order. No Wok Spatula.
 
+Eight internal positions, each one item. Main-hand right-click inserts one broad cooking ingredient into the next position; sneak + empty hand withdraws the last insertion before cooking. The ninth item fails without consumption. Classification is FoodProperties OR `cantonesedelight:cooking_ingredients`, independent of pot contents or recipe candidates. The data tag includes existing `c:foods`, `c:crops/grain`, `c:foods/dough`, `c:foods/pasta` and broad Vanilla/project ingredients, not just the six recipes' union. Carrot, potato, apple, beef and egg are accepted; dirt, diamond, cobblestone, pickaxes, swords and torches are rejected. Invalid food-only combinations remain silently inert and withdrawable.
+
 ## 6.2 Water model
 
 Water is a Clay Pot resource, not a normal ingredient slot.
 
-- Water bottle adds a small water charge and returns glass bottle.
-- Water bucket fills to the allowed maximum and returns bucket.
+- Maximum reserve is exactly3. Plain Vanilla water bottle adds1 when not full and immediately returns glass; water bucket tops reserve up to3 and immediately returns an empty bucket. Full reserve consumes neither. Water occupies no ingredient position. Other potion contents, milk and lava do not supply water.
 - The player does not see numeric mB values.
 - Extra water does not invalidate a recipe; only the required amount is consumed.
+- Debit the recipe's required water **once on actual start**, only after complete unique matching and heat/water checks. No continuous steaming-water cost and no heat-loss refund. Unused reserve survives normal collection; breaking never reconstructs it into bottles/buckets. Water insertion, like ingredient insertion, is available only while IDLE.
 
 Frozen initial water requirements:
 
@@ -579,14 +581,9 @@ The numeric charge scale is an internal abstraction and may be implemented diffe
 - Heat loss pauses, does not reset.
 - No overcooking/burning failure in V1.
 - Completion may remain indefinitely until collected.
-- Typical cooking times should be significantly longer than Wok cooking; exact ticks are tunable.
+- On start, snapshot recipe/result/remainders/duration/servings/crispy flag and lock inputs. Heat loss preserves them in PAUSED. READY/remaining congee/unclaimed crispy rice reject new ingredients.
 
-Suggested relative timing:
-
-- dry/braised pots: 15–20 s
-- vermicelli shrimp pot: ~20 s
-- claypot rice: ~25 s
-- congee: ~30 s
+Gate10 exact recipe timings and servings are fixed in §6.8 below.
 
 ## 6.4 Multi-serving congee
 
@@ -610,11 +607,11 @@ This is a reward, not a failure state.
 
 ## 6.6 Ingredient cancellation
 
-Before active cooking, sneak + empty hand removes the most recently added ingredient. Allow arbitrary items per §2.1. Wrong/incomplete combinations remain inert and withdrawable, with no resource consumption, lock, progress or recipe hints; do not reject or eject them to reveal recipes.
+Before active cooking, sneak + empty hand removes the most recently added ingredient. Allow broad cooking materials per §2.1 even if no formal recipe could use them. Wrong/incomplete/extra/ambiguous combinations remain inert and withdrawable, with no resource consumption, lock, progress or recipe hints. Cooking/paused inputs cannot be cancelled or changed.
 
 ## 6.7 Recipe data requirements
 
-Clay Pot recipes need at least:
+Clay Pot recipes use `cantonesedelight:clay_pot_cooking` and need:
 
 - ingredients
 - water requirement
@@ -622,6 +619,31 @@ Clay Pot recipes need at least:
 - servings
 - crispy-rice flag
 - result
+
+## 6.8 Gate10 exact recipes and persistence
+
+Every ingredient below is one item; matching is complete, unique and unordered. Missing or extra items do not match. Result stack count is1; `servings` determines the claim count.
+
+| Result | Ingredients | Water | cooking_time | servings | crispy_rice |
+|---|---|---:|---:|---:|---|
+| `sizzling_chicken_claypot` | minecraft:chicken, scallion, ginger, garlic, soy_sauce, minecraft:sugar, salt, oyster_sauce | 0 | 400 | 1 | false |
+| `hakka_stuffed_tofu_claypot` | tofu, minced_pork, scallion, salt, soy_sauce | 0 | 400 | 1 | false |
+| `cantonese_sausage_claypot_rice` | farmersdelight:rice, cantonese_sausage, soy_sauce, minecraft:sugar, oyster_sauce | 1 | 500 | 1 | true |
+| `fermented_bean_curd_chicken` | minecraft:chicken, scallion, ginger, garlic, fermented_bean_curd, soy_sauce, minecraft:sugar | 0 | 400 | 1 | false |
+| `shrimp_congee` | farmersdelight:rice, shrimp, ginger, scallion, salt | 3 | 600 | 3 | false |
+| `garlic_vermicelli_shrimp_claypot` | vermicelli, shrimp, garlic, scallion, soy_sauce, salt | 1 | 400 | 1 | false |
+
+Recipe JSON fields: `ingredients`, `water_requirement`, `cooking_time`, `servings`, `crispy_rice`, `result`, plus `type`. Reuse the existing directly-below heat rule already verified for Steamer; no shared heat behavior changes.
+
+States: IDLE, COOKING, PAUSED, READY, CRISPY_RICE_READY. Save eight original item positions/order, water, recipe ID, progress/duration, result/remainder snapshots, remaining servings and crispy flag. Only actual loaded server BE ticks advance; no world-time catchup or force-loading.
+
+At completion consume originals, switch READY and clear the remainder queue before safely dropping native bottle/container returns once near the pot, outside the heat column when an already-loaded free adjacent position is available. Ready/reloaded/restarted pots do not emit those containers again. Water source containers are returned immediately when filling.
+
+Empty-hand right-click takes one serving. Congee permits exactly3 claims without an empty bowl. Taking rice yields one rice result and transitions to CRISPY_RICE_READY; next empty-hand click yields exactly1 crispy rice and resets the batch. No spoilage or overcooking.
+
+Breaking IDLE returns stored inputs; COOKING/PAUSED returns originals and loses progress/spent water; READY returns remaining servings; rice READY also returns its guaranteed unclaimed crispy rice entitlement; CRISPY_RICE_READY returns one remaining crispy rice. Already-emitted remainders never drop again. All stored water is lost on breaking without container reconstruction. No GUI, Container automation, pipes, external Fluid API, auto-filling or auto-collection.
+
+Owner TBD: six dishes' Nutrition, Saturation and Food Effects; `crispy_rice` FoodProperties/Effect; Clay Pot Survival crafting. Six new results and existing crispy rice have **no FoodProperties** until approved; the old temporary crispy-rice value is removed. Do not invent a crafting recipe. Current Gate10 counts: **65 Item (60 independent +5 BlockItems),18 Blocks,6 BE types,1 Entity,5 Recipe Types/Serializers,3 Menus,46 own Recipes**. These replace the historical implementation snapshots below, without changing the full planned V1 manifest.
 
 ---
 
@@ -699,7 +721,7 @@ Each cut consumes exactly one whole item and yields exactly three matching `_por
 
 These Gate 8.1 values are frozen. Effects apply after normal consumption, with no random effects, Comfort, regeneration, higher amplifiers or extra buffs. Reuse `farmersdelight:nourishment`; no new effect registration. `c:foods/cooked_meat` (`replace:false`) contains the portions and unchanged ordinary cooked goose meat, not the whole intermediates. Ordinary raw/cooked goose meat retains its Gate 7.1 properties and tags.
 
-Gate 8.1 historical registry snapshot: 53 Item IDs (50 independent +3 functional BlockItems), 16 Blocks, 4 BlockEntity types, 1 Entity type, 3 Recipe Types/Serializers, 2 Menu types, 35 own Recipes. Current Gate 9 implementation counts are in §8.9; the full V1 manifest above includes future systems and does not authorize them.
+Gate 8.1 historical registry snapshot: 53 Item IDs (50 independent +3 functional BlockItems), 16 Blocks, 4 BlockEntity types, 1 Entity type, 3 Recipe Types/Serializers, 2 Menu types, 35 own Recipes. Current Gate10 counts are in §6.8; the full V1 manifest above includes future systems and does not authorize them.
 
 ---
 
@@ -842,7 +864,7 @@ Gate 9.1 closes both former Owner TBDs. All four results are normally edible and
 
 Steamer shaped crafting is **`BSB / B B / BSB`**, B=`minecraft:bamboo`, S=`minecraft:string`, output one `cantonesedelight:steamer`. Owner explicitly resolved the diagram/text mismatch in favor of the diagram: **6 Bamboo +2 String**, replacing the earlier 4-Bamboo draft. No bamboo-strip intermediary.
 
-These values are Owner-frozen. Existing four steaming JSON/time/result IDs and machine behavior are unchanged. Current counts: **58 Item (54 independent +4 BlockItems), 17 Blocks, 5 BE types, 1 Entity type, 4 Recipe Types/Serializers, 3 Menus, 40 own Recipes**. Full V1 manifest counts are unchanged. Gate 9.1 ends here; no next Gate is authorized by this implementation.
+These values are Owner-frozen. Existing four steaming JSON/time/result IDs and machine behavior are unchanged. Gate9.1 historical counts: **58 Item (54 independent +4 BlockItems),17 Blocks,5 BE types,1 Entity,4 Recipe Types/Serializers,3 Menus,40 own Recipes**. Current Gate10 counts are in §6.8. Full V1 manifest counts remain unchanged.
 
 ---
 

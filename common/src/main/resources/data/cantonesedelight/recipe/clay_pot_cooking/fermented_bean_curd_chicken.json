@@ -1,0 +1,34 @@
+{
+  "type": "cantonesedelight:clay_pot_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "item": "cantonesedelight:scallion"
+    },
+    {
+      "item": "cantonesedelight:ginger"
+    },
+    {
+      "item": "cantonesedelight:garlic"
+    },
+    {
+      "item": "cantonesedelight:fermented_bean_curd"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "water_requirement": 0,
+  "cooking_time": 400,
+  "servings": 1,
+  "crispy_rice": false,
+  "result": {
+    "id": "cantonesedelight:fermented_bean_curd_chicken",
+    "count": 1
+  }
+}

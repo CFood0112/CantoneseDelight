@@ -1,4 +1,11 @@
 {
+  "block.cantonesedelight.clay_pot": "Clay Pot",
+  "item.cantonesedelight.sizzling_chicken_claypot": "Sizzling Chicken Claypot",
+  "item.cantonesedelight.hakka_stuffed_tofu_claypot": "Hakka Stuffed Tofu Claypot",
+  "item.cantonesedelight.cantonese_sausage_claypot_rice": "Cantonese Sausage Claypot Rice",
+  "item.cantonesedelight.fermented_bean_curd_chicken": "Fermented Bean Curd Chicken",
+  "item.cantonesedelight.shrimp_congee": "Shrimp Congee",
+  "item.cantonesedelight.garlic_vermicelli_shrimp_claypot": "Garlic Vermicelli Shrimp Claypot",
   "block.cantonesedelight.steamer": "Steamer",
   "item.cantonesedelight.steamed_sea_bass": "Steamed Sea Bass",
   "item.cantonesedelight.stuffed_bell_pepper": "Stuffed Bell Pepper",

@@ -1,0 +1,31 @@
+{
+  "type": "cantonesedelight:clay_pot_cooking",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:vermicelli"
+    },
+    {
+      "item": "cantonesedelight:shrimp"
+    },
+    {
+      "item": "cantonesedelight:garlic"
+    },
+    {
+      "item": "cantonesedelight:scallion"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    }
+  ],
+  "water_requirement": 1,
+  "cooking_time": 400,
+  "servings": 1,
+  "crispy_rice": false,
+  "result": {
+    "id": "cantonesedelight:garlic_vermicelli_shrimp_claypot",
+    "count": 1
+  }
+}

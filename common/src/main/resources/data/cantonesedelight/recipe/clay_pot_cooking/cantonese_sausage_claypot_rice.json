@@ -1,0 +1,28 @@
+{
+  "type": "cantonesedelight:clay_pot_cooking",
+  "ingredients": [
+    {
+      "item": "farmersdelight:rice"
+    },
+    {
+      "item": "cantonesedelight:cantonese_sausage"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "cantonesedelight:oyster_sauce"
+    }
+  ],
+  "water_requirement": 1,
+  "cooking_time": 500,
+  "servings": 1,
+  "crispy_rice": true,
+  "result": {
+    "id": "cantonesedelight:cantonese_sausage_claypot_rice",
+    "count": 1
+  }
+}

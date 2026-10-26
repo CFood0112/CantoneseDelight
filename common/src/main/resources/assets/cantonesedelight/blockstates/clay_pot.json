@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "stage=idle": {
+      "model": "cantonesedelight:block/clay_pot"
+    },
+    "stage=cooking": {
+      "model": "cantonesedelight:block/clay_pot_closed"
+    },
+    "stage=paused": {
+      "model": "cantonesedelight:block/clay_pot_closed"
+    },
+    "stage=ready": {
+      "model": "cantonesedelight:block/clay_pot_closed"
+    },
+    "stage=crispy_rice_ready": {
+      "model": "cantonesedelight:block/clay_pot"
+    }
+  }
+}

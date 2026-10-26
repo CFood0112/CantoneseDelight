@@ -1,0 +1,37 @@
+{
+  "type": "cantonesedelight:clay_pot_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "item": "cantonesedelight:scallion"
+    },
+    {
+      "item": "cantonesedelight:ginger"
+    },
+    {
+      "item": "cantonesedelight:garlic"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    },
+    {
+      "item": "cantonesedelight:oyster_sauce"
+    }
+  ],
+  "water_requirement": 0,
+  "cooking_time": 400,
+  "servings": 1,
+  "crispy_rice": false,
+  "result": {
+    "id": "cantonesedelight:sizzling_chicken_claypot",
+    "count": 1
+  }
+}

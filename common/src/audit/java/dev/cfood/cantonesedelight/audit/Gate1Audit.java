@@ -47,6 +47,7 @@ public final class Gate1Audit {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void run(MinecraftServer server, String platform) {
         try {
+            if(Boolean.getBoolean("cantonesedelight.gate10Audit")){Gate10Audit.run(server,platform);return;}
             if(Boolean.getBoolean("cantonesedelight.gate9Audit")){Gate9Audit.run(server,platform);return;}
             if(Boolean.getBoolean("cantonesedelight.gate81Audit")){Gate81Audit.run(server,platform);return;}
             if(Boolean.getBoolean("cantonesedelight.gate8Audit")){Gate8Audit.run(server,platform);return;}
@@ -149,7 +150,7 @@ public final class Gate1Audit {
         } catch (Throwable failure) {
             CantoneseDelight.LOGGER.error("GATE1 SERVER AUDIT FAILED platform=" + platform, failure);
         } finally {
-            if (Boolean.getBoolean("cantonesedelight.auditStop") && !Gate4Audit.pending && !Gate5Audit.pending && !Gate6Audit.pending && !Gate7Audit.pending && !GooseMeatAudit.pending && !Gate8Audit.pending && !Gate81Audit.pending && !Gate9Audit.pending) server.halt(false);
+            if (Boolean.getBoolean("cantonesedelight.auditStop") && !Gate4Audit.pending && !Gate5Audit.pending && !Gate6Audit.pending && !Gate7Audit.pending && !GooseMeatAudit.pending && !Gate8Audit.pending && !Gate81Audit.pending && !Gate9Audit.pending && !Gate10Audit.pending) server.halt(false);
         }
     }
 

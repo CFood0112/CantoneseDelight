@@ -80,6 +80,11 @@ subprojects {
         sourceSets.main.resources.srcDir 'src/audit/resources'
         loom.runs.configureEach {
             vmArg '-Dcantonesedelight.auditStop=true'
+            if (rootProject.hasProperty('gate10Audit')) { vmArg '-Dcantonesedelight.gate10Audit=true' }
+            if (rootProject.hasProperty('gate10Edges')) { vmArg '-Dcantonesedelight.gate10Edges=true' }
+            if (rootProject.hasProperty('gate10BottleReload')) { vmArg '-Dcantonesedelight.gate10BottleReload=true' }
+            if (rootProject.hasProperty('gate10Reload')) { vmArg '-Dcantonesedelight.gate10Reload=true' }
+            if (rootProject.hasProperty('gate10ClientServer')) { vmArg '-Dcantonesedelight.gate10ClientServer=true' }
             if (rootProject.hasProperty('gate91Quick')) { vmArg '-Dcantonesedelight.gate91Quick=true' }
             if (rootProject.hasProperty('gate9Audit')) { vmArg '-Dcantonesedelight.gate9Audit=true' }
             if (rootProject.hasProperty('gate9Reload')) { vmArg '-Dcantonesedelight.gate9Reload=true' }
@@ -111,6 +116,7 @@ subprojects {
             if (rootProject.hasProperty('gate7FoodAudit')) { vmArg '-Dcantonesedelight.gate7FoodAudit=true' }
             if (rootProject.hasProperty('gooseMeatAudit')) { vmArg '-Dcantonesedelight.gooseMeatAudit=true' }
             if (name == 'server') { runDir 'run/server-audit' }
+            if (name == 'server' && rootProject.hasProperty('gate10Audit')) { runDir 'run/gate10-audit' }
             if (name == 'server' && rootProject.hasProperty('gate91Quick')) { runDir 'run/gate91-quick' }
             if (name == 'server' && rootProject.hasProperty('gate9Audit')) { runDir 'run/gate9-audit' }
             if (name == 'server' && rootProject.hasProperty('gate81Audit')) { runDir 'run/gate81-audit' }

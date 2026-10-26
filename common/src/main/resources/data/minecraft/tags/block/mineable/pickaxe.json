@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "cantonesedelight:clay_pot",
     "cantonesedelight:roasting_oven",
     "cantonesedelight:fermentation_crock"
   ]

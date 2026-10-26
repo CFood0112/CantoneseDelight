@@ -2,7 +2,9 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: **Gate 9.1 — Steamed Food Balance and Crafting**. Four steamed dishes are edible with frozen nutrition, existing FD Nourishment and one guaranteed Vanilla level-I buff each. Steamer crafting is shaped `BSB / B B / BSB`: six Bamboo and two String produce one Steamer, as finally confirmed by the owner. There are **58 item IDs, 17 blocks, five BEs, one Entity Type, four Recipe Types, three menus and 40 recipes**. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 9.1 quick verification](docs/GATE91_VALIDATION.md). Steamer mechanics and other existing systems are unchanged. Stop at Gate 9.1; next Gate awaits instructions.
+Current milestone: **Gate10 — Clay Pot core**. A manual world-interaction pot has eight single-item ingredient positions, broad cooking-material acceptance, LIFO withdrawal, separate water reserve and six unordered recipes. Water is charged once at start; heat loss pauses locked batches. Congee gives exactly three servings; claypot rice then gives one guaranteed crispy rice. There are **65 Item IDs,18 blocks,6 BEs,1 Entity Type,5 Recipe Types/Serializers,3 menus and46 recipes**. [Authoritative spec](docs/CANTONESE_DELIGHT_V1_SPEC.md) · [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate10 validation](docs/GATE10_VALIDATION.md). No GUI, hopper/fluid automation or Wok implementation. Existing Steamer and Crock logic is unchanged.
+
+Owner TBD: six Clay Pot dishes' nutrition/saturation/effects, crispy rice's FoodProperties/effects, and Clay Pot Survival crafting. Seven result/special Items currently have no FoodProperties; no Clay Pot crafting recipe is invented. Use creative/commands for core tests. GUI cookware may accept arbitrary items; world cookware may classify broad ingredients but never consult actual recipes for acceptance. Crock consistency migration is a later separate task.
 
 Both former Steamer Owner TBDs are closed. Normal hunger is required to eat; there is no always-eat, Comfort or custom effect. Shift-right-click to stack on top; click any layer to open the shared GUI. Inserting below existing towers or joining towers remains prohibited. Sea bass and egg custard have complete acquisition chains; the other two dishes still depend on future Grocer oyster sauce.
 
@@ -23,8 +25,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate9.1.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate9.1.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate10.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate10.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 

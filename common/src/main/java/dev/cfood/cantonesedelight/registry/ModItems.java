@@ -18,6 +18,13 @@ import java.util.Set;
 public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
     private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
+    public static final RegistrySupplier<Item> CLAY_POT=add("clay_pot",()->new net.minecraft.world.item.BlockItem(ModBlocks.CLAY_POT.get(),new Item.Properties()));
+    public static final RegistrySupplier<Item> SIZZLING_CHICKEN_CLAYPOT=plain("sizzling_chicken_claypot");
+    public static final RegistrySupplier<Item> HAKKA_STUFFED_TOFU_CLAYPOT=plain("hakka_stuffed_tofu_claypot");
+    public static final RegistrySupplier<Item> CANTONESE_SAUSAGE_CLAYPOT_RICE=plain("cantonese_sausage_claypot_rice");
+    public static final RegistrySupplier<Item> FERMENTED_BEAN_CURD_CHICKEN=plain("fermented_bean_curd_chicken");
+    public static final RegistrySupplier<Item> SHRIMP_CONGEE=plain("shrimp_congee");
+    public static final RegistrySupplier<Item> GARLIC_VERMICELLI_SHRIMP_CLAYPOT=plain("garlic_vermicelli_shrimp_claypot");
     public static final RegistrySupplier<Item> STEAMER=add("steamer",()->new net.minecraft.world.item.BlockItem(ModBlocks.STEAMER.get(),new Item.Properties()));
     public static final RegistrySupplier<Item> STEAMED_SEA_BASS=nourishingFood("steamed_sea_bass",5,.8F,3600,net.minecraft.world.effect.MobEffects.WATER_BREATHING,1200);
     public static final RegistrySupplier<Item> STUFFED_BELL_PEPPER=nourishingFood("stuffed_bell_pepper",5,.7F,3600,net.minecraft.world.effect.MobEffects.ABSORPTION,600);
@@ -73,7 +80,7 @@ public final class ModItems {
     public static final RegistrySupplier<Item> RAW_ROAST_CHICKEN = plain("raw_roast_chicken");
     public static final RegistrySupplier<Item> RAW_CRISPY_ROAST_PORK = plain("raw_crispy_roast_pork");
     public static final RegistrySupplier<Item> RAW_CHAR_SIU = plain("raw_char_siu");
-    public static final RegistrySupplier<Item> CRISPY_RICE = food("crispy_rice", 2);
+    public static final RegistrySupplier<Item> CRISPY_RICE = plain("crispy_rice"); // Gate10 Owner TBD, no temporary food values.
     public static final RegistrySupplier<Item> BURNT_MESS = add("burnt_mess", () -> new BurntMessItem(new Item.Properties()));
     public static final RegistrySupplier<Item> CANTONESE_COOKBOOK = add("cantonese_cookbook", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new Item(new Item.Properties().durability(256)));

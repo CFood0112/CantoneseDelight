@@ -1,0 +1,28 @@
+{
+  "type": "cantonesedelight:clay_pot_cooking",
+  "ingredients": [
+    {
+      "item": "farmersdelight:rice"
+    },
+    {
+      "item": "cantonesedelight:shrimp"
+    },
+    {
+      "item": "cantonesedelight:ginger"
+    },
+    {
+      "item": "cantonesedelight:scallion"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    }
+  ],
+  "water_requirement": 3,
+  "cooking_time": 600,
+  "servings": 3,
+  "crispy_rice": false,
+  "result": {
+    "id": "cantonesedelight:shrimp_congee",
+    "count": 1
+  }
+}

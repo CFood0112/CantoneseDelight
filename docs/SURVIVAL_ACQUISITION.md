@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate 9.1
+# 当前 Survival 获取清单 — Gate10 Clay Pot
 
-2026-10-26；对应 `0.1.0-gate9.1`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-26；对应 `0.1.0-gate10`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
 
 ## 获取类别
 
@@ -64,7 +64,7 @@
 | `raw_roast_chicken` | 本阶段尚未闭环 | 配方已有；五香粉、蚝油、麦芽糖等商人调味料无来源 |
 | `raw_crispy_roast_pork` | 本阶段尚未闭环 | 配方已有；五香粉、蚝油、白醋等商人调味料无来源 |
 | `raw_char_siu` | 本阶段尚未闭环 | 盐/酱油/腐乳已有来源；仍缺五香粉、蚝油、麦芽糖 |
-| `crispy_rice` | 本阶段尚未闭环 | Clay Pot 未实现 |
+| `crispy_rice` | 前置/食物属性待定 | 煲仔饭取走后空手再取1个；Clay Pot合成、蚝油来源及锅巴FoodProperties/Effect仍待定；旧临时食物值已撤下 |
 | `burnt_mess` | 本阶段尚未闭环 | Wok 生产路径未实现 |
 | `cantonese_cookbook` | 本阶段尚未闭环 | Grocer 获取未实现；无 Cookbook UI |
 | `wok_spatula` | 本阶段尚未闭环 | 本 Gate 未增加工具合成，仍只有基础物品 |
@@ -84,7 +84,14 @@
 | `stuffed_bell_pepper` | 蚝油来源尚未闭环 | 彩椒+猪肉馅+酱油+蚝油，700 tick；5/7.0、滋养3分钟、伤害吸收I30秒 |
 | `steamed_garlic_vermicelli_shrimp` | 蚝油来源尚未闭环 | 虾+粉丝+蒜+葱+酱油+蚝油，900 tick；6/9.6、滋养3分钟、幸运I90秒 |
 | `steamed_egg_custard` | 有获取链 | 鸡蛋+真实原版水瓶+盐，600 tick；4/6.4、滋养4分钟、生命恢复I10秒 |
+| `clay_pot` | Owner TBD | 核心可用，未定义生存合成；创造/指令测试 |
+| `sizzling_chicken_claypot` | 机器/食物值/蚝油前置待定 | 8原料，水0，400tick，1份；营养/效果未定义 |
+| `hakka_stuffed_tofu_claypot` | 机器/食物值待定 | 豆腐+肉馅+葱+盐+酱油，水0，400tick，1份 |
+| `cantonese_sausage_claypot_rice` | 机器/食物值/蚝油前置待定 | FD米+腊肠+酱油+糖+蚝油，水1，500tick，1份后再取1锅巴 |
+| `fermented_bean_curd_chicken` | 机器/食物值待定 | 鸡肉+葱+姜+蒜+腐乳+酱油+糖，水0，400tick，1份 |
+| `shrimp_congee` | 机器/食物值待定 | FD米+虾+姜+葱+盐，水3，600tick，精确3份且不另要碗 |
+| `garlic_vermicelli_shrimp_claypot` | 机器/食物值待定 | 粉丝+虾+蒜+葱+酱油+盐，水1，400tick，1份 |
 
-31 个独立 Item ID +4 个功能 BlockItem 已有 Survival 获取链；23 个已注册独立 Item 尚未完整闭环。当前总计 **58 Item /40 Recipe**。四菜均可正常食用，Food Balance与蒸笼合成不再TBD；清蒸鲈鱼、蒸水蛋的前置已具备，另外两菜仍缺后续Grocer蚝油来源。每活跃层每tick用1共享水；水瓶/桶1200/3600、最大7200，料理水瓶仍独立耗用并返瓶。既有烧味链、普通鹅肉及其他已验收获取机制保持不变。
+31 个独立 Item ID +4 个功能 BlockItem 已有 Survival 获取链；29 个独立Item和1个功能BlockItem尚未完整闭环。当前 **65 Item /46 Recipe**。砂煲六菜和锅巴流程已实际验证，但食品属性/效果及砂煲生存合成保持Owner TBD，当前不可食用，不宣称生存闭环；啫啫鸡煲和煲仔饭还缺后续Grocer蚝油。砂煲水最多3、仅开始扣一次，不能与蒸笼持续耗水混同。既有蒸菜、烧味、普通鹅肉等获取机制不变。
 
 植物/村庄世界生成只影响新 chunk/新村庄，不回填旧区域。Goose 同时进入原版新 chunk 生物生成与正常 Creature 生成名单，受原版动物数量上限、地形和水边条件约束；旧区域符合条件且有 cap 空间时也可正常生成。菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 7 未实现 Grocer、大型炊具或 Wok 用油 Charge。

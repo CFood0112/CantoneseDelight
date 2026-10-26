@@ -1,5 +1,7 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate10 当前状态：只实现无GUI Clay Pot。8个单件位置、广义料理原料分类、LIFO、0–3独立水、一次性扣水、唯一无序配方、锁定/失热暂停、份装粥和一次锅巴、完成返容器及各状态拆除守恒。当前 **65 Item（60独立+5 BlockItem）/18 Block/6 BE/1 Entity/5 Recipe Type及Serializer/3 Menu/46 Recipe**。六菜 Nutrition/Saturation/Effect、锅巴FoodProperties/Effect、砂煲生存合成仍Owner TBD；旧锅巴临时属性已移除。本轮复用已验证热源逻辑，未改Steamer/Wok/Crock生产代码、未跑历史全套。见 [Gate10](GATE10_VALIDATION.md)。本阶段完成后停止，不开始Wok、不合并main。
+
 > Gate 9.1 当前状态：四蒸菜 FoodProperties/效果和蒸笼合成已获 Owner 冻结，两个 TBD 关闭。复用 Gate 8.1 的 RoastPortionItem 食用实现，不另建效果架构；按最终选择有序6 Bamboo+2 String→1 Steamer。当前58 Item /40 Recipe，其余17 Block/5 BE/1 Entity/4 Type及Serializer/3 Menu不变。只做世界加载前的数据断言与正式build/release检查，未运行GUI、服务器长流程、并行/水/热/拆塔/存档/卸载/重启或旧Gate回归。见 [Gate 9.1](GATE91_VALIDATION.md)。完成后停止，不进入下一Gate；下方旧记录中的TBD为历史状态。
 
 > Gate 9 当前状态：只实现 Steamer。每方块一层、仅从顶部叠放、最多三层，禁止插底/合塔；底层保存共享水，层层独立库存与配方快照，真实 tick 并行加工。1/2/3 层 GUI 捕获固定拓扑，增减层安全关闭。任意未加工原料可进入，完整唯一匹配才自动锁定开始。当前 **58 Item（54 独立 +4 BlockItems）/17 Block/5 BE/1 Entity/4 Recipe Type & Serializer/3 Menu/39 Recipe**。四菜营养/饱和/增益与蒸笼生存合成仍为 **Owner TBD**；没有自行填写。见 [Gate 9](GATE9_VALIDATION.md)。全局料理探索原则现适用于未来 Wok/Clay Pot/Steamer/Crock，发酵坛代码本轮保持 Gate 4 实现，另排一致性调整。没有进入下一 Gate。
@@ -89,8 +91,8 @@ Cantonese_Delight/
 | 规格 | 拟议实现 | 关键验收 |
 |---|---|---|
 | §3–4、18 菜单/中间物 | 数据驱动注册清单、普通合成和逐 Loader FD 配方；烤制生坯最多八项材料可放普通 3×3 合成 | 22 道、ID 和排除清单一致；瓶碗守恒 |
-| §5 炒锅 | 无 GUI BE；阶段输入为多重集合+插入历史；内部保留候选集；准备时允许任意物品，不用候选成员资格拦截输入；完整阶段经锅铲触发，Stage 1 统一时长；阶段二完成再确定最终配方；DONE→警告→BURNT 只在有热时计时 | 八份阶段表；错误/不完整组合保留、不提示/推进/耗资源/锁定；暂停与取消守恒；锅铲耐久见 NV-13 |
-| §6 砂煲 | 无 GUI BE；准备允许任意物品、不以配方合法性过滤；内部无序精确匹配，水独立 charge；正确条件自动开始；分份剩余计数；取完煲仔饭转锅巴 | 错误/不完整组合安静保留且不耗资源/锁定/推进；水需求 0/1/3；粥分份；必有锅巴；无烧焦 |
+| §5 炒锅 | 未来无GUI世界厨具可用广义料理原料分类，不能查询具体配方候选决定接受；阶段输入多重集合+插入历史；完整阶段锅铲触发，Stage1统一时长，阶段二再确定配方；DONE→警告→BURNT只在有热时计时 | 八份阶段表；错误食材组合保留且不提示/推进/耗资源/锁定；暂停取消守恒；本Gate不实现 |
+| §6 砂煲 | Gate10无GUI BE；FoodProperties OR宽泛cooking_ingredients tag，不以候选配方过滤；8单件/LIFO；无序唯一匹配；水0–3且开始扣一次；快照/锁定/份数/锅巴 | 400/500/600边界，三份粥/一次锅巴，完成掉落native余留物，状态拆除/卸载/重启精确守恒；食品和合成TBD |
 | §7 挂炉 | 单 BE、GUI 七槽：三生坯/三对应成品/共享燃料；三条独立计时；各端标准燃料接口 | 每 tick 只扣一次热量；空闲余热暂停；原版点击/Shift 限单件；拆机守恒；卸载和新 JVM 恢复；无漏斗/过熟/世界投料 |
 | §8 蒸笼 | 每层 BE 保存六单件输入/一单件输出及 recipe/result/remainder/progress 快照；底层共享水和直属热源；最多三层、仅顶部叠放；菜单捕获固定拓扑 | 任意层同一界面；1/2/3 层分别8/15/22机器槽；结构变更关闭再手动重开；任意探索输入、无序唯一匹配、锁定与暂停、比例耗水、拆塔守恒、卸载/新 JVM、双端网络GUI，见 Gate 9 |
 | §9 发酵坛 | 封口才锁定批次；server BE ticker 累计有效时间；完成后按剩余批量取出；酱油以空瓶换成品 | 3/5 日建议值分别 72000/120000 tick；卸载/重启/睡觉不追赶；提前打开规则见 NV-13 |

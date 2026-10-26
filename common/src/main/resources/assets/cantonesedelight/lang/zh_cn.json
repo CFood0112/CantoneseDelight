@@ -1,4 +1,11 @@
 {
+  "block.cantonesedelight.clay_pot": "砂煲",
+  "item.cantonesedelight.sizzling_chicken_claypot": "啫啫鸡煲",
+  "item.cantonesedelight.hakka_stuffed_tofu_claypot": "客家酿豆腐煲",
+  "item.cantonesedelight.cantonese_sausage_claypot_rice": "腊味煲仔饭",
+  "item.cantonesedelight.fermented_bean_curd_chicken": "腐乳焖鸡",
+  "item.cantonesedelight.shrimp_congee": "鲜虾砂锅粥",
+  "item.cantonesedelight.garlic_vermicelli_shrimp_claypot": "蒜蓉粉丝虾煲",
   "block.cantonesedelight.steamer": "蒸笼",
   "item.cantonesedelight.steamed_sea_bass": "清蒸鲈鱼",
   "item.cantonesedelight.stuffed_bell_pepper": "酿彩椒",

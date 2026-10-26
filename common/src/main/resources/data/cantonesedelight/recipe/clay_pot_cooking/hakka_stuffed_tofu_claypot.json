@@ -1,0 +1,28 @@
+{
+  "type": "cantonesedelight:clay_pot_cooking",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:tofu"
+    },
+    {
+      "item": "cantonesedelight:minced_pork"
+    },
+    {
+      "item": "cantonesedelight:scallion"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    }
+  ],
+  "water_requirement": 0,
+  "cooking_time": 400,
+  "servings": 1,
+  "crispy_rice": false,
+  "result": {
+    "id": "cantonesedelight:hakka_stuffed_tofu_claypot",
+    "count": 1
+  }
+}
