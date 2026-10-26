@@ -33,6 +33,8 @@ public final class ModItems {
     public static final RegistrySupplier<Item> PEELED_SHRIMP = food("peeled_shrimp", 2);
     public static final RegistrySupplier<Item> SEA_BASS = food("sea_bass", 2);
     public static final RegistrySupplier<Item> RAW_GOOSE = food("raw_goose", 2);
+    public static final RegistrySupplier<Item> RAW_GOOSE_MEAT = add("raw_goose_meat", () -> new Item(new Item.Properties().food(net.minecraft.world.food.Foods.CHICKEN)));
+    public static final RegistrySupplier<Item> COOKED_GOOSE_MEAT = add("cooked_goose_meat", () -> new Item(new Item.Properties().food(net.minecraft.world.food.Foods.COOKED_CHICKEN)));
     public static final RegistrySupplier<Item> RICE_NOODLES = plain("rice_noodles");
     public static final RegistrySupplier<Item> VERMICELLI = plain("vermicelli");
     public static final RegistrySupplier<Item> STARCH = plain("starch");

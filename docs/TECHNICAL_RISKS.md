@@ -1,5 +1,7 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate 7 post-adjustment：五种实际合法刀具对整鹅新切板 Recipe 唯一匹配、正常耐久、耗一产三且无副产品；原烧鹅 ResultSlot 与返瓶、三种 Vanilla 烹饪、无逆向 Recipe 和整鹅死亡掉落均完成增量双端验证。公共食物 tag 采用当前 canonical singular `raw_meat/cooked_meat`（两端 API 已核对）。没有改 Goose AI 或引入新依赖，未重新执行 Gate 2–7 全量回归。
+
 > Gate 7 更新：NV-11 的本阶段 Goose 行为、有限群仇恨/追逐、幼鹅不攻击、六食物诱食/繁殖、实际原版自然群体生成、双端水陆导航与掉落已通过定向专服验证。NV-14 的本实体年龄/冷却/domestic 新 JVM 恢复与客户端同步也通过。单一两栖导航加最小浮力/岸壁辅助解决 NeoForge 岸边停滞；没有扩展宠物、鸡蛋或通用群体框架。见 [Gate 7 验收](GATE7_VALIDATION.md)。
 
 > Gate 6 更新：仅新增一个技术 Block 与一个整数计时 BE，不增加库存、网络包或菜单。C-02 的无 BE 假设由本轮精确计时要求替代，处理原因已先说明；天气直接读全局标志，避免屋顶/干旱 biome/天气过渡误推进。NV-14 仅关闭本风干系统的整数进度、卸载与重启部分，NV-16 腊肠 Survival 链补齐；未来机器仍需独立验证。详细证据与边界见 [Gate 6 验收](GATE6_VALIDATION.md)。

@@ -39,7 +39,7 @@ public final class Gate2ContentAudit {
     static void clearDrops(ServerLevel level, AABB box, Set<UUID> previous) { level.getEntitiesOfClass(ItemEntity.class,box).stream().filter(e->!previous.contains(e.getUUID())).forEach(ItemEntity::discard); }
 
     public static void run(MinecraftServer server, String platform) throws Exception {
-        check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==22, "13 Gate 2, five Gate 4 and four Gate 5 own recipes loaded");
+        check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==26, "22 prior recipes plus four Gate 7 goose-meat recipes loaded");
         for(String bottle:List.of("soy_milk","soy_sauce","cooking_oil","seawater_bottle","oyster_sauce","white_vinegar","maltose"))
             check(item(bottle).getCraftingRemainingItem()==Items.GLASS_BOTTLE, bottle+" has exactly one glass-bottle crafting remainder");
         check(item("farmersdelight:tomato_sauce").getCraftingRemainingItem()==Items.BOWL, "locked FD sauce defines bowl remainder");

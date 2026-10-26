@@ -10,6 +10,7 @@ public final class Gate1FabricClient implements ClientModInitializer {
     private int titleTicks;
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if(Boolean.getBoolean("cantonesedelight.gooseMeatClientAudit")){GooseMeatClientAudit.tick(client,"fabric");return;}
             if(Boolean.getBoolean("cantonesedelight.gate7ClientAudit")){Gate7ClientAudit.tick(client,"fabric");return;}
             if(Boolean.getBoolean("cantonesedelight.gate6ClientAudit")){Gate6ClientAudit.tick(client,"fabric");return;}
             if(Boolean.getBoolean("cantonesedelight.gate5ClientAudit")){Gate5ClientAudit.tick(client,"fabric");return;}

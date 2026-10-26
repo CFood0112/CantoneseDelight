@@ -54,12 +54,12 @@ public final class Gate6Audit {
     }
     static void fail(MinecraftServer server,String platform,Throwable failure){tickets(server.overworld(),false);server.overworld().setChunkForced(REMOTE.getX()>>4,REMOTE.getZ()>>4,false);pending=false;Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("GATE6 FAILED platform="+platform,failure);server.halt(false);}
     static void registry(MinecraftServer server){
-        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==42,"42 existing item IDs, no independent hanging-sausage item");
+        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==44,"44 current item IDs, no independent hanging-sausage item");
         check(!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("cantonesedelight:hanging_cantonese_sausage"))&&ModBlocks.HANGING_SAUSAGE.get().asItem()==ModItems.RAW_CANTONESE_SAUSAGE.get(),"technical block aliases raw item only");
         check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==15,"one new technical block, fifteen total");
         check(BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3,"one minimal clock BE, three total");
         check(BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==2&&BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==1,"no drying recipe type or new menu");
-        check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==22,"all twenty-two existing recipes retained");
+        check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==26,"all twenty-six current recipes loaded");
         check(!stack("raw_cantonese_sausage",1).has(net.minecraft.core.component.DataComponents.FOOD)&&stack("cantonese_sausage",1).has(net.minecraft.core.component.DataComponents.FOOD),"raw stays inedible and finished sausage retains food behavior");
     }
     static void placement(MinecraftServer server){

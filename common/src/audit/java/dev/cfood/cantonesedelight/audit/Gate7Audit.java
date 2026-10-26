@@ -55,8 +55,8 @@ public final class Gate7Audit {
     static void registry(MinecraftServer server){
         check(BuiltInRegistries.ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==1,"only Goose entity registered");
         check(!Chicken.class.isAssignableFrom(GooseEntity.class)&&!TamableAnimal.class.isAssignableFrom(GooseEntity.class),"Animal implementation has no Chicken or pet inheritance");
-        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==42&&!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("cantonesedelight:goose_egg")),"no egg, spawn egg or extra item IDs");
-        check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==22,"no new recipe or roasting implementation");
+        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==44&&!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("cantonesedelight:goose_egg")),"44 items after goose-meat post-adjustment, no egg or spawn egg");
+        check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==26,"four goose-meat recipes added, no roasting-system implementation");
         var g=ModEntities.GOOSE.get().create(server.overworld());check(g.getMaxHealth()==10&&g.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)==2,"ten health, two HP attack defaults");check(g.getNavigation() instanceof AmphibiousPathNavigation,"single vanilla amphibious navigator");
         for(String food:new String[]{"soybean","soybean_meal","minecraft:wheat_seeds","minecraft:pumpkin_seeds","minecraft:melon_seeds","minecraft:beetroot_seeds"})check(g.isFood(stack(food,1)),"tag accepts "+food);
         check(!g.isFood(new ItemStack(Items.DIAMOND)),"non-food rejected");

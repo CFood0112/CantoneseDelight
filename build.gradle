@@ -100,11 +100,13 @@ subprojects {
             if (rootProject.hasProperty('gate7Reload')) { vmArg '-Dcantonesedelight.gate7Reload=true' }
             if (rootProject.hasProperty('gate7ClientServer')) { vmArg '-Dcantonesedelight.gate7ClientServer=true' }
             if (rootProject.hasProperty('gate7FoodAudit')) { vmArg '-Dcantonesedelight.gate7FoodAudit=true' }
+            if (rootProject.hasProperty('gooseMeatAudit')) { vmArg '-Dcantonesedelight.gooseMeatAudit=true' }
             if (name == 'server') { runDir 'run/server-audit' }
             if (name == 'server' && (rootProject.hasProperty('gate3Audit') || rootProject.hasProperty('gate4Audit'))) { runDir 'run/gate3-audit' }
             if (name == 'server' && rootProject.hasProperty('gate5Audit')) { runDir 'run/gate5-audit' }
             if (name == 'server' && rootProject.hasProperty('gate6Audit')) { runDir 'run/gate6-audit' }
             if (name == 'server' && rootProject.hasProperty('gate7Audit')) { runDir 'run/gate7-audit' }
+            if (name == 'server' && rootProject.hasProperty('gooseMeatAudit')) { runDir 'run/goose-meat-audit' }
         }
     }
     tasks.withType(ProcessResources).configureEach {

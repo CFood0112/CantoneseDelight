@@ -1,0 +1,6 @@
+{
+  "type":"farmersdelight:cutting",
+  "ingredients":[{"item":"cantonesedelight:raw_goose"}],
+  "tool":{"tag":"c:tools/knife"},
+  "result":[{"item":{"id":"cantonesedelight:raw_goose_meat","count":3}}]
+}

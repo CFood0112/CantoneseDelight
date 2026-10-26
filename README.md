@@ -2,7 +2,7 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: Gate 7 Goose. One neutral territorial Animal entity adds freshwater-shore spawning, warning before aggression, bounded adult group retaliation, gosling protection, breeding, swimming and raw-goose drops. There are still 42 item IDs, 15 blocks, three BEs, one menu and 22 recipes. Gate 6 finishing rejects placement into existing water while retaining later waterlogging and any suitable supporting underside. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 7 verification](docs/GATE7_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`. Gate 8 awaits approval.
+Current milestone: Gate 7 post-adjustment — **1 Raw Goose → 3 Raw Goose Meat** via FD Cutting Board and a tagged knife, then ordinary Vanilla cooking. Whole raw goose remains the adult entity drop and the existing roast-blank ingredient. Goose behavior/spawning/breeding/navigation is unchanged. There are 44 item IDs, 15 blocks, three BEs, one Entity Type, one menu and 26 recipes. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 7 verification](docs/GATE7_VALIDATION.md). The pork chain remains `minecraft:porkchop → farmersdelight:bacon → cantonesedelight:minced_pork`. Gate 8 awaits approval.
 
 ## Build
 
@@ -17,8 +17,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate7.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate7.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate7.1.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate7.1.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 
@@ -127,3 +127,14 @@ Manual test: use the existing `Start-ManualClient.ps1 -Loader Fabric` / `NeoForg
 ```
 
 Require `GATE7 SERVER AUDIT SUCCESS`, `GATE7 DISK RESTART SUCCESS` and `GATE7 FOOD FOLLOW SUCCESS` per Loader. Actual client tests add `-Pgate7ClientServer`; the matching isolated client uses `Start-LocalClient.ps1 -Gate7Audit -AuditServerPort 25589` (Fabric) / `25590` (NeoForge), supplying environment and audit JAR. Require `GATE7 CLIENT NETWORK SUCCESS` / `GATE7 NETWORK CLIENT SERVER SUCCESS`. Rebuild without audit properties for manual play or release. Do not run fixtures in valued worlds.
+
+### Gate 7 post-adjustment: ordinary goose meat
+
+Keep `raw_goose` whole for the existing roast blank, or irreversibly cut one into three `raw_goose_meat` using `c:tools/knife`. Normal FD knife wear, no byproducts. Adult Goose still drops one whole raw bird, never divided meat. Each meat cooks 1:1 through Furnace (200 ticks), Smoker (100 ticks), or Campfire (600 ticks); recipe XP 0.35 follows Vanilla delivery. Raw/cooked foods use Vanilla Chicken/Cooked Chicken properties, with temporary Vanilla poultry icons. No new dependency or special cooking system.
+
+```powershell
+./tools/Prepare-GooseMeatAuditServers.ps1
+./tools/gradle21.ps1 -UseSystemProxy -Pgate1Audit -PgooseMeatAudit :fabric:runServer :neoforge:runServer build
+```
+
+This runs only the incremental death/cutting/old roast-blank/three-cooking checks, not old Gate suites. Require two `GOOSE MEAT POST AUDIT SUCCESS` markers and exit 0. Resource-only clients use `Start-LocalClient.ps1 -GooseMeatAudit` with matching isolated environment/audit JAR. Rebuild formally without audit properties afterwards; the normal manual launcher selects the current `mod_version` automatically.

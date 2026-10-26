@@ -214,7 +214,7 @@ cantonesedelight:sea_bass
 cantonesedelight:raw_goose
 ```
 
-## 4.4 Processed ingredient items — 15
+## 4.4 Processed ingredient items — 17 (Gate 7 post-adjustment adds two)
 
 ```text
 cantonesedelight:rice_noodles
@@ -231,6 +231,8 @@ cantonesedelight:soybean_meal
 cantonesedelight:salt
 cantonesedelight:raw_cantonese_sausage
 cantonesedelight:cantonese_sausage
+cantonesedelight:raw_goose_meat
+cantonesedelight:cooked_goose_meat
 cantonesedelight:seawater_bottle
 ```
 
@@ -367,9 +369,9 @@ cantonesedelight:grocery_shelf
 
 At this design freeze:
 
-- Independent items: **62**
+- Independent items: **64** (including two Gate 7 post-adjustment goose-meat items)
 - Functional BlockItems: **7**
-- Total Item registry entries: **69**
+- Total Item registry entries: **71**
 - Blocks: **20**
 - Block Entity Types: **7**, including the separately reported technical hanging-sausage clock added in Gate 6
 - Entity Types: **1**
@@ -1078,7 +1080,7 @@ Adult goose drops:
 - `raw_goose`
 - optional Vanilla feathers
 
-Do not add goose breast/leg/wing/fat/liver item fragmentation.
+Do not add goose breast/leg/wing/fat/liver item fragmentation. The Gate 7 post-adjustment explicitly permits only the two generic raw/cooked goose-meat items described in §12.11; `raw_goose` remains the whole prepared raw bird, not divided meat.
 
 No goose egg system in V1.
 
@@ -1108,6 +1110,18 @@ Attacking an adult immediately provokes it and adults within **10 blocks** in on
 Food uses `cantonesedelight:goose_food`: soybean, soybean meal, wheat seeds, pumpkin seeds, melon seeds and beetroot seeds. Vanilla TemptGoal, BreedGoal and FollowParentGoal provide attraction, two-parent breeding and gosling following. Parents receive 6000-tick cooldown; babies start at -24000 age ticks and grow normally. The custom `Domestic` flag plus Vanilla age/health/cooldown data persists; warning/attack targets and timers do not persist and restart calm. No owner UUID is introduced.
 
 One Vanilla `AmphibiousPathNavigation` handles land/water, with water path cost relaxed, server-side surface buoyancy and a small shore-collision lift only for dry navigation targets. Bounded local water/shore seeking and cohesion goals favor water and nearby companions without a migration or leader system. Development art is a code-native long-neck white model with orange bill/feet and black eyes, using Vanilla wool material; babies are half size. Temporary Vanilla parrot/goat/fox sounds distinguish calm, warning, attack and hurt. No new animation/sound library is required.
+
+## 12.11 Gate 7 post-adjustment — ordinary goose meat
+
+`raw_goose` means one whole prepared raw goose (display: Whole Raw Goose / 整只生鹅). Adult Goose still drops exactly one whole `raw_goose` and the existing 0–2 feathers, never `raw_goose_meat`. Entity AI, spawning, breeding, water behavior, Domestic and drop quantities are unchanged.
+
+**1 Raw Goose → 3 Raw Goose Meat**
+
+Farmer's Delight Cutting Board: one `raw_goose` + `c:tools/knife` → exactly three `raw_goose_meat`; no chance, bones, feathers, offal or other byproduct. Normal FD knife durability applies; no custom tool interaction or fixed knife IDs. This is irreversible: no recipe assembles meat back into a whole goose. Keeping the whole bird remains necessary for the existing frozen eight-ingredient `raw_roast_goose` recipe; that recipe and the whole item's existing properties remain unchanged.
+
+`raw_goose_meat` (生鹅肉) and `cooked_goose_meat` (熟鹅肉) are ordinary food items. Their FoodProperties reuse Vanilla Chicken and Cooked Chicken exactly: raw nutrition 2, saturation 1.2 and 30% Hunger I for 600 ticks; cooked nutrition 6, saturation 7.2, no special effects. These are plain poultry, with no specialty-roast buffs or dish mechanics. Future specialty roast remains the higher-value meal tier; this adjustment does not define or modify its recipe or food balance.
+
+One meat cooks into one cooked meat through Vanilla smelting (200 ticks), smoking (100 ticks) or campfire cooking (600 ticks), each with recipe experience 0.35. Experience delivery follows Vanilla: furnaces/smokers accumulate recipe XP, campfires do not separately award XP. No special cooking system or container behavior is added. Common food classification uses canonical `c:foods/raw_meat` and `c:foods/cooked_meat`, appending only the new items.
 
 ---
 
