@@ -349,11 +349,12 @@ cantonesedelight:oil_pressing
 
 Use the same path names for the corresponding Recipe Serializers.
 
-## 4.15 Menu Types — 2
+## 4.15 Menu Types — 3
 
 ```text
 cantonesedelight:steamer_menu
 cantonesedelight:oil_press_menu
+cantonesedelight:roasting_oven_menu
 ```
 
 The cookbook uses a reading screen, not a container MenuType.
@@ -377,7 +378,7 @@ At this design freeze:
 - Entity Types: **1**
 - Recipe Types: **6**
 - Recipe Serializers: **6**
-- Menu Types: **2**
+- Menu Types: **3**
 - Villager Professions: **1**
 - POI Types: **1**
 
@@ -610,11 +611,9 @@ Clay Pot recipes need at least:
 
 ## 7.1 Core behavior
 
-The Roasting Oven has **no GUI**.
-
-It contains **4 visible hanging slots**, each with an independent recipe and progress state, while the whole oven shares one fuel system.
-
-Different roast types may be cooked together.
+Gate 8 Owner revision: the Roasting Oven is a **single block with a dedicated GUI**.
+Its seven slots are **3 single-item raw slots, 3 corresponding single-item extraction-only output slots, and 1 shared fuel slot**.
+Each lane accepts any valid roasting recipe. One, two, or three lanes can process independently, including mixed recipes and staggered starts.
 
 ## 7.2 Allowed inputs
 
@@ -634,24 +633,24 @@ The oven does not accept ordinary raw meat plus loose seasonings.
 Use normal valid fuel behavior; do not introduce a custom charcoal/fuel item.
 
 - One shared fuel source drives all occupied roasting slots.
-- Four occupied slots roast in parallel while fuel burns.
+- One, two, or three eligible lanes consume only **one shared burn tick per server tick**.
+- Consume fuel only when an eligible lane needs heat. Preserve remaining heat while empty, invalid, output-blocked, or finished.
+- Preserve standard fuel container remainders, including empty buckets.
 - Fuel exhaustion pauses all active slots without resetting them.
 
 ## 7.4 Visual progress
 
-Each hanging slot should visually communicate at least:
-
-```text
-RAW → ROASTING → DONE
-```
-
-Do not create separate inventory items for intermediate roast stages. Use renderer/state changes.
+Three GUI progress arrows track independent progress; one shared fuel indicator shows remaining heat.
+All four data-driven `roasting` recipes initially take **1200 ticks** and yield exactly one corresponding finished roast.
+`LIT` indicates actual processing; retained heat alone does not light the oven. No world food renderer is required.
 
 ## 7.5 Removal
 
-- Finished roast: normal empty-hand interaction removes the result.
-- Unfinished roast: sneak + empty hand may return the original raw roasting blank.
+- Right-click opens the GUI. All insertion and extraction use the GUI; there is no second world-item interaction workflow.
+- Finished output is extraction-only, one item per lane. Occupied output pauses only its corresponding lane.
+- Unfinished blanks can be removed normally in the GUI.
 - Removing an unfinished blank resets its roasting progress.
+- Shift-click a blank: move exactly one item into the first empty raw slot per click. Fuel stacks normally in the shared fuel slot; outputs move to player inventory. Unrelated items do not enter machine slots.
 
 ## 7.6 No overcooking
 
@@ -659,7 +658,16 @@ Finished roast remains stable indefinitely. No burnt-roast failure in V1.
 
 ## 7.7 Door behavior
 
-A visual door may exist, but V1 does **not** require a gameplay loop of open door / close door / heat loss. Do not add that complexity unless explicitly requested.
+No door gameplay, hopper automation, pipes, multiblock, half-cooked items, auto-ejection, or new roast types.
+Persist all seven inventories, three full-width progress/duration counters, remaining and total fuel time. Advance only during real server block ticking; no world-time or offline catch-up.
+Breaking drops inventory exactly once, with no progress or consumed-heat refund. Reinserted raw blanks start from zero.
+
+## 7.8 Gate 8 initial data
+
+`raw_roast_goose → roast_goose`, `raw_roast_chicken → roast_chicken`, `raw_crispy_roast_pork → crispy_roast_pork`, `raw_char_siu → char_siu`: each consumes one blank, yields one roast, and takes 1200 effective ticks. Existing blank crafting ingredients remain frozen and unchanged.
+Oven crafting: `BBB / IFI / BBB`, B = Vanilla bricks block, I = iron bars, F = furnace, output one oven.
+Initial food nutrition / saturation: roast goose 12 / 19.2; roast chicken 10 / 16; crispy roast pork 10 / 16; char siu 8 / 12.8. No extra effects or serving containers. Ordinary goose meat retains its Gate 7.1 chicken-level values.
+Current implemented registry counts: 49 Item IDs (46 independent + 3 functional BlockItems), 16 Blocks, 4 BlockEntity types, 1 Entity type, 3 Recipe Types/Serializers, 2 Menu types, 31 own Recipes. The full V1 manifest above includes future systems; Gate 8 does not authorize them.
 
 ---
 
@@ -1651,7 +1659,7 @@ V1 should not be considered gameplay-complete until all of the following are tru
 - [ ] Wok has two-stage cooking, spatula activation, oil reserve and burnt-mess overcooking.
 - [ ] Wok Stage 1/Stage 2 assignments match this document.
 - [ ] Clay Pot supports dry/low-water/high-water recipes, congee servings and guaranteed crispy rice.
-- [ ] Roasting Oven has four independent hanging slots sharing fuel.
+- [x] Roasting Oven has three independent GUI roasting lanes sharing one fuel system; each raw/output slot holds one item, and idle heat pauses (Gate 8).
 - [ ] Steamer supports 1–3 physical layers and one shared dynamic GUI displaying every layer.
 - [ ] Steamer layers have independent progress but shared water/heat.
 - [ ] Fermentation only progresses in normally loaded chunks; no force-load/offline catch-up exists.

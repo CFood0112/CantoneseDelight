@@ -1,0 +1,11 @@
+{
+  "type": "cantonesedelight:roasting",
+  "ingredient": {
+    "item": "cantonesedelight:raw_crispy_roast_pork"
+  },
+  "result": {
+    "id": "cantonesedelight:crispy_roast_pork",
+    "count": 1
+  },
+  "cooking_time": 1200
+}

@@ -1,4 +1,12 @@
 {
+  "block.cantonesedelight.roasting_oven": "挂炉",
+  "item.cantonesedelight.roast_goose": "烧鹅",
+  "item.cantonesedelight.roast_chicken": "烧鸡",
+  "item.cantonesedelight.crispy_roast_pork": "脆皮烧肉",
+  "item.cantonesedelight.char_siu": "叉烧",
+  "gui.cantonesedelight.roasting_oven.input": "生坯",
+  "gui.cantonesedelight.roasting_oven.output": "成品",
+  "gui.cantonesedelight.roasting_oven.fuel": "燃料",
   "entity.cantonesedelight.goose": "鹅",
   "block.cantonesedelight.hanging_cantonese_sausage": "悬挂的广式腊肠",
   "block.cantonesedelight.manual_oil_press": "手动榨油器",

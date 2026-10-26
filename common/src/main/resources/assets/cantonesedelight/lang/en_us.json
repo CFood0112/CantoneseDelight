@@ -1,4 +1,12 @@
 {
+  "block.cantonesedelight.roasting_oven": "Roasting Oven",
+  "item.cantonesedelight.roast_goose": "Roast Goose",
+  "item.cantonesedelight.roast_chicken": "Roast Chicken",
+  "item.cantonesedelight.crispy_roast_pork": "Crispy Roast Pork",
+  "item.cantonesedelight.char_siu": "Char Siu",
+  "gui.cantonesedelight.roasting_oven.input": "Raw",
+  "gui.cantonesedelight.roasting_oven.output": "Roast",
+  "gui.cantonesedelight.roasting_oven.fuel": "Fuel",
   "entity.cantonesedelight.goose": "Goose",
   "block.cantonesedelight.hanging_cantonese_sausage": "Hanging Cantonese Sausage",
   "block.cantonesedelight.manual_oil_press": "Manual Oil Press",

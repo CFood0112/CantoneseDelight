@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate 7 post-adjustment
+# 当前 Survival 获取清单 — Gate 8
 
-2026-10-26；对应 `0.1.0-gate7.1`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-26；对应 `0.1.0-gate8`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
 
 ## 获取类别
 
@@ -70,7 +70,12 @@
 | `wok_spatula` | 本阶段尚未闭环 | 本 Gate 未增加工具合成，仍只有基础物品 |
 | `fermentation_crock` | 有获取链 | 7 个原版 terracotta 按 U 形普通合成 |
 | `manual_oil_press` | 有获取链 | 2 铁锭 + 1 木棍 + 5 木板 + 1 木桶，普通合成 |
+| `roasting_oven` | 有获取链 | 6 砖块 + 2 铁栏杆 + 1 熔炉；GUI 三通道共享原版燃料 |
+| `roast_goose` | 生坯前置尚未闭环 | `raw_roast_goose` 挂炉 1200 tick → 1；仍缺商人调味料 |
+| `roast_chicken` | 生坯前置尚未闭环 | `raw_roast_chicken` 挂炉 1200 tick → 1；仍缺商人调味料 |
+| `crispy_roast_pork` | 生坯前置尚未闭环 | `raw_crispy_roast_pork` 挂炉 1200 tick → 1；仍缺商人调味料 |
+| `char_siu` | 生坯前置尚未闭环 | `raw_char_siu` 挂炉 1200 tick → 1；仍缺商人调味料 |
 
-29 个独立 Item ID + 2 个功能 BlockItem 已有 Survival 获取链；13 个独立 Item 留待后续系统。盐使酱醅、腊肠胚、酱油与腐乳闭环；榨油使油与豆粕闭环；风干补齐广式腊肠；Goose 与本次分割肉调整补齐整鹅/普通生熟鹅肉。腊肠胚沿用原 ID，技术方块没有新增 Item ID。四种烧味生坯仍受商人调味料缺口限制，正式烧制系统未实现。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
+29 个独立 Item ID + 3 个功能 BlockItem 已有 Survival 获取链；17 个已注册独立 Item 尚未完整闭环。挂炉本身已有原版合成，四种烧味已可实际烧制，但四种生坯仍受商人调味料缺口限制，不能宣称完整 Survival 菜肴链已闭环。盐、发酵、榨油、腊肠风干、整鹅/普通生熟鹅肉的既有获取方式不变。普通 Vanilla 材料和 FD 自带米、刀、煮锅等沿用依赖模组的既有玩法。
 
 植物/村庄世界生成只影响新 chunk/新村庄，不回填旧区域。Goose 同时进入原版新 chunk 生物生成与正常 Creature 生成名单，受原版动物数量上限、地形和水边条件约束；旧区域符合条件且有 cap 空间时也可正常生成。菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 7 未实现 Grocer、大型炊具或 Wok 用油 Charge。

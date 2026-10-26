@@ -1,5 +1,7 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate 8 当前状态：所有者批准专用 GUI 单方块挂炉，替代旧“无 GUI / 四挂位”设计。三条独立单件通道、一个共享燃料槽、四条 1200 tick `roasting` Recipe；现有四种生坯配料、Goose 和普通鹅肉冻结不改。当前 49 Item（46 独立 + 3 BlockItem）/16 Block/4 BE/1 Entity/3 Recipe Type & Serializer/2 Menu/31 Recipe。仅做本系统增量验收，见 [Gate 8](GATE8_VALIDATION.md)。下方各旧 Gate 的“待批准”是历史快照，不表示当前状态；下一 Gate 仍须批准。
+
 > Gate 7 post-adjustment：`0.1.0-gate7.1` 新增普通生/熟鹅肉：1 Raw Goose → 3 Raw Goose Meat，三种 Vanilla 烹饪。整鹅仍供原烧鹅生坯；实体系统不改。当前 44 Item /26 Recipe，其余注册数不变；只运行增量验收。见 [Gate 7 验收末节](GATE7_VALIDATION.md)。Gate 8 仍待批准。
 
 > Gate 7 更新（2026-10-26）：先以 `739b8f5` 完成 Gate 6 水中禁放／已挂后水浸暂停／任意合理材质底面支撑，再仅实现 Goose。新增 1 Entity Type，仍为 42 Item / 15 Block / 3 BE / 2 Recipe Type & Serializer / 1 Menu / 22 Recipe。自然生成、有限领地 AI、幼体保护、繁殖/domestic、浮力与上岸、掉落和客户端模型见 [Gate 7 验收](GATE7_VALIDATION.md)。Gate 8 待批准；建议下一阶段单独做 Roasting Oven，不在本 Gate 提前实现。
@@ -72,7 +74,7 @@ Cantonese_Delight/
 
 `common` 放游戏规则、纯状态机、配方 codec、存档、通用数据；`fabric` / `neoforge` 放启动、事件、交易、世界生成/掉落接入、平台燃料和 remainder 适配。客户端 screen/renderer 必须与专服加载路径隔离。通过 registry ID、Vanilla 类型与很薄的桥接访问 FD；禁止 common 直接依赖 NeoForge ItemStackHandler 等专属类型。相同 Java 包名不代表两端 FD 二进制兼容。
 
-仅注册规格清单内容：22 菜肴；62 独立物品 + 7 功能 BlockItem = 69 item entries；20 blocks、6 BE types、1 entity、6 recipe types/serializers、2 menus、1 profession、1 POI。技术必需的声音、数据组件、伤害类型、粒子等注册须单独列账。作物食物本身可承担种植用途，不新增种子物品。
+仅注册规格清单内容：完整 V1 仍为 22 菜肴；含 Gate 7.1 两种普通鹅肉后，64 独立物品 + 7 功能 BlockItem = 71 item entries；20 blocks、6 BE types、1 entity、6 recipe types/serializers、3 menus（Gate 8 新增挂炉 menu）、1 profession、1 POI。技术必需的声音、数据组件、伤害类型、粒子等注册须单独列账。作物食物本身可承担种植用途，不新增种子物品。
 
 服务端负责物品扣除、结果产出和进度；客户端只请求交互和显示。交互包验证距离、方块、菜单会话、槽位与数量。只累计实际有效 tick，持久化剩余进度，不用世界时间差补算卸载时间。配方重载时重新核验缓存，已锁定批次采用明确一致的存档策略。
 
@@ -83,7 +85,7 @@ Cantonese_Delight/
 | §3–4、18 菜单/中间物 | 数据驱动注册清单、普通合成和逐 Loader FD 配方；烤制生坯最多八项材料可放普通 3×3 合成 | 22 道、ID 和排除清单一致；瓶碗守恒 |
 | §5 炒锅 | 无 GUI BE；阶段输入为多重集合+插入历史；保留候选集，完整阶段经锅铲触发，Stage 1 统一时长；阶段二完成再确定最终配方；油独立资源；DONE→警告→BURNT 只在有热时计时 | 所有八份阶段表逐项测试；拒绝不可能组合；暂停不重置；取消不得复制食材/容器；锅铲耐久见 NV-13 |
 | §6 砂煲 | 无 GUI BE；材料无序精确匹配，水独立 charge；自动开始；锁定一次消耗；分份剩余计数；煲仔饭取完转锅巴待取状态 | 水需求 0/1/3；多水不失败；粥逐份取；必有一次锅巴；无烧焦 |
-| §7 挂炉 | 单 BE 四个独立槽/计时器，共享 fuel budget；命中位置选槽，燃料交互优先级明确 | 四槽并行且不四倍扣燃料；未完成移除返生坯并清进度；燃料余留物；无过熟 |
+| §7 挂炉 | 单 BE、GUI 七槽：三生坯/三对应成品/共享燃料；三条独立计时；各端标准燃料接口 | 每 tick 只扣一次热量；空闲余热暂停；原版点击/Shift 限单件；拆机守恒；卸载和新 JVM 恢复；无漏斗/过熟/世界投料 |
 | §8 蒸笼 | 每层 BE 保存本层六输入/一输出；底层负责共享水/热；有界扫描至三层；菜单绑定塔位置和拓扑版本 | 任何层同一界面；1/2/3 层分别 8/15/22 机器槽（含唯一水槽）；拓扑变化安全重开/重建菜单，跨玩家不复制；拆底回收上层 |
 | §9 发酵坛 | 封口才锁定批次；server BE ticker 累计有效时间；完成后按剩余批量取出；酱油以空瓶换成品 | 3/5 日建议值分别 72000/120000 tick；卸载/重启/睡觉不追赶；提前打开规则见 NV-13 |
 | §10 榨油器 | 四槽 menu，模型把手触发一次；输入及输出容量预留/锁定；无流体 API | 黄豆双产物，瓜子仅油；运行中不能改批次；破坏返输入；堵塞不开始 |

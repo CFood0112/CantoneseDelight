@@ -1,0 +1,11 @@
+{
+  "type": "cantonesedelight:roasting",
+  "ingredient": {
+    "item": "cantonesedelight:raw_char_siu"
+  },
+  "result": {
+    "id": "cantonesedelight:char_siu",
+    "count": 1
+  },
+  "cooking_time": 1200
+}

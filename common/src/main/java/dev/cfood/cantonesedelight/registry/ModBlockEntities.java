@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public final class ModBlockEntities {
     private static final DeferredRegister<BlockEntityType<?>> TYPES=DeferredRegister.create("cantonesedelight",Registries.BLOCK_ENTITY_TYPE);
+    public static final RegistrySupplier<BlockEntityType<dev.cfood.cantonesedelight.block.entity.RoastingOvenBlockEntity>> ROASTING_OVEN=TYPES.register("roasting_oven",()->BlockEntityType.Builder.of(dev.cfood.cantonesedelight.block.entity.RoastingOvenBlockEntity::new,ModBlocks.ROASTING_OVEN.get()).build(null));
     public static final RegistrySupplier<BlockEntityType<FermentationCrockBlockEntity>> CROCK=TYPES.register("fermentation_crock",
         ()->BlockEntityType.Builder.of(FermentationCrockBlockEntity::new,ModBlocks.CROCK.get()).build(null));
     public static void register(){TYPES.register();}

@@ -8,6 +8,8 @@ import net.minecraft.world.item.crafting.*;
 public final class ModRecipes {
     private static final DeferredRegister<RecipeType<?>> TYPES=DeferredRegister.create("cantonesedelight",Registries.RECIPE_TYPE);
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS=DeferredRegister.create("cantonesedelight",Registries.RECIPE_SERIALIZER);
+    public static final RegistrySupplier<RecipeType<dev.cfood.cantonesedelight.recipe.RoastingRecipe>> ROASTING=TYPES.register("roasting",()->new RecipeType<>(){public String toString(){return "cantonesedelight:roasting";}});
+    public static final RegistrySupplier<RecipeSerializer<dev.cfood.cantonesedelight.recipe.RoastingRecipe>> ROASTING_SERIALIZER=SERIALIZERS.register("roasting",dev.cfood.cantonesedelight.recipe.RoastingRecipe.Serializer::new);
     public static final RegistrySupplier<RecipeType<FermentingRecipe>> FERMENTING=TYPES.register("fermenting",()->new RecipeType<>(){public String toString(){return "cantonesedelight:fermenting";}});
     public static final RegistrySupplier<RecipeSerializer<FermentingRecipe>> SERIALIZER=SERIALIZERS.register("fermenting",FermentingRecipe.Serializer::new);
     public static final RegistrySupplier<RecipeType<dev.cfood.cantonesedelight.recipe.OilPressingRecipe>> OIL_PRESSING=TYPES.register("oil_pressing",()->new RecipeType<>(){public String toString(){return "cantonesedelight:oil_pressing";}});

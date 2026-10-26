@@ -1,0 +1,11 @@
+{
+  "type": "cantonesedelight:roasting",
+  "ingredient": {
+    "item": "cantonesedelight:raw_roast_chicken"
+  },
+  "result": {
+    "id": "cantonesedelight:roast_chicken",
+    "count": 1
+  },
+  "cooking_time": 1200
+}
