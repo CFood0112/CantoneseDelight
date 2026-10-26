@@ -4,7 +4,7 @@
 
 ## 玩家实际操作
 
-手持 `raw_cantonese_sausage` 对木板/原木等能支撑悬挂中心的方块底面使用，挂上一个单位并消耗一个原料。顶面、侧面、占用或无有效上方支撑的放置不成功、不扣原料。已有腊肠胚沿用原 ID、物品模型与名称，使用原版 `ItemNameBlockItem` 放置流程；`hanging_cantonese_sausage` 仅存在于 Block 和 BE 注册表，没有同名 Item 注册项或独立可获得 BlockItem。
+手持 `raw_cantonese_sausage` 对能支撑悬挂中心的方块底面使用，挂上一个单位并消耗一个原料。不限木材，石头、铁块等合理支撑同样有效。顶面、侧面、占用、无有效上方支撑或目标已有水（源水/流水）的放置不成功、不扣原料、不替换水。已有腊肠胚沿用原 ID、物品模型与名称，使用原版 `ItemNameBlockItem` 放置流程；`hanging_cantonese_sausage` 仅存在于 Block 和 BE 注册表，没有同名 Item 注册项或独立可获得 BlockItem。
 
 成熟后右键或 Survival 破坏，移除悬挂单位并掉落 **1 个 `cantonese_sausage`**，不返腊肠胚。未成熟 Survival 拆除，返 **1 个 `raw_cantonese_sausage`**，丢失全部进度。重新放置从 0 开始；掉落物没有 BlockEntityData。上方支撑被移除时按同一成熟规则掉落。满背包不会吞成品，掉落物留在世界中；重复旧位置交互不会再给物品。成熟后可一直悬挂，无腐坏、失败品或继续变化。创造模式选取方块也按成熟状态给原料或成品。
 
@@ -22,7 +22,7 @@
 ## 有效条件与保存方案
 
 - 只在正常服务器 BlockEntity ticker 中加 1。读取世界级 `isRaining / isThundering` 标志；任一为真立即暂停。屋顶、室内、看不看天空、biome 是否会下雨均不绕过全局规则；天气恢复后继续。
-- 原位水浸使用标准 Waterlogged。可直接在水中挂上但不推进，也能用原版水桶灌入/抽出水；没有冲掉原料、腐坏、重置或自定义 Fluid。
+- 原位水浸使用标准 Waterlogged。禁止直接放进已有水；已经挂好的腊肠可之后被水浸没，用原版水桶灌入/抽出水会暂停/继续；没有冲掉原料、腐坏、重置或自定义 Fluid。
 - 四档 AGE 不能保存阶段内 tick。实施前已说明替代方案：48001 种进度 BlockState 状态过多；scheduled delay 不能证明期间天气有效；区块级关联存储更复杂。因此按所有者允许的必要最小方案增加 **1 个技术 BE**，只保存 NBT int `DryingTicks`，范围 0–48000，无库存、Menu、独立计时框架或短整数进度同步。AGE 本身通过原生方块更新同步模型。
 - Chunk 不再正常 ticking 就不推进；卸载、磁盘重载、停服/新 JVM 重启均保留实际整数进度。没有读取世界/日/墙钟时间差，没有离线补算或生产代码 chunk ticket。睡觉或 `/time` 只跳过日时，不增加有效 tick。
 - 与旧规格的差异已同步：§4.12 单列技术 BE，§11 的含糊“空气暴露”不再增加室内或邻接空气限制。其余系统仍未实现。
@@ -36,7 +36,7 @@
 | 原料实际放置、准确扣 1、无独立 Hanging Item、失败不扣料 | 通过 | 通过 |
 | 15999/16000、31999/32000、47999/48000 阶段边界 | 通过 | 通过 |
 | 雨、独立雷暴标志、屋顶和封闭室内暂停/晴天恢复 | 通过 | 通过 |
-| 水中放置、已有腊肠水浸暂停、抽水恢复不清进度 | 通过 | 通过 |
+| 拒绝已有水的位置；已有腊肠水浸暂停、抽水恢复不清进度 | 通过（收尾定向） | 通过（收尾定向） |
 | 未熟拆原料、重挂归零；成熟只掉成品；支撑移除安全掉落 | 通过 | 通过 |
 | 满背包成品世界掉落、重复旧交互不复制、成熟不变 | 通过 | 通过 |
 | 整数 40001 的 NBT 往返、阶段内剩余时间正确 | 通过 | 通过 |
@@ -62,10 +62,12 @@
 
 | 正式包 | SHA-256 |
 |---|---|
-| `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate6.jar` | `7497ef13f09766ff3a452148ddd7811bdf77ee9afd1339ddeb09cbd3b002825f` |
-| `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate6.jar` | `050aed7141904456e13ee20501f3a72095e5f35428c824933dbd21903734f58e` |
+| `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate6.jar`（含放置收尾） | `1415ee2b22b221a49349eeb84d7a9ef7a182c9d3e1e1c30b624cd8bb7195c90e` |
+| `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate6.jar`（含放置收尾） | `1fe6a7e729312c95a77536c6030ee40259a7df69d8d8cf2639925edcb84137c0` |
 
 ## 重复运行
+
+Gate 6 收尾（Gate 7 前）仅运行 `-Pgate1Audit -Pgate6Audit -Pgate6PlacementAudit :fabric:runServer :neoforge:runServer`：两端均记录 `GATE6 PLACEMENT FINISH SUCCESS`，见 `.tools/gate6-placement-finish.log`。源水/流水原状保留且不扣原料；石头/铁块/木板底面均可挂；123 tick 后灌水等待 100 tick 仍为 123，抽水再 7 tick 为 130。未重跑 Gate 2–6 全量回归。以下完整套件保留为此前主体验收的复现入口。
 
 ```powershell
 ./tools/Prepare-Gate6AuditServers.ps1

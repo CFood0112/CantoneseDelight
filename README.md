@@ -97,7 +97,7 @@ Both `GATE5 SERVER AUDIT SUCCESS` and `GATE5 DISK RESTART AUDIT SUCCESS` markers
 
 ## Gate 6: natural sausage drying
 
-Use a raw Cantonese sausage on the underside of a supporting plank/log beam. One raw item places one hanging unit. AGE changes at 16000, 32000 and 48000 effective ticks. Rain or thunder pauses every hanging sausage, including roofs, indoors and dry biomes. Waterlogging retains the block and progress; drain the water to resume. No sky or extra air-neighbor check, heat or offline catch-up.
+Use a raw Cantonese sausage on the underside of any suitable supporting block, including stone or metal as well as wood. Direct placement into existing source/flowing water is rejected without consumption. One raw item places one hanging unit. AGE changes at 16000, 32000 and 48000 effective ticks. Rain or thunder pauses every hanging sausage, including roofs, indoors and dry biomes. A sausage flooded after placement retains its block and progress; drain the water to resume. No sky or extra air-neighbor check, heat or offline catch-up.
 
 Right-click a mature unit or break it to drop one finished sausage. Breaking an immature unit or removing its support drops one raw sausage with no retained progress. Drops stay in the world when inventory is full. The finished unit can hang indefinitely.
 

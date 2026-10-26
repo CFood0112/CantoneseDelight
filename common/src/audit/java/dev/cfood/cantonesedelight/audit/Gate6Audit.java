@@ -41,6 +41,7 @@ public final class Gate6Audit {
     static void tickets(ServerLevel level,boolean force){for(int x=0;x<=2;x++)for(int z=0;z<=2;z++)level.setChunkForced(x,z,force);}
     public static void run(MinecraftServer server,String platform){
         var level=server.overworld();level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false,server);
+        if(Boolean.getBoolean("cantonesedelight.gate6PlacementAudit")){weather(level,false,false);placement(server);log("PLACEMENT FINISH SUCCESS platform="+platform);Gate1Audit.passed=true;return;}
         if(Boolean.getBoolean("cantonesedelight.gate6Reload")){reload(server,platform);Gate1Audit.passed=true;return;}
         weather(level,false,false);tickets(level,true);pending=true;
         TickEvent.SERVER_POST.register(new TickEvent.Server(){int warmup;boolean started;
@@ -76,9 +77,19 @@ public final class Gate6Audit {
             player.getMainHandItem().useOn(new UseOnContext(player,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(POS.above()),direction,POS.above(),false)));
             check(player.getMainHandItem().getCount()==1,"top/side placement rejected without consuming: "+direction);
         }
-        level.setBlockAndUpdate(POS,Blocks.WATER.defaultBlockState());player.getMainHandItem().useOn(new UseOnContext(player,InteractionHand.MAIN_HAND,hit));
-        var wet=(HangingCantoneseSausageBlockEntity)level.getBlockEntity(POS);
-        check(wet!=null&&wet.getBlockState().getValue(HangingCantoneseSausageBlock.WATERLOGGED)&&wet.getLevel().getFluidState(POS).is(FluidTags.WATER),"underwater placement retains water and pauses");ticks(wet,100);check(wet.dryingTicks()==0,"underwater placement never starts drying");
+        for(var water:new net.minecraft.world.level.block.state.BlockState[]{Blocks.WATER.defaultBlockState(),Blocks.WATER.defaultBlockState().setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL,3)}){
+            level.setBlockAndUpdate(POS,water);player.getMainHandItem().useOn(new UseOnContext(player,InteractionHand.MAIN_HAND,hit));
+            check(player.getMainHandItem().getCount()==1&&level.getBlockState(POS).equals(water)&&level.getBlockEntity(POS)==null,"source/flowing water placement rejected without consuming or replacing water");
+        }
+        for(var support:new net.minecraft.world.level.block.Block[]{Blocks.STONE,Blocks.IRON_BLOCK,Blocks.OAK_PLANKS}){
+            level.setBlockAndUpdate(POS,Blocks.AIR.defaultBlockState());level.setBlockAndUpdate(POS.above(),support.defaultBlockState());player.setItemInHand(InteractionHand.MAIN_HAND,stack("raw_cantonese_sausage",2));
+            player.getMainHandItem().useOn(new UseOnContext(player,InteractionHand.MAIN_HAND,hit));
+            check(level.getBlockState(POS).is(ModBlocks.HANGING_SAUSAGE.get())&&player.getMainHandItem().getCount()==1,"supports any reasonable underside, not just wood: "+support);
+        }
+        var wet=(HangingCantoneseSausageBlockEntity)level.getBlockEntity(POS);ticks(wet,123);
+        ((net.minecraft.world.level.block.SimpleWaterloggedBlock)ModBlocks.HANGING_SAUSAGE.get()).placeLiquid(level,POS,wet.getBlockState(),Fluids.WATER.getSource(false));ticks(wet,100);
+        check(wet.dryingTicks()==123&&wet.getBlockState().getValue(HangingCantoneseSausageBlock.WATERLOGGED),"already hanging sausage can flood and preserve progress");
+        ((net.minecraft.world.level.block.SimpleWaterloggedBlock)ModBlocks.HANGING_SAUSAGE.get()).pickupBlock(null,level,POS,wet.getBlockState());ticks(wet,7);check(wet.dryingTicks()==130,"draining resumes exact previous progress");
         level.setBlockAndUpdate(POS,Blocks.AIR.defaultBlockState());clean(level);
     }
     static void drying(MinecraftServer server){

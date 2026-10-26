@@ -953,7 +953,7 @@ No drying machine is required.
 
 `raw_cantonese_sausage` is the player's inventory item. Placing it creates `hanging_cantonese_sausage` in a suitable hanging position.
 
-Gate 6: use it on the underside of a block that supports the hanging center (e.g. a plank/log beam). One input places one hanging unit. Top/side or unsupported/occupied placement fails without consuming it. Removing the support drops the same raw-or-mature result as removing the sausage. No rack is needed.
+Gate 6 final amendment: use it on the underside of any block that reasonably supports the hanging center (wood, stone, metal and other suitable blocks; no material whitelist). One input places one hanging unit. Top/side, unsupported/occupied, or existing source/flowing-water placement fails without consuming it or replacing water. Removing the support drops the same raw-or-mature result as removing the sausage. No rack is needed.
 
 No separate hanging-sausage BlockItem.
 
@@ -977,7 +977,7 @@ Drying progresses only when all conditions are satisfied:
 2. The sausage is not submerged / waterlogged / actively in water.
 3. Its chunk is normally server-ticking.
 
-Gate 6 freezes these as the complete validity checks: no additional sky, roof, indoor or neighboring-air exposure restriction. A normal source/flowing-water placement is waterlogged, retains the sausage and pauses it; filling/draining with a Vanilla water bucket pauses/resumes the same stored progress.
+Gate 6 freezes these as the complete validity checks: no additional sky, roof, indoor or neighboring-air exposure restriction. Direct placement into existing water is forbidden. A previously hung sausage can subsequently become waterlogged; filling/draining with a Vanilla water bucket pauses/resumes the same stored progress.
 
 **Important rain rule:** if the world is in rain/thunder weather, drying pauses **regardless of roof, sky visibility or indoor placement**.
 

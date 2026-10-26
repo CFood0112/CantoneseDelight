@@ -32,8 +32,8 @@ public final class HangingCantoneseSausageBlock extends BaseEntityBlock implemen
     @Override public net.minecraft.world.item.ItemStack getCloneItemStack(LevelReader level,BlockPos pos,BlockState state){return new net.minecraft.world.item.ItemStack(state.getValue(AGE)==3?ModItems.CANTONESE_SAUSAGE.get():ModItems.RAW_CANTONESE_SAUSAGE.get());}
     @Override protected boolean canSurvive(BlockState state,LevelReader level,BlockPos pos){return level.hasChunkAt(pos.above())&&Block.canSupportCenter(level,pos.above(),Direction.DOWN);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){
-        if(context.getClickedFace()!=Direction.DOWN)return null;
-        var state=defaultBlockState().setValue(WATERLOGGED,context.getLevel().getFluidState(context.getClickedPos()).is(net.minecraft.tags.FluidTags.WATER));
+        if(context.getClickedFace()!=Direction.DOWN||context.getLevel().getFluidState(context.getClickedPos()).is(net.minecraft.tags.FluidTags.WATER))return null;
+        var state=defaultBlockState();
         return state.canSurvive(context.getLevel(),context.getClickedPos())?state:null;
     }
     @Override protected BlockState updateShape(BlockState state,Direction direction,BlockState neighbor,LevelAccessor level,BlockPos pos,BlockPos neighborPos){
