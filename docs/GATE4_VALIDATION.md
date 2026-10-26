@@ -2,6 +2,20 @@
 
 2026-10-26；版本 `0.1.0-gate4`；分支 `dev/v1-implementation`。本阶段仅盐生产与两种正式发酵，不进入 Gate 5。
 
+## 主体验收后的腐乳平衡修正
+
+所有者批准将腐乳新 Batch 从 8 改为 **4**，酱油保持 **8**；材料、72000 tick 时长、容器与发酵交互不变。仅修改正式 Recipe 数据，没有修改生产 Java 逻辑。已有封坛批次继续保留封坛时保存的结果快照，不追溯改写存档。
+
+本次只运行两端腐乳定向测试：实际配方加载为 4、封坛锁定 4、NBT 恢复 4、完整 72000 ticker 调用后 Ready 为 4、空手一次取完、重复点击不复制、提前开坛返原料。Fabric / NeoForge 均出现 `GATE4 BEAN CURD FOCUSED AUDIT SUCCESS`，退出码 0。**未重跑 Client、完整 Dedicated Server 验收或 Gate 2/3 全套回归**；下方完整验收矩阵保留主体阶段证据。
+
+```powershell
+./tools/gradle21.ps1 -UseSystemProxy -Pgate1Audit -Pgate4Audit -PbeanCurdAudit :fabric:runServer :neoforge:runServer
+./tools/gradle21.ps1 -UseSystemProxy clean build
+./tools/Verify-ReleaseJars.ps1
+```
+
+正式双 Loader 构建与包检查通过；直接读取两个发布 JAR 的 Recipe JSON，均确认腐乳 4、酱油 8。当前正式包哈希已更新至下表。日志：忽略目录 `.tools/bean-curd-balance-audit.log` 与 `.tools/bean-curd-balance-build.log`。
+
 ## 实际内容与平衡初值
 
 | 路线 | 输入 | 输出 / 时长 | 容器 |
@@ -10,7 +24,7 @@
 | 原版 Furnace | 1 海水瓶 + 普通燃料 | 1 盐 / 200 tick | 完成时掉出 1 空玻璃瓶 |
 | FD Cooking Pot | 1 海水瓶 + FD 原生热源 | 2 盐 / 100 tick | FD 原生输入 remainder 掉出 1 空瓶 |
 | 发酵坛：酱油 | 1 酱醅 + 1 Water Charge | 8 份 / 120000 有效 tick | 每供 1 空玻璃瓶，只能取 1 瓶酱油 |
-| 发酵坛：腐乳 | 1 豆腐 + 1 盐 | 8 份 / 72000 有效 tick | 空手每次取最多 4 份，不需瓶/碗/热源 |
+| 发酵坛：腐乳 | 1 豆腐 + 1 盐 | 4 份 / 72000 有效 tick | 空手一次取完 4 份，不需瓶/碗/热源 |
 
 有效 tick 按 20 TPS 对应约 5 / 3 个 Minecraft Day，服务器降速或区块暂停会延长现实等待时间。平衡数值写在 Recipe JSON 中，可后续调整。
 
@@ -36,7 +50,7 @@
 3. 材料与水恰好匹配唯一配方时，空手封坛。重复配方拒绝封坛，不替所有者选择玩法。
 4. **Sealed**：锁定原料、结果数量和配方时长。拒绝新材料。无需 Heat；只由正常服务器 BE ticker 每次扣 1。
 5. 提前空手开坛：返还原始固体原料，进度归零、结果清空，回 Open。水保留，因为加水时容器已返；可用自己的空瓶回收，避免重复生成容器。
-6. **Ready**：不腐坏、不继续变化。酱油需逐份供瓶；腐乳可分两次各取 4 份。最后一份取完回 Open。满背包时使用释放的手持槽或正常掉落物，不删除成品。
+6. **Ready**：不腐坏、不继续变化。酱油需逐份供瓶；腐乳每批 4 份，空手一次取完。最后一份取完回 Open。满背包时使用释放的手持槽或正常掉落物，不删除成品。
 
 视觉：开口 / 棕色盖子 / 绿色完成盖子。基础模型、英语/简中/繁中名称与提示均已提供，无复杂渲染器或 GUI。
 
@@ -91,8 +105,8 @@ BE 用 NBT 保存投入顺序与 ItemStack 数据组件、Water、Stage、Remain
 
 | 正式发布包 | SHA-256 |
 |---|---|
-| `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate4.jar` | `d5556a48e22e75496c5732cd98298983ab5084c53bfab28945ddc1d0563856b9` |
-| `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate4.jar` | `9b35330e34646d67dfe4fbd9dc2480e35c7c508c3c09cd3fbdc36b65ce0fd719` |
+| `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate4.jar` | `543f92887a40140264932e06e136e5cfda40dc7bc8f136f7734ad922403b4d0f` |
+| `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate4.jar` | `50814990b87fbbff9a16b39a9c255bd7f53503eca7bb4db2d2d13578287bb160` |
 
 依赖版本全部沿用 Gate 1：Java 21、MC 1.21.1、Gradle 9.5.0、Architectury Plugin 3.5.170 / Loom 1.17.493 / API 13.0.11、Fabric Loader 0.20.1 / API 0.116.17+1.21.1、NeoForge 21.1.265、官方 Mojang mappings、FD Fabric 1.21.1-3.3.6+refabricated 与 FD NeoForge 1.3.4。锁定 JAR 哈希仍由原验证任务核对，无新增依赖。
 

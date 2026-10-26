@@ -58,6 +58,7 @@ public final class Gate4Audit {
     }
     public static void run(MinecraftServer server,String platform)throws Exception {
         var level=server.overworld();for(int x=0;x<=2;x++)for(int z=0;z<=2;z++)level.getChunk(x,z);
+        if(Boolean.getBoolean("cantonesedelight.beanCurdAudit")){beanCurd(server);Gate1Audit.passed=true;log("BEAN CURD FOCUSED AUDIT SUCCESS platform="+platform);return;}
         if(Boolean.getBoolean("cantonesedelight.gate4Reload")){reload(server,platform);Gate1Audit.passed=true;return;}
         for(int x=0;x<=2;x++)for(int z=0;z<=2;z++)level.setChunkForced(x,z,true);
         // Previous passes can save a furnace in the crop plot. Allow asynchronous skylight
@@ -175,13 +176,22 @@ public final class Gate4Audit {
         fill(p);int prior=drops(level,new AABB(pos).inflate(8),ModItems.SOY_SAUCE.get());
         for(int i=0;i<5;i++)click(c,p,new ItemStack(Items.GLASS_BOTTLE));
         check(c.stage()==Stage.OPEN&&c.pendingResult().isEmpty()&&inventoryCount(p,ModItems.SOY_SAUCE.get())+drops(level,new AABB(pos).inflate(8),ModItems.SOY_SAUCE.get())-prior==5,"full inventory preserves five bottled servings in freed hand slot or drops; all eight glass paid once");
-        c=crock(level,pos);p.getInventory().clearContent();click(c,p,stack("tofu",1));click(c,p,stack("salt",1));click(c,p,ItemStack.EMPTY);check(c.remainingTicks()==72000&&c.waterCharge()==0,"bean curd seals without water/heat for 72000 ticks");
+        beanCurd(server);
+        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());clear(level);log("FERMENTATION INTERACTIONS AND FULL-DURATION TICK SIMULATION SUCCESS");
+    }
+    static void beanCurd(MinecraftServer server){
+        var level=server.overworld();var pos=POS.offset(5,0,0);var p=actor(level);var c=crock(level,pos);
+        var recipe=server.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.parse("cantonesedelight:fermenting/fermented_bean_curd")).orElseThrow().value();
+        check(recipe.getResultItem(server.registryAccess()).is(ModItems.FERMENTED_BEAN_CURD.get())&&recipe.getResultItem(server.registryAccess()).getCount()==4,"bean curd recipe loads exactly four servings");
+        click(c,p,stack("tofu",1));click(c,p,stack("salt",1));click(c,p,ItemStack.EMPTY);check(c.remainingTicks()==72000&&c.waterCharge()==0&&c.pendingResult().getCount()==4,"bean curd seals four servings without water/heat for 72000 ticks");
+        c=roundtrip(level,c);check(c.stage()==Stage.SEALED&&c.pendingResult().getCount()==4&&c.remainingTicks()==72000,"bean curd NBT roundtrip preserves four-serving batch and duration");
         ticks(c,71999);check(c.stage()==Stage.SEALED,"bean curd not ready one tick early");ticks(c,1);ticks(c,1000);
-        click(c,p,ItemStack.EMPTY);check(c.pendingResult().getCount()==4&&inventoryCount(p,ModItems.FERMENTED_BEAN_CURD.get())==4,"bean curd takes four of eight per empty-hand collection");
-        click(c,p,ItemStack.EMPTY);check(c.stage()==Stage.OPEN&&inventoryCount(p,ModItems.FERMENTED_BEAN_CURD.get())==8,"second collection exhausts exactly eight bean curd");
+        check(c.stage()==Stage.READY&&c.pendingResult().getCount()==4,"bean curd becomes ready with exactly four servings");
+        click(c,p,ItemStack.EMPTY);check(c.stage()==Stage.OPEN&&c.pendingResult().isEmpty()&&inventoryCount(p,ModItems.FERMENTED_BEAN_CURD.get())==4,"one empty-hand collection exhausts exactly four bean curd");
+        click(c,p,ItemStack.EMPTY);check(c.stage()==Stage.OPEN&&inventoryCount(p,ModItems.FERMENTED_BEAN_CURD.get())==4,"second click cannot duplicate bean curd");
         c=crock(level,pos);click(c,p,stack("tofu",1));click(c,p,stack("salt",1));click(c,p,ItemStack.EMPTY);ticks(c,15);click(c,p,ItemStack.EMPTY);
         check(c.ingredients().isEmpty()&&c.remainingTicks()==0&&inventoryCount(p,ModItems.TOFU.get())==1&&inventoryCount(p,ModItems.SALT.get())==1,"early bean curd opening returns both original inputs");
-        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());clear(level);log("FERMENTATION INTERACTIONS AND FULL-DURATION TICK SIMULATION SUCCESS");
+        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
     }
     static int phase,ticks,baseline,unloadedRemaining;static FermentationCrockBlockEntity observed;static boolean unloaded;
     static void actualTicking(MinecraftServer server,String platform){

@@ -16,7 +16,7 @@
 | Fisherman Trade | 新手虾、学徒海鲈鱼 |
 | 基础加工 | 沿用 Gate 2 切板/煮锅/普通合成；逐项核对前置材料 |
 | 海水 / 盐 | 海洋 biome 水源玻璃瓶取水；熔炉每瓶 1 盐 / 200 tick，FD 煮锅每瓶 2 盐 / 100 tick；两者都返空瓶 |
-| 发酵 | 酱醅 + 水 → 8 酱油 / 120000 tick；豆腐 + 盐 → 8 腐乳 / 72000 tick；仅正常加载 ticking 累计 |
+| 发酵 | 酱醅 + 水 → 8 酱油 / 120000 tick；豆腐 + 盐 → 4 腐乳 / 72000 tick；仅正常加载 ticking 累计 |
 
 ## 全部 40 个独立 Item + 1 个功能 BlockItem
 
@@ -41,7 +41,7 @@
 | `soy_milk` | 有获取链 | 基础加工：soybean + water bucket + 容器槽 glass bottle → FD Cooking Pot |
 | `tofu` | 有获取链 | 基础加工：soy_milk → FD Cooking Pot；返玻璃瓶 |
 | `soy_sauce_mash` | 有获取链 | 黄豆 + 小麦 + 海盐，普通合成 |
-| `fermented_bean_curd` | 有获取链 | 豆腐 + 盐 → 发酵坛，每批 8 份 / 3 天有效 tick |
+| `fermented_bean_curd` | 有获取链 | 豆腐 + 盐 → 发酵坛，每批 4 份 / 3 天有效 tick |
 | `soy_sauce` | 有获取链 | 酱醅 + 水 → 发酵坛，每批 8 份 / 5 天有效 tick；逐份供玻璃瓶装瓶 |
 | `cooking_oil` | 本阶段尚未闭环 | Manual Oil Press 未实现 |
 | `soybean_meal` | 本阶段尚未闭环 | Manual Oil Press 未实现 |
