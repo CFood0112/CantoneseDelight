@@ -1,5 +1,7 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate 9.1：沿用 Gate8.1 的消费类（源码未改）施加现有FD Nourishment；FoodProperties仅含一个100% Vanilla一级效果。双端在世界加载前断言营养/饱和、非always-eat、效果类型/amplifier/时间、共享类的Nourishment配置、无自定义Effect注册、四条Steaming指向/时间及有序合成。检查后立即退出，worlds=0/ticks=0；未重跑机器、GUI、专服长流程或历史Gate。首次探针 System.exit 触发启动期 shutdown-hook 等待，仅修正审计退出逻辑为无世界数据需保存时直接退出，未改生产代码或扩大功能验证。见 [Gate9.1](GATE91_VALIDATION.md)。
+
 > Gate 9：NV-07 蒸笼主体部分通过双端专项。动态菜单使用 Architectury extended opening data 传 root/层数，服务端捕获 BE 身份和位置，结构变化关闭会话；progress/duration 拆半字避免 short 截断，锁定含暂停。开始复制输入并对锁定 getter 返回副本，阻止旧引用/直接容器操作绕过锁。完成把瓶桶返原输入槽；真实水瓶用本 Recipe Codec 的 `water_bottle:true` 严格区分 PotionContents，不增加 Ingredient 注册。当前配方/结果/余留物按批次快照保存，RecipeManager reload 不改已锁批次；真实 chunk unload 和新 JVM恢复通过。Owner 排除了插底/合塔，消除水主层迁移/超容量冲突。四菜食物属性和蒸笼合成保留 TBD，见 [Gate 9](GATE9_VALIDATION.md)。
 
 > Gate 8.1：两端锁定 FD JAR 均提供现有 `farmersdelight:nourishment`。份装 Item 正常食用完成后在服务端解析该 Holder 并施加效果，避免 common 编译依赖任一 FD 平台类及注册先后问题；指定 Vanilla 效果由标准 FoodProperties 100% 应用。未注册新 Effect，未恢复 Comfort。四种食品实际食用回调的营养/饱和度、Nourishment 与指定一级增益精确 tick、仅两效果，四种斩件 × 当前五种合法刀具的唯一匹配/耗一产三/刀具耐久/无副产物，以及双端真实联网食用同步已定向验证。机器四 Recipe 与 1199/1200 输出边界不变；没有重跑旧 Gate 全量。见 [Gate 8.1](GATE81_VALIDATION.md)。

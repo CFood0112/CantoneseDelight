@@ -1,5 +1,7 @@
 # Gate 9 — 蒸笼 / Steamer 验收
 
+> Gate 9.1 更新：原两个 Owner TBD 已关闭。四菜现为可食用成品，使用 Owner 冻结营养及 Nourishment/指定一级增益；蒸笼现按 `BSB / B B / BSB`（6竹子+2线）合成。当前58 Item /40 Recipe；详见 [Gate 9.1 快速验收](GATE91_VALIDATION.md)。本篇原机器证据、数量表和 hash 保留为 Gate 9 历史快照，机器逻辑未变；Gate 9.1 没有重跑本篇长流程。
+
 2026-10-26 · `0.1.0-gate9` · `dev/v1-implementation`。本轮只实现 Steamer，未进入下一 Gate；挂炉、烧味份装、Goose、发酵坛等既有系统逻辑没有回改。
 
 ## 已实现范围
@@ -114,10 +116,10 @@
 | MenuType | 2 | **3** | +1 |
 | 自有Recipe | 35 | **39** | +4 steaming，无新合成 |
 
-## Owner TBD（未擅自决定）
+## 原 Owner TBD（Gate 9.1 已关闭）
 
-1. **四道蒸菜最终 Nutrition /Saturation /Buff**：未填临时数值，四结果当前无 FoodProperties、不可食用、无额外增益/食品Tag。
-2. **Steamer生存合成**：没有添加临时或早期合成。当前依靠创造/指令测试，不宣称蒸笼和四菜已完成 Survival 闭环；两道含蚝油的菜也受后续Grocer调味料来源限制。
+1. **四道蒸菜 Nutrition /Saturation /Buff**：已按 Gate 9.1 冻结表实现，正常饥饿条件下可食用，只有现有 FD Nourishment 与指定 Vanilla 一级效果。
+2. **Steamer生存合成**：已按 Owner 对冲突的最终选择实现有序 `BSB / B B / BSB`，6 Bamboo+2 String→1。清蒸鲈鱼、蒸水蛋的 Survival 链现已具备；含蚝油两菜仍受后续 Grocer 调味料来源限制，不再是食物属性或蒸笼合成 TBD。
 
 插底/合塔问题已由 Owner 选择顶部限定解决，没有其他新增待决 Gameplay 冲突。发酵坛料理探索一致性是明确的后续小调整，不在本 Gate 偷做。
 
@@ -138,7 +140,7 @@
 /give @s minecraft:potion[minecraft:potion_contents={potion:"minecraft:water"}] 3
 ```
 
-先放一个点燃营火，再在上方放蒸笼；按住Shift右键从顶部叠至三层，普通右键任意层开GUI。先在共享水槽加入水桶，再将鸡蛋/真实水瓶/盐各1件放在某层六输入槽里，30秒后出1蒸水蛋并在原水瓶槽留下空瓶。现阶段产物不可食用，等待上述 Owner TBD。泥土/钻石可用来确认错误组合静默保留；无热/缺水时批次暂停且锁定。
+先放一个点燃营火，再在上方放蒸笼；按住Shift右键从顶部叠至三层，普通右键任意层开GUI。先在共享水槽加入水桶，再将鸡蛋/真实水瓶/盐各1件放在某层六输入槽里，30秒后出1蒸水蛋并在原水瓶槽留下空瓶。Gate 9.1 后产物可正常食用；冻结食品数值见新验收表。泥土/钻石可用来确认错误组合静默保留；无热/缺水时批次暂停且锁定。
 
 隔离专项复现（已有接受EULA的测试环境）：
 

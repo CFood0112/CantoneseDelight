@@ -820,7 +820,7 @@ Steaming recipes require:
 
 Water, heat and layer position are handled by the Steamer system, not repeated in each recipe.
 
-## 8.9 Gate 9 recipes and Owner TBD
+## 8.9 Gate 9 recipes / Gate 9.1 frozen food and crafting
 
 | Result (one) | Unordered ingredient items (one each) | `cooking_time` |
 |---|---|---:|
@@ -831,7 +831,18 @@ Water, heat and layer position are handled by the Steamer system, not repeated i
 
 Recipe JSON fields: `ingredients`, `cooking_time`, `result`, plus `type`. Ordinary ingredient entries use item/tag predicates; local `{"water_bottle":true}` strictly matches plain Vanilla water-bottle contents without adding an Ingredient registry. **Custard's water bottle is a real recipe ingredient, additional to shared steaming water**, and returns a glass bottle to its original slot. Soy sauce/oyster sauce likewise return their defined bottles. No extra empty-container output slot.
 
-Owner TBD, do not invent: **(1) four dishes' final nutrition/saturation/buffs; (2) Steamer Survival crafting recipe**. Until approved, four result Items have no FoodProperties and no extra effects/tags, and no Steamer crafting Recipe exists. They can be processed and tested using creative/command access. Counts: **58 Item (54 independent +4 BlockItems), 17 Blocks, 5 BE types, 1 Entity type, 4 Recipe Types/Serializers, 3 Menus, 39 own Recipes**. Full V1 manifest counts remain unchanged; these are current implementation counts.
+Gate 9.1 closes both former Owner TBDs. All four results are normally edible and require ordinary hunger; do not add always-eat. Reuse the Gate 8.1 consumption class and existing FD `farmersdelight:nourishment`; no new effect registration, Comfort or extra buffs. Every effect is guaranteed, amplifier **0**.
+
+| Item | Nutrition | Saturation modifier / actual | Nourishment | Vanilla effect |
+|---|---:|---|---|---|
+| `steamed_sea_bass` | 5 | 0.8 /8.0 | 3600 tick /3 min | Water Breathing I, 1200 tick /60 sec |
+| `stuffed_bell_pepper` | 5 | 0.7 /7.0 | 3600 tick /3 min | Absorption I, 600 tick /30 sec |
+| `steamed_garlic_vermicelli_shrimp` | 6 | 0.8 /9.6 | 3600 tick /3 min | Luck I, 1800 tick /90 sec |
+| `steamed_egg_custard` | 4 | 0.8 /6.4 | 4800 tick /4 min | Regeneration I, 200 tick /10 sec |
+
+Steamer shaped crafting is **`BSB / B B / BSB`**, B=`minecraft:bamboo`, S=`minecraft:string`, output one `cantonesedelight:steamer`. Owner explicitly resolved the diagram/text mismatch in favor of the diagram: **6 Bamboo +2 String**, replacing the earlier 4-Bamboo draft. No bamboo-strip intermediary.
+
+These values are Owner-frozen. Existing four steaming JSON/time/result IDs and machine behavior are unchanged. Current counts: **58 Item (54 independent +4 BlockItems), 17 Blocks, 5 BE types, 1 Entity type, 4 Recipe Types/Serializers, 3 Menus, 40 own Recipes**. Full V1 manifest counts are unchanged. Gate 9.1 ends here; no next Gate is authorized by this implementation.
 
 ---
 
@@ -1611,7 +1622,7 @@ This is non-blocking: Cantonese Delight must work standalone with its Farmer-sol
 
 The following are not gameplay-authority values and may be tuned during playtesting:
 
-Exception: the four Gate 8.1 portion nutrition, saturation and effect values/durations in §7.8 are explicitly Owner-frozen. Do not tune those without a further Owner decision.
+Exception: Gate 8.1 portion values in §7.8 and Gate 9.1 steamed-food nutrition/saturation/effect values and durations in §8.9 are explicitly Owner-frozen. Do not tune those without a further Owner decision.
 
 - food hunger/saturation values
 - cooking times in ticks

@@ -19,11 +19,10 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
     private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
     public static final RegistrySupplier<Item> STEAMER=add("steamer",()->new net.minecraft.world.item.BlockItem(ModBlocks.STEAMER.get(),new Item.Properties()));
-    // Owner TBD: register results without inventing final nutrition, saturation or buffs.
-    public static final RegistrySupplier<Item> STEAMED_SEA_BASS=plain("steamed_sea_bass");
-    public static final RegistrySupplier<Item> STUFFED_BELL_PEPPER=plain("stuffed_bell_pepper");
-    public static final RegistrySupplier<Item> STEAMED_GARLIC_VERMICELLI_SHRIMP=plain("steamed_garlic_vermicelli_shrimp");
-    public static final RegistrySupplier<Item> STEAMED_EGG_CUSTARD=plain("steamed_egg_custard");
+    public static final RegistrySupplier<Item> STEAMED_SEA_BASS=nourishingFood("steamed_sea_bass",5,.8F,3600,net.minecraft.world.effect.MobEffects.WATER_BREATHING,1200);
+    public static final RegistrySupplier<Item> STUFFED_BELL_PEPPER=nourishingFood("stuffed_bell_pepper",5,.7F,3600,net.minecraft.world.effect.MobEffects.ABSORPTION,600);
+    public static final RegistrySupplier<Item> STEAMED_GARLIC_VERMICELLI_SHRIMP=nourishingFood("steamed_garlic_vermicelli_shrimp",6,.8F,3600,net.minecraft.world.effect.MobEffects.LUCK,1800);
+    public static final RegistrySupplier<Item> STEAMED_EGG_CUSTARD=nourishingFood("steamed_egg_custard",4,.8F,4800,net.minecraft.world.effect.MobEffects.REGENERATION,200);
     public static final RegistrySupplier<Item> ROASTING_OVEN = add("roasting_oven", () -> new net.minecraft.world.item.BlockItem(ModBlocks.ROASTING_OVEN.get(),new Item.Properties()));
     public static final RegistrySupplier<Item> ROAST_GOOSE = plain("roast_goose");
     public static final RegistrySupplier<Item> ROAST_CHICKEN = plain("roast_chicken");
@@ -81,7 +80,10 @@ public final class ModItems {
 
     private static FoodProperties nutrition(int amount) { return new FoodProperties.Builder().nutrition(amount).saturationModifier(0.2F).build(); }
     private static RegistrySupplier<Item> portion(String id,int amount,int nourishmentTicks,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,int effectTicks){
-        return add(id,()->new dev.cfood.cantonesedelight.item.RoastPortionItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(amount).saturationModifier(.8F).effect(new net.minecraft.world.effect.MobEffectInstance(effect,effectTicks,0),1F).build()),nourishmentTicks));
+        return nourishingFood(id,amount,.8F,nourishmentTicks,effect,effectTicks);
+    }
+    private static RegistrySupplier<Item> nourishingFood(String id,int amount,float saturation,int nourishmentTicks,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,int effectTicks){
+        return add(id,()->new dev.cfood.cantonesedelight.item.RoastPortionItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(amount).saturationModifier(saturation).effect(new net.minecraft.world.effect.MobEffectInstance(effect,effectTicks,0),1F).build()),nourishmentTicks));
     }
     private static Item.Properties bottleProperties() { return new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE); }
     private static RegistrySupplier<Item> plain(String id) { return add(id, () -> new Item(new Item.Properties())); }

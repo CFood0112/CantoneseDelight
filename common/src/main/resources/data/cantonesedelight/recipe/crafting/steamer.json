@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["BSB", "B B", "BSB"],
+  "key": {
+    "B": {"item": "minecraft:bamboo"},
+    "S": {"item": "minecraft:string"}
+  },
+  "result": {"id": "cantonesedelight:steamer", "count": 1}
+}

@@ -9,6 +9,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 @EventBusSubscriber(modid = "cantonesedelight")
 public final class Gate1NeoForge {
+    @SubscribeEvent public static void beforeWorlds(net.neoforged.neoforge.event.server.ServerAboutToStartEvent event){if(Boolean.getBoolean("cantonesedelight.gate91Quick"))dev.cfood.cantonesedelight.audit.Gate91QuickAudit.run(event.getServer(),"neoforge");}
     @SubscribeEvent
     public static void started(ServerStartedEvent event) { Gate1Audit.run(event.getServer(), "neoforge"); }
     @SubscribeEvent

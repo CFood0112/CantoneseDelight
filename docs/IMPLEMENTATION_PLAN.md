@@ -1,5 +1,7 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate 9.1 当前状态：四蒸菜 FoodProperties/效果和蒸笼合成已获 Owner 冻结，两个 TBD 关闭。复用 Gate 8.1 的 RoastPortionItem 食用实现，不另建效果架构；按最终选择有序6 Bamboo+2 String→1 Steamer。当前58 Item /40 Recipe，其余17 Block/5 BE/1 Entity/4 Type及Serializer/3 Menu不变。只做世界加载前的数据断言与正式build/release检查，未运行GUI、服务器长流程、并行/水/热/拆塔/存档/卸载/重启或旧Gate回归。见 [Gate 9.1](GATE91_VALIDATION.md)。完成后停止，不进入下一Gate；下方旧记录中的TBD为历史状态。
+
 > Gate 9 当前状态：只实现 Steamer。每方块一层、仅从顶部叠放、最多三层，禁止插底/合塔；底层保存共享水，层层独立库存与配方快照，真实 tick 并行加工。1/2/3 层 GUI 捕获固定拓扑，增减层安全关闭。任意未加工原料可进入，完整唯一匹配才自动锁定开始。当前 **58 Item（54 独立 +4 BlockItems）/17 Block/5 BE/1 Entity/4 Recipe Type & Serializer/3 Menu/39 Recipe**。四菜营养/饱和/增益与蒸笼生存合成仍为 **Owner TBD**；没有自行填写。见 [Gate 9](GATE9_VALIDATION.md)。全局料理探索原则现适用于未来 Wok/Clay Pot/Steamer/Crock，发酵坛代码本轮保持 Gate 4 实现，另排一致性调整。没有进入下一 Gate。
 
 > Gate 8.1 当前状态：`Raw Roast Item → Roasting Oven → Whole Cooked Roast → Cutting Board → 3 Portions`。四整件 ID 不变但取消 FoodProperties；新增四份装食品、四条 FD Knife 斩件 Recipe，严格应用 §7.8 冻结营养及现有 FD Nourishment / 指定 Vanilla 一级增益。当前 **53 Item（50 独立 + 3 BlockItem）/16 Block/4 BE/1 Entity/3 Recipe Type & Serializer/2 Menu/35 Recipe**。本轮只做增量和挂炉原输出最小检查，不改挂炉/Goose/普通鹅肉，也未进入下一 Gate。见 [Gate 8.1](GATE81_VALIDATION.md)。下方旧 Gate 条目是历史快照。

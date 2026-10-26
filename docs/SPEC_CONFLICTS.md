@@ -1,5 +1,7 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
+> Gate 9.1：两个蒸笼 Owner TBD 均已关闭，食品属性/效果见权威§8.9。合成图为6竹子而文字原写4，已询问 Owner 并最终选择按图有序 `BSB / B B / BSB`，即6 Bamboo+2 String→1，不保留4竹子方案。无未解决的新Gameplay冲突；蒸笼主体及既有系统未改。原先“通过后继续下一Gate”的不完整指令已被补充指令明确替换为“完成Gate9.1后停止”。
+
 > Gate 9：Owner 冻结蒸笼共享水 1200/3600/7200、每实际推进层每 tick 耗 1、水瓶是蒸水蛋额外原料、任意待加工原料可进入、唯一完整匹配才开始、暂停保持锁定、结构变更关闭 GUI、拆主层水丢失。发现“插底/合塔会改变水归属甚至突破容量”的未定义边界后已询问；Owner 最终选择 **只允许顶部叠层，禁止插底及合塔**，实现为放置失败且不耗物/水。没有水迁移/合并机制。仍只保留两个原定 Owner TBD：四菜 Nutrition/Saturation/Buff；蒸笼 Survival 合成。发酵坛探索一致性另排小调整，本 Gate 不改代码。详见 [Gate 9](GATE9_VALIDATION.md)。
 
 > Gate 8.1：Owner 明确把四个既有可食挂炉成品改为不可食整件中间品，并新增四个最终份装 ID；原 12/10/10/8 数值已从当前规格取消。全链统一为 `Raw Roast Item → Roasting Oven → Whole Cooked Roast → Cutting Board → 3 Portions`。§4.2 四份装仍代表原四菜，整件另列中间品；完整 V1 75 Item /22 菜肴，本阶段 53 Item /35 Recipe。份装营养、倍率、Nourishment 与 Vanilla 效果为本轮冻结值，覆盖 §22 一般可调规则。两端技术验证无新 Gameplay 冲突，无需 Owner 新决策；不改挂炉、Goose、普通鹅肉或下一 Gate。

@@ -65,11 +65,11 @@ public final class Gate9Audit {
         }catch(Throwable f){finish(s,platform,"",f);}}});
     }
     static void registry(MinecraftServer s){
-        check(ModItems.ids().size()==58&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==39,"58 item IDs /39 recipes");
+        check(ModItems.ids().size()==58&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==40,"58 item IDs /40 recipes after Gate9.1");
         check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==17&&BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==5,"17 blocks /5 BEs");
         check(BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3&&BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==4,"3 menus /4 recipe types");
-        for(String id:RESULTS)check(!stack(id,1).has(DataComponents.FOOD),"Owner TBD food properties not invented: "+id);
-        check(s.getRecipeManager().getRecipes().stream().noneMatch(h->h.value().getResultItem(s.registryAccess()).is(ModItems.STEAMER.get())),"Owner TBD steamer survival crafting not invented");
+        for(String id:RESULTS)check(stack(id,1).has(DataComponents.FOOD),"Gate9.1 approved edible result: "+id);
+        check(s.getRecipeManager().getRecipes().stream().anyMatch(h->h.value().getResultItem(s.registryAccess()).is(ModItems.STEAMER.get())),"Gate9.1 approved steamer crafting present");
     }
     static void placement(MinecraftServer s){
         var l=s.overworld();fresh(l,POS,1,false);l.setBlockAndUpdate(POS,Blocks.AIR.defaultBlockState());clean(l);var p=actor(l);p.setItemInHand(InteractionHand.MAIN_HAND,stack("steamer",4));

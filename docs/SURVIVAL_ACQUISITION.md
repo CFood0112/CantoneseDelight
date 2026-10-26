@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate 9
+# 当前 Survival 获取清单 — Gate 9.1
 
-2026-10-26；对应 `0.1.0-gate9`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-26；对应 `0.1.0-gate9.1`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
 
 ## 获取类别
 
@@ -79,12 +79,12 @@
 | `roast_chicken_portion` | 整件前置尚未闭环 | 1 整只烧鸡 + FD Knife 切板 → 3；食用 5/8.0、滋养 3 分钟、速度 I 30 秒 |
 | `crispy_roast_pork_portion` | 整件前置尚未闭环 | 1 整块脆皮烧肉 + FD Knife 切板 → 3；食用 5/8.0、滋养 3 分钟、力量 I 20 秒 |
 | `char_siu_portion` | 整件前置尚未闭环 | 1 整条叉烧 + FD Knife 切板 → 3；食用 4/6.4、滋养 3 分钟、急迫 I 45 秒 |
-| `steamer` | Owner TBD | 已注册并可用创造/指令测试；Owner 未定 Survival 合成，不添加临时合成 |
-| `steamed_sea_bass` | 蒸笼获取前置待定 | 鲈鱼 + 姜 + 葱 + 酱油，800 tick；食物数值/增益 TBD，目前无 FoodProperties |
-| `stuffed_bell_pepper` | 蒸笼及蚝油来源待定 | 彩椒 + 猪肉馅 + 酱油 + 蚝油，700 tick；食物数值/增益 TBD，目前无 FoodProperties |
-| `steamed_garlic_vermicelli_shrimp` | 蒸笼及蚝油来源待定 | 虾 + 粉丝 + 蒜 + 葱 + 酱油 + 蚝油，900 tick；食物数值/增益 TBD，目前无 FoodProperties |
-| `steamed_egg_custard` | 蒸笼获取前置待定 | 鸡蛋 + 真实原版水瓶 + 盐，600 tick；食物数值/增益 TBD，目前无 FoodProperties |
+| `steamer` | 有获取链 | 有序 `BSB / B B / BSB`，B=竹子、S=线；6竹子+2线→1 |
+| `steamed_sea_bass` | 有获取链 | 鲈鱼+姜+葱+酱油，800 tick；5/8.0、滋养3分钟、水下呼吸I60秒 |
+| `stuffed_bell_pepper` | 蚝油来源尚未闭环 | 彩椒+猪肉馅+酱油+蚝油，700 tick；5/7.0、滋养3分钟、伤害吸收I30秒 |
+| `steamed_garlic_vermicelli_shrimp` | 蚝油来源尚未闭环 | 虾+粉丝+蒜+葱+酱油+蚝油，900 tick；6/9.6、滋养3分钟、幸运I90秒 |
+| `steamed_egg_custard` | 有获取链 | 鸡蛋+真实原版水瓶+盐，600 tick；4/6.4、滋养4分钟、生命恢复I10秒 |
 
-29 个独立 Item ID +3 个功能 BlockItem 已有 Survival 获取链；25 个已注册独立 Item 和1个功能 BlockItem 尚未完整闭环。当前总计 **58 Item /39 Recipe**。蒸笼与四条 Recipe 已可实际测试，但没有擅自补 Survival 合成或四菜营养/增益；不能称四蒸菜已完成可食用生存闭环。每活跃层每 tick 用1共享水；水瓶/桶1200/3600、最大7200，料理水瓶仍独立耗用并返瓶。既有烧味完整加工链、普通鹅肉、其他已验收获取机制保持不变；商人调味料仍受后续 Grocer 来源限制。
+31 个独立 Item ID +4 个功能 BlockItem 已有 Survival 获取链；23 个已注册独立 Item 尚未完整闭环。当前总计 **58 Item /40 Recipe**。四菜均可正常食用，Food Balance与蒸笼合成不再TBD；清蒸鲈鱼、蒸水蛋的前置已具备，另外两菜仍缺后续Grocer蚝油来源。每活跃层每tick用1共享水；水瓶/桶1200/3600、最大7200，料理水瓶仍独立耗用并返瓶。既有烧味链、普通鹅肉及其他已验收获取机制保持不变。
 
 植物/村庄世界生成只影响新 chunk/新村庄，不回填旧区域。Goose 同时进入原版新 chunk 生物生成与正常 Creature 生成名单，受原版动物数量上限、地形和水边条件约束；旧区域符合条件且有 cap 空间时也可正常生成。菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 7 未实现 Grocer、大型炊具或 Wok 用油 Charge。
