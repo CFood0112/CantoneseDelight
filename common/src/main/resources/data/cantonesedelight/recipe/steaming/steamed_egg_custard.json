@@ -1,0 +1,19 @@
+{
+  "type": "cantonesedelight:steaming",
+  "ingredients": [
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "water_bottle": true
+    },
+    {
+      "item": "cantonesedelight:salt"
+    }
+  ],
+  "cooking_time": 600,
+  "result": {
+    "id": "cantonesedelight:steamed_egg_custard",
+    "count": 1
+  }
+}

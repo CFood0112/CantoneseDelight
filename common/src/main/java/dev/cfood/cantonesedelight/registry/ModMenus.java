@@ -8,6 +8,7 @@ import net.minecraft.world.inventory.MenuType;
 
 public final class ModMenus {
     private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create("cantonesedelight",Registries.MENU);
+    public static final RegistrySupplier<MenuType<dev.cfood.cantonesedelight.menu.SteamerMenu>> STEAMER=MENUS.register("steamer_menu",()->MenuRegistry.ofExtended(dev.cfood.cantonesedelight.menu.SteamerMenu::new));
     public static final RegistrySupplier<MenuType<dev.cfood.cantonesedelight.menu.RoastingOvenMenu>> ROASTING_OVEN=MENUS.register("roasting_oven_menu",()->MenuRegistry.of(dev.cfood.cantonesedelight.menu.RoastingOvenMenu::new));
     public static final RegistrySupplier<MenuType<ManualOilPressMenu>> OIL_PRESS=MENUS.register("oil_press_menu",()->MenuRegistry.of(ManualOilPressMenu::new));
     public static void register(){MENUS.register();}

@@ -14,6 +14,7 @@ public final class CantoneseDelightNeoForgeClient {
     }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(ClientSetup::init);}
     @SubscribeEvent public static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event){
+        event.register(dev.cfood.cantonesedelight.registry.ModMenus.STEAMER.get(),dev.cfood.cantonesedelight.client.SteamerScreen::new);
         event.register(dev.cfood.cantonesedelight.registry.ModMenus.ROASTING_OVEN.get(),dev.cfood.cantonesedelight.client.RoastingOvenScreen::new);
         event.register(dev.cfood.cantonesedelight.registry.ModMenus.OIL_PRESS.get(),dev.cfood.cantonesedelight.client.ManualOilPressScreen::new);
     }

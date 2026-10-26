@@ -88,6 +88,12 @@ Do **not** re-add the following to V1 unless explicitly requested later:
 6. **No forced chunk loading.** Long processes progress only while their chunks are normally loaded.
 7. **V1 is deliberately bounded.** Do not build generic future-proof frameworks unless current V1 content requires them.
 
+## 2.1 Global cooking exploration principle — Owner decision, Gate 9
+
+For Wok, Clay Pot, Steamer and Fermentation Crock, preparation must allow arbitrary items rather than reveal recipes through ingredient acceptance. Wrong ingredients, wrong seasonings, dirt and diamonds may be inserted before processing. Invalid/incomplete combinations remain available for withdrawal: no progress, processing resource cost or input lock; no red cross, missing-ingredient hints, correctness feedback or automatic ejection. Existing deliberate stage/start actions remain where specified; correct matching is checked internally without exposing candidate membership.
+
+Steamer implements this principle in Gate 9. Wok and Clay Pot future specifications below adopt it now. **Fermentation Crock code remains the accepted Gate 4 legacy implementation in this Gate; schedule a separate small consistency adjustment later.** Gate 9 does not authorize that code change. Dedicated roast-blank slots in Roasting Oven and dedicated oil-source/bottle slots in Oil Press remain explicit exceptions.
+
 ---
 
 # 3. Authoritative dish list
@@ -378,7 +384,7 @@ cantonesedelight:grocer
 cantonesedelight:grocery_shelf
 ```
 
-## 4.17 Current count baseline
+## 4.17 Full V1 planned count baseline
 
 At this design freeze:
 
@@ -456,8 +462,8 @@ Stage 1 should use a uniform/compatible first-stage duration so shared partial c
 
 ## 5.5 Ingredient acceptance and cancellation
 
-- A clearly impossible item should be rejected without consumption.
-- A combination may be accepted while at least one valid Wok recipe remains possible.
+- Before active cooking, allow arbitrary items without consulting recipe candidates for insertion acceptance (§2.1).
+- Invalid/incomplete stage combinations remain in the Wok without hints, resource cost, progress or locking. Preserve the existing stage/start actions and shared Stage-1 candidate design; validate cooking internally rather than leak it through insertion.
 - Before active cooking, **sneak + empty hand** removes the most recently inserted item.
 - During active cooking, inputs cannot be removed.
 - Wrong experimentation should not immediately destroy ingredients.
@@ -604,7 +610,7 @@ This is a reward, not a failure state.
 
 ## 6.6 Ingredient cancellation
 
-Before active cooking, sneak + empty hand removes the most recently added ingredient. Impossible ingredients should be rejected rather than destroyed.
+Before active cooking, sneak + empty hand removes the most recently added ingredient. Allow arbitrary items per §2.1. Wrong/incomplete combinations remain inert and withdrawable, with no resource consumption, lock, progress or recipe hints; do not reject or eject them to reveal recipes.
 
 ## 6.7 Recipe data requirements
 
@@ -693,7 +699,7 @@ Each cut consumes exactly one whole item and yields exactly three matching `_por
 
 These Gate 8.1 values are frozen. Effects apply after normal consumption, with no random effects, Comfort, regeneration, higher amplifiers or extra buffs. Reuse `farmersdelight:nourishment`; no new effect registration. `c:foods/cooked_meat` (`replace:false`) contains the portions and unchanged ordinary cooked goose meat, not the whole intermediates. Ordinary raw/cooked goose meat retains its Gate 7.1 properties and tags.
 
-Current implemented registry counts: 53 Item IDs (50 independent + 3 functional BlockItems), 16 Blocks, 4 BlockEntity types, 1 Entity type, 3 Recipe Types/Serializers, 2 Menu types, 35 own Recipes. The full V1 manifest above includes future systems; Gate 8.1 does not authorize them.
+Gate 8.1 historical registry snapshot: 53 Item IDs (50 independent +3 functional BlockItems), 16 Blocks, 4 BlockEntity types, 1 Entity type, 3 Recipe Types/Serializers, 2 Menu types, 35 own Recipes. Current Gate 9 implementation counts are in §8.9; the full V1 manifest above includes future systems and does not authorize them.
 
 ---
 
@@ -703,10 +709,14 @@ Current implemented registry counts: 53 Item IDs (50 independent + 3 functional 
 
 - One Steamer block represents one layer.
 - Maximum stack height: **3 layers**.
+- Owner follow-up decision: **extend towers from the top only**. Do not insert a layer below an existing tower or join two towers. Such item placement fails without consuming the steamer or changing either tower's water/inventory. There is no shared-water migration/merging mechanic.
 - No separate base block, lid item or dedicated water-pot item.
 - The top layer may automatically render a lid.
 - Upper layers must be directly supported by the layer below.
 - Removing a supporting lower layer should not leave floating upper layers; preserve/return their contents safely.
+- Ordinary blocks may support initial placement; no active heat is required to place. A lit FD Stove or lit normal/soul campfire directly below the bottom layer supplies heat; use the current FD heat-sources tag for its other standard sources. No conductors, gaps or heat checks under upper layers.
+- Removing/extinguishing the external heat source pauses existing batches; it does not discard them. Removing a steamer layer itself drops that layer and unsupported layers above. Lower layers retain their state.
+- Fourth-layer item placement fails without consumption. Breaking the bottom discards stored water without creating water containers; each removed layer drops its own inventory exactly once and loses progress.
 
 ## 8.2 One shared dynamic GUI
 
@@ -730,6 +740,10 @@ The GUI dynamically expands by current layer count:
 
 The whole tower has **one shared water-container input slot**, shown once.
 
+Each raw/output Slot has maximum size 1; outputs are extraction-only. The menu captures the actual 1/2/3-layer topology on opening. Any structural change safely closes all affected open menus; reopen at the new size rather than resizing a live session. Any layer opens the same bottom-owned interface.
+
+Idle raw slots accept arbitrary items per §2.1. Ordinary Shift-click ignores recipe membership, moving exactly one item into the first empty unlocked input, bottom layer first and then left-to-right. Water bottles/buckets first try the shared water slot when a complete charge fits; otherwise normal raw-slot placement remains possible. Finished outputs Shift to inventory; if full they remain in the output slot and never auto-drop.
+
 Each layer still owns:
 
 - its own six ingredient slots
@@ -747,6 +761,8 @@ All layers share:
 
 Water may be supplied from the shared water slot using Vanilla water bottles / water buckets; empty containers are returned.
 
+The bottom BE owns the shared reserve and water slot. Internal units are **1200 per plain Vanilla water bottle**, **3600 per water bucket**, maximum **7200**. Accept only a complete container charge when all of it fits. If it cannot fit, leave the filled container untouched; no partial fill or waste. The emptied glass bottle/bucket remains in the same shared slot for extraction. Other fluids, ordinary potions and effect-bearing potion contents are not water sources.
+
 Do not display:
 
 - numeric water amount
@@ -760,7 +776,7 @@ Do not display:
 
 Water is continuously consumed while layers are actively steaming.
 
-More simultaneously active layers consume water faster. The exact internal rate is a balancing parameter.
+Exactly **one unit per actually advancing layer per server tick**: one/two/three active layers cost one/two/three units. Finished, invalid, output-blocked and paused layers do not consume. With sufficient water all eligible layers advance once, independent of height; a rotating starting index allocates the final scarce water units without a permanently preferred layer.
 
 If water runs out:
 
@@ -783,6 +799,10 @@ There is no “lower layer gets more steam” simulation in V1.
 - Valid ingredients + shared water + shared heat = automatic start.
 - No start button, no lid-closing minigame.
 - Finished dishes do not oversteam or spoil.
+- Start only on a complete unique unordered recipe match and empty local output. Wrong/incomplete/ambiguous combinations remain inert and unlocked, without hints.
+- Starting snapshots the recipe ID, duration, result and container returns, and locks that layer's six original inputs. Working and paused inputs cannot be altered by ordinary clicks, Shift, hotbar swap, drag, throw or Container methods. Direct locked stack access returns copies.
+- Heat/water loss preserves the locked batch and progress. On completion consume the originals, return containers to their consumed input slots and create exactly one output. Other layers continue independently.
+- Each BE persists its own inventory, recipe and batch snapshots, progress and duration; the bottom also persists water and its water container. Only real server block ticks count. Unload, restart, sleep and time commands do not grant catch-up; no forced loading.
 
 ## 8.7 World feedback
 
@@ -799,6 +819,19 @@ Steaming recipes require:
 - result
 
 Water, heat and layer position are handled by the Steamer system, not repeated in each recipe.
+
+## 8.9 Gate 9 recipes and Owner TBD
+
+| Result (one) | Unordered ingredient items (one each) | `cooking_time` |
+|---|---|---:|
+| `steamed_sea_bass` | sea_bass, ginger, scallion, soy_sauce | 800 ticks |
+| `stuffed_bell_pepper` | bell_pepper, minced_pork, soy_sauce, oyster_sauce | 700 ticks |
+| `steamed_garlic_vermicelli_shrimp` | shrimp, vermicelli, garlic, scallion, soy_sauce, oyster_sauce | 900 ticks |
+| `steamed_egg_custard` | minecraft:egg, plain Vanilla water bottle, salt | 600 ticks |
+
+Recipe JSON fields: `ingredients`, `cooking_time`, `result`, plus `type`. Ordinary ingredient entries use item/tag predicates; local `{"water_bottle":true}` strictly matches plain Vanilla water-bottle contents without adding an Ingredient registry. **Custard's water bottle is a real recipe ingredient, additional to shared steaming water**, and returns a glass bottle to its original slot. Soy sauce/oyster sauce likewise return their defined bottles. No extra empty-container output slot.
+
+Owner TBD, do not invent: **(1) four dishes' final nutrition/saturation/buffs; (2) Steamer Survival crafting recipe**. Until approved, four result Items have no FoodProperties and no extra effects/tags, and no Steamer crafting Recipe exists. They can be processed and tested using creative/command access. Counts: **58 Item (54 independent +4 BlockItems), 17 Blocks, 5 BE types, 1 Entity type, 4 Recipe Types/Serializers, 3 Menus, 39 own Recipes**. Full V1 manifest counts remain unchanged; these are current implementation counts.
 
 ---
 
@@ -876,6 +909,8 @@ Opening an unfinished crock returns its original solid ingredients and resets fe
 Completed fermentation remains stable indefinitely. No spoilage system.
 
 ## 9.7 Gate 4 accepted implementation and initial balance
+
+The following describes the accepted **legacy Gate 4 code**, kept unchanged during Gate 9. Its candidate-filtered preparation differs from the new §2.1 target and needs a separate later consistency adjustment; do not treat its old ingredient rejection as the future exploration rule.
 
 - Craft one crock with seven terracotta in a U shape. No GUI, heat, external fluid API or chunk tickets.
 - Open: add one valid ingredient per right-click; sneak + empty hand withdraws the last solid ingredient. Impossible combinations are rejected. Water is a separate charge, not an ingredient slot.

@@ -1,0 +1,22 @@
+{
+  "type": "cantonesedelight:steaming",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:bell_pepper"
+    },
+    {
+      "item": "cantonesedelight:minced_pork"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "cantonesedelight:oyster_sauce"
+    }
+  ],
+  "cooking_time": 700,
+  "result": {
+    "id": "cantonesedelight:stuffed_bell_pepper",
+    "count": 1
+  }
+}

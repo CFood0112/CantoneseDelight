@@ -1,0 +1,22 @@
+{
+  "type": "cantonesedelight:steaming",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:sea_bass"
+    },
+    {
+      "item": "cantonesedelight:ginger"
+    },
+    {
+      "item": "cantonesedelight:scallion"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    }
+  ],
+  "cooking_time": 800,
+  "result": {
+    "id": "cantonesedelight:steamed_sea_bass",
+    "count": 1
+  }
+}

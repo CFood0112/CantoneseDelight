@@ -1,5 +1,7 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate 9：NV-07 蒸笼主体部分通过双端专项。动态菜单使用 Architectury extended opening data 传 root/层数，服务端捕获 BE 身份和位置，结构变化关闭会话；progress/duration 拆半字避免 short 截断，锁定含暂停。开始复制输入并对锁定 getter 返回副本，阻止旧引用/直接容器操作绕过锁。完成把瓶桶返原输入槽；真实水瓶用本 Recipe Codec 的 `water_bottle:true` 严格区分 PotionContents，不增加 Ingredient 注册。当前配方/结果/余留物按批次快照保存，RecipeManager reload 不改已锁批次；真实 chunk unload 和新 JVM恢复通过。Owner 排除了插底/合塔，消除水主层迁移/超容量冲突。四菜食物属性和蒸笼合成保留 TBD，见 [Gate 9](GATE9_VALIDATION.md)。
+
 > Gate 8.1：两端锁定 FD JAR 均提供现有 `farmersdelight:nourishment`。份装 Item 正常食用完成后在服务端解析该 Holder 并施加效果，避免 common 编译依赖任一 FD 平台类及注册先后问题；指定 Vanilla 效果由标准 FoodProperties 100% 应用。未注册新 Effect，未恢复 Comfort。四种食品实际食用回调的营养/饱和度、Nourishment 与指定一级增益精确 tick、仅两效果，四种斩件 × 当前五种合法刀具的唯一匹配/耗一产三/刀具耐久/无副产物，以及双端真实联网食用同步已定向验证。机器四 Recipe 与 1199/1200 输出边界不变；没有重跑旧 Gate 全量。见 [Gate 8.1](GATE81_VALIDATION.md)。
 
 > Gate 8：挂炉燃料接口采用 Fabric FuelRegistry / NeoForge ItemStack.getBurnTime(SMELTING)，各端 stack-aware remainder；煤 1600、岩浆桶 20000，空桶留燃料槽。若未来数据包引入“可堆叠且燃烧留下不同容器”的燃料，单槽无法同时保存原燃料和容器时安全拒绝点火，不吞物。三进度及余热全 int 保存，GUI 拆高低半字避免 signed-short 截断；原版 QUICK_MOVE 会循环调用，菜单按一次实际 clicked 限一个生坯。无 Hopper 面槽或额外物品 capability。NV-13/14 仅关闭本挂炉的 GUI/守恒/实际卸载/新 JVM 项，未来系统不自动关闭。精确证据见 [Gate 8](GATE8_VALIDATION.md)。
@@ -36,7 +38,7 @@
 | NV-04 / P0 | 熔炉返瓶（C-03） | 查锁定版本 AbstractFurnaceBlockEntity 及两 Loader hook；隔离测试单个/堆叠海水、满输出、漏斗、燃料耗尽、拆块、存档恢复；每消费一海水瓶准确增加盐和一空瓶，无重复结算，普通熔炼不受影响 | Gate 1 技术可行性；玩法验收复测 |
 | NV-05 / P1 | 所有容器的守恒与 Cooking Pot 容器语义 | 分别验证合成、FD 输入余留物/成品容器、豆奶、酱油取瓶、水桶、油、番茄酱碗；满背包落物；取消/破坏/重入不重复；水药水 Ingredient 不能误收其他药水 | 基础加工实现前 |
 | NV-06 / P1 | 晾晒无 BE 的有效时间持久化（C-02）及 chunk tick 边界（C-05） | 比较短 scheduled tick/细粒度 blockstate 与概率方案；跨雨雷、屋顶、进水、卸载、重启、/time、睡觉、randomTickSpeed 测试；保存有效进度、不补算离线、不加载邻区。若误差/架构改变需报告 | 晾晒实现前 |
-| NV-07 / P1 | 蒸笼动态槽位、拓扑和共享资源 | 1/2/3 层、运行中拆底/增层、两玩家同时操作/shift-click、满槽返瓶、重连；会话版本拒绝旧包，水只扣一次、底层移除不丢水/复制材料；上层绝不悬空 | 蒸笼实现前 |
+| NV-07 / Gate 9 主体已关闭 | 蒸笼动态槽位、拓扑和共享资源 | 双端1/2/3层GUI、实际结构关闭、任意输入/原版快移锁、比例耗水、瓶桶/拆塔守恒、真实卸载/新JVM通过；仅顶部叠层，不支持插底/合塔。拆底储水按Owner要求丢失，不返容器。未宣称多人压力或所有第三方组合测试 | 后续可补多人压力；Food/合成仍Owner TBD |
 | NV-08 / 挂炉部分已关闭 | 热源、燃料与计时等价 | Gate 8 三条挂炉通道共享每 tick 一次燃料递减、标准燃料/空桶、余热暂停已验证。未来其他炊具仍须分别检查 Stove、普通/灵魂营火和传热方块支持范围 | 各未来炊具实现前 |
 | NV-09 / P1 | Recipe codec、数量匹配和数据重载 | 1.21.1 MapCodec/StreamCodec 往返；8 个炒锅两阶段每种排列、重复/缺失/多余输入、标签重叠、未完整阶段拒绝启动；已锁批次遇 /reload/删除 recipe 有明确策略 | 配方系统实现前 |
 | NV-10 / 已关闭 | 作物骨粉、耕地退化与掉落 | Gate 3 两端完成六种种植/自然生长/骨粉/破坏、豆芽阶段、Knife/摘果、缺水不弹出/不耗骨粉/恢复成长、真实停服重启 AGE、六种野生自然生成及交易兜底；没有新增种子 Item | Gate 3 |

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "steaming=false": {
+      "model": "cantonesedelight:block/steamer"
+    },
+    "steaming=true": {
+      "model": "cantonesedelight:block/steamer"
+    }
+  }
+}

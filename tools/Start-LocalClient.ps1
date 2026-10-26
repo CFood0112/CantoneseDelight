@@ -9,6 +9,7 @@ param(
     [switch]$GooseMeatAudit,
     [switch]$Gate8Audit,
     [switch]$Gate81Audit,
+    [switch]$Gate9Audit,
     [int]$AuditServerPort = 25585
 )
 $ErrorActionPreference = 'Stop'
@@ -79,6 +80,7 @@ if($Gate7Audit){$jvm.Add('-Dcantonesedelight.gate7ClientAudit=true');$jvm.Add("-
 if($GooseMeatAudit){$jvm.Add('-Dcantonesedelight.gooseMeatClientAudit=true')}
 if($Gate8Audit){$jvm.Add('-Dcantonesedelight.gate8ClientAudit=true');$jvm.Add("-Dcantonesedelight.auditServerPort=$AuditServerPort")}
 if($Gate81Audit){$jvm.Add('-Dcantonesedelight.gate81ClientAudit=true');$jvm.Add("-Dcantonesedelight.auditServerPort=$AuditServerPort")}
+if($Gate9Audit){$jvm.Add('-Dcantonesedelight.gate9ClientAudit=true');$jvm.Add("-Dcantonesedelight.auditServerPort=$AuditServerPort")}
 foreach ($arg in $manifest.arguments.jvm) {
     if ($arg -isnot [string]) { continue }
     foreach ($key in $values.Keys) { $arg = $arg.Replace('${' + $key + '}', $values[$key]) }

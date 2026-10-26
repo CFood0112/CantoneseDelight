@@ -5,7 +5,8 @@ import net.minecraft.client.renderer.RenderType;
 
 public final class ClientSetup {
     public static void init(){
+        // NeoForge screens use the native registration event; Fabric calls registerScreens below.
         dev.architectury.registry.client.rendering.RenderTypeRegistry.register(RenderType.cutout(),ModBlocks.all().toArray(net.minecraft.world.level.block.Block[]::new));
     }
-    public static void registerScreens(){dev.architectury.registry.menu.MenuRegistry.registerScreenFactory(dev.cfood.cantonesedelight.registry.ModMenus.OIL_PRESS.get(),ManualOilPressScreen::new);dev.architectury.registry.menu.MenuRegistry.registerScreenFactory(dev.cfood.cantonesedelight.registry.ModMenus.ROASTING_OVEN.get(),RoastingOvenScreen::new);}
+    public static void registerScreens(){dev.architectury.registry.menu.MenuRegistry.registerScreenFactory(dev.cfood.cantonesedelight.registry.ModMenus.OIL_PRESS.get(),ManualOilPressScreen::new);dev.architectury.registry.menu.MenuRegistry.registerScreenFactory(dev.cfood.cantonesedelight.registry.ModMenus.ROASTING_OVEN.get(),RoastingOvenScreen::new);dev.architectury.registry.menu.MenuRegistry.registerScreenFactory(dev.cfood.cantonesedelight.registry.ModMenus.STEAMER.get(),SteamerScreen::new);}
 }

@@ -2,7 +2,9 @@
 
 Minecraft 1.21.1 · Architectury · Fabric + NeoForge · Farmer's Delight addon.
 
-Current milestone: **Gate 8.1 — Roast Portions and Effects**. `Raw Roast Item → Roasting Oven → Whole Cooked Roast → Cutting Board → 3 Portions`. Four existing oven outputs are now non-edible whole intermediates; final portions provide frozen nutrition, existing FD Nourishment and one specified Vanilla level-I buff. The oven's four 1200-tick recipes, three lanes, GUI, shared fuel and persistence are unchanged. There are 53 item IDs, 16 blocks, four BEs, one Entity Type, three Recipe Types, two menus and 35 recipes. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 8.1 verification](docs/GATE81_VALIDATION.md). Goose and ordinary goose meat remain frozen. Next Gate awaits approval.
+Current milestone: **Gate 9 — Steamer**. One block per layer, top-only stacking up to three layers, one shared dynamic GUI. Each layer has six single-item inputs and one extraction-only result, its own locked batch and progress; the base shares water and checks only the heat directly underneath. Arbitrary idle inputs are allowed without recipe hints. There are **58 item IDs, 17 blocks, five BEs, one Entity Type, four Recipe Types, three menus and 39 recipes**. Gameplay authority: [V1 specification](docs/CANTONESE_DELIGHT_V1_SPEC.md). [Survival sources](docs/SURVIVAL_ACQUISITION.md) · [Gate 9 verification](docs/GATE9_VALIDATION.md). Roasting Oven, roast portions, Goose and existing systems remain frozen. Next Gate awaits approval.
+
+Owner TBD: four steamed dishes' final nutrition/saturation/buffs, and Steamer Survival crafting. Results are currently registered without FoodProperties, and no Steamer crafting recipe is invented. Use creative/commands for this Gate's testing. Shift-right-click to stack on top; click any layer to open the shared GUI. Inserting below existing towers or joining towers is prohibited by the owner's follow-up decision.
 
 Manual Gate 8 test: `./tools/Start-ManualClient.ps1 -Loader Fabric` (or `NeoForge`), then use a new command-enabled test world. Give yourself `cantonesedelight:roasting_oven`, any of the four `raw_roast_*` / `raw_char_siu` blanks and Vanilla fuel. Use the GUI; each blank Shift-click moves one item and takes 60 seconds of active processing. See the Gate 8 report for exact IDs, restart tests and release hashes. Complete Survival access to the blanks still requires future Grocer seasonings.
 
@@ -21,8 +23,8 @@ On Linux/macOS set `JAVA_HOME` to JDK 21 and run `./gradlew clean build verifyPi
 
 Outputs (exclude `-dev` / `-sources` files when installing):
 
-- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate8.1.jar`
-- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate8.1.jar`
+- `fabric/build/libs/cantonesedelight-fabric-0.1.0-gate9.jar`
+- `neoforge/build/libs/cantonesedelight-neoforge-0.1.0-gate9.jar`
 
 Dependencies are resolved by explicit Maven coordinates. Do not vendor Minecraft, Loader, API or FD JARs. User-provided `1.21.1-*/` installations, `.tools/`, build caches and game run directories are ignored.
 

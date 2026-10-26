@@ -1,0 +1,28 @@
+{
+  "type": "cantonesedelight:steaming",
+  "ingredients": [
+    {
+      "item": "cantonesedelight:shrimp"
+    },
+    {
+      "item": "cantonesedelight:vermicelli"
+    },
+    {
+      "item": "cantonesedelight:garlic"
+    },
+    {
+      "item": "cantonesedelight:scallion"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "cantonesedelight:oyster_sauce"
+    }
+  ],
+  "cooking_time": 900,
+  "result": {
+    "id": "cantonesedelight:steamed_garlic_vermicelli_shrimp",
+    "count": 1
+  }
+}

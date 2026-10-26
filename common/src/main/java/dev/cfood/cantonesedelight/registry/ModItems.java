@@ -18,6 +18,12 @@ import java.util.Set;
 public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
     private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
+    public static final RegistrySupplier<Item> STEAMER=add("steamer",()->new net.minecraft.world.item.BlockItem(ModBlocks.STEAMER.get(),new Item.Properties()));
+    // Owner TBD: register results without inventing final nutrition, saturation or buffs.
+    public static final RegistrySupplier<Item> STEAMED_SEA_BASS=plain("steamed_sea_bass");
+    public static final RegistrySupplier<Item> STUFFED_BELL_PEPPER=plain("stuffed_bell_pepper");
+    public static final RegistrySupplier<Item> STEAMED_GARLIC_VERMICELLI_SHRIMP=plain("steamed_garlic_vermicelli_shrimp");
+    public static final RegistrySupplier<Item> STEAMED_EGG_CUSTARD=plain("steamed_egg_custard");
     public static final RegistrySupplier<Item> ROASTING_OVEN = add("roasting_oven", () -> new net.minecraft.world.item.BlockItem(ModBlocks.ROASTING_OVEN.get(),new Item.Properties()));
     public static final RegistrySupplier<Item> ROAST_GOOSE = plain("roast_goose");
     public static final RegistrySupplier<Item> ROAST_CHICKEN = plain("roast_chicken");

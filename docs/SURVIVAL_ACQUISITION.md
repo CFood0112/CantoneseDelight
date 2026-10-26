@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate 8.1
+# 当前 Survival 获取清单 — Gate 9
 
-2026-10-26；对应 `0.1.0-gate8.1`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-26；对应 `0.1.0-gate9`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
 
 ## 获取类别
 
@@ -79,7 +79,12 @@
 | `roast_chicken_portion` | 整件前置尚未闭环 | 1 整只烧鸡 + FD Knife 切板 → 3；食用 5/8.0、滋养 3 分钟、速度 I 30 秒 |
 | `crispy_roast_pork_portion` | 整件前置尚未闭环 | 1 整块脆皮烧肉 + FD Knife 切板 → 3；食用 5/8.0、滋养 3 分钟、力量 I 20 秒 |
 | `char_siu_portion` | 整件前置尚未闭环 | 1 整条叉烧 + FD Knife 切板 → 3；食用 4/6.4、滋养 3 分钟、急迫 I 45 秒 |
+| `steamer` | Owner TBD | 已注册并可用创造/指令测试；Owner 未定 Survival 合成，不添加临时合成 |
+| `steamed_sea_bass` | 蒸笼获取前置待定 | 鲈鱼 + 姜 + 葱 + 酱油，800 tick；食物数值/增益 TBD，目前无 FoodProperties |
+| `stuffed_bell_pepper` | 蒸笼及蚝油来源待定 | 彩椒 + 猪肉馅 + 酱油 + 蚝油，700 tick；食物数值/增益 TBD，目前无 FoodProperties |
+| `steamed_garlic_vermicelli_shrimp` | 蒸笼及蚝油来源待定 | 虾 + 粉丝 + 蒜 + 葱 + 酱油 + 蚝油，900 tick；食物数值/增益 TBD，目前无 FoodProperties |
+| `steamed_egg_custard` | 蒸笼获取前置待定 | 鸡蛋 + 真实原版水瓶 + 盐，600 tick；食物数值/增益 TBD，目前无 FoodProperties |
 
-29 个独立 Item ID + 3 个功能 BlockItem 已有 Survival 获取链；21 个已注册独立 Item 尚未完整闭环。当前总计 53 Item /35 Recipe。完整烧味链为 `Raw Roast Item → Roasting Oven → Whole Cooked Roast → Cutting Board → 3 Portions`，无逆向、无副产物，刀具按正常耐久。挂炉本身已有原版合成，烧制和斩件均可实际使用，但四种生坯仍受商人调味料缺口限制，不能宣称全部 Survival 前置已闭环。盐、发酵、榨油、腊肠风干、整鹅/普通生熟鹅肉的既有获取方式不变。
+29 个独立 Item ID +3 个功能 BlockItem 已有 Survival 获取链；25 个已注册独立 Item 和1个功能 BlockItem 尚未完整闭环。当前总计 **58 Item /39 Recipe**。蒸笼与四条 Recipe 已可实际测试，但没有擅自补 Survival 合成或四菜营养/增益；不能称四蒸菜已完成可食用生存闭环。每活跃层每 tick 用1共享水；水瓶/桶1200/3600、最大7200，料理水瓶仍独立耗用并返瓶。既有烧味完整加工链、普通鹅肉、其他已验收获取机制保持不变；商人调味料仍受后续 Grocer 来源限制。
 
 植物/村庄世界生成只影响新 chunk/新村庄，不回填旧区域。Goose 同时进入原版新 chunk 生物生成与正常 Creature 生成名单，受原版动物数量上限、地形和水边条件约束；旧区域符合条件且有 cap 空间时也可正常生成。菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 7 未实现 Grocer、大型炊具或 Wok 用油 Charge。
