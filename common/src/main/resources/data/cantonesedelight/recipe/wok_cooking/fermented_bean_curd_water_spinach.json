@@ -1,0 +1,20 @@
+{
+  "type": "cantonesedelight:wok_cooking",
+  "stage_one": [
+    {
+      "item": "cantonesedelight:water_spinach"
+    },
+    {
+      "item": "cantonesedelight:garlic"
+    }
+  ],
+  "stage_two": [
+    {
+      "item": "cantonesedelight:fermented_bean_curd"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:fermented_bean_curd_water_spinach",
+    "count": 1
+  }
+}

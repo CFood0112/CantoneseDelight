@@ -8,6 +8,8 @@ import net.minecraft.world.item.crafting.*;
 public final class ModRecipes {
     private static final DeferredRegister<RecipeType<?>> TYPES=DeferredRegister.create("cantonesedelight",Registries.RECIPE_TYPE);
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS=DeferredRegister.create("cantonesedelight",Registries.RECIPE_SERIALIZER);
+    public static final RegistrySupplier<RecipeType<dev.cfood.cantonesedelight.recipe.WokRecipe>> WOK_COOKING=TYPES.register("wok_cooking",()->new RecipeType<>(){public String toString(){return "cantonesedelight:wok_cooking";}});
+    public static final RegistrySupplier<RecipeSerializer<dev.cfood.cantonesedelight.recipe.WokRecipe>> WOK_SERIALIZER=SERIALIZERS.register("wok_cooking",dev.cfood.cantonesedelight.recipe.WokRecipe.Serializer::new);
     public static final RegistrySupplier<RecipeType<dev.cfood.cantonesedelight.recipe.ClayPotRecipe>> CLAY_POT_COOKING=TYPES.register("clay_pot_cooking",()->new RecipeType<>(){public String toString(){return "cantonesedelight:clay_pot_cooking";}});
     public static final RegistrySupplier<RecipeSerializer<dev.cfood.cantonesedelight.recipe.ClayPotRecipe>> CLAY_POT_SERIALIZER=SERIALIZERS.register("clay_pot_cooking",dev.cfood.cantonesedelight.recipe.ClayPotRecipe.Serializer::new);
     public static final RegistrySupplier<RecipeType<dev.cfood.cantonesedelight.recipe.SteamingRecipe>> STEAMING=TYPES.register("steaming",()->new RecipeType<>(){public String toString(){return "cantonesedelight:steaming";}});

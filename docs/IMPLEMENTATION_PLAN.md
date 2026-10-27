@@ -1,5 +1,13 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate11.3 当前状态（2026-10-27）：**Gate 11 CLOSED / PASS**。八道菜正式FoodProperties/Nourishment及指定Vanilla增益、两条唯一有序厨具合成已完成；没有Wok Owner TBD。74 Item/57 Recipe，其余注册数量不变。两端世界创建前定向检查、clean build、锁定依赖与release检查通过；状态机/参数/8Recipe/存档结构不改。Gate11.0–11.3累计成果统一提交当前开发分支，不合并main、不进入下一Gate。见 [Gate11.3](GATE113_VALIDATION.md)。下方为历史记录。
+
+> Gate11.2 当前状态（2026-10-27）：正式4/1/8油量、160/160两阶段、300/200完成窗口已接入；新增wok_cooking类型/Serializer与8条正式数据，直接复用FD raw_pasta/onion/tomato_sauce。可投料阶段接收任意普通ItemStack，Stage2准备LIFO仅撤回第二阶段后缀；有效翻炒各请求1点原版耐久，无效/重复0。拆锅规则已正式确认并沿用。当前74 Item/19 Block/7 BE/1 Entity/6 Type及Serializer/3 Menu/55 Recipe。八个成品此前只在manifest列名、未注册或定义FoodProperties，因此按原ID补注册而未擅填营养/Buff；食品值与Wok/锅铲生存合成仍待Owner。两端正式配方专项、新JVM恢复与正式包检查通过，见 [Gate11.2](GATE112_VALIDATION.md)。停止，不进入下一Gate；下方为历史状态。
+
+> Gate11.1 当前状态（2026-10-27）：Owner选择B保留分阶段投料。沿用Gate11.0 BE，第一阶段计时+首次翻炒开放第二阶段准备，第二次有效锅铲锁料并启动Stage2计时；完成后DONE/OVERCOOKING/BURNT。热源有效tick、LIFO、整数油量/空瓶、结果/返还快照与各阶段拆锅守恒已通过两端定向测试及真实新JVM重载。只追加必要批次字段，不改旧机器。正式包没有默认平衡参数或菜谱提供者，因此不自动接受油瓶/启动批次；机制由audit-only参数和合成样本实际验证，八道菜未加入。66 Item/47 Recipe不变。详见 [Gate11.1](GATE111_VALIDATION.md)。停止，不进入11.2；所有下方记录为历史。
+
+> Gate11.0 当前状态（2026-10-27）：只建立Wok Block/BlockItem/BE及存档基础；锅铲、黑糊糊沿用已有注册。新增1 Item/Block/BE，当前66 Item /19 Block /7 BE /1 Entity /5 Type及Serializer /3 Menu /47 Recipe。预留阶段、两次翻炒、long计时、油量、原料顺序与阶段分界及可空Recipe ID；无ticker/交互/配方匹配/GUI，无玩法数值。本轮中等级别验证仅注册、放置、破坏、基础保存重载和必要构建，不跑Clay Pot或未实现炒菜。见 [Gate11.0](GATE110_VALIDATION.md)。停止，不进入11.1；以下为历史阶段记录。
+
 > Gate10.1 当前状态（2026-10-27）：六菜及锅巴FoodProperties/Effects、7 Brick有序砂煲合成全部冻结完成，五项Owner TBD关闭。65 Item /47 Recipe，其余18 Block/6 BE/1 Entity/5 Type及Serializer/3 Menu不变。只做双端世界创建前定向数据检查、必要build及release JAR检查；六条砂煲加工JSON和核心逻辑无修改，粥仍3份。详情见 [Gate10.1](GATE101_VALIDATION.md)。本轮停止，不开始Wok，不合并main。下方阶段记录均为历史快照。
 
 > Gate10 历史状态：只实现无GUI Clay Pot。8个单件位置、广义料理原料分类、LIFO、0–3独立水、一次性扣水、唯一无序配方、锁定/失热暂停、份装粥和一次锅巴、完成返容器及各状态拆除守恒。当前 **65 Item（60独立+5 BlockItem）/18 Block/6 BE/1 Entity/5 Recipe Type及Serializer/3 Menu/46 Recipe**。六菜 Nutrition/Saturation/Effect、锅巴FoodProperties/Effect、砂煲生存合成仍Owner TBD；旧锅巴临时属性已移除。本轮复用已验证热源逻辑，未改Steamer/Wok/Crock生产代码、未跑历史全套。见 [Gate10](GATE10_VALIDATION.md)。本阶段完成后停止，不开始Wok、不合并main。

@@ -1,0 +1,32 @@
+{
+  "type": "cantonesedelight:wok_cooking",
+  "stage_one": [
+    {
+      "item": "minecraft:beef"
+    }
+  ],
+  "stage_two": [
+    {
+      "item": "cantonesedelight:rice_noodles"
+    },
+    {
+      "item": "cantonesedelight:scallion"
+    },
+    {
+      "item": "cantonesedelight:bean_sprouts"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:beef_chow_fun",
+    "count": 1
+  }
+}

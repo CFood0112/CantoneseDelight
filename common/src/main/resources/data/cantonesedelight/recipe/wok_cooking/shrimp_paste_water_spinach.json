@@ -1,0 +1,20 @@
+{
+  "type": "cantonesedelight:wok_cooking",
+  "stage_one": [
+    {
+      "item": "cantonesedelight:water_spinach"
+    },
+    {
+      "item": "cantonesedelight:garlic"
+    }
+  ],
+  "stage_two": [
+    {
+      "item": "cantonesedelight:shrimp_paste"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:shrimp_paste_water_spinach",
+    "count": 1
+  }
+}

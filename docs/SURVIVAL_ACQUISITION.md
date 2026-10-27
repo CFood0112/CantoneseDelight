@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate10.1 Clay Pot Food Balance + Crafting
+# 当前 Survival 获取清单 — Gate11.3 Wok Finalization
 
-2026-10-27；对应 `0.1.0-gate10.1`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”，不把两者混为一谈。
+2026-10-27；对应 `0.1.0-gate11.3`。全部 Item 的 namespace 为 `cantonesedelight`。本表区分“拥有配方”和“配方全部原料已有生存来源”。Wok与锅铲已有正式有序合成，八菜食品属性/效果全部冻结，Gate 11 CLOSED / PASS，无Wok Owner TBD。干炒牛河、滑蛋虾仁、腐乳炒通菜已具备完整Survival链；其余五菜仍有既定后续Grocer调味料来源缺口。
 
 ## 获取类别
 
@@ -22,7 +22,7 @@
 | Goose | 主世界八类淡水岸边 biome、小群体 2–4；成年掉 1 整只生鹅及 0–2 羽毛，幼鹅无肉/羽毛；黄豆、豆粕及四种原版种子可繁殖 |
 | 普通鹅肉 | 1 Raw Goose → 3 Raw Goose Meat（FD 切板 + 合法 Knife）；分割肉经熔炉/烟熏炉/营火 1:1 煮熟，无逆向整鹅配方 |
 
-## 全部 60 个独立 Item + 5 个功能 BlockItem
+## 全部 68 个独立 Item + 6 个功能 BlockItem
 
 | Item ID | 当前 Survival 状态 | 来源或缺口 |
 |---|---|---|
@@ -65,9 +65,18 @@
 | `raw_crispy_roast_pork` | 本阶段尚未闭环 | 配方已有；五香粉、蚝油、白醋等商人调味料无来源 |
 | `raw_char_siu` | 本阶段尚未闭环 | 盐/酱油/腐乳已有来源；仍缺五香粉、蚝油、麦芽糖 |
 | `crispy_rice` | 蚝油来源尚未闭环 | 煲仔饭取走后空手再取1个；2/0.6，实际饱和2.4，无任何效果 |
-| `burnt_mess` | 本阶段尚未闭环 | Wok 生产路径未实现 |
+| `burnt_mess` | 本阶段尚未闭环 | 正式Wok配方过火可产生；仍缺Wok/锅铲生存合成 |
 | `cantonese_cookbook` | 本阶段尚未闭环 | Grocer 获取未实现；无 Cookbook UI |
-| `wok_spatula` | 本阶段尚未闭环 | 本 Gate 未增加工具合成，仍只有基础物品 |
+| `wok_spatula` | 有获取链 | 有序竖列铁锭/木棍/木棍，1铁+2棍→1；256耐久，每次有效翻炒请求1原版耐久 |
+| `wok` | 有获取链 | 有序 `I I / IIS / III`，7铁+1棍→1；4/1/8油量、160/160烹饪、300/200窗口 |
+| `beef_chow_fun` | 有获取链 | 正式Wok→1；7/0.8、Nourishment6000tick、速度I600tick |
+| `shrimp_scrambled_eggs` | 有获取链 | 正式Wok→1；5/0.8、Nourishment4800tick、恢复I100tick |
+| `pineapple_sweet_and_sour_pork` | 白醋来源尚未闭环 | 正式Wok→1；7/0.8、Nourishment6000tick、力量I400tick；固定FD tomato_sauce |
+| `soy_sauce_shrimp` | 蚝油来源尚未闭环 | 正式Wok→1；6/0.8、Nourishment4800tick、急迫I600tick |
+| `soy_sauce_fried_noodles` | 蚝油来源尚未闭环 | 固定FD raw_pasta+onion；正式Wok→1；6/0.8、Nourishment6000tick，无Vanilla增益 |
+| `ginger_scallion_beef` | 蚝油来源尚未闭环 | 正式Wok→1；6/0.8、Nourishment4800tick、力量I400tick |
+| `shrimp_paste_water_spinach` | 虾酱来源尚未闭环 | 正式Wok→1；4/0.7、Nourishment3600tick，无Vanilla增益 |
+| `fermented_bean_curd_water_spinach` | 有获取链 | 正式Wok→1；4/0.7、Nourishment3600tick，无Vanilla增益 |
 | `fermentation_crock` | 有获取链 | 7 个原版 terracotta 按 U 形普通合成 |
 | `manual_oil_press` | 有获取链 | 2 铁锭 + 1 木棍 + 5 木板 + 1 木桶，普通合成 |
 | `roasting_oven` | 有获取链 | 6 砖块 + 2 铁栏杆 + 1 熔炉；GUI 三通道共享原版燃料 |
@@ -92,6 +101,6 @@
 | `shrimp_congee` | 有获取链 | FD米+虾+姜+葱+盐，水3，600tick，精确3份且不另要碗；每份3/0.6（饱和3.6）、Comfort2400tick、生命恢复I100tick |
 | `garlic_vermicelli_shrimp_claypot` | 有获取链 | 粉丝+虾+蒜+葱+酱油+盐，水1，400tick，1份；5/0.8（饱和8.0）、Comfort4800tick、速度I600tick |
 
-35 个独立 Item ID +5 个功能 BlockItem 已有 Survival 获取链（共40）；25 个独立Item尚未完整闭环。当前 **65 Item /47 Recipe**。Gate10.1食物与合成TBD全部关闭，四道砂煲菜新增完整生存链；啫啫鸡煲、煲仔饭和锅巴仍缺后续Grocer蚝油。六菜正常饥饿食用，仅Comfort+指定Vanilla效果，锅巴无效果。砂煲水最多3、仅开始扣一次，不能与蒸笼持续耗水混同。既有蒸菜、烧味、普通鹅肉等获取机制不变。
+39 个独立 Item ID +6 个功能 BlockItem 已有 Survival 获取链（共45）；29 个独立Item尚未完整闭环。当前 **74 Item /57 Recipe**。Gate11.3只新增2条正式有序合成，并补齐8道Wok食品属性；既有机器、8条Wok加工配方和参数不变。Grocer调味料缺口继续留后续阶段。
 
 植物/村庄世界生成只影响新 chunk/新村庄，不回填旧区域。Goose 同时进入原版新 chunk 生物生成与正常 Creature 生成名单，受原版动物数量上限、地形和水边条件约束；旧区域符合条件且有 cap 空间时也可正常生成。菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 7 未实现 Grocer、大型炊具或 Wok 用油 Charge。

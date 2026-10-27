@@ -1,0 +1,38 @@
+{
+  "type": "cantonesedelight:wok_cooking",
+  "stage_one": [
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "cantonesedelight:starch"
+    }
+  ],
+  "stage_two": [
+    {
+      "item": "cantonesedelight:pineapple"
+    },
+    {
+      "item": "cantonesedelight:bell_pepper"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "cantonesedelight:white_vinegar"
+    },
+    {
+      "item": "farmersdelight:tomato_sauce"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:pineapple_sweet_and_sour_pork",
+    "count": 1
+  }
+}

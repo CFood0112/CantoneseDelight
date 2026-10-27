@@ -1,5 +1,13 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
+> Gate11.3：八菜食品属性及Wok/锅铲合成全部获Owner冻结，Gate11.2两项TBD已关闭，无剩余Wok Owner TBD。Owner逐菜表为5道有Vanilla Buff、3道无；按明确逐菜表执行，验证条目“四道/四道”视为计数笔误。Wok有序图实际7铁+1棍，锅铲1铁+2棍；沿用Vanilla有序镜像/平移规则，无无序替代。未来Grocer调味料获取是既有后续范围，不阻塞Gate11关闭。见 [Gate11.3](GATE113_VALIDATION.md)。下方为历史记录。
+
+> Gate11.2：Owner明确冻结新8道阶段表，覆盖旧§5.4中大虾/炒面/姜葱牛肉/两种通菜的早期分阶段顺序；统一使用最新表且不保留并行旧配方。任意普通物品投料、Stage2后缀LIFO与两次有效翻炒各1耐久覆盖11.1对应规则；油量/时间/拆锅已正式确定。发现Owner所称“8道菜现有FoodProperties/Buff”实际尚不存在，八个ID只有manifest声明；本轮补齐原ID注册并保留无FoodProperties状态，不自行定义食品平衡。仍需Owner冻结八菜食品属性以及Wok/锅铲合成。见 [Gate11.2](GATE112_VALIDATION.md)。
+
+> Gate11.1：已向Owner报告“开始后全部禁止投料”与原§5.1冲突；Owner最终选择B，Stage1烹饪锁料，第一次翻炒后开放Stage2投料，第二次有效锅铲后再次锁料。两个阶段各一次有效翻炒，没有第三次要求。未完成拆锅暂返原料+预留油，完成/过火返成品，烧焦返黑糊糊，余油随单个Wok保留；该最小安全中断/余油规则仍待Owner最终确认。油量、时长、窗口和工具耐久正式平衡留Gate11.2，正式包未安装测试参数或占位菜谱。见 [Gate11.1](GATE111_VALIDATION.md)。
+
+> Gate11.0（2026-10-27）：未发现阻碍两阶段主动翻炒设计的架构冲突。wok_spatula/burnt_mess已经存在，沿用原ID及属性，不重复注册。阶段与翻炒标记只是存档预留；原料顺序被保留，但没有擅自改变权威规格“同阶段内无序、阶段顺序有意义”的匹配规则。旧规格的油量/烧焦窗口建议不作为本轮已冻结数值，不实现完整流程或八道菜。未来每阶段一次主动翻炒仍为必要条件。见 [Gate11.0](GATE110_VALIDATION.md)。
+
 > Gate10.1（2026-10-27）：Owner明确六道砂煲菜使用现有FD Comfort，加各自指定的单一Vanilla效果；这只适用于砂煲菜，不改变烧味份装及蒸菜的Nourishment。锅巴无效果。7 Brick有序配方输出为现有cantonesedelight:clay_pot（Owner文字输出省略路径，按明确砂煲上下文执行）。五项TBD全部关闭，无新待决玩法冲突。见 [Gate10.1](GATE101_VALIDATION.md)。下方旧TBD为历史记录。
 
 > Gate10：Owner更新全局探索原则：GUI可允许任意物品，无GUI世界厨具可按广义料理原料粗分类，但绝不能以实际Recipe候选过滤。Clay Pot实施FoodProperties OR独立宽泛tag；Steamer任意输入保持，Wok/Crock仅更新未来规格/迁移说明、不改代码。锅巴旧临时2饥饿值不是本阶段冻结值，按Owner明确TBD撤去FoodProperties。六菜食物值/效果、锅巴食物值/效果、砂煲合成均保留TBD。READY米饭拆除返未取米饭及其保证锅巴；已返容器不重放，水不变回瓶桶。没有新增需要Owner决定的冲突，详见 [Gate10](GATE10_VALIDATION.md)。

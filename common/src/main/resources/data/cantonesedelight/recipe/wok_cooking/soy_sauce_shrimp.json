@@ -1,0 +1,32 @@
+{
+  "type": "cantonesedelight:wok_cooking",
+  "stage_one": [
+    {
+      "item": "cantonesedelight:shrimp"
+    }
+  ],
+  "stage_two": [
+    {
+      "item": "cantonesedelight:scallion"
+    },
+    {
+      "item": "cantonesedelight:ginger"
+    },
+    {
+      "item": "cantonesedelight:garlic"
+    },
+    {
+      "item": "cantonesedelight:soy_sauce"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "cantonesedelight:oyster_sauce"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:soy_sauce_shrimp",
+    "count": 1
+  }
+}

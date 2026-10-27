@@ -18,6 +18,16 @@ import java.util.Set;
 public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
     private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
+    // Gate 11.3: Owner-frozen Wok food balance, shared consumption path.
+    public static final RegistrySupplier<Item> BEEF_CHOW_FUN=nourishingFood("beef_chow_fun",7,.8F,6000,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,600);
+    public static final RegistrySupplier<Item> SHRIMP_SCRAMBLED_EGGS=nourishingFood("shrimp_scrambled_eggs",5,.8F,4800,net.minecraft.world.effect.MobEffects.REGENERATION,100);
+    public static final RegistrySupplier<Item> PINEAPPLE_SWEET_AND_SOUR_PORK=nourishingFood("pineapple_sweet_and_sour_pork",7,.8F,6000,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,400);
+    public static final RegistrySupplier<Item> SOY_SAUCE_SHRIMP=nourishingFood("soy_sauce_shrimp",6,.8F,4800,net.minecraft.world.effect.MobEffects.DIG_SPEED,600);
+    public static final RegistrySupplier<Item> SOY_SAUCE_FRIED_NOODLES=nourishingFood("soy_sauce_fried_noodles",6,.8F,6000,null,0);
+    public static final RegistrySupplier<Item> GINGER_SCALLION_BEEF=nourishingFood("ginger_scallion_beef",6,.8F,4800,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,400);
+    public static final RegistrySupplier<Item> SHRIMP_PASTE_WATER_SPINACH=nourishingFood("shrimp_paste_water_spinach",4,.7F,3600,null,0);
+    public static final RegistrySupplier<Item> FERMENTED_BEAN_CURD_WATER_SPINACH=nourishingFood("fermented_bean_curd_water_spinach",4,.7F,3600,null,0);
+    public static final RegistrySupplier<Item> WOK=add("wok",()->new net.minecraft.world.item.BlockItem(ModBlocks.WOK.get(),new Item.Properties()));
     public static final RegistrySupplier<Item> CLAY_POT=add("clay_pot",()->new net.minecraft.world.item.BlockItem(ModBlocks.CLAY_POT.get(),new Item.Properties()));
     public static final RegistrySupplier<Item> SIZZLING_CHICKEN_CLAYPOT=comfortFood("sizzling_chicken_claypot",6,.8F,4800,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,400);
     public static final RegistrySupplier<Item> HAKKA_STUFFED_TOFU_CLAYPOT=comfortFood("hakka_stuffed_tofu_claypot",5,.8F,4800,net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,400);
@@ -96,7 +106,11 @@ public final class ModItems {
         return delightFood(id,amount,saturation,dev.cfood.cantonesedelight.item.DelightFoodItem.COMFORT,comfortTicks,effect,effectTicks);
     }
     private static RegistrySupplier<Item> delightFood(String id,int amount,float saturation,net.minecraft.resources.ResourceKey<net.minecraft.world.effect.MobEffect> fdEffect,int fdTicks,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,int effectTicks){
-        return add(id,()->new dev.cfood.cantonesedelight.item.DelightFoodItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(amount).saturationModifier(saturation).effect(new net.minecraft.world.effect.MobEffectInstance(effect,effectTicks,0),1F).build()),fdEffect,fdTicks));
+        return add(id,()->{
+            var food=new FoodProperties.Builder().nutrition(amount).saturationModifier(saturation);
+            if(effect!=null)food.effect(new net.minecraft.world.effect.MobEffectInstance(effect,effectTicks,0),1F);
+            return new dev.cfood.cantonesedelight.item.DelightFoodItem(new Item.Properties().food(food.build()),fdEffect,fdTicks);
+        });
     }
     private static Item.Properties bottleProperties() { return new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE); }
     private static RegistrySupplier<Item> plain(String id) { return add(id, () -> new Item(new Item.Properties())); }

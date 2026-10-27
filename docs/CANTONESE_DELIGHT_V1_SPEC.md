@@ -90,6 +90,8 @@ Do **not** re-add the following to V1 unless explicitly requested later:
 
 ## 2.1 Global cooking exploration principle — Owner revision, Gate 10
 
+Gate11.2 Wok-specific override: Wok now accepts arbitrary ordinary ItemStacks (including non-foods) during IDLE and Stage2 preparation, with no food/tag/candidate filter. Its existing oil/spatula controls remain distinct. This exception does not change Clay Pot or other cookware implementations.
+
 GUI cooking equipment may accept arbitrary items (Steamer includes dirt/diamonds). No-GUI world-interaction cookware may restrict preparation to broad **cooking materials**, using FoodProperties and coarse data tags, but **must never use actual Recipe membership or candidate viability to decide acceptance**. Legitimate but incorrect ingredients remain withdrawable with no progress, cooking-resource cost or input lock; no red cross, missing/correct ingredient hints or automatic ejection. Non-food materials such as dirt/diamonds/tools may be rejected by coarse classification in world cookware. Existing deliberate stage/start actions remain where specified.
 
 Steamer keeps its accepted arbitrary-input GUI behavior. Clay Pot implements broad cooking-material preparation in Gate10. Wok future specs and Fermentation Crock migration targets adopt this distinction; **neither Wok nor Crock production code is changed in Gate10**. Crock still needs a separate consistency adjustment from its legacy candidate filtering. Dedicated roast-blank slots and Oil Press source/bottle slots remain explicit exceptions.
@@ -406,16 +408,52 @@ Counts are a baseline. If implementation discovers an unavoidable technical-only
 
 # 5. Wok / 炒锅 — Frozen Gameplay Spec
 
+## 5.0 Wok implementation status
+
+**Gate11 CLOSED / PASS — Gate11.3 current release (2026-10-27):** production `wok_cooking` RecipeType/Serializer and the eight recipes in §5.4 are active through the existing WokRuntime provider. Owner-frozen parameters: **4 charges/bottle,1 charge/batch,max8; Stage1=160 ticks,Stage2=160 ticks,DONE=300 ticks,OVERCOOKING=200 ticks**. Stage1 at160 waits indefinitely for the first effective stir; Stage2 preparation has no timeout. Every effective stir requests1 point of normal Vanilla tool damage; invalid/early/repeated actions request no damage. The previous batch-removal/oil-retention policy is Owner-approved.
+
+Ordinary ItemStacks of any kind may be inserted during IDLE or Stage2 preparation, regardless of FoodProperties/tags/recipe membership. The spatula and cooking-oil bottle retain their dedicated stir/refill interactions. Invalid combinations remain silent, retain their inputs and cannot start the corresponding stage. An invalid Stage2 does not consume any additional oil beyond the existing Stage1 reservation. Sneak-empty-hand LIFO withdrawal works in IDLE and for the Stage2 suffix only; it cannot cross `StageOneIngredientCount` or withdraw during active cooking. No capacity cap has been introduced.
+
+Gate11.2 registered the eight planned result IDs; Gate11.3 makes all eight normally edible with Owner-frozen nutrition and existing FD Nourishment through DelightFoodItem, as specified in §5.11. Wok and spatula have the unique shaped Survival recipes in §5.12. No Wok Owner TBD remains. No duplicate ingredient/noodle item is created. Current counts: **74 Items (68 independent +6 BlockItems),19 Blocks,7 BEs,1 Entity,6 Recipe Types/Serializers,3 Menus,57 Recipes**; full planned V1 counts are unchanged. Three dishes have complete Survival chains; five still depend on already-planned future Grocer seasonings, which Gate11.3 does not implement.
+
+Eight formal recipes, frozen timings, exploration corrections, exact durability boundaries, all break states and real new-JVM batch recovery have dedicated two-loader verification; see `GATE112_VALIDATION.md`. The Gate11.1 state machine and version2 persistence shape are retained. Historical implementation notes below describe previous releases, not current defaults or permissions.
+
+### Gate11.1 historical core boundary
+
+**Gate11.1 Owner correction (2026-10-27): preserve staged insertion, option B.** Ordinary insertion is allowed in IDLE for stage1, locked while stage1 cooks, opened once after the first successful stir for stage2 preparation, and locked again after the second successful stir starts stage2. The earlier Gate11.1 phrase forbidding all insertion after cooking starts is superseded. Same-stage matching remains unordered; insertion order and `StageOneIngredientCount` are preserved.
+
+Gate11.1 implements the common server interaction/state machine, direct-below heat pause, integer oil handling, LIFO pre-start withdrawal and safe settlement. Actual transitions require explicit Wok parameters and a stage matcher supplied through `WokRuntime`; **the release includes no production recipe provider or default balance values**. The audit installs test values and a synthetic Vanilla-item recipe only in audit sources. In the unconfigured release, ingredients can be inserted/withdrawn, but oil insertion is refused without consuming the bottle and no batch starts. This prevents provisional numbers or a placeholder recipe becoming formal gameplay. No eight Wok dishes or new RecipeType/Menu are registered; current counts remain66 Items/19 Blocks/7 BEs/1 Entity/5 Types and Serializers/3 Menus/47 Recipes.
+
+Persistence extends version1 additively to version2: retain every Gate11.0 field, and add frozen `BatchParameters`, `ReservedOil`, `Result` and `Remainders`. Stage2 preparation uses existing `Phase=STAGE_2` plus `StageTwoStirred=false`; there is no replacement state architecture or new preparation enum. Final Recipe ID remains null until stage2 is validated. Old foundation data without a valid batch snapshot stays inert and can safely return its raw inputs on breaking; it does not invent a recipe/result. No world-time/offline advancement.
+
+**Temporary minimal-safe break policy, pending Owner confirmation:** IDLE returns original ordered inputs; unfinished STAGE_1 or STAGE_2 (including preparation) returns original inputs with components and refunds the reserved oil charge. DONE/OVERCOOKING returns only its completed result; BURNT returns only1 `burnt_mess`. Ingredients are consumed and native remainder bottles returned exactly once on entering DONE. Remaining oil (plus unfinished reserved oil) is retained as `WokOilCharges` custom data on the single dropped Wok and restored on placement; inputs/progress/results are not carried. No extra full oil bottle is minted. These interruption/oil-retention policies must be confirmed for the final release.
+
+Gate11.1 does not choose final charge conversion/capacity/cost, cooking durations, stir windows, safe/overcook durations or spatula durability cost. Earlier suggested values below are **not runtime defaults**. No GUI, Menu, HUD, renderer, viewer integration or generic cooking framework. See `GATE111_VALIDATION.md`; stop after11.1, do not enter11.2.
+
+### Gate11.0 historical foundation boundary
+
+Gate11.0 implements only the Wok foundation: one `wok` Block/BlockItem/BlockEntity in common, basic model/localization/loot, placement, breaking and persistent state storage. Existing `wok_spatula` and `burnt_mess` registrations, properties and resources are reused without duplicate IDs or behavior changes. Current actual registry counts are **66 Items (60 independent +6 BlockItems),19 Blocks,7 BE types,1 Entity,5 Recipe Types/Serializers,3 Menus,47 own Recipes**. Full V1 planned counts remain unchanged; older implementation counts elsewhere are historical snapshots.
+
+The Wok BE stores `WokDataVersion=1`, `Phase` (IDLE/STAGE_1/STAGE_2/DONE/OVERCOOKING/BURNT), long `PhaseElapsedTicks`/`PhaseDurationTicks`, integer `OilCharges`, `StageOneStirred`/`StageTwoStirred`, ordered component-preserving `Ingredients`, `StageOneIngredientCount` (stage-one prefix boundary), and nullable `Recipe`. Initial values are IDLE, empty ingredients/no recipe, false stir markers and zero counters. Duration0 means unspecified. No capacity, oil conversion/cost or cooking/stir/overcook window has been selected.
+
+Each future stage requires one deliberate spatula action; the stored markers reserve this requirement without implementing transitions or deciding the exact future input/action window. The final recipe may remain unresolved during stage1. Ingredient insertion order is retained without changing §5.4's rule that order within a stage does not determine matching.
+
+Gate11.0 has **no ticker, ingredient/oil insertion or withdrawal handler, stage transition, heat detection, recipe matching, Wok recipe type/data, result creation, Menu/Container/GUI/HUD or recipe-viewer integration**. Default placed Woks stay empty/IDLE. The mechanism and suggested balance values below describe later approved work, not implemented Gate11.0 behavior. Foundation breaking yields the Wok item; batch removal/remainder/result policies will be implemented with actual cooking. No Wok Survival crafting recipe is introduced in this foundation stage. Clay Pot and other completed gameplay code is unchanged.
+
+Only foundation registration, actual placement/breaking and storage checks were run duringGate11.0, including normal disk save/reload. Gate11.1 is now approved only for the core mechanism described above.
+
 ## 5.1 Player loop
 
 ```text
 Place Wok over valid heat
 → add cooking oil reserve
 → add Stage 1 ingredients
-→ use Wok Spatula to stir-fry
+→ valid Stage 1 + heat + oil starts Stage 1 cooking and locks insertion
+→ Stage 1 time completes; use Wok Spatula once to complete Stage 1
+→ open Stage 2 preparation (timer paused; its own unlocked suffix can be withdrawn LIFO)
 → add Stage 2 ingredients
-→ use Wok Spatula again
-→ dish completes
+→ use Wok Spatula a second time to validate/lock Stage 2 and start its timer
+→ Stage 2 time completes; dish reaches DONE
 → take it out before it burns
 ```
 
@@ -435,8 +473,8 @@ Cooking oil is a **Wok resource**, not an ingredient repeated in every Wok recip
 - `cooking_oil` is bottled in a Vanilla glass bottle.
 - Adding oil returns the empty glass bottle.
 - One completed dish consumes one oil charge.
-- Suggested initial balance: 1 bottle = 4 charges; maximum reserve = 8 charges.
-- Exact charge count is tunable.
+- Owner-frozen Gate11.2 balance: 1 bottle = 4 charges; maximum reserve = 8 charges; one batch consumes1 charge.
+- Reserve the batch charge at valid Stage1 start; spend it on completion, refund it on unfinished breaking. No further charge for a wrong Stage2 or repeated stir.
 - Cancelling before cooking starts must not consume the oil charge.
 
 ## 5.4 Two-stage recipe model
@@ -452,30 +490,30 @@ The Wok should not assume “main ingredient first.” Each recipe defines its o
 | 干炒牛河 | 牛肉 | 河粉、葱、豆芽、酱油、盐、糖 |
 | 滑蛋虾仁 | 虾仁 | 鸡蛋、葱、盐 |
 | 菠萝咕噜肉 | 猪肉、鸡蛋、淀粉 | 菠萝、彩椒、盐、糖、白醋、番茄酱 |
-| 豉油皇大虾 | 姜、蒜 | 虾、葱、酱油、糖、蚝油 |
-| 豉油皇炒面 | FD raw pasta/noodle item | 洋葱、葱、豆芽、酱油、蚝油 |
-| 姜葱炒牛肉 | 姜、葱 | 牛肉、酱油、蚝油、盐 |
-| 虾酱炒通菜 | 蒜、虾酱 | 通菜 |
-| 腐乳炒通菜 | 蒜、腐乳 | 通菜 |
+| 豉油皇大虾 | 虾 | 葱、姜、蒜、酱油、糖、蚝油 |
+| 豉油皇炒面 | farmersdelight:raw_pasta、farmersdelight:onion、豆芽 | 葱、酱油、蚝油 |
+| 姜葱炒牛肉 | 牛肉 | 葱、姜、酱油、蚝油、盐 |
+| 虾酱炒通菜 | 通菜、蒜 | 虾酱 |
+| 腐乳炒通菜 | 通菜、蒜 | 腐乳 |
 
-Stage 1 should use a uniform/compatible first-stage duration so shared partial combinations do not prematurely lock the wrong final recipe. Final recipe identity may be resolved after Stage 2 is complete.
+Each listed ingredient is1 item and each result is1 dish. Beef/pork/egg/sugar are minecraft:beef/porkchop/egg/sugar. Tomato sauce is exactly farmersdelight:tomato_sauce; noodle and onion are exactly the FD IDs above, without third-party tags. Both stages last160 effective heated ticks. Shared first stages (beef; water_spinach+garlic) deliberately keep both candidates. The final unique recipe is resolved when the second valid stir locks Stage2; no premature first-stage dish selection. Each stage is a complete unordered multiset; items cannot cross stage boundaries. Ambiguous full recipes safely refuse starting Stage2.
 
 ## 5.5 Ingredient acceptance and cancellation
 
-- Future world-interaction Wok may use broad cooking-material classification per §2.1; never consult recipe candidates for insertion acceptance. No Wok implementation is authorized by Gate10.
+- Gate11.2 Wok accepts any ordinary ItemStack in its insertion phases, including non-foods such as dirt/diamonds/tools, without FoodProperties or cooking_ingredients filtering. Spatula and oil keep their dedicated controls. This overrides the previous Wok-only broad-material classification; Clay Pot and other completed systems are unchanged.
 - Invalid/incomplete stage combinations remain in the Wok without hints, resource cost, progress or locking. Preserve the existing stage/start actions and shared Stage-1 candidate design; validate cooking internally rather than leak it through insertion.
 - Before active cooking, **sneak + empty hand** removes the most recently inserted item.
-- During active cooking, inputs cannot be removed.
+- During active cooking, inputs cannot be removed. Stage2 preparation permits new items and LIFO withdrawal of its unlocked suffix only; Stage1's prefix stays locked. Stage1 and formally started Stage2 reject ordinary insertion/withdrawal.
 - Wrong experimentation should not immediately destroy ingredients.
 
 ## 5.6 Wok Spatula
 
 `cantonesedelight:wok_spatula`
 
-- Required to start Stage 1 and Stage 2.
+- First effective spatula action completes the timed Stage 1 and opens Stage 2 preparation. The second validates/locks Stage 2 ingredients and starts its cooking timer. Time and the independent stage stir flag are both required; no third effective stir is required.
 - One deliberate interaction per stage; no click-spam minigame.
 - Fun low-damage, faster-attack melee tool/weapon with light knockback flavor.
-- Cooking durability cost should be low; suggested baseline: 1 durability per finished dish.
+- Gate11.2: each genuinely effective stir requests1 durability through the existing Vanilla hurtAndBreak path (2 effective actions per successful batch). Invalid, early or repeated clicks cost0. Existing creative/enchantment/tool-break behavior remains native.
 - Metal clang / stir-fry sound feedback is desirable.
 
 ## 5.7 Burnt food easter egg / failure
@@ -499,13 +537,13 @@ cantonesedelight:burnt_mess
 
 Display name: **一坨黑糊糊**.
 
-Suggested initial timing:
+Owner-frozen Gate11.2 timing:
 
-- ~15 s safe pickup window
-- then ~10 s warning/overcook window
+- 300 effective heated ticks /15 seconds safe pickup window
+- then200 effective heated ticks /10 seconds warning/overcook window
 - then burnt
 
-Exact timing is tunable.
+These values require another Owner decision to change. Stage1 waits indefinitely after reaching160 until its valid stir; Stage2 preparation never times out.
 
 Eating `burnt_mess` should be intentionally bad but funny:
 
@@ -534,6 +572,27 @@ No numeric HUD is required.
 ## 5.10 Wok recipe-viewer policy
 
 V1 should **not** actively integrate Wok stage-order recipes into JEI/REI/EMI-style recipe viewing if that would trivially reveal the exploration puzzle. The cookbook is the intended in-game guide.
+
+## 5.11 Wok food balance — Gate11.3 Owner frozen
+
+| Item | Nutrition | Saturation modifier | Actual saturation | FD Nourishment ticks | Vanilla effect / ticks |
+|---|---|---|---|---|---|
+| `beef_chow_fun` | 7 | 0.8 | 11.2 | 6000 | Speed I /600 |
+| `shrimp_scrambled_eggs` | 5 | 0.8 | 8.0 | 4800 | Regeneration I /100 |
+| `pineapple_sweet_and_sour_pork` | 7 | 0.8 | 11.2 | 6000 | Strength I /400 |
+| `soy_sauce_shrimp` | 6 | 0.8 | 9.6 | 4800 | Haste I /600 |
+| `soy_sauce_fried_noodles` | 6 | 0.8 | 9.6 | 6000 | none |
+| `ginger_scallion_beef` | 6 | 0.8 | 9.6 | 4800 | Strength I /400 |
+| `shrimp_paste_water_spinach` | 4 | 0.7 | 5.6 | 3600 | none |
+| `fermented_bean_curd_water_spinach` | 4 | 0.7 | 5.6 | 3600 | none |
+
+All eight require normal hunger, with no always-eat, Comfort, custom effects or extra buffs. Vanilla effects have amplifier0 and probability100%; use the existing FD Nourishment, not a new registration. The Owner's per-dish table contains five dishes with Vanilla buffs and three without; this explicit table takes precedence over the accompanying four/four verification count. Shared DelightFoodItem consumption remains the sole FD-effect path. Other existing food properties/effects remain unchanged.
+
+## 5.12 Wok and spatula Survival crafting — Gate11.3 Owner frozen
+
+One shaped Wok recipe: `I I / IIS / III`, I=`minecraft:iron_ingot`, S=`minecraft:stick`; consumes7 iron ingots and1 stick, produces1 `cantonesedelight:wok`.
+
+One shaped spatula recipe: ` I  /  S  /  S ` (one vertical iron/stick/stick column); consumes1 iron ingot and2 sticks, produces1 `cantonesedelight:wok_spatula`. Standard Vanilla shaped matching permits horizontal mirroring of the Wok and horizontal shifting of the spatula column. There are no shapeless alternatives. Spatula remains max durability256, stack1; each effective stir requests1 normal Vanilla damage as already frozen in Gate11.2.
 
 ---
 
@@ -1659,7 +1718,7 @@ This is non-blocking: Cantonese Delight must work standalone with its Farmer-sol
 
 The following are not gameplay-authority values and may be tuned during playtesting:
 
-Exception: Gate 8.1 portion values in §7.8, Gate 9.1 steamed-food values in §8.9, and Gate 10.1 Clay Pot dishes/crispy-rice nutrition, saturation, effects and durations in §6.8 are explicitly Owner-frozen. Do not tune those without a further Owner decision.
+Exception: Gate8.1 portion values in §7.8, Gate9.1 steamed-food values in §8.9, Gate10.1 Clay Pot food values in §6.8, and Gate11.2 Wok oil/timing/effective-stir durability plus Gate11.3 Wok food/crafting values in §5 are Owner-frozen. Do not tune those without a further Owner decision. Wok dish FoodProperties/Buffs and cookware crafting are frozen in §5.11–5.12; no Wok Owner TBD remains.
 
 - food hunger/saturation values
 - cooking times in ticks

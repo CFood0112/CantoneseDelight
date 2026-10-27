@@ -1,0 +1,176 @@
+package dev.cfood.cantonesedelight.block.entity;
+
+import dev.cfood.cantonesedelight.recipe.RoastingFuel;
+import dev.cfood.cantonesedelight.registry.*;
+import net.minecraft.core.*;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.*;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.*;
+
+/** Server-owned Wok, preserving the Gate 11.0 state names and ordered ingredient storage. */
+public final class WokBlockEntity extends BlockEntity {
+    public enum Phase {
+        IDLE, STAGE_1, STAGE_2, DONE, OVERCOOKING, BURNT;
+        public String serializedName(){return name().toLowerCase(Locale.ROOT);}
+        static Phase parse(String value){try{return valueOf(value.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ignored){return IDLE;}}
+    }
+    private Phase phase=Phase.IDLE;
+    private long phaseElapsedTicks,phaseDurationTicks;
+    private int oilCharges;
+    private boolean stageOneStirred,stageTwoStirred;
+    private final List<ItemStack> ingredients=new ArrayList<>();
+    private int stageOneIngredientCount;
+    private ResourceLocation recipeId;
+    // Additive v2 batch snapshot: legacy v1 data still loads without inventing a recipe or timing.
+    private WokParameters batchParameters;
+    private int reservedOil;
+    private ItemStack result=ItemStack.EMPTY;
+    private final List<ItemStack> remainders=new ArrayList<>();
+    private boolean contentsReleased;
+    private int removalOil;
+
+    public WokBlockEntity(BlockPos pos,BlockState state){super(ModBlockEntities.WOK.get(),pos,state);}
+    public Phase phase(){return phase;}
+    public long phaseElapsedTicks(){return phaseElapsedTicks;}
+    public long phaseDurationTicks(){return phaseDurationTicks;}
+    public int oilCharges(){return oilCharges;}
+    public boolean stageOneStirred(){return stageOneStirred;}
+    public boolean stageTwoStirred(){return stageTwoStirred;}
+    public List<ItemStack> ingredients(){return ingredients.stream().map(ItemStack::copy).toList();}
+    public int stageOneIngredientCount(){return stageOneIngredientCount;}
+    public ResourceLocation recipeId(){return recipeId;}
+    public boolean heated(){return level!=null&&WokHeat.present(level,worldPosition);}
+    private boolean live(){return level!=null&&!level.isClientSide&&!isRemoved()&&!contentsReleased&&level.getBlockEntity(worldPosition)==this;}
+    private boolean preparingSecond(){return phase==Phase.STAGE_2&&stageOneStirred&&!stageTwoStirred&&batchParameters!=null;}
+
+    public void interact(Player player,InteractionHand hand){
+        if(!live()||player.isSpectator()||hand!=InteractionHand.MAIN_HAND||player.level()!=level||player.distanceToSqr(worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5)>64)return;
+        var held=player.getItemInHand(hand);
+        if(phase==Phase.DONE||phase==Phase.OVERCOOKING||phase==Phase.BURNT){
+            if(!held.isEmpty())return;
+            if(batchParameters==null)return;
+            // Incomplete legacy snapshots do not mint a result; breaking remains the safe recovery path.
+            if(phase!=Phase.BURNT&&result.isEmpty())return;
+            var output=phase==Phase.BURNT?new ItemStack(ModItems.BURNT_MESS.get()):result.copy();
+            resetBatch();setChanged();give(player,output);return;
+        }
+        if(held.isEmpty()){
+            if(player.isShiftKeyDown()&&((phase==Phase.IDLE&&!ingredients.isEmpty())||(preparingSecond()&&ingredients.size()>stageOneIngredientCount))){
+                var returned=ingredients.removeLast();setChanged();give(player,returned);
+            }
+            return;
+        }
+        if(held.is(ModItems.WOK_SPATULA.get())){stir(player,hand);return;}
+        if(held.is(ModItems.COOKING_OIL.get())){
+            if(phase!=Phase.IDLE)return;
+            var setup=WokRuntime.setup(level.getServer());if(setup.isEmpty())return;
+            var p=setup.get().parameters();
+            if(oilCharges>p.maxOilCharges()-p.chargesPerBottle())return;
+            held.shrink(1);oilCharges+=p.chargesPerBottle();setChanged();give(player,new ItemStack(Items.GLASS_BOTTLE));feedback(SoundEvents.BOTTLE_EMPTY,false);return;
+        }
+        if(phase!=Phase.IDLE&&!preparingSecond())return;
+        ingredients.add(held.split(1));setChanged();feedback(SoundEvents.ITEM_PICKUP,false);
+    }
+
+    private void stir(Player player,InteractionHand hand){
+        if(batchParameters==null||!heated())return;
+        if(phase==Phase.STAGE_1&&!stageOneStirred&&phaseElapsedTicks>=phaseDurationTicks){
+            stageOneStirred=true;enter(Phase.STAGE_2,batchParameters.stageTwoTicks());player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));feedback(SoundEvents.ANVIL_HIT,false);return;
+        }
+        if(phase!=Phase.STAGE_2||!stageOneStirred||stageTwoStirred)return;
+        var setup=WokRuntime.setup(level.getServer());if(setup.isEmpty())return;
+        var copy=ingredients();
+        var match=setup.get().stageTwo().apply(copy.subList(0,stageOneIngredientCount),copy.subList(stageOneIngredientCount,copy.size()));
+        if(match.isEmpty())return;
+        recipeId=match.get().recipe();result=match.get().result();
+        remainders.clear();for(var input:ingredients){var remainder=RoastingFuel.remainder(input);if(!remainder.isEmpty())remainders.add(remainder);}
+        stageTwoStirred=true;phaseElapsedTicks=0;setChanged();player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));feedback(SoundEvents.ANVIL_HIT,false);
+        // This interaction only locks/starts stage two. Its timer can advance only on subsequent ticks.
+    }
+
+    public static void tick(Level level,BlockPos pos,BlockState state,WokBlockEntity wok){
+        if(!wok.live()||!wok.heated())return;
+        if(wok.phase==Phase.IDLE){
+            var setup=WokRuntime.setup(level.getServer());if(setup.isEmpty()||wok.ingredients.isEmpty())return;
+            var p=setup.get().parameters();
+            if(wok.oilCharges<p.chargesPerBatch()||!setup.get().stageOne().test(wok.ingredients()))return;
+            wok.batchParameters=p;wok.stageOneIngredientCount=wok.ingredients.size();wok.stageOneStirred=wok.stageTwoStirred=false;
+            wok.recipeId=null;wok.result=ItemStack.EMPTY;wok.remainders.clear();wok.oilCharges-=p.chargesPerBatch();wok.reservedOil=p.chargesPerBatch();
+            wok.enter(Phase.STAGE_1,p.stageOneTicks());return;
+        }
+        if(wok.batchParameters==null||wok.phase==Phase.BURNT||wok.phaseDurationTicks<=0)return;
+        if(wok.phase==Phase.STAGE_2&&!wok.stageTwoStirred)return;
+        if(wok.phase==Phase.STAGE_1&&wok.phaseElapsedTicks>=wok.phaseDurationTicks)return;
+        if(wok.phaseElapsedTicks<wok.phaseDurationTicks)wok.phaseElapsedTicks++;
+        wok.setChanged();
+        if(wok.phaseElapsedTicks<wok.phaseDurationTicks)return;
+        switch(wok.phase){
+            case STAGE_1 -> wok.feedback(SoundEvents.NOTE_BLOCK_PLING.value(),false); // Wait for the first deliberate stir.
+            case STAGE_2 -> {
+                if(!wok.stageOneStirred||!wok.stageTwoStirred||wok.result.isEmpty())return;
+                var returns=wok.remainders.stream().map(ItemStack::copy).toList();
+                wok.remainders.clear();wok.ingredients.clear();wok.stageOneIngredientCount=0;wok.reservedOil=0;
+                wok.enter(Phase.DONE,wok.batchParameters.safeTicks());returns.forEach(wok::drop);wok.feedback(SoundEvents.EXPERIENCE_ORB_PICKUP,false);
+            }
+            case DONE -> {wok.enter(Phase.OVERCOOKING,wok.batchParameters.overcookTicks());wok.feedback(SoundEvents.FIRE_AMBIENT,true);}
+            case OVERCOOKING -> {wok.result=ItemStack.EMPTY;wok.enter(Phase.BURNT,0);wok.feedback(SoundEvents.FIRE_EXTINGUISH,true);}
+            default -> {}
+        }
+    }
+    private void enter(Phase next,long duration){phase=next;phaseElapsedTicks=0;phaseDurationTicks=duration;setChanged();}
+    private void feedback(SoundEvent sound,boolean smoke){
+        level.playSound(null,worldPosition,sound,SoundSource.BLOCKS,.5F,1F);
+        if(level instanceof ServerLevel server)server.sendParticles(smoke?ParticleTypes.SMOKE:ParticleTypes.CLOUD,worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5,5,.15,.08,.15,.01);
+    }
+    private void give(Player player,ItemStack stack){if(!player.getInventory().add(stack))drop(stack);}
+    private void drop(ItemStack stack){
+        if(stack.isEmpty())return;var target=worldPosition;
+        for(var direction:Direction.Plane.HORIZONTAL){var next=worldPosition.relative(direction);if(level.hasChunkAt(next)&&level.isEmptyBlock(next)){target=next;break;}}
+        var entity=new ItemEntity(level,target.getX()+.5,target.getY()+.65,target.getZ()+.5,stack.copy());entity.setDeltaMovement(0,.05,0);entity.setDefaultPickUpDelay();level.addFreshEntity(entity);
+    }
+    private void resetBatch(){
+        phase=Phase.IDLE;phaseElapsedTicks=phaseDurationTicks=0;stageOneStirred=stageTwoStirred=false;
+        ingredients.clear();stageOneIngredientCount=0;recipeId=null;batchParameters=null;reservedOil=0;result=ItemStack.EMPTY;remainders.clear();
+    }
+    /** Oil is retained on the single dropped Wok, including unconsumed escrow for an interrupted batch. */
+    public int oilForDrop(){return contentsReleased?removalOil:(int)Math.min(Integer.MAX_VALUE,(long)oilCharges+reservedOil);}
+    public void restorePlacedOil(int charges){if(live()&&phase==Phase.IDLE&&ingredients.isEmpty()){oilCharges=Math.max(0,charges);setChanged();}}
+    public void releaseOnRemoval(){
+        if(level==null||level.isClientSide||contentsReleased)return;
+        var returns=new ArrayList<ItemStack>();
+        if(phase==Phase.IDLE||phase==Phase.STAGE_1||phase==Phase.STAGE_2||batchParameters==null)ingredients.forEach(s->returns.add(s.copy()));
+        else if(phase==Phase.BURNT)returns.add(new ItemStack(ModItems.BURNT_MESS.get()));
+        else if(!result.isEmpty())returns.add(result.copy());
+        removalOil=oilForDrop();contentsReleased=true;resetBatch();oilCharges=0;setChanged();returns.forEach(this::drop);
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
+        super.saveAdditional(tag,lookup);tag.putInt("WokDataVersion",2);tag.putString("Phase",phase.serializedName());
+        tag.putLong("PhaseElapsedTicks",phaseElapsedTicks);tag.putLong("PhaseDurationTicks",phaseDurationTicks);tag.putInt("OilCharges",oilCharges);
+        tag.putBoolean("StageOneStirred",stageOneStirred);tag.putBoolean("StageTwoStirred",stageTwoStirred);
+        var list=new ListTag();ingredients.forEach(s->list.add(s.save(lookup)));tag.put("Ingredients",list);tag.putInt("StageOneIngredientCount",stageOneIngredientCount);
+        if(recipeId!=null)tag.putString("Recipe",recipeId.toString());
+        if(batchParameters!=null)tag.put("BatchParameters",batchParameters.save());tag.putInt("ReservedOil",reservedOil);
+        if(!result.isEmpty())tag.put("Result",result.save(lookup));var rest=new ListTag();remainders.forEach(s->rest.add(s.save(lookup)));tag.put("Remainders",rest);
+    }
+    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
+        super.loadAdditional(tag,lookup);phase=Phase.parse(tag.getString("Phase"));phaseElapsedTicks=Math.max(0L,tag.getLong("PhaseElapsedTicks"));phaseDurationTicks=Math.max(0L,tag.getLong("PhaseDurationTicks"));
+        oilCharges=Math.max(0,tag.getInt("OilCharges"));stageOneStirred=tag.getBoolean("StageOneStirred");stageTwoStirred=tag.getBoolean("StageTwoStirred");
+        ingredients.clear();for(var entry:tag.getList("Ingredients",Tag.TAG_COMPOUND))ItemStack.parse(lookup,entry).ifPresent(ingredients::add);
+        stageOneIngredientCount=Math.clamp(tag.getInt("StageOneIngredientCount"),0,ingredients.size());String recipe=tag.getString("Recipe");recipeId=recipe.isEmpty()?null:ResourceLocation.tryParse(recipe);
+        batchParameters=tag.contains("BatchParameters",Tag.TAG_COMPOUND)?WokParameters.load(tag.getCompound("BatchParameters")):null;
+        reservedOil=Math.max(0,tag.getInt("ReservedOil"));result=ItemStack.parseOptional(lookup,tag.getCompound("Result"));
+        remainders.clear();for(var entry:tag.getList("Remainders",Tag.TAG_COMPOUND))ItemStack.parse(lookup,entry).ifPresent(remainders::add);
+        contentsReleased=false;removalOil=0;
+    }
+}
