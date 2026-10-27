@@ -1,5 +1,9 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
+> Gate13.1：未发现未解决的正式权威/生产Recipe冲突。发现旧§15.3行文示意曾写先虾酱后通菜，但Gate13.0的§15.0已明确示意不是阶段权威，Gate11.2生产JSON/§5.4/Validation始终一致为通菜+蒜→虾酱。记录并清理过时示意顺序，不改Gameplay，不将其录为配方，也无需新的Owner玩法选择。正式来源按生产Recipe优先逐条核对；缺失/无法读取的source会停止对应条目而不猜测，本轮28条全部通过。无Cookbook Owner TBD。见 [Gate13.1](GATE131_VALIDATION.md)。下方为历史记录。
+
+> Gate13.0：不改变Cookbook正式ID/stack1/Grocer获取，仅将普通Item换成Dedicated-safe只读使用类。权威目的“完整指南”是最终内容目标，本轮按Owner明确范围保留五分类为空，不自动扫描58条Recipe，不设解锁。旧规格§15.3写作风格示例不直接转作正式阶段数据；13.1编辑资料须以当前机器Recipe为玩法权威。测试条目全部审计隔离，正式生产零条目；无新增Gameplay设计冲突或需要Owner选择的基础架构问题。见 [Gate13.0](GATE130_VALIDATION.md)。下方为历史记录。
+
 > Gate12.1：Owner已冻结九商品具体销售参数及货架合成，覆盖12.0空正式表与Cookbook早期建议。Expert/Master无新增商品、无批量折扣、无买回是正式V1范围，不再TBD。基础价冻结但原版需求/声望/折扣继续动态调整实际价格，不能把动态价格当成参数冲突。原版按级抽2条被12.0已建立的Grocer专用全部追加路径绕过，达到等级9核心商品稳定存在，无其他职业变化。无Grocer Owner TBD。见 [Gate12.1](GATE121_VALIDATION.md)。下方为历史记录。
 
 > Gate12.0：当前75计划Item中此前缺少的是货架BlockItem，Cookbook并未缺失；本轮仅加grocery_shelf，九商品无重复。三等级各3种商品若直接交给Vanilla候选池可能只抽2种；框架按权威关键商品稳定可得原则预留Grocer专用已达等级完整追加，正式参数为空，不生成任何价格条目。Fabric实际名称键entity.minecraft.villager.grocer、NeoForge为entity.minecraft.villager.cantonesedelight.grocer，三语言均覆盖；仍是同一职业ID。旧规格Cookbook12–16绿宝石只是历史建议，不是已批准定价。Gate12.1前还需明确货架Survival来源。见 [Gate12.0](GATE120_VALIDATION.md)。下方为历史记录。

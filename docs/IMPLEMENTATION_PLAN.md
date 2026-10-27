@@ -1,5 +1,9 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate13.1 当前状态（2026-10-27）：**Gate 13 CLOSED / PASS**。28正式条目：Wok8/Clay6/Steam4/Oven4/关键加工6；按白名单从当前已加载Recipe读取Ingredient/结果等，仅展示。原料兼容Tag保留，group短注/操作页和代表物tooltip为最小适配，不重写Screen。虾粥3份/锅巴补充/整件烧味→3份斩件正确；六加工条目内含豆浆豆腐及培根肉馅链，未扩百科。三语言、双端数据/稳定排序/Dedicated、每端一次真实中文内容客户端及build/pins/release检查通过。无Cookbook Owner TBD；旧示意文案已按早已冻结的阶段权威清理。13.0+13.1统一提交并Push当前开发分支，停止不进入下一Gate。见 [Gate13.1](GATE131_VALIDATION.md)。下方为历史记录。
+
+> Gate13.0 当前状态（2026-10-27）：Cookbook UI Foundation / PASS。现有ID/stack1/6绿宝石学徒获取不变，右键客户端只读Screen；common Item的Runnable由现有ClientSetup接入，无新Menu/网络/BE/Recipe/解锁。五分类正式内容全空，审计源仅用于测试分页/详情，未写正式菜谱。展示模型Category/Entry/IngredientGroup/IngredientNote可供13.1填译文/资料，无需重写Screen。双端真实本地客户端三语言+Scale2/3、鼠标导航/ESC/手持槽切换、服务端守恒及Dedicated启动/售书通过；正式clean build/pins/JAR检查通过。注册75/20/7/1/6/3/1/1、Recipe58不变。见 [Gate13.0](GATE130_VALIDATION.md)。停止不进13.1。下方为历史记录。
+
 > Gate12.1 当前状态（2026-10-27）：**Gate 12 CLOSED / PASS**。九条正式Grocer销售参数全部冻结，multiplier0.05；等级1–5稳定3/6/9/9/9条，Expert/Master无新增/折扣/买回是V1正式决定。6任意木板+2木棍唯一有序货架合成；白醋/蚝油/虾酱及其他商人调味料获取缺口关闭，旧料理/机器配方不变。75 Item/20 Block/58 Recipe/1 Profession/1 POI。双端原版菜单实际交易、stock保持/售罄/补货/需求/冷却、合成及build/pins/release通过；不重跑12.0自然AI或旧Gate。无Grocer Owner TBD，12.0+12.1统一提交并Push开发分支后停止。见 [Gate12.1](GATE121_VALIDATION.md)。下方为历史记录。
 
 > Gate12.0 当前状态（2026-10-27）：Grocer Foundation / PASS。新增grocery_shelf Block/BlockItem、独占POI和grocer职业，common注册与原版村民AI，两端自然认领及未交易失业已验证。九商品（含Cookbook）均复用已有注册，五级框架及SaleTerms入口已建立，正式approvedTerms为空，不售卖测试价商品。75 Item/20 Block/1 Profession/1 POI，57 Recipe及7 BE/3 Menu等不变。后续Owner需冻结价/量/库存/XP/倍率、批量/买回及工作站Survival来源；本轮停止不进12.1。见 [Gate12.0](GATE120_VALIDATION.md)。下方为历史记录。

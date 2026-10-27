@@ -1,6 +1,6 @@
-# 当前 Survival 获取清单 — Gate12.1 Grocer Finalization
+# 当前 Survival 获取清单 — Gate13.1 Cookbook Formal Content
 
-2026-10-27；对应 `0.1.0-gate12.1`。**Gate 12 CLOSED / PASS**。货架有序合成及九种正式交易已冻结，1–5级显示3/6/9/9/9条，Expert/Master无新增、无批量折扣、无买回。白醋/蚝油/虾酱以及麦芽糖/五香粉现有Grocer来源，解除既有料理/烧味的调味料获取缺口；不新增生产链。盐/酱油/腐乳保留生产并可便利购买。全部75个注册Item现在具备获取路线；获取不等于全部功能完成，Cookbook仍为普通Item，无功能/GUI。本轮只验证Grocer/货架，不重跑旧机器全套。
+2026-10-27；对应 `0.1.0-gate13.1`。**Gate 12 CLOSED / PASS**。货架有序合成及九种正式交易已冻结，1–5级显示3/6/9/9/9条，Expert/Master无新增、无批量折扣、无买回。白醋/蚝油/虾酱以及麦芽糖/五香粉现有Grocer来源，解除既有料理/烧味的调味料获取缺口；不新增生产链。盐/酱油/腐乳保留生产并可便利购买。全部75个注册Item现在具备获取路线；获取不等于全部功能完成，Cookbook右键只读书籍现有28条正式资料，五分类8/6/4/4/6，无解锁/发现系统。本轮只校核正式资料和客户端展示、Dedicated与注册/配方计数；不改获取链或旧机器。
 
 ## 获取类别
 
@@ -67,7 +67,7 @@
 | `raw_char_siu` | 有获取链 | 既有生坯合成；五香粉/蚝油/麦芽糖已有Grocer来源，盐/酱油/腐乳保留生产，配方不变 |
 | `crispy_rice` | 有获取链 | 煲仔饭取走后空手再取1个；2/0.6，实际饱和2.4，无任何效果 |
 | `burnt_mess` | 有获取链 | 既有正式Wok料理继续加热至BURNT产生；厨具生存合成已在Gate11.3完成，本轮纠正旧清单遗留缺口文字，玩法未改 |
-| `cantonese_cookbook` | 有获取链 | Grocer学徒6绿宝石→1，maxUses4/XP10；stack1普通Item，无功能/GUI |
+| `cantonese_cookbook` | 有获取链 | Grocer学徒6绿宝石→1，maxUses4/XP10；原ID/stack1；右键只读Screen，28条正式资料，无解锁 |
 | `grocery_shelf` | 有获取链 | 唯一有序 `PPP / S S / PPP`，P=#minecraft:planks，S=stick；6任意木板+2木棍→1；Grocer唯一工作站，无储物 |
 | `wok_spatula` | 有获取链 | 有序竖列铁锭/木棍/木棍，1铁+2棍→1；256耐久，每次有效翻炒请求1原版耐久 |
 | `wok` | 有获取链 | 有序 `I I / IIS / III`，7铁+1棍→1；4/1/8油量、160/160烹饪、300/200窗口 |
@@ -103,6 +103,6 @@
 | `shrimp_congee` | 有获取链 | FD米+虾+姜+葱+盐，水3，600tick，精确3份且不另要碗；每份3/0.6（饱和3.6）、Comfort2400tick、生命恢复I100tick |
 | `garlic_vermicelli_shrimp_claypot` | 有获取链 | 粉丝+虾+蒜+葱+酱油+盐，水1，400tick，1份；5/0.8（饱和8.0）、Comfort4800tick、速度I600tick |
 
-68 个独立Item+7个功能BlockItem共75项均有获取路线。当前 **75 Item /58 Recipe /20 Block /1 Profession /1 POI**。本轮仅增加货架有序合成1条，所有57条既有料理/机器配方不变。九条Grocer销售的priceMultiplier统一0.05；表内为基础价格，原版需求/声望/折扣和补货机制仍正常生效。无Grocer Owner TBD；Expert/Master不增加交易是V1正式范围决定。
+68 个独立Item+7个功能BlockItem共75项均有获取路线。当前 **75 Item /58 Recipe /20 Block /1 Profession /1 POI**。Gate12.1增加的货架合成保留；Gate13.0/13.1不新增Recipe或任何获取路线，全部58条配方不变。九条Grocer销售的priceMultiplier统一0.05；表内为基础价格，原版需求/声望/折扣和补货机制仍正常生效。无Grocer Owner TBD；Expert/Master不增加交易是V1正式范围决定。
 
 植物/村庄世界生成只影响新 chunk/新村庄，不回填旧区域。Goose 同时进入原版新 chunk 生物生成与正常 Creature 生成名单，受原版动物数量上限、地形和水边条件约束；旧区域符合条件且有 cap 空间时也可正常生成。菠萝和海产的村民交易保持稳定兜底，六种可种植作物的交易只是随机便利来源。Gate 7 未实现 Grocer、大型炊具或 Wok 用油 Charge。

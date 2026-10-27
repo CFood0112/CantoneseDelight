@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.RenderType;
 
 public final class ClientSetup {
     public static void init(){
+        dev.cfood.cantonesedelight.item.CantoneseCookbookItem.setClientOpener(()->net.minecraft.client.Minecraft.getInstance().setScreen(new CookbookScreen()));
         // NeoForge screens use the native registration event; Fabric calls registerScreens below.
         dev.architectury.registry.client.rendering.RenderTypeRegistry.register(RenderType.cutout(),ModBlocks.all().toArray(net.minecraft.world.level.block.Block[]::new));
     }

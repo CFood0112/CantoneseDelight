@@ -1,5 +1,9 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate13.1：正式条目按明确名单读取当前RecipeManager，custom类型直接用getter，FD tool/container/result使用既有serializer编码读取，无新匹配或执行。兼容Ingredient/Tag保持原表达，水蛋水瓶保留Potion组件；Knife/木板显示代表物并提示可用其他兼容物。Entry附source IDs，缺失source时单条停止并记录，不回退测试内容；两端数据确认28齐全。可选组短注/操作页使长说明不截断，含注原料每页4条。每端一次真实中文客户端五分类/正式条目/长页/返回与截图通过，未跑旧机器；58Recipe及注册不变。无新增依赖/网络/Menu或Owner阻塞。见 [Gate13.1](GATE131_VALIDATION.md)。下方为历史记录。
+
+> Gate13.0：common物品仅引用Runnable，无client-only类型；两端已有ClientSetup安装Screen回调，Dedicated真实启动/使用不会触发客户端。无Menu/新增协议/服务器状态，切换持物仍可读。Recipe/机器/交易实现不改。首次实际截图发现1.21.1 Screen.render默认背景blur在正文后触发，已用该Screen的空renderBackground覆盖消除，并重跑双端最终客户端/截图，文字清晰。Scale2/3、三语言、空分类与audit-only分页/详情/数量、ESC、inventory/玩家/world不变、多人tick均通过；release排除样例。短说明为简短摘要，无长文滚动或搜索，后续正式内容应核对Recipe权威。见 [Gate13.0](GATE130_VALIDATION.md)。下方为历史记录。
+
 > Gate12.1：只填正式SaleTerms和增加1条货架有序Recipe，不改12.0职业/POI、追加钩子、旧机器或食品。双端真实MerchantMenu输出shift-click验证九商品扣绿宝石/产物/uses/XP；重新打开保留同一MerchantOffer。蚝油10次售罄，Vanilla shouldRestock/restock恢复库存、保留需求涨价及冷却，Vanilla NBT往返保留uses/需求；未新增补货/需求/声望代码。任意11种Vanilla木板及混合木板、缺/多/错图案验证通过，75/20/58/1/1计数及正式包/pins通过。无未解决Grocer技术阻塞或Owner TBD。见 [Gate12.1](GATE121_VALIDATION.md)。下方为历史记录。
 
 > Gate12.0：DeferredRegister共用注册POI/Profession，在SETUP仅为尚未存在的货架BlockState索引调用Vanilla绑定；已存在且一致的Loader映射保留，冲突拒绝。追加acquirable_job_site/village标签；真实无职业村民双端认领/失业通过。交易参数集中且正式为空，audit-only临时参数仅在审计源通过反射安装并finally恢复；共同getOffers钩子只处理Grocer、去重且保留stock对象，不改Farmer/Fisherman。双端build、锁定依赖、release guard通过，无阻塞12.1的API冲突。正式交易与工作站生存获取尚未获Owner冻结；不宣称调味料生存闭环。见 [Gate12.0](GATE120_VALIDATION.md)。下方为历史记录。

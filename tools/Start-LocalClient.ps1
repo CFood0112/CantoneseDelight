@@ -11,6 +11,8 @@ param(
     [switch]$Gate81Audit,
     [switch]$Gate9Audit,
     [switch]$Gate10Audit,
+    [switch]$Gate130Audit,
+    [switch]$Gate131Audit,
     [int]$AuditServerPort = 25585
 )
 $ErrorActionPreference = 'Stop'
@@ -83,6 +85,8 @@ if($Gate8Audit){$jvm.Add('-Dcantonesedelight.gate8ClientAudit=true');$jvm.Add("-
 if($Gate81Audit){$jvm.Add('-Dcantonesedelight.gate81ClientAudit=true');$jvm.Add("-Dcantonesedelight.auditServerPort=$AuditServerPort")}
 if($Gate9Audit){$jvm.Add('-Dcantonesedelight.gate9ClientAudit=true');$jvm.Add("-Dcantonesedelight.auditServerPort=$AuditServerPort")}
 if($Gate10Audit){$jvm.Add('-Dcantonesedelight.gate10ClientAudit=true');$jvm.Add("-Dcantonesedelight.auditServerPort=$AuditServerPort")}
+if($Gate130Audit){$jvm.Add('-Dcantonesedelight.gate130ClientAudit=true');$jvm.Add("-Dcantonesedelight.auditServerPort=$AuditServerPort")}
+if($Gate131Audit){$jvm.Add('-Dcantonesedelight.gate131ClientAudit=true');$jvm.Add("-Dcantonesedelight.auditServerPort=$AuditServerPort")}
 foreach ($arg in $manifest.arguments.jvm) {
     if ($arg -isnot [string]) { continue }
     foreach ($key in $values.Keys) { $arg = $arg.Replace('${' + $key + '}', $values[$key]) }
@@ -95,6 +99,7 @@ foreach ($arg in $manifest.arguments.game) {
     foreach ($key in $values.Keys) { $arg = $arg.Replace('${' + $key + '}', $values[$key]) }
     $gameArgs.Add($arg)
 }
+if($Gate130Audit -or $Gate131Audit){$gameArgs.Add('--width');$gameArgs.Add('1280');$gameArgs.Add('--height');$gameArgs.Add('800')}
 $quoted = foreach ($arg in ($jvm.ToArray() + $gameArgs.ToArray())) { '"' + $arg.Replace('"','\"') + '"' }
 $process = Start-Process -FilePath "$JavaHome/bin/java.exe" -ArgumentList $quoted -WorkingDirectory $game -WindowStyle Hidden -RedirectStandardOutput "$game/audit-client.stdout.log" -RedirectStandardError "$game/audit-client.stderr.log" -PassThru
 Write-Output "Client PID=$($process.Id); environment=$Environment; injected=$destination"

@@ -1419,11 +1419,11 @@ Gate 3 baseline: Novice Fisherman sells 2 shrimp for 2 emeralds; Apprentice sell
 
 `grocery_shelf` Block/BlockItem and `grocer` Profession with its exclusive shelf POI are registered in common for both Loaders. The shelf is a normal decorative/workstation Block with no BE, Container or Menu. Vanilla villagers acquire the shelf using the normal POI/job-site AI; removing the workstation follows Vanilla profession rules. No other profession or existing Farmer/Fisherman trade logic is modified.
 
-All nine products below already existed, including the plain `cantonese_cookbook` Item and its model/three-language texts. Nothing was duplicated or newly added for Cookbook; no Cookbook function or GUI is implemented. The previously missing planned Item was the shelf BlockItem, not Cookbook. Current actual counts match the planned registry baseline: **75 Item (68 independent +7 BlockItem),20 Block,7 BE,1 Entity,6 Recipe Types/Serializers,3 Menus,1 Profession,1 POI**; **58 Recipes**, including the unique shaped shelf recipe added in Gate12.1.
+All nine products below already existed, including the plain `cantonese_cookbook` Item and its model/three-language texts. No Cookbook Item was duplicated or newly registered by Grocer. Gate13.0 now adds only the read-only Screen foundation in §15, with ID/stack/sale unchanged. The previously missing planned Item was the shelf BlockItem, not Cookbook. Current actual counts match the planned registry baseline: **75 Item (68 independent +7 BlockItem),20 Block,7 BE,1 Entity,6 Recipe Types/Serializers,3 Menus,1 Profession,1 POI**; **58 Recipes**, including the unique shaped shelf recipe added in Gate12.1.
 
 GrocerTrades centrally defines the five tiers and the nine exact product IDs. Gate12.1 enables the Owner-frozen sale terms below, all with priceMultiplier0.05. The Grocer-only append hook retains every reached-tier product rather than Vanilla's two-random-candidates selection: Novice3, Apprentice6, Journeyman9, Expert9, Master9. Reopening preserves the original MerchantOffer, uses and demand. Normal Vanilla restock, demand, reputation and discount mechanisms are not overridden. Base prices below can therefore change through those Vanilla mechanisms.
 
-Salt, soy sauce and fermented bean curd keep their existing production routes; sales are convenience options. Shelf crafting and reached-tier Grocer purchases now close white-vinegar/oyster-sauce/shrimp-paste Survival gaps, including dependent Wok/Clay Pot dishes. Maltose/five-spice-powder/Cookbook also have formal sale sources. No extra seasoning production chain or Cookbook functionality is added.
+Salt, soy sauce and fermented bean curd keep their existing production routes; sales are convenience options. Shelf crafting and reached-tier Grocer purchases now close white-vinegar/oyster-sauce/shrimp-paste Survival gaps, including dependent Wok/Clay Pot dishes. Maltose/five-spice-powder/Cookbook also have formal sale sources. Grocer adds no extra seasoning production chain; the separate Gate13.0 read-only Cookbook UI is described in §15.
 
 Gate12.0 previously verified shelf placement/break/drop, POI mapping and ordinary unemployed-villager natural acquisition/loss on both Loaders. Gate12.1 verifies formal terms/levels, Vanilla merchant transactions and stock/restock/demand/cooldown, unique plank-tag crafting, registry counts and release builds/pins/guards. No old machine suite or broad profession AI rerun is needed. See `GATE120_VALIDATION.md` and `GATE121_VALIDATION.md`. No Grocer Owner TBD remains. Stop after Gate12; no next Gate.
 
@@ -1491,6 +1491,24 @@ Gate12.1 unique shaped Survival recipe: `PPP / S S / PPP`, P=`#minecraft:planks`
 
 # 15. 《食神食谱》 / Cantonese Cookbook — Frozen Gameplay Spec
 
+## 15.0 Gate13.1 current implementation — Gate 13 CLOSED / PASS
+
+Right-click the existing `cantonesedelight:cantonese_cookbook` to open a read-only client Screen. Registry ID, stack1 and the Gate12.1 Grocer sale are retained. Item use neither consumes nor changes the stack/components, creates no world state and does not keep a reference to the held slot. The Screen remains usable after selecting another slot.
+
+Common CantoneseCookbookItem only stores an initially no-op Runnable and invokes it on the client side. Existing ClientSetup (already called by both Loader client entry points) installs the Screen opener. The item has no reference to Minecraft client classes. Dedicated Server neither installs nor invokes the client opener; no ExpectPlatform layer, Menu/Container, new networking, server synchronization or unlock state is added.
+
+The original Gate13.0 pixel-paper UI offers Home, five categories (Wok, Clay Pot, Steamer, Roasting Oven, Ingredients & Processing), paginated entry lists and reusable detail pages. Gate13.1 only adds optional short group notes and note-only operation pages: ingredient groups show five items per page, or four when a note is present. Translated result/title/method, counted ingredient icons, short notes, mouse navigation, Back, Previous/Next and ESC remain. Compatible Ingredient/tag alternatives are retained; a representative item is explicitly identified as one valid example in its tooltip. The UI is not rewritten, and view state remains client-only and non-pausing.
+
+CookbookContent remains display-only: Category, Entry, IngredientGroup and IngredientNote (existing Ingredient + positive display count). Entry stores translation keys, a defensively copied result stack, method/description keys, immutable groups and source Recipe IDs. FormalCookbookContent explicitly selects named production recipes from the current loaded RecipeManager; custom Recipe accessors supply stage ingredients/results/servings/water, and existing serializers expose FD tool/container/result fields. There is no full58-recipe scan, new matcher, execution, discovery, achievement or unlock system. A missing/unreadable source omits that entry with an error instead of guessing a recipe. Actual machine Recipes remain gameplay authority; §15.3 is only a style illustration.
+
+The formal catalog has **28 entries in fixed order: Wok8 /Clay Pot6 /Steamer4 /Roasting Oven4 /Ingredients & Processing6**. Wok follows §5.4 order; Clay Pot follows the6 frozen dish order; Steamer is sea bass, stuffed bell pepper, garlic-vermicelli shrimp, egg custard; Oven is goose, chicken, crispy roast pork, char siu. Processing is salt, cooking oil, soy sauce, fermented bean curd, Cantonese sausage, Grocer. The latter embeds tofu/soy-milk and pork→FD bacon→mince chains rather than creating an encyclopedia. Crispy Rice is only an extra in the claypot-rice entry. Shrimp congee shows3 servings. Each oven entry includes raw-blank crafting, raw blank→whole roast, then Cutting Board + compatible tagged Knife→3 portions; whole and portions are not separate oven recipes.
+
+Instructions describe the current playable machines. Wok text explains Stage1 heat/first stir→Stage2 input/second stir→finish/collect, oil/heat/spatula and burning, without separate oil/tick recipe parameters. Clay Pot displays actual water/servings and its crispy-rice supplement. Steamer displays its four actual recipes, including component-correct plain water for custard separately from shared steaming water. Processing covers both salt routes, all3 oil sources,8 bottled soy sauce,4 fermented bean curd, existing drying conditions and actual Grocer tiers; existing production routes are never described as Grocer-exclusive.
+
+Gate13.0 fixtures remain only in src/audit and are excluded from clean release JARs; Gate13.1 tests use formal content only. UI paper/buttons use original GuiGraphics shapes, existing item icons and Vanilla fonts; no FD GUI copies, third-party art/font or dependencies. All formal entry/method/group/operation labels are translated in en_us/zh_cn/zh_hk, reusing existing dish-title keys. Short descriptions remain summaries, not long scrollable chapters.
+
+Gate13.0's two-scale/three-language foundation matrix remains accepted. Gate13.1 verifies all28 entries, ingredients/stages/results/counts/valid sources, translations and stable ordering on both Dedicated Servers, then one real zh_cn client per Loader: Home/five categories, a formal entry per category, two-stage Wok, long ingredient pages, roast post-processing, Back/Previous/Next/ESC and screenshots. No old machine suite is rerun. See `GATE130_VALIDATION.md` and `GATE131_VALIDATION.md`. Counts remain75 Item/20 Block/7 BE/1 Entity/6 RecipeType+Serializer/3 Menu/1 Profession/1 POI/58 Recipe. No Cookbook Owner TBD remains. Stop afterGate13.
+
 Registry ID:
 
 ```text
@@ -1505,7 +1523,7 @@ Display name: **《食神食谱》**.
 - Not free at spawn.
 - Not rare dungeon loot.
 - No fragment/page collection system.
-- Gate12.1 frozen Apprentice sale:6 emeralds→1 Cookbook, maxUses4, XP10, priceMultiplier0.05; item remains stack1. The earlier12–16 emerald suggestion is superseded. Cookbook function/GUI remains a later feature and is not implemented by the sale.
+- Gate12.1 frozen Apprentice sale:6 emeralds→1 Cookbook, maxUses4, XP10, priceMultiplier0.05; item remains stack1. The earlier12–16 emerald suggestion is superseded. Gate13.0 adds the read-only Cookbook UI foundation; formal entry content remains for Gate13.1 and is not implemented by the sale.
 
 ## 15.2 Purpose
 
@@ -1527,9 +1545,11 @@ It teaches the gameplay language of each system:
 
 Prefer culinary guidance + iconography over technical language such as “Stage 1 JSON array.”
 
-Example concept for 虾酱炒通菜:
+Writing-style illustration only (not an ingredient/stage sequence):
 
-> 先以蒜蓉与虾酱爆香，香气起来之后，再下通菜猛火快炒。
+> 蒜香与虾酱交织，出锅时让通菜保持爽脆。
+
+The earlier illustrative sentence placed shrimp paste before water spinach. It was already excluded as stage authority by Gate13.0 and contradicted the Gate11.2-frozen production order. Gate13.1 removes that obsolete sequence; the actual entry uses water_spinach+garlic in Stage1 and shrimp_paste in Stage2, as agreed by §5.4, production JSON and GATE112_VALIDATION. No Gameplay is changed and no unresolved source conflict remains.
 
 The Wok chapter may include the joke/warning that leaving a finished dish over heat too long produces **一坨黑糊糊**.
 

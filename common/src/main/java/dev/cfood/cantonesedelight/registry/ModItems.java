@@ -93,7 +93,7 @@ public final class ModItems {
     public static final RegistrySupplier<Item> RAW_CHAR_SIU = plain("raw_char_siu");
     public static final RegistrySupplier<Item> CRISPY_RICE = add("crispy_rice",()->new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(.6F).build())));
     public static final RegistrySupplier<Item> BURNT_MESS = add("burnt_mess", () -> new BurntMessItem(new Item.Properties()));
-    public static final RegistrySupplier<Item> CANTONESE_COOKBOOK = add("cantonese_cookbook", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> CANTONESE_COOKBOOK = add("cantonese_cookbook", () -> new dev.cfood.cantonesedelight.item.CantoneseCookbookItem(new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new Item(new Item.Properties().durability(256)));
 
     private static FoodProperties nutrition(int amount) { return new FoodProperties.Builder().nutrition(amount).saturationModifier(0.2F).build(); }
