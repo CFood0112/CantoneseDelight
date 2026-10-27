@@ -80,6 +80,8 @@ subprojects {
         sourceSets.main.resources.srcDir 'src/audit/resources'
         loom.runs.configureEach {
             vmArg '-Dcantonesedelight.auditStop=true'
+            if (rootProject.hasProperty('gate121Audit')) { vmArg '-Dcantonesedelight.gate121Audit=true' }
+            if (rootProject.hasProperty('gate120Audit')) { vmArg '-Dcantonesedelight.gate120Audit=true' }
             if (rootProject.hasProperty('gate113Quick')) { vmArg '-Dcantonesedelight.gate113Quick=true' }
             if (rootProject.hasProperty('gate112Audit')) { vmArg '-Dcantonesedelight.gate112Audit=true' }
             if (rootProject.hasProperty('gate112Reload')) { vmArg '-Dcantonesedelight.gate112Reload=true' }
@@ -124,6 +126,8 @@ subprojects {
             if (rootProject.hasProperty('gate7FoodAudit')) { vmArg '-Dcantonesedelight.gate7FoodAudit=true' }
             if (rootProject.hasProperty('gooseMeatAudit')) { vmArg '-Dcantonesedelight.gooseMeatAudit=true' }
             if (name == 'server') { runDir 'run/server-audit' }
+            if (name == 'server' && rootProject.hasProperty('gate121Audit')) { runDir 'run/gate121-audit' }
+            if (name == 'server' && rootProject.hasProperty('gate120Audit')) { runDir 'run/gate120-audit' }
             if (name == 'server' && rootProject.hasProperty('gate113Quick')) { runDir 'run/gate113-quick' }
             if (name == 'server' && rootProject.hasProperty('gate112Audit')) { runDir 'run/gate112-audit' }
             if (name == 'server' && rootProject.hasProperty('gate111Audit')) { runDir 'run/gate111-audit' }

@@ -1,0 +1,71 @@
+package dev.cfood.cantonesedelight.world;
+
+import dev.cfood.cantonesedelight.registry.ModVillagers;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.trading.*;
+import java.util.*;
+
+/** Gate 12.1 Owner-frozen sales; no Expert/Master additions, bulk discounts or buybacks in V1. */
+public final class GrocerTrades {
+    private static Map<Tier,List<VillagerTrades.ItemListing>> registeredSales=Map.of();
+    public enum Tier {
+        NOVICE(1),APPRENTICE(2),JOURNEYMAN(3),EXPERT(4),MASTER(5);
+        public final int level;
+        Tier(int level){this.level=level;}
+    }
+    public record Product(Tier tier,ResourceLocation item){}
+    public record SaleTerms(int emeralds,int count,int maxUses,int xp,float priceMultiplier){
+        public SaleTerms{
+            if(emeralds<1||emeralds>64||count<1||maxUses<1||xp<0||!Float.isFinite(priceMultiplier)||priceMultiplier<0)throw new IllegalArgumentException("Invalid Grocer sale terms");
+        }
+    }
+    private static Product product(Tier tier,String id){return new Product(tier,NaturalAcquisition.id(id));}
+    public static final List<Product> PRODUCTS=List.of(
+        product(Tier.NOVICE,"salt"),product(Tier.NOVICE,"white_vinegar"),product(Tier.NOVICE,"soy_sauce"),
+        product(Tier.APPRENTICE,"oyster_sauce"),product(Tier.APPRENTICE,"fermented_bean_curd"),product(Tier.APPRENTICE,"cantonese_cookbook"),
+        product(Tier.JOURNEYMAN,"maltose"),product(Tier.JOURNEYMAN,"shrimp_paste"),product(Tier.JOURNEYMAN,"five_spice_powder"));
+    private static final Map<ResourceLocation,SaleTerms> APPROVED_TERMS=Map.of(
+        NaturalAcquisition.id("salt"),new SaleTerms(1,4,16,1,.05F),
+        NaturalAcquisition.id("white_vinegar"),new SaleTerms(1,1,12,1,.05F),
+        NaturalAcquisition.id("soy_sauce"),new SaleTerms(2,1,12,1,.05F),
+        NaturalAcquisition.id("oyster_sauce"),new SaleTerms(2,1,10,5,.05F),
+        NaturalAcquisition.id("fermented_bean_curd"),new SaleTerms(2,1,10,5,.05F),
+        NaturalAcquisition.id("cantonese_cookbook"),new SaleTerms(6,1,4,10,.05F),
+        NaturalAcquisition.id("maltose"),new SaleTerms(2,1,8,10,.05F),
+        NaturalAcquisition.id("shrimp_paste"),new SaleTerms(3,1,8,10,.05F),
+        NaturalAcquisition.id("five_spice_powder"),new SaleTerms(2,1,8,10,.05F));
+    public static Map<ResourceLocation,SaleTerms> approvedTerms(){return APPROVED_TERMS;}
+    public static List<Product> products(Tier tier){return PRODUCTS.stream().filter(p->p.tier()==tier).toList();}
+    public static Map<Tier,List<VillagerTrades.ItemListing>> listings(Map<ResourceLocation,SaleTerms> terms){
+        if(!PRODUCTS.stream().map(Product::item).toList().containsAll(terms.keySet()))throw new IllegalArgumentException("Unknown Grocer product");
+        var result=new EnumMap<Tier,List<VillagerTrades.ItemListing>>(Tier.class);
+        for(var tier:Tier.values()){
+            var entries=new ArrayList<VillagerTrades.ItemListing>();
+            for(var product:products(tier)){
+                var sale=terms.get(product.item());if(sale==null)continue;
+                var item=BuiltInRegistries.ITEM.get(product.item());
+                if(item==Items.AIR||sale.count()>item.getDefaultMaxStackSize())throw new IllegalArgumentException("Invalid product/quantity: "+product.item());
+                entries.add((entity,random)->new MerchantOffer(new ItemCost(Items.EMERALD,sale.emeralds()),new ItemStack(item,sale.count()),sale.maxUses(),sale.xp(),sale.priceMultiplier()));
+            }
+            result.put(tier,List.copyOf(entries));
+        }
+        return Collections.unmodifiableMap(result);
+    }
+    public static void register(){
+        registeredSales=listings(approvedTerms());
+    }
+    /** Include every approved reached-tier good, bypassing Vanilla's two-random-candidates limit. */
+    public static void append(Villager villager,MerchantOffers offers){
+        if(villager.level().isClientSide||villager.getVillagerData().getProfession()!=ModVillagers.GROCER.get())return;
+        for(var tier:Tier.values())if(tier.level<=villager.getVillagerData().getLevel())
+            for(var listing:registeredSales.getOrDefault(tier,List.of())){
+                var offer=listing.getOffer(villager,villager.getRandom());
+                if(offer!=null&&offers.stream().noneMatch(o->o.getResult().is(offer.getResult().getItem())))offers.add(offer);
+            }
+    }
+    private GrocerTrades(){}
+}

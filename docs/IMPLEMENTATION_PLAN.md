@@ -1,5 +1,9 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> Gate12.1 当前状态（2026-10-27）：**Gate 12 CLOSED / PASS**。九条正式Grocer销售参数全部冻结，multiplier0.05；等级1–5稳定3/6/9/9/9条，Expert/Master无新增/折扣/买回是V1正式决定。6任意木板+2木棍唯一有序货架合成；白醋/蚝油/虾酱及其他商人调味料获取缺口关闭，旧料理/机器配方不变。75 Item/20 Block/58 Recipe/1 Profession/1 POI。双端原版菜单实际交易、stock保持/售罄/补货/需求/冷却、合成及build/pins/release通过；不重跑12.0自然AI或旧Gate。无Grocer Owner TBD，12.0+12.1统一提交并Push开发分支后停止。见 [Gate12.1](GATE121_VALIDATION.md)。下方为历史记录。
+
+> Gate12.0 当前状态（2026-10-27）：Grocer Foundation / PASS。新增grocery_shelf Block/BlockItem、独占POI和grocer职业，common注册与原版村民AI，两端自然认领及未交易失业已验证。九商品（含Cookbook）均复用已有注册，五级框架及SaleTerms入口已建立，正式approvedTerms为空，不售卖测试价商品。75 Item/20 Block/1 Profession/1 POI，57 Recipe及7 BE/3 Menu等不变。后续Owner需冻结价/量/库存/XP/倍率、批量/买回及工作站Survival来源；本轮停止不进12.1。见 [Gate12.0](GATE120_VALIDATION.md)。下方为历史记录。
+
 > Gate11.3 当前状态（2026-10-27）：**Gate 11 CLOSED / PASS**。八道菜正式FoodProperties/Nourishment及指定Vanilla增益、两条唯一有序厨具合成已完成；没有Wok Owner TBD。74 Item/57 Recipe，其余注册数量不变。两端世界创建前定向检查、clean build、锁定依赖与release检查通过；状态机/参数/8Recipe/存档结构不改。Gate11.0–11.3累计成果统一提交当前开发分支，不合并main、不进入下一Gate。见 [Gate11.3](GATE113_VALIDATION.md)。下方为历史记录。
 
 > Gate11.2 当前状态（2026-10-27）：正式4/1/8油量、160/160两阶段、300/200完成窗口已接入；新增wok_cooking类型/Serializer与8条正式数据，直接复用FD raw_pasta/onion/tomato_sauce。可投料阶段接收任意普通ItemStack，Stage2准备LIFO仅撤回第二阶段后缀；有效翻炒各请求1点原版耐久，无效/重复0。拆锅规则已正式确认并沿用。当前74 Item/19 Block/7 BE/1 Entity/6 Type及Serializer/3 Menu/55 Recipe。八个成品此前只在manifest列名、未注册或定义FoodProperties，因此按原ID补注册而未擅填营养/Buff；食品值与Wok/锅铲生存合成仍待Owner。两端正式配方专项、新JVM恢复与正式包检查通过，见 [Gate11.2](GATE112_VALIDATION.md)。停止，不进入下一Gate；下方为历史状态。

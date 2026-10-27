@@ -1,4 +1,7 @@
 {
+  "entity.minecraft.villager.grocer": "Grocer",
+  "block.cantonesedelight.grocery_shelf": "Grocery Shelf",
+  "entity.minecraft.villager.cantonesedelight.grocer": "Grocer",
   "item.cantonesedelight.beef_chow_fun": "Beef Chow Fun",
   "item.cantonesedelight.shrimp_scrambled_eggs": "Shrimp Scrambled Eggs",
   "item.cantonesedelight.pineapple_sweet_and_sour_pork": "Pineapple Sweet and Sour Pork",

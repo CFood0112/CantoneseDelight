@@ -1,5 +1,9 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate12.1：只填正式SaleTerms和增加1条货架有序Recipe，不改12.0职业/POI、追加钩子、旧机器或食品。双端真实MerchantMenu输出shift-click验证九商品扣绿宝石/产物/uses/XP；重新打开保留同一MerchantOffer。蚝油10次售罄，Vanilla shouldRestock/restock恢复库存、保留需求涨价及冷却，Vanilla NBT往返保留uses/需求；未新增补货/需求/声望代码。任意11种Vanilla木板及混合木板、缺/多/错图案验证通过，75/20/58/1/1计数及正式包/pins通过。无未解决Grocer技术阻塞或Owner TBD。见 [Gate12.1](GATE121_VALIDATION.md)。下方为历史记录。
+
+> Gate12.0：DeferredRegister共用注册POI/Profession，在SETUP仅为尚未存在的货架BlockState索引调用Vanilla绑定；已存在且一致的Loader映射保留，冲突拒绝。追加acquirable_job_site/village标签；真实无职业村民双端认领/失业通过。交易参数集中且正式为空，audit-only临时参数仅在审计源通过反射安装并finally恢复；共同getOffers钩子只处理Grocer、去重且保留stock对象，不改Farmer/Fisherman。双端build、锁定依赖、release guard通过，无阻塞12.1的API冲突。正式交易与工作站生存获取尚未获Owner冻结；不宣称调味料生存闭环。见 [Gate12.0](GATE120_VALIDATION.md)。下方为历史记录。
+
 > Gate11.3：复用DelightFoodItem；共用注册方法仅将Vanilla effect改为可选，旧14道共用路径食品的营养/饱和/FD及Vanilla效果双端定向断言保持。全部既有Item注册声明与11.2逐字对比不变；无状态机/参数/存档/阶段配方变动。8个新食品和两条合成、74/57计数、clean build、5项依赖锁定与release无audit/第三方泄漏检查通过。无新增Wok技术阻塞或Owner TBD；五菜的未来调味料来源仍属既有Survival缺口。见 [Gate11.3](GATE113_VALIDATION.md)。下方为历史记录。
 
 > Gate11.2：WokRuntime默认正式provider实时读取RecipeManager；Stage1 any-match允许合法共享前缀，Stage2唯一完整匹配才启动，避免提前选错菜。专用WokRecipe双无序阶段Codec/网络往返通过，两端固定raw_pasta/onion/tomato_sauce实际存在；未加第三方noodle标签。测试覆盖8道正反顺序实际生产、64组跨菜阶段组合、错阶段、注入重复Recipe安全拒绝、160/300/200边界、原版耐久和FD玻璃瓶/碗。BatchParameters仍按已有v2快照保存，两端新JVM继续正式配方通过。没有状态机重构、旧机器回归或新增依赖。见 [Gate11.2](GATE112_VALIDATION.md)。

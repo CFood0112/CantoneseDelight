@@ -414,7 +414,7 @@ Counts are a baseline. If implementation discovers an unavoidable technical-only
 
 Ordinary ItemStacks of any kind may be inserted during IDLE or Stage2 preparation, regardless of FoodProperties/tags/recipe membership. The spatula and cooking-oil bottle retain their dedicated stir/refill interactions. Invalid combinations remain silent, retain their inputs and cannot start the corresponding stage. An invalid Stage2 does not consume any additional oil beyond the existing Stage1 reservation. Sneak-empty-hand LIFO withdrawal works in IDLE and for the Stage2 suffix only; it cannot cross `StageOneIngredientCount` or withdraw during active cooking. No capacity cap has been introduced.
 
-Gate11.2 registered the eight planned result IDs; Gate11.3 makes all eight normally edible with Owner-frozen nutrition and existing FD Nourishment through DelightFoodItem, as specified in §5.11. Wok and spatula have the unique shaped Survival recipes in §5.12. No Wok Owner TBD remains. No duplicate ingredient/noodle item is created. Current counts: **74 Items (68 independent +6 BlockItems),19 Blocks,7 BEs,1 Entity,6 Recipe Types/Serializers,3 Menus,57 Recipes**; full planned V1 counts are unchanged. Three dishes have complete Survival chains; five still depend on already-planned future Grocer seasonings, which Gate11.3 does not implement.
+Gate11.2 registered the eight planned result IDs; Gate11.3 makes all eight normally edible with Owner-frozen nutrition and existing FD Nourishment through DelightFoodItem, as specified in §5.11. Wok and spatula have the unique shaped Survival recipes in §5.12. No Wok Owner TBD remains. No duplicate ingredient/noodle item is created. Current counts: **74 Items (68 independent +6 BlockItems),19 Blocks,7 BEs,1 Entity,6 Recipe Types/Serializers,3 Menus,57 Recipes**; full planned V1 counts are unchanged. At Gate11.3 only three dishes had complete Survival chains; Gate12.1 now supplies the remaining seasonings through formal Grocer sales without changing Wok gameplay.
 
 Eight formal recipes, frozen timings, exploration corrections, exact durability boundaries, all break states and real new-JVM batch recovery have dedicated two-loader verification; see `GATE112_VALIDATION.md`. The Gate11.1 state machine and version2 persistence shape are retained. Historical implementation notes below describe previous releases, not current defaults or permissions.
 
@@ -717,7 +717,7 @@ Gate10.1 closes all five former Owner TBDs. The following food values are Owner-
 
 Clay Pot Survival crafting is shaped **`B B / B B / BBB`**, B=`minecraft:brick`: **7 Brick →1 `cantonesedelight:clay_pot`**. No alternate shapeless/temporary recipe or new intermediary. The Owner's abbreviated output namespace refers to this existing Clay Pot item.
 
-Current Gate10.1 counts: **65 Item (60 independent +5 BlockItems),18 Blocks,6 BE types,1 Entity,5 Recipe Types/Serializers,3 Menus,47 own Recipes**. Six original Clay Pot recipe JSONs, all servings, water, heat and machine/persistence logic are unchanged. These replace historical implementation snapshots below without changing the full planned V1 manifest. Four Clay Pot dishes now have complete Survival chains; sizzling chicken, claypot rice and crispy rice still depend on future Grocer oyster sauce.
+Current Gate10.1 counts: **65 Item (60 independent +5 BlockItems),18 Blocks,6 BE types,1 Entity,5 Recipe Types/Serializers,3 Menus,47 own Recipes**. Six original Clay Pot recipe JSONs, all servings, water, heat and machine/persistence logic are unchanged. These replace historical implementation snapshots below without changing the full planned V1 manifest. At Gate10.1 four Clay Pot dishes had complete Survival chains; Gate12.1 formal Grocer oyster-sauce sales now close the remaining dish/crispy-rice ingredient gaps.
 
 ---
 
@@ -1415,6 +1415,18 @@ Gate 3 baseline: Novice Fisherman sells 2 shrimp for 2 emeralds; Apprentice sell
 
 ## 14.3 Grocer
 
+### Gate12.1 current implementation — Gate 12 CLOSED / PASS (2026-10-27)
+
+`grocery_shelf` Block/BlockItem and `grocer` Profession with its exclusive shelf POI are registered in common for both Loaders. The shelf is a normal decorative/workstation Block with no BE, Container or Menu. Vanilla villagers acquire the shelf using the normal POI/job-site AI; removing the workstation follows Vanilla profession rules. No other profession or existing Farmer/Fisherman trade logic is modified.
+
+All nine products below already existed, including the plain `cantonese_cookbook` Item and its model/three-language texts. Nothing was duplicated or newly added for Cookbook; no Cookbook function or GUI is implemented. The previously missing planned Item was the shelf BlockItem, not Cookbook. Current actual counts match the planned registry baseline: **75 Item (68 independent +7 BlockItem),20 Block,7 BE,1 Entity,6 Recipe Types/Serializers,3 Menus,1 Profession,1 POI**; **58 Recipes**, including the unique shaped shelf recipe added in Gate12.1.
+
+GrocerTrades centrally defines the five tiers and the nine exact product IDs. Gate12.1 enables the Owner-frozen sale terms below, all with priceMultiplier0.05. The Grocer-only append hook retains every reached-tier product rather than Vanilla's two-random-candidates selection: Novice3, Apprentice6, Journeyman9, Expert9, Master9. Reopening preserves the original MerchantOffer, uses and demand. Normal Vanilla restock, demand, reputation and discount mechanisms are not overridden. Base prices below can therefore change through those Vanilla mechanisms.
+
+Salt, soy sauce and fermented bean curd keep their existing production routes; sales are convenience options. Shelf crafting and reached-tier Grocer purchases now close white-vinegar/oyster-sauce/shrimp-paste Survival gaps, including dependent Wok/Clay Pot dishes. Maltose/five-spice-powder/Cookbook also have formal sale sources. No extra seasoning production chain or Cookbook functionality is added.
+
+Gate12.0 previously verified shelf placement/break/drop, POI mapping and ordinary unemployed-villager natural acquisition/loss on both Loaders. Gate12.1 verifies formal terms/levels, Vanilla merchant transactions and stock/restock/demand/cooldown, unique plank-tag crafting, registry counts and release builds/pins/guards. No old machine suite or broad profession AI rerun is needed. See `GATE120_VALIDATION.md` and `GATE121_VALIDATION.md`. No Grocer Owner TBD remains. Stop after Gate12; no next Gate.
+
 New profession:
 
 ```text
@@ -1441,23 +1453,39 @@ Grocer sells seasonings and the cookbook, including:
 
 Soy sauce and fermented bean curd may be purchased for convenience, but self-production via fermentation should be more economical for sustained use.
 
-### Suggested tier baseline
+### Owner-frozen V1 product tiers and sale terms
 
 | Tier | Core goods |
 |---|---|
 | Novice | salt, white vinegar, soy sauce |
 | Apprentice | oyster sauce, fermented bean curd, **《食神食谱》** |
 | Journeyman | maltose, shrimp paste, five-spice powder |
-| Expert | bulk/convenience seasoning trades |
-| Master | higher-value buyback / bulk economy trades |
+| Expert | No additions; retains all previous nine |
+| Master | No additions; retains all previous nine |
 
-Exact prices, stock counts and buyback items are balancing parameters.
+| Tier | Product | Emeralds | Output count | maxUses | XP |
+|---|---|---|---|---|---|
+| Novice | `salt` | 1 | 4 | 16 | 1 |
+| Novice | `white_vinegar` | 1 | 1 | 12 | 1 |
+| Novice | `soy_sauce` | 2 | 1 | 12 | 1 |
+| Apprentice | `oyster_sauce` | 2 | 1 | 10 | 5 |
+| Apprentice | `fermented_bean_curd` | 2 | 1 | 10 | 5 |
+| Apprentice | `cantonese_cookbook` | 6 | 1 | 4 | 10 |
+| Journeyman | `maltose` | 2 | 1 | 8 | 10 |
+| Journeyman | `shrimp_paste` | 3 | 1 | 8 | 10 |
+| Journeyman | `five_spice_powder` | 2 | 1 | 8 | 10 |
+
+Uniform priceMultiplier=0.05. These are formal base terms, not test parameters. Expert/Master introduce no new offers, bulk discounts or buybacks in V1; this is a final scope decision, not TBD. Future economy expansion requires a separate optimization-version design. No extra goods or currency.
 
 Important seasonings at a reached tier should not be hidden behind frustrating random-roll trade availability.
 
 ## 14.4 Grocery Shelf
 
 V1 Grocery Shelf is a workstation/decorative block. No storage GUI is required.
+
+Gate12.0: ordinary oak-like shelf Block with a basic three-shelf model using Vanilla wood/terracotta textures; axe mining tag appends to existing entries, normal self loot, no complex interactions or GUI. POI holds one worker with normal range1. A common invoker supplies missing Vanilla state-index entries at setup; Loader-populated identical entries are retained, conflicting entries are rejected. Additive `acquirable_job_site`/`village` POI tags never replace Vanilla values. Grocer's only held/acquirable workstation is this POI.
+
+Gate12.1 unique shaped Survival recipe: `PPP / S S / PPP`, P=`#minecraft:planks`, S=`minecraft:stick`;6 tagged planks+2 sticks→1 `cantonesedelight:grocery_shelf`. Vanilla shaped mirroring is allowed, mixed tagged wood types are allowed, no shapeless or second recipe. All other machine/dish/seasoning recipes remain unchanged.
 
 ---
 
@@ -1477,7 +1505,7 @@ Display name: **《食神食谱》**.
 - Not free at spawn.
 - Not rare dungeon loot.
 - No fragment/page collection system.
-- Suggested initial price: roughly 12–16 emeralds; tunable.
+- Gate12.1 frozen Apprentice sale:6 emeralds→1 Cookbook, maxUses4, XP10, priceMultiplier0.05; item remains stack1. The earlier12–16 emerald suggestion is superseded. Cookbook function/GUI remains a later feature and is not implemented by the sale.
 
 ## 15.2 Purpose
 
@@ -1718,7 +1746,7 @@ This is non-blocking: Cantonese Delight must work standalone with its Farmer-sol
 
 The following are not gameplay-authority values and may be tuned during playtesting:
 
-Exception: Gate8.1 portion values in §7.8, Gate9.1 steamed-food values in §8.9, Gate10.1 Clay Pot food values in §6.8, and Gate11.2 Wok oil/timing/effective-stir durability plus Gate11.3 Wok food/crafting values in §5 are Owner-frozen. Do not tune those without a further Owner decision. Wok dish FoodProperties/Buffs and cookware crafting are frozen in §5.11–5.12; no Wok Owner TBD remains.
+Exception: Gate8.1 portion values in §7.8, Gate9.1 steamed-food values in §8.9, Gate10.1 Clay Pot food values in §6.8, and Gate11.2 Wok oil/timing/effective-stir durability plus Gate11.3 Wok food/crafting values in §5 are Owner-frozen. Do not tune those without a further Owner decision. Wok dish FoodProperties/Buffs and cookware crafting are frozen in §5.11–5.12; no Wok Owner TBD remains. Gate12.1 Grocer base sale terms, no Expert/Master additions/bulk/buybacks, and shelf crafting in §14 are also Owner-frozen; no Grocer Owner TBD remains.
 
 - food hunger/saturation values
 - cooking times in ticks
@@ -1840,9 +1868,9 @@ V1 should not be considered gameplay-complete until all of the following are tru
 - [ ] Goose is territorial, social, protective, breedable and not tameable as a pet.
 - [ ] Soybean intermediate growth can be harvested as bean sprouts.
 - [ ] Water spinach requires nearby water to grow.
-- [ ] Farmer handles pineapple/crops; Fisherman handles shrimp/sea bass; Grocer handles seasonings/cookbook.
-- [ ] Grocer may sell soy sauce and fermented bean curd without making self-production economically pointless.
-- [ ] Salt can come from Furnace, Cooking Pot or Grocer.
+- [x] Farmer handles pineapple/crops; Fisherman handles shrimp/sea bass; Grocer handles seasonings/cookbook acquisition (Cookbook functionality remains separate).
+- [x] Grocer sells soy sauce and fermented bean curd at Owner-frozen convenience prices; original self-production remains.
+- [x] Salt can come from Furnace, Cooking Pot or Grocer.
 - [ ] Furnace seawater route returns the glass bottle.
 - [ ] No Cantonese Delight duplicate generic noodle item exists.
 - [ ] Glass/container remainders are preserved consistently.

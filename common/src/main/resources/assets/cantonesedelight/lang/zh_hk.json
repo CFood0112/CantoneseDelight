@@ -1,4 +1,7 @@
 {
+  "entity.minecraft.villager.grocer": "雜貨商",
+  "block.cantonesedelight.grocery_shelf": "雜貨架",
+  "entity.minecraft.villager.cantonesedelight.grocer": "雜貨商",
   "item.cantonesedelight.beef_chow_fun": "乾炒牛河",
   "item.cantonesedelight.shrimp_scrambled_eggs": "滑蛋蝦仁",
   "item.cantonesedelight.pineapple_sweet_and_sour_pork": "菠蘿咕嚕肉",

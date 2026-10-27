@@ -18,6 +18,7 @@ import java.util.Set;
 public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
     private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
+    public static final RegistrySupplier<Item> GROCERY_SHELF=add("grocery_shelf",()->new net.minecraft.world.item.BlockItem(ModBlocks.GROCERY_SHELF.get(),new Item.Properties()));
     // Gate 11.3: Owner-frozen Wok food balance, shared consumption path.
     public static final RegistrySupplier<Item> BEEF_CHOW_FUN=nourishingFood("beef_chow_fun",7,.8F,6000,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,600);
     public static final RegistrySupplier<Item> SHRIMP_SCRAMBLED_EGGS=nourishingFood("shrimp_scrambled_eggs",5,.8F,4800,net.minecraft.world.effect.MobEffects.REGENERATION,100);

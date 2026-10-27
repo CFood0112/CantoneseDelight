@@ -1,5 +1,9 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
+> Gate12.1：Owner已冻结九商品具体销售参数及货架合成，覆盖12.0空正式表与Cookbook早期建议。Expert/Master无新增商品、无批量折扣、无买回是正式V1范围，不再TBD。基础价冻结但原版需求/声望/折扣继续动态调整实际价格，不能把动态价格当成参数冲突。原版按级抽2条被12.0已建立的Grocer专用全部追加路径绕过，达到等级9核心商品稳定存在，无其他职业变化。无Grocer Owner TBD。见 [Gate12.1](GATE121_VALIDATION.md)。下方为历史记录。
+
+> Gate12.0：当前75计划Item中此前缺少的是货架BlockItem，Cookbook并未缺失；本轮仅加grocery_shelf，九商品无重复。三等级各3种商品若直接交给Vanilla候选池可能只抽2种；框架按权威关键商品稳定可得原则预留Grocer专用已达等级完整追加，正式参数为空，不生成任何价格条目。Fabric实际名称键entity.minecraft.villager.grocer、NeoForge为entity.minecraft.villager.cantonesedelight.grocer，三语言均覆盖；仍是同一职业ID。旧规格Cookbook12–16绿宝石只是历史建议，不是已批准定价。Gate12.1前还需明确货架Survival来源。见 [Gate12.0](GATE120_VALIDATION.md)。下方为历史记录。
+
 > Gate11.3：八菜食品属性及Wok/锅铲合成全部获Owner冻结，Gate11.2两项TBD已关闭，无剩余Wok Owner TBD。Owner逐菜表为5道有Vanilla Buff、3道无；按明确逐菜表执行，验证条目“四道/四道”视为计数笔误。Wok有序图实际7铁+1棍，锅铲1铁+2棍；沿用Vanilla有序镜像/平移规则，无无序替代。未来Grocer调味料获取是既有后续范围，不阻塞Gate11关闭。见 [Gate11.3](GATE113_VALIDATION.md)。下方为历史记录。
 
 > Gate11.2：Owner明确冻结新8道阶段表，覆盖旧§5.4中大虾/炒面/姜葱牛肉/两种通菜的早期分阶段顺序；统一使用最新表且不保留并行旧配方。任意普通物品投料、Stage2后缀LIFO与两次有效翻炒各1耐久覆盖11.1对应规则；油量/时间/拆锅已正式确定。发现Owner所称“8道菜现有FoodProperties/Buff”实际尚不存在，八个ID只有manifest声明；本轮补齐原ID注册并保留无FoodProperties状态，不自行定义食品平衡。仍需Owner冻结八菜食品属性以及Wok/锅铲合成。见 [Gate11.2](GATE112_VALIDATION.md)。
