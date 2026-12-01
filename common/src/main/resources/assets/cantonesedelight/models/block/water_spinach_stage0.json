@@ -1,6 +1,286 @@
 {
-  "parent": "minecraft:block/crop",
+  "parent": "minecraft:block/block",
   "textures": {
-    "crop": "cantonesedelight:block/water_spinach_stage0"
-  }
+    "0": "cantonesedelight:block/water_spinach_stem_v3",
+    "1": "cantonesedelight:block/water_spinach_leaf_v3",
+    "particle": "cantonesedelight:block/water_spinach_stem_v3"
+  },
+  "elements": [
+    {
+      "name": "developing_upright_4",
+      "from": [
+        7.7732,
+        0,
+        7.7452000000000005
+      ],
+      "to": [
+        7.8908,
+        1.6311052631578946,
+        7.8628
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "arrow_leaf_4_blade0",
+      "from": [
+        7.832,
+        1.6173552631578947,
+        7.659625
+      ],
+      "to": [
+        8.042,
+        1.6448552631578945,
+        7.948375
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            4.48
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            4.48
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "arrow_leaf_4_blade1",
+      "from": [
+        8.042,
+        1.6173552631578947,
+        7.58525
+      ],
+      "to": [
+        8.372,
+        1.6448552631578945,
+        8.02275
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            4.48,
+            16,
+            11.52
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            4.48,
+            16,
+            11.52
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "arrow_leaf_4_blade2",
+      "from": [
+        8.372,
+        1.6173552631578947,
+        7.727437500000001
+      ],
+      "to": [
+        8.582,
+        1.6448552631578945,
+        7.8805625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            7,
+            15
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            11.52,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            11.52,
+            16,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
 }

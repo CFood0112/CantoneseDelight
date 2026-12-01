@@ -1,0 +1,10 @@
+{
+  "textures": {
+    "0": "cantonesedelight:block/scallion_white",
+    "1": "cantonesedelight:block/scallion_light",
+    "2": "cantonesedelight:block/scallion_green",
+    "particle": "cantonesedelight:block/scallion_white"
+  },
+  "elements": [],
+  "ambientocclusion": false
+}

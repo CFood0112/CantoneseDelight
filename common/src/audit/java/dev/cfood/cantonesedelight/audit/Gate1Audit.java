@@ -47,6 +47,15 @@ public final class Gate1Audit {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void run(MinecraftServer server, String platform) {
         try {
+            if(Boolean.getBoolean("cantonesedelight.outlineAudit")){OutlineShapeAudit.run(server,platform);return;}
+            if(Boolean.getBoolean("cantonesedelight.oilPressBatchAudit")){OilPressBatchAudit.run(server,platform);return;}
+            if(Boolean.getBoolean("cantonesedelight.modelBehaviorAudit")){ModelBehaviorAudit.run(server,platform);return;}
+            if(Boolean.getBoolean("cantonesedelight.soundParticleAudit")){SoundParticleAudit.run(server,platform);return;}
+            if(Boolean.getBoolean("cantonesedelight.twoBlockOvenAudit")){TwoBlockOvenAudit.run(server,platform);return;}
+            if(Boolean.getBoolean("cantonesedelight.gate14ax3Audit")){Gate14AX3Audit.run(server,platform);return;}
+            if(Boolean.getBoolean("cantonesedelight.redteamAudit")){RedTeamAudit.run(server,platform);return;}
+            if(Boolean.getBoolean("cantonesedelight.gate140Audit")){Gate140Audit.run(server,platform);return;}
+            if(Boolean.getBoolean("cantonesedelight.gate1401Audit")){Gate1401Audit.run(server,platform);return;}
             if(Boolean.getBoolean("cantonesedelight.gate131Audit")){Gate131Audit.run(server,platform);return;}
             if(Boolean.getBoolean("cantonesedelight.gate130Audit")){Gate130Audit.run(server,platform);return;}
             if(Boolean.getBoolean("cantonesedelight.gate121Audit")){Gate121Audit.run(server,platform);return;}
@@ -157,7 +166,7 @@ public final class Gate1Audit {
         } catch (Throwable failure) {
             CantoneseDelight.LOGGER.error("GATE1 SERVER AUDIT FAILED platform=" + platform, failure);
         } finally {
-            if (Boolean.getBoolean("cantonesedelight.auditStop") && !Gate131Audit.pending && !Gate130Audit.pending && !Gate121Audit.pending && !Gate120Audit.pending && !Gate112Audit.pending && !Gate111Audit.pending && !Gate4Audit.pending && !Gate5Audit.pending && !Gate6Audit.pending && !Gate7Audit.pending && !GooseMeatAudit.pending && !Gate8Audit.pending && !Gate81Audit.pending && !Gate9Audit.pending && !Gate10Audit.pending) server.halt(false);
+            if (Boolean.getBoolean("cantonesedelight.auditStop") && !TwoBlockOvenAudit.pending && !Gate131Audit.pending && !Gate130Audit.pending && !Gate121Audit.pending && !Gate120Audit.pending && !Gate112Audit.pending && !Gate111Audit.pending && !Gate4Audit.pending && !Gate5Audit.pending && !Gate6Audit.pending && !Gate7Audit.pending && !GooseMeatAudit.pending && !Gate8Audit.pending && !Gate81Audit.pending && !Gate9Audit.pending && !Gate10Audit.pending) server.halt(false);
         }
     }
 

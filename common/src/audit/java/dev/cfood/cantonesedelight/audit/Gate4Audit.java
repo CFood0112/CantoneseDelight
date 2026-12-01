@@ -157,8 +157,8 @@ public final class Gate4Audit {
         var level=server.overworld();var pos=POS.offset(5,0,0);var p=actor(level);var c=crock(level,pos);
         click(c,p,new ItemStack(Items.DIAMOND,2));check(p.getMainHandItem().getCount()==2&&c.ingredients().isEmpty(),"invalid input refused without consumption");
         click(c,p,stack("tofu",2));check(p.getMainHandItem().getCount()==1&&c.ingredients().size()==1,"one legal ingredient inserted from stack");
-        click(c,p,stack("soy_sauce_mash",1));check(c.ingredients().size()==1&&!p.getMainHandItem().isEmpty(),"impossible partial recipe rejected");
-        p.setShiftKeyDown(true);click(c,p,ItemStack.EMPTY);p.setShiftKeyDown(false);check(c.ingredients().isEmpty()&&inventoryCount(p,ModItems.TOFU.get())==2,"sneak empty hand withdraws last ingredient; original unused tofu also preserved");
+        click(c,p,stack("soy_sauce_mash",1));check(c.ingredients().size()==2&&p.getMainHandItem().isEmpty(),"Gate14.0.1: incorrect cooking-material combination remains editable");
+        p.setShiftKeyDown(true);click(c,p,ItemStack.EMPTY);click(c,p,ItemStack.EMPTY);p.setShiftKeyDown(false);check(c.ingredients().isEmpty()&&inventoryCount(p,ModItems.TOFU.get())==2&&inventoryCount(p,ModItems.SOY_SAUCE_MASH.get())==1,"sneak empty hand withdraws each ingredient LIFO; unused tofu preserved");
         click(c,p,ItemStack.EMPTY);check(c.stage()==Stage.OPEN,"incomplete recipe does not seal");
         p.getInventory().clearContent();soy(c,p);check(c.stage()==Stage.SEALED&&c.remainingTicks()==120000&&c.waterCharge()==1&&inventoryCount(p,Items.BUCKET)==1,"soy mash + water seals five-day eight-serving batch; bucket returned");
         click(c,p,stack("salt",1));check(p.getMainHandItem().getCount()==1&&c.ingredients().size()==1,"sealed inputs locked");
@@ -270,7 +270,7 @@ public final class Gate4Audit {
         }
         var p=actor(level);var pos=POS.offset(5,0,0);var c=crock(level,pos);
         click(c,p,stack("tofu",1));click(c,p,new ItemStack(Items.WATER_BUCKET));
-        check(c.waterCharge()==0&&p.getMainHandItem().is(Items.WATER_BUCKET),"bean-curd-only partial batch refuses extra water without consuming bucket");
+        check(c.waterCharge()==1&&inventoryCount(p,Items.BUCKET)==1,"Gate14.0.1: open water charge does not inspect partial recipe candidates");
         c=crock(level,pos);p.getInventory().clearContent();click(c,p,stack("soy_sauce_mash",1));click(c,p,ItemStack.EMPTY);
         check(c.stage()==Stage.OPEN,"soy mash cannot seal without water");
         click(c,p,PotionContents.createItemStack(Items.POTION,Potions.POISON));check(c.waterCharge()==0&&p.getMainHandItem().is(Items.POTION),"poison potion is not accepted as water");

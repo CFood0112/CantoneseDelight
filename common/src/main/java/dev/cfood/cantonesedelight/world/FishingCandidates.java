@@ -26,6 +26,10 @@ public final class FishingCandidates {
         if(!contains(pool,ModItems.SEA_BASS.get()))combined.add(LootItem.lootTableItem(ModItems.SEA_BASS.get()).setWeight(WEIGHT).build());
         if(combined.size()!=original.size())((LootPoolAccess)pool).cantonesedelight$entries(List.copyOf(combined));
     }
+    public static Optional<LootPool> findPool(LootTable table){
+        return ((LootTableAccess)table).cantonesedelight$pools().stream().filter(FishingCandidates::isFishPool).findFirst();
+    }
+    public static void skipped(){dev.cfood.cantonesedelight.CantoneseDelight.LOGGER.info("Fishing table has no recognizable cod/salmon pool; preserving it without additions.");}
     public static LootPool primaryPool(LootTable table){
         return ((LootTableAccess)table).cantonesedelight$pools().stream().filter(FishingCandidates::isFishPool).findFirst()
             .orElseThrow(()->new IllegalStateException("No recognizable cod/salmon pool; refusing to replace fishing loot"));

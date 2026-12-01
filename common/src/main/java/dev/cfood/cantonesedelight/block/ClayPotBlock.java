@@ -20,16 +20,16 @@ import net.minecraft.world.phys.shapes.*;
 public final class ClayPotBlock extends BaseEntityBlock {
     public enum Stage implements StringRepresentable {IDLE,COOKING,PAUSED,READY,CRISPY_RICE_READY;public String getSerializedName(){return name().toLowerCase(java.util.Locale.ROOT);}}
     public static final EnumProperty<Stage> STAGE=EnumProperty.create("stage",Stage.class);
-    private static final VoxelShape SHAPE=Shapes.or(box(2,0,2,14,10,14),box(0,5,6,16,8,10));
     public ClayPotBlock(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(STAGE,Stage.IDLE));}
     @Override public MapCodec<ClayPotBlock> codec(){return simpleCodec(ClayPotBlock::new);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(STAGE);}
     @Override protected RenderShape getRenderShape(BlockState s){return RenderShape.MODEL;}
-    @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return SHAPE;}
+    @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return s.getValue(STAGE)==Stage.IDLE||s.getValue(STAGE)==Stage.CRISPY_RICE_READY?ModelInteractionShapes.CLAY_POT_OUTLINE:ModelInteractionShapes.CLAY_POT_CLOSED_OUTLINE;}
+    @Override protected VoxelShape getCollisionShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return s.getValue(STAGE)==Stage.IDLE||s.getValue(STAGE)==Stage.CRISPY_RICE_READY?ModelInteractionShapes.CLAY_POT:ModelInteractionShapes.CLAY_POT_CLOSED;}
     @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new ClayPotBlockEntity(p,s);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l,BlockState s,BlockEntityType<T> t){return l.isClientSide?null:createTickerHelper(t,ModBlockEntities.CLAY_POT.get(),ClayPotBlockEntity::tick);}
     @Override protected ItemInteractionResult useItemOn(ItemStack held,BlockState s,Level l,BlockPos p,Player player,InteractionHand hand,BlockHitResult hit){if(!l.isClientSide&&l.getBlockEntity(p) instanceof ClayPotBlockEntity pot)pot.interact(player,hand);return ItemInteractionResult.sidedSuccess(l.isClientSide);}
     @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos p,Player player,BlockHitResult hit){if(!l.isClientSide&&l.getBlockEntity(p) instanceof ClayPotBlockEntity pot)pot.interact(player,InteractionHand.MAIN_HAND);return InteractionResult.sidedSuccess(l.isClientSide);}
     @Override protected void onRemove(BlockState s,Level l,BlockPos p,BlockState next,boolean moving){if(!s.is(next.getBlock())&&!l.isClientSide&&l.getBlockEntity(p) instanceof ClayPotBlockEntity pot)pot.dropContents();super.onRemove(s,l,p,next,moving);}
-    @Override public void animateTick(BlockState s,Level l,BlockPos p,RandomSource r){if(s.getValue(STAGE)==Stage.COOKING&&r.nextInt(4)==0)l.addParticle(ParticleTypes.CLOUD,p.getX()+.5,p.getY()+.75,p.getZ()+.5,0,.02,0);}
+    @Override public void animateTick(BlockState s,Level l,BlockPos p,RandomSource r){if(s.getValue(STAGE)==Stage.COOKING&&r.nextInt(5)==0)l.addParticle(ParticleTypes.CLOUD,p.getX()+.5+(r.nextDouble()-.5)*.16,p.getY()+.47,p.getZ()+.5+(r.nextDouble()-.5)*.16,0,.012,0);}
 }

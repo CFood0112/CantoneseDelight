@@ -15,6 +15,9 @@ public final class Gate1NeoForgeClient {
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         var client = Minecraft.getInstance();
+        if(Boolean.getBoolean("cantonesedelight.soundParticleClientAudit")){dev.cfood.cantonesedelight.audit.SoundParticleClientAudit.tick(client,"neoforge");return;}
+        if(Boolean.getBoolean("cantonesedelight.modelImportClientAudit")){dev.cfood.cantonesedelight.audit.ModelImportClientAudit.tick(client,"neoforge",state -> client.getBlockRenderer().getBlockModel(state).getRenderTypes(state,net.minecraft.util.RandomSource.create(0),net.neoforged.neoforge.client.model.data.ModelData.EMPTY).contains(net.minecraft.client.renderer.RenderType.solid()));return;}
+        if(Boolean.getBoolean("cantonesedelight.twoBlockOvenClientAudit")){dev.cfood.cantonesedelight.audit.TwoBlockOvenClientAudit.tick(client,"neoforge");return;}
         if(Boolean.getBoolean("cantonesedelight.gate131ClientAudit")){dev.cfood.cantonesedelight.audit.Gate131ClientAudit.tick(client,"neoforge");return;}
         if(Boolean.getBoolean("cantonesedelight.gate130ClientAudit")){dev.cfood.cantonesedelight.audit.Gate130ClientAudit.tick(client,"neoforge");return;}
         if(Boolean.getBoolean("cantonesedelight.gate10ClientAudit")){dev.cfood.cantonesedelight.audit.Gate10ClientAudit.tick(client,"neoforge");return;}

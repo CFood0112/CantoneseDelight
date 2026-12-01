@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Four visible slots; the consumed batch is held separately until atomic dual-output settlement. */
 public final class ManualOilPressBlockEntity extends BlockEntity implements Container,MenuProvider {
+    public static final int MAX_BOTTLES_PER_PRESS=5;
     private final NonNullList<ItemStack> items=NonNullList.withSize(4,ItemStack.EMPTY);
     private ItemStack batchSource=ItemStack.EMPTY,batchBottle=ItemStack.EMPTY,oil=ItemStack.EMPTY,meal=ItemStack.EMPTY;
     private int progress,duration;
@@ -50,16 +51,22 @@ public final class ManualOilPressBlockEntity extends BlockEntity implements Cont
         var recipe=matches.getFirst().value();
         // V1 bottles are one-for-one. A malformed data pack cannot mint extra containers.
         if(!recipe.oil().is(ModItems.COOKING_OIL.get())||recipe.oil().getCount()!=1
-            ||(!recipe.byproduct().isEmpty()&&(!items.get(0).is(ModItems.SOYBEAN.get())||!recipe.byproduct().is(ModItems.SOYBEAN_MEAL.get())))
-            ||!fits(2,recipe.oil())||!fits(3,recipe.byproduct()))return false;
-        batchSource=items.get(0).split(recipe.ingredientCount());batchBottle=items.get(1).split(1);
-        oil=recipe.oil().copy();meal=recipe.byproduct().copy();duration=recipe.time();progress=0;processing=true;
+            ||(!recipe.byproduct().isEmpty()&&(!items.get(0).is(ModItems.SOYBEAN.get())||!recipe.byproduct().is(ModItems.SOYBEAN_MEAL.get()))))return false;
+        int portions=Math.min(MAX_BOTTLES_PER_PRESS,Math.min(items.get(0).getCount()/recipe.ingredientCount(),items.get(1).getCount()));
+        // Reserve the largest complete batch that fits both outputs. Never consume a partial portion.
+        while(portions>0&&(!fits(2,recipe.oil().copyWithCount(portions))
+            ||!fits(3,recipe.byproduct().isEmpty()?ItemStack.EMPTY:recipe.byproduct().copyWithCount(recipe.byproduct().getCount()*portions))))portions--;
+        if(portions==0)return false;
+        batchSource=items.get(0).split(recipe.ingredientCount()*portions);batchBottle=items.get(1).split(portions);
+        oil=recipe.oil().copyWithCount(portions);
+        meal=recipe.byproduct().isEmpty()?ItemStack.EMPTY:recipe.byproduct().copyWithCount(recipe.byproduct().getCount()*portions);
+        duration=recipe.time();progress=0;processing=true;
         changed();return true;
     }
     private boolean fits(int slot,ItemStack addition){
         if(addition.isEmpty())return true;
         var existing=items.get(slot);
-        return existing.isEmpty()?addition.getCount()<=addition.getMaxStackSize():ItemStack.isSameItemSameComponents(existing,addition)
+        return existing.isEmpty()?addition.getCount()<=Math.min(getMaxStackSize(),addition.getMaxStackSize()):ItemStack.isSameItemSameComponents(existing,addition)
             &&existing.getCount()+addition.getCount()<=Math.min(getMaxStackSize(),existing.getMaxStackSize());
     }
     private void addOutput(int slot,ItemStack addition){if(addition.isEmpty())return;if(items.get(slot).isEmpty())items.set(slot,addition.copy());else items.get(slot).grow(addition.getCount());}

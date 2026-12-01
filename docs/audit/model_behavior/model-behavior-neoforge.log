@@ -1,0 +1,408 @@
+
+> Configure project :
+Architect Plugin: 3.5.170
+Architectury Loom: 1.17.493
+
+> Task :common:compileJava
+
+> Task :common:processResources UP-TO-DATE
+> Task :common:classes
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+> Task :common:jar
+> Task :neoforge:compileJava
+> Task :neoforge:processResources
+> Task :neoforge:classes
+> Task :neoforge:generateLog4jConfig UP-TO-DATE
+> Task :neoforge:generateRemapClasspath UP-TO-DATE
+> Task :neoforge:generateDLIConfig UP-TO-DATE
+> Task :neoforge:prepareArchitecturyTransformer
+> Task :neoforge:configureLaunch
+
+> Task :neoforge:runServer
+[Architectury Transformer] Architectury Runtime 5.2.92
+[Architectury Transformer] Read classpath in 1.034 s
+[Architectury Transformer] Listening at C:\Users\CFood\Desktop\work\mcmod\Cantonese_Delight\common\build\devlibs\cantonesedelight-common-0.1.0-gate13.1-dev.jar
+[20:13:19] [main/INFO] (Launcher) ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.265, --fml.neoFormVersion, 20240808.144430, nogui]
+[20:13:19] [main/INFO] (Launcher) JVM identified as Amazon.com Inc. OpenJDK 64-Bit Server VM 21.0.5+11-LTS
+[20:13:19] [main/INFO] (Launcher) ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.5 by Amazon.com Inc.; OS Windows 11 arch amd64 version 10.0
+[20:13:19] [main/INFO] (unprotect) Initializing Unprotect using ModLauncher backend, target: Minecraft and loader classes (minecraft+forge)
+[20:13:19] [main/INFO] (ImmediateWindowHandler) ImmediateWindowProvider not loading because launch target is forgeserverdev
+[20:13:19] [main/INFO] (mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/CFood/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=SERVER
+[20:13:19] [main/INFO] (ModDiscoverer) Found mod file "neoforge-21.1.265-minecraft-merged-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265.jar" [locator: neoforge devenv provider ([C:\Users\CFood\.gradle\caches\fabric-loom\minecraftMaven\net\minecraft\neoforge-21.1.265-minecraft-merged\1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265\neoforge-21.1.265-minecraft-merged-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265.jar])]
+[20:13:19] [main/INFO] (ModDiscoverer) Found mod file "neoforge-21.1.265-minecraft-merged-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265.jar" [locator: neoforge devenv provider ([C:\Users\CFood\.gradle\caches\fabric-loom\minecraftMaven\net\minecraft\neoforge-21.1.265-minecraft-merged\1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265\neoforge-21.1.265-minecraft-merged-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265.jar])]
+[20:13:19] [main/INFO] (ModDiscoverer) Found mod file "main" [locator: userdev mods and services, reader: mod manifest]
+[20:13:19] [main/INFO] (ModDiscoverer) Found mod file "neoforge-21.1.265-minecraft-merged-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265.jar" [locator: userdev mods and services, reader: mod manifest]
+[20:13:19] [main/INFO] (ModDiscoverer) Found mod file "architectury-neoforge-9a8e59a0-13.0.11.jar" [locator: userdev mods and services, reader: mod manifest]
+[20:13:19] [main/INFO] (ModDiscoverer) Found mod file "farmers-delight-9a8e59a0-XTVZDOol.jar" [locator: userdev mods and services, reader: mod manifest]
+[20:13:19] [main/INFO] (ModDiscoverer) Found mod file "2573301455124196507.jar" [locator: userdev mods and services, reader: mod manifest]
+[20:13:19] [main/INFO] (ModDiscoverer) Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [locator: userdev mods and services, reader: mod manifest]
+[20:13:19] [main/WARN] (JarSelector) Attempted to select a dependency jar for JarJar which was passed in as source: library:mixinextras.neoforge. Using Mod File: C:\Users\CFood\.gradle\caches\modules-2\files-2.1\io.github.llamalad7\mixinextras-neoforge\0.5.5\26f2905a37afd203c3da1d6a2e164472a7531b41\mixinextras-neoforge-0.5.5.jar
+[20:13:19] [main/INFO] (JarInJarDependencyLocator) Found 1 dependencies adding them to mods collection
+[20:13:19] [main/INFO] (ModDiscoverer) Found library file "net.neoforged.neoforge-coremods-21.1.265.jar" [parent: neoforge-21.1.265-minecraft-merged-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265.jar, locator: jarinjar, reader: mod manifest]
+[20:13:19] [main/INFO] (ModDiscoverer) 
+     Mod List:
+		Name Version (Mod Id)
+
+		Architectury 13.0.11 (architectury)
+		Cantonese Delight / 粤菜乐事 0.1.0-gate13.1 (cantonesedelight)
+		Farmer's Delight 1.3.4 (farmersdelight)
+		generated_901bb91 1 (generated_901bb91)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.265 (neoforge)
+[20:13:20] [main/INFO] (mixin) Compatibility level set to JAVA_21
+[20:13:20] [main/INFO] (LaunchServiceHandler) Launching target 'forgeserverdev' with arguments [--gameDir, ., nogui]
+[20:13:20] [main/INFO] (unprotect) Found 8254 Minecraft classes
+WARN StatusConsoleListener Error parsing URI C:\Users\CFood\Desktop\work\mcmod\Cantonese_Delight\.gradle\loom-cache\projects\neoforge\log4j.xml
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[20:13:21] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[20:13:25] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[20:13:25] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[20:13:25] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[20:13:25] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[20:13:25] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[20:13:25] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.265, for MC 1.21.1
+[20:13:26] [modloading-worker-0/INFO] [cantonesedelight/]: Cantonese Delight initialized; Java 21.0.5+11-LTS
+[20:13:26] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[20:13:26] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/CFood/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/neoforge-21.1.265-minecraft-merged/1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265/neoforge-21.1.265-minecraft-merged-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265.jar%23200!/assets/.mcassetsroot' uses unexpected schema
+[20:13:26] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/CFood/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/neoforge-21.1.265-minecraft-merged/1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265/neoforge-21.1.265-minecraft-merged-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265.jar%23200!/data/.mcassetsroot' uses unexpected schema
+[20:13:27] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[20:13:27] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[20:13:27] [main/INFO] [minecraft/RecipeManager]: Loaded 1652 recipes
+[20:13:27] [main/INFO] [minecraft/AdvancementTree]: Loaded 1617 advancements
+[20:13:27] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[20:13:27] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[20:13:27] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[20:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[20:13:27] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25673
+[20:13:27] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using default channel type
+[20:13:27] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[20:13:27] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[20:13:27] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[20:13:27] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[20:13:27] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[20:13:28] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[20:13:28] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[20:13:28] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 110 ms
+[20:13:28] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.415s)! For help, type "help"
+[20:13:28] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: []
+[20:13:28] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[20:13:28] [Server thread/WARN] [ne.ne.ne.co.TagConventionLogWarning/]: 
+   Dev warning - Legacy Tags detected. Please migrate your 'forge' namespace tags to the 'c' namespace! See net.neoforged.neoforge.common.Tags.java for all tags.
+   NOTE: Many tags have been moved around or renamed. Some new ones were added so please review the new tags.
+    And make sure you follow tag conventions for new tags! The convention is `c` with nouns generally being plural and adjectives being singular.
+   You can disable this message in NeoForge's common config by setting `logLegacyTagWarnings` to "SILENCED" or see individual tags with "DEV_VERBOSE".
+
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN stage 0 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN stage 1 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN stage 2 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN stage 3 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN stage 4 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN stage 5 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN stage 6 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN stage 7 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN blocked bonemeal target
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN growth never overwrites ceiling
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN growth installs upper
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper bonemeal forwards to lower
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy obstruction preserved
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy mature plant repairs
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SOYBEAN wild two cells
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: wild upper one harvest
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION stage 0 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION stage 1 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION stage 2 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION stage 3 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION stage 4 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION stage 5 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION stage 6 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION stage 7 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION blocked bonemeal target
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION growth never overwrites ceiling
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION growth installs upper
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper bonemeal forwards to lower
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy obstruction preserved
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy mature plant repairs
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: SCALLION wild two cells
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: wild upper one harvest
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER stage 0 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER stage 1 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER stage 2 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER stage 3 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER stage 4 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER stage 5 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER stage 6 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER stage 7 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER blocked bonemeal target
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER growth never overwrites ceiling
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER growth installs upper
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper bonemeal forwards to lower
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy obstruction preserved
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy mature plant repairs
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GINGER wild two cells
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: wild upper one harvest
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC stage 0 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC stage 1 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC stage 2 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC stage 3 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC stage 4 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC stage 5 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC stage 6 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC stage 7 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC blocked bonemeal target
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC growth never overwrites ceiling
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC growth installs upper
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper bonemeal forwards to lower
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: GARLIC single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy obstruction preserved
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy mature plant repairs
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH stage 0 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH stage 1 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH stage 2 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH stage 3 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH stage 4 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH stage 5 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH stage 6 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH stage 7 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: WATER_SPINACH no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER stage 0 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER stage 1 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER stage 2 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER stage 3 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER stage 4 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER stage 5 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER stage 6 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER stage 7 occupancy
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER lower shape within cell
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER no plant collision
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper survival and shape
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER blocked bonemeal target
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER growth never overwrites ceiling
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER growth installs upper
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper bonemeal forwards to lower
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER single loot result creative=false
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: actual player break
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER removes both halves
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER single loot result creative=true
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy obstruction preserved
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: legacy mature plant repairs
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: BELL_PEPPER wild two cells
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: wild upper one harvest
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper pepper harvest resets both ages, still tall
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: repeat upper harvest gives nothing
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: upper knife harvest removes upper once and costs one durability
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:wok}
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:clay_pot}[stage=idle]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:clay_pot}[stage=cooking]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:clay_pot}[stage=paused]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:clay_pot}[stage=ready]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:clay_pot}[stage=crispy_rice_ready]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:steamer}[covered=true,steaming=true]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:steamer}[covered=true,steaming=false]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:steamer}[covered=false,steaming=true]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:steamer}[covered=false,steaming=false]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:fermentation_crock}[stage=open]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:fermentation_crock}[stage=sealed]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:fermentation_crock}[stage=ready]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:manual_oil_press}[processing=true]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:manual_oil_press}[processing=false]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:grocery_shelf}
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:hanging_cantonese_sausage}[age=0,waterlogged=true]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:hanging_cantonese_sausage}[age=0,waterlogged=false]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:hanging_cantonese_sausage}[age=1,waterlogged=true]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:hanging_cantonese_sausage}[age=1,waterlogged=false]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:hanging_cantonese_sausage}[age=2,waterlogged=true]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:hanging_cantonese_sausage}[age=2,waterlogged=false]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:hanging_cantonese_sausage}[age=3,waterlogged=true]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: machine shape bounded: Block{cantonesedelight:hanging_cantonese_sausage}[age=3,waterlogged=false]
+[20:13:28] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: MODEL_BEHAVIOR: press selection follows authoritative lowered handle
+[20:13:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:13:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[20:13:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20:13:29] [Server thread/INFO] [cantonesedelight/]: MODEL_BEHAVIOR SUCCESS platform=neoforge reload=false
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:13:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+[Incubating] Problems report is available at: file:///C:/Users/CFood/Desktop/work/mcmod/Cantonese_Delight/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 18s
+10 actionable tasks: 6 executed, 4 up-to-date

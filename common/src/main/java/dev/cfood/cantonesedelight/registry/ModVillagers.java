@@ -7,7 +7,6 @@ import dev.cfood.cantonesedelight.mixin.PoiTypesInvoker;
 import dev.cfood.cantonesedelight.world.GrocerTrades;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.*;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import java.util.Set;
@@ -18,7 +17,7 @@ public final class ModVillagers {
     private static final DeferredRegister<PoiType> POIS=DeferredRegister.create("cantonesedelight",Registries.POINT_OF_INTEREST_TYPE);
     private static final DeferredRegister<VillagerProfession> PROFESSIONS=DeferredRegister.create("cantonesedelight",Registries.VILLAGER_PROFESSION);
     public static final RegistrySupplier<PoiType> GROCERY_SHELF=POIS.register("grocery_shelf",()->new PoiType(Set.copyOf(ModBlocks.GROCERY_SHELF.get().getStateDefinition().getPossibleStates()),1,1));
-    public static final RegistrySupplier<VillagerProfession> GROCER=PROFESSIONS.register("grocer",()->new VillagerProfession("cantonesedelight:grocer",h->h.is(SHELF_KEY),h->h.is(SHELF_KEY),ImmutableSet.of(),ImmutableSet.of(),SoundEvents.VILLAGER_WORK_LIBRARIAN));
+    public static final RegistrySupplier<VillagerProfession> GROCER=PROFESSIONS.register("grocer",()->new VillagerProfession("cantonesedelight:grocer",h->h.is(SHELF_KEY),h->h.is(SHELF_KEY),ImmutableSet.of(),ImmutableSet.of(),ModSounds.GROCER_WORK.get()));
     public static void register(){
         POIS.register();PROFESSIONS.register();
         LifecycleEvent.SETUP.register(()->{

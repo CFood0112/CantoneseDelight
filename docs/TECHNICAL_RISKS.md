@@ -1,5 +1,11 @@
 # Gate 0 — Technical Risks / 验证登记簿
 
+> Gate14A.0（2026-10-28）：按Owner新发布标准，旧KI-01重新分类为**RB-02 Final Art & Visual Assets / OPEN**，开发美术和代理鹅叫不能作为非阻塞问题放入V1。122逻辑资产逐项盘点：FINAL0/PLACEHOLDER90/NEEDS POLISH25/有意Vanilla复用7；Owner Review动作6包含在Needs Polish内。Wok炒制声缺项及粒子节奏也已记录，未擅自补。RB-01仍CLOSED，14.1暂停。旧Gate功能/加载通过不等于新标准下美术定稿通过；[当前清单](GATE14A0_FINAL_ART_INVENTORY.md)。
+
+> Gate14.0.1（2026-10-28）：**RB-01 CLOSED**。广义料理分类与完整封坛匹配分离，去掉普通投料/加水候选过滤和invalid/incomplete/conflict提示；双端定向容器/错误准备退料/NBT及新JVM恢复通过。75Item/58Recipe不变，三语言各223键（仅删3个Crock旧提示）。当前确认发布阻塞0，Gate14.0的5组最终整合NEEDS TEST及其他Known Issues保留；不宣称Release Ready。见 [Gate14.0.1](GATE1401_VALIDATION.md)。下方为历史审计证据。
+
+> Gate14.0（2026-10-28）：当前发布风险以 [总审计与Release Matrix](GATE140_RELEASE_AUDIT.md) 为准。1项确认阻塞RB-01（Crock探索候选过滤），5组最终整合NEEDS TEST；既有NV表是Gate0/后续历史快照，不代表仍有同名Owner参数待决。所有75Item已接通Survival，58Recipe/226键×3语言/资源引用/双端构建与专服数据通过；内部cooking_ingredients Tag名称及开发美术列非阻塞Known Issue建议，不在审计中修复。生产文件未修改。
+
 > Gate13.1：正式条目按明确名单读取当前RecipeManager，custom类型直接用getter，FD tool/container/result使用既有serializer编码读取，无新匹配或执行。兼容Ingredient/Tag保持原表达，水蛋水瓶保留Potion组件；Knife/木板显示代表物并提示可用其他兼容物。Entry附source IDs，缺失source时单条停止并记录，不回退测试内容；两端数据确认28齐全。可选组短注/操作页使长说明不截断，含注原料每页4条。每端一次真实中文客户端五分类/正式条目/长页/返回与截图通过，未跑旧机器；58Recipe及注册不变。无新增依赖/网络/Menu或Owner阻塞。见 [Gate13.1](GATE131_VALIDATION.md)。下方为历史记录。
 
 > Gate13.0：common物品仅引用Runnable，无client-only类型；两端已有ClientSetup安装Screen回调，Dedicated真实启动/使用不会触发客户端。无Menu/新增协议/服务器状态，切换持物仍可读。Recipe/机器/交易实现不改。首次实际截图发现1.21.1 Screen.render默认背景blur在正文后触发，已用该Screen的空renderBackground覆盖消除，并重跑双端最终客户端/截图，文字清晰。Scale2/3、三语言、空分类与audit-only分页/详情/数量、ESC、inventory/玩家/world不变、多人tick均通过；release排除样例。短说明为简短摘要，无长文滚动或搜索，后续正式内容应核对Recipe权威。见 [Gate13.0](GATE130_VALIDATION.md)。下方为历史记录。

@@ -25,6 +25,8 @@ public final class FermentationCrockBlock extends BaseEntityBlock {
     @Override public MapCodec<FermentationCrockBlock> codec(){return simpleCodec(FermentationCrockBlock::new);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(STAGE);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
+    @Override protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,net.minecraft.world.phys.shapes.CollisionContext c){return switch(s.getValue(STAGE)){case OPEN -> ModelInteractionShapes.FERMENTATION_CROCK_OPEN_OUTLINE;case SEALED -> ModelInteractionShapes.FERMENTATION_CROCK_SEALED_OUTLINE;case READY -> ModelInteractionShapes.FERMENTATION_CROCK_READY_OUTLINE;};}
+    @Override protected net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState s,BlockGetter l,BlockPos p,net.minecraft.world.phys.shapes.CollisionContext c){return switch(s.getValue(STAGE)){case OPEN -> ModelInteractionShapes.FERMENTATION_CROCK_OPEN;case SEALED -> ModelInteractionShapes.FERMENTATION_CROCK_SEALED;case READY -> ModelInteractionShapes.FERMENTATION_CROCK_READY;};}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new FermentationCrockBlockEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
         return level.isClientSide?null:createTickerHelper(type,ModBlockEntities.CROCK.get(),FermentationCrockBlockEntity::tick);

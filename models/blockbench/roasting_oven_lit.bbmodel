@@ -1,0 +1,5776 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "roasting_oven_lit",
+  "parent": "",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "oven_mortar__brick_plinth",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0.85,
+        16
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            15.15,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            15.15,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            15.15,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            15.15,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3bd1ea87-3983-7097-f121-57bb642341d5"
+    },
+    {
+      "name": "oven_brick__left_brick_wall__lower",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0,
+        0.85,
+        0
+      ],
+      "to": [
+        2.8,
+        16,
+        16
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            15.15
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            15.15
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            15.15
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            15.15
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            16
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "3a48836e-f27e-0bd0-8d87-74b4afc90229"
+    },
+    {
+      "name": "oven_brick__left_brick_wall__upper",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0,
+        16,
+        0
+      ],
+      "to": [
+        2.8,
+        28.1,
+        16
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.9,
+            2.8,
+            16
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            3.9,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            3.9,
+            2.8,
+            16
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            3.9,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            16
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "d41dcf88-4c87-4ef7-8c16-1e81a614e602"
+    },
+    {
+      "name": "oven_brick__right_brick_wall__lower",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        13.2,
+        0.85,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            15.15
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            15.15
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            15.15
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            15.15
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            16
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "acc03a11-3fcd-77aa-57dd-d398e102bab7"
+    },
+    {
+      "name": "oven_brick__right_brick_wall__upper",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        13.2,
+        16,
+        0
+      ],
+      "to": [
+        16,
+        28.1,
+        16
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.9,
+            2.8,
+            16
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            3.9,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            3.9,
+            2.8,
+            16
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            3.9,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            16
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "7955ba81-15c0-4c36-95fe-a4c02ea6b3f3"
+    },
+    {
+      "name": "oven_brick__rear_brick_wall__lower",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        0.85,
+        13.4
+      ],
+      "to": [
+        13.2,
+        16,
+        16
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            15.15
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.6,
+            15.15
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            15.15
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.6,
+            15.15
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            2.6
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            2.6
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "feeb4297-7c49-122d-f098-0362e382eb70"
+    },
+    {
+      "name": "oven_brick__rear_brick_wall__upper",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        16,
+        13.4
+      ],
+      "to": [
+        13.2,
+        28.1,
+        16
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.9,
+            10.4,
+            16
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            3.9,
+            2.6,
+            16
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            3.9,
+            10.4,
+            16
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            3.9,
+            2.6,
+            16
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            2.6
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            2.6
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "39df09b2-b274-4933-a62f-dee678ae9a40"
+    },
+    {
+      "name": "oven_soot__rear_soot_lining__lower",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        0.85,
+        13.15
+      ],
+      "to": [
+        13.2,
+        16,
+        13.4
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            15.15
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.25,
+            15.15
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            15.15
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.25,
+            15.15
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            0.25
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            0.25
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "061ff6a0-e8de-061d-d5cd-21963b9bb085"
+    },
+    {
+      "name": "oven_soot__rear_soot_lining__upper",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        16,
+        13.15
+      ],
+      "to": [
+        13.2,
+        28.1,
+        13.4
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.9,
+            10.4,
+            16
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            3.9,
+            0.25,
+            16
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            3.9,
+            10.4,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            3.9,
+            0.25,
+            16
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            0.25
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            0.25
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "dd05dd5a-d2a0-49e3-ad45-831b60ecaae8"
+    },
+    {
+      "name": "oven_soot__left_soot_lining__lower",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        5.8,
+        2.4
+      ],
+      "to": [
+        3.03,
+        16,
+        13.15
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.2
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            10.75,
+            10.2
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.2
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            10.75,
+            10.2
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.75
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.75
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "44a10292-c0bf-a54d-d9ef-3346924c4f69"
+    },
+    {
+      "name": "oven_soot__left_soot_lining__upper",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        16,
+        2.4
+      ],
+      "to": [
+        3.03,
+        25.24,
+        13.15
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.76,
+            0.23,
+            16
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            6.76,
+            10.75,
+            16
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            6.76,
+            0.23,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            6.76,
+            10.75,
+            16
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.75
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.75
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "0388a527-8632-418e-a98f-bafefab6050b"
+    },
+    {
+      "name": "oven_soot__right_soot_lining__lower",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.97,
+        5.8,
+        2.4
+      ],
+      "to": [
+        13.2,
+        16,
+        13.15
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.2
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            10.75,
+            10.2
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.2
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            10.75,
+            10.2
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.75
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.75
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "7e9e1e59-8d1a-e4cf-b4e2-be64168770cf"
+    },
+    {
+      "name": "oven_soot__right_soot_lining__upper",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.97,
+        16,
+        2.4
+      ],
+      "to": [
+        13.2,
+        25.24,
+        13.15
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.76,
+            0.23,
+            16
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            6.76,
+            10.75,
+            16
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            6.76,
+            0.23,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            6.76,
+            10.75,
+            16
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.75
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.23,
+            10.75
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "80fec9b0-be3f-437a-9159-036e8f7fc068"
+    },
+    {
+      "name": "oven_brick__firebrick_hearth",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        5.02,
+        1.2
+      ],
+      "to": [
+        13.2,
+        5.8,
+        13.15
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10.2,
+            10.4,
+            10.98
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            10.2,
+            11.95,
+            10.98
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            10.2,
+            10.4,
+            10.98
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            10.2,
+            11.95,
+            10.98
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            11.95
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            11.95
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "ed85c861-422c-168b-47c2-756c8e4f59a5"
+    },
+    {
+      "name": "press_iron__hearth_front_metal",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.75,
+        5.02,
+        0.98
+      ],
+      "to": [
+        13.25,
+        5.45,
+        1.2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10.55,
+            10.5,
+            10.98
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            10.55,
+            0.22,
+            10.98
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            10.55,
+            10.5,
+            10.98
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            10.55,
+            0.22,
+            10.98
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10.5,
+            0.22
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10.5,
+            0.22
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "1d6127d1-121d-0021-c9af-16e3c8aafd82"
+    },
+    {
+      "name": "oven_brick__front_lintel",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        25.37,
+        0
+      ],
+      "to": [
+        13.2,
+        28.1,
+        2.4
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.9,
+            10.4,
+            6.63
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            3.9,
+            2.4,
+            6.63
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            3.9,
+            10.4,
+            6.63
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            3.9,
+            2.4,
+            6.63
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            2.4
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            2.4
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "f3e4b4ca-7afe-85e3-0e38-d50c61705470"
+    },
+    {
+      "name": "oven_brick__arch_haunch_true",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        22.64,
+        0.05
+      ],
+      "to": [
+        3.65,
+        25.37,
+        2.4
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.63,
+            0.85,
+            9.36
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            6.63,
+            2.35,
+            9.36
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            6.63,
+            0.85,
+            9.36
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            6.63,
+            2.35,
+            9.36
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.85,
+            2.35
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.85,
+            2.35
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "b60c7d6a-e408-db57-4731-7670566a50b2"
+    },
+    {
+      "name": "oven_brick__arch_step_true",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.65,
+        24.07,
+        0.05
+      ],
+      "to": [
+        4.5,
+        25.37,
+        2.4
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.63,
+            0.85,
+            7.93
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            6.63,
+            2.35,
+            7.93
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            6.63,
+            0.85,
+            7.93
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            6.63,
+            2.35,
+            7.93
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.85,
+            2.35
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.85,
+            2.35
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "b47b7e3f-e644-83ee-24be-7330ffd6f378"
+    },
+    {
+      "name": "press_iron__mouth_iron_edge_true__lower",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.61,
+        5.45,
+        0
+      ],
+      "to": [
+        2.8,
+        16,
+        0.26
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            10.55
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.26,
+            10.55
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            10.55
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.26,
+            10.55
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            0.26
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            0.26
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "95b940f0-6412-9f21-3414-f69f53126720"
+    },
+    {
+      "name": "press_iron__mouth_iron_edge_true__upper",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.61,
+        16,
+        0
+      ],
+      "to": [
+        2.8,
+        22.64,
+        0.26
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9.36,
+            0.19,
+            16
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            9.36,
+            0.26,
+            16
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            9.36,
+            0.19,
+            16
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            9.36,
+            0.26,
+            16
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            0.26
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            0.26
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "7d59afac-a620-4408-8fc6-08d9ff110733"
+    },
+    {
+      "name": "oven_brick__arch_haunch_false",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.35,
+        22.64,
+        0.05
+      ],
+      "to": [
+        13.2,
+        25.37,
+        2.4
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.63,
+            0.85,
+            9.36
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            6.63,
+            2.35,
+            9.36
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            6.63,
+            0.85,
+            9.36
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            6.63,
+            2.35,
+            9.36
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.85,
+            2.35
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.85,
+            2.35
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "5bfb2828-7c74-3fd1-57fb-371a4105a3a0"
+    },
+    {
+      "name": "oven_brick__arch_step_false",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        11.5,
+        24.07,
+        0.05
+      ],
+      "to": [
+        12.35,
+        25.37,
+        2.4
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.63,
+            0.85,
+            7.93
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            6.63,
+            2.35,
+            7.93
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            6.63,
+            0.85,
+            7.93
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            6.63,
+            2.35,
+            7.93
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.85,
+            2.35
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.85,
+            2.35
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "22af703f-1c6a-7e18-723b-ba8a9c2653e4"
+    },
+    {
+      "name": "press_iron__mouth_iron_edge_false__lower",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        13.2,
+        5.45,
+        0
+      ],
+      "to": [
+        13.39,
+        16,
+        0.26
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            10.55
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.26,
+            10.55
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            10.55
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.26,
+            10.55
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            0.26
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            0.26
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "5e0072ea-520e-8050-6581-d5af402c2a92"
+    },
+    {
+      "name": "press_iron__mouth_iron_edge_false__upper",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        13.2,
+        16,
+        0
+      ],
+      "to": [
+        13.39,
+        22.64,
+        0.26
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9.36,
+            0.19,
+            16
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            9.36,
+            0.26,
+            16
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            9.36,
+            0.19,
+            16
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            9.36,
+            0.26,
+            16
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            0.26
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.19,
+            0.26
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "97099213-0b26-47aa-9a06-56830ce8565f"
+    },
+    {
+      "name": "oven_brick__roof_left",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0,
+        28.1,
+        0
+      ],
+      "to": [
+        6,
+        32,
+        16
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            3.9
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            3.9
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            3.9
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            3.9
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            6,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6,
+            16
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "aac588e5-7a50-5f49-ef59-7ca784a2aeab"
+    },
+    {
+      "name": "oven_brick__roof_right",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10,
+        28.1,
+        0
+      ],
+      "to": [
+        16,
+        32,
+        16
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            3.9
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            3.9
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            3.9
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            3.9
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            6,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6,
+            16
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "34e8c96c-78d1-2477-189b-a4ce95a11d49"
+    },
+    {
+      "name": "oven_brick__roof_front",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        28.1,
+        0
+      ],
+      "to": [
+        10,
+        32,
+        8
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            3.9
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            3.9
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            3.9
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            3.9
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "c2f50506-1007-e22e-e395-65167bdbf468"
+    },
+    {
+      "name": "oven_brick__roof_rear",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        28.1,
+        12
+      ],
+      "to": [
+        10,
+        32,
+        16
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            3.9
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            3.9
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            3.9
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            3.9
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "b41e49d5-c1ef-eb24-8683-46dbb98f3032"
+    },
+    {
+      "name": "oven_soot__chimney_recess",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        28.1,
+        8
+      ],
+      "to": [
+        10,
+        28.62,
+        12
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.38,
+            4,
+            3.9
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            3.38,
+            4,
+            3.9
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            3.38,
+            4,
+            3.9
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            3.38,
+            4,
+            3.9
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "bbade562-212c-9416-c1e5-2a34ba3bcd8c"
+    },
+    {
+      "name": "press_iron__top_smoke_grille_0",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        31.272,
+        8.3
+      ],
+      "to": [
+        10,
+        31.922,
+        8.52
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0.078,
+            4,
+            0.728
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0.078,
+            0.22,
+            0.728
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0.078,
+            4,
+            0.728
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0.078,
+            0.22,
+            0.728
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.22
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.22
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "cdb2a469-4990-8627-c4ed-3c89d84e3519"
+    },
+    {
+      "name": "press_iron__top_smoke_grille_1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        31.272,
+        9.25
+      ],
+      "to": [
+        10,
+        31.922,
+        9.47
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0.078,
+            4,
+            0.728
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0.078,
+            0.22,
+            0.728
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0.078,
+            4,
+            0.728
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0.078,
+            0.22,
+            0.728
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.22
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.22
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "39a1daeb-160d-40d9-26a0-a51514a24b8b"
+    },
+    {
+      "name": "press_iron__top_smoke_grille_2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        31.272,
+        10.2
+      ],
+      "to": [
+        10,
+        31.922,
+        10.42
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0.078,
+            4,
+            0.728
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0.078,
+            0.22,
+            0.728
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0.078,
+            4,
+            0.728
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0.078,
+            0.22,
+            0.728
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.22
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.22
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "39ea4872-bb71-03dc-a002-f0acff85504c"
+    },
+    {
+      "name": "press_iron__top_smoke_grille_3",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        31.272,
+        11.15
+      ],
+      "to": [
+        10,
+        31.922,
+        11.37
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0.078,
+            4,
+            0.728
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0.078,
+            0.22,
+            0.728
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0.078,
+            4,
+            0.728
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0.078,
+            0.22,
+            0.728
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.22
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.22
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "e235db27-cdd7-ec8f-859a-c898a9ce5bc0"
+    },
+    {
+      "name": "press_iron_edge__hanging_rail",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.05,
+        24.85,
+        2.6
+      ],
+      "to": [
+        12.95,
+        25.2,
+        3.1
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.35
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.35
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.35
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.35
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.5
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.5
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "bccbd8e3-10b0-d1d8-ac3e-d69f3479737d"
+    },
+    {
+      "name": "press_iron_edge__hook_shank_5.1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.9799999999999995,
+        22.85,
+        2.7
+      ],
+      "to": [
+        5.22,
+        24.85,
+        2.9400000000000004
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.24
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.24
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "52a65b5e-2f15-ebfd-b3ff-9fcde2231193"
+    },
+    {
+      "name": "press_iron_edge__hook_return_5.1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.449999999999999,
+        22.85,
+        2.7
+      ],
+      "to": [
+        5.66,
+        23.35,
+        2.9400000000000004
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.5
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.5
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.5
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.5
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.24
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.24
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "968a4c46-9fe4-0001-9895-61ca459d28aa"
+    },
+    {
+      "name": "press_iron_edge__hook_bend_5.1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.9799999999999995,
+        22.650000000000002,
+        2.7
+      ],
+      "to": [
+        5.66,
+        22.860000000000003,
+        2.9400000000000004
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.21
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.21
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.21
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.21
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.24
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.24
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "10a5a896-6fd0-5cf5-64d7-4a84e45a82ad"
+    },
+    {
+      "name": "press_iron_edge__hook_shank_8",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        7.88,
+        19.8,
+        7.3
+      ],
+      "to": [
+        8.12,
+        21.8,
+        7.54
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.24
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.24
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "a18c721f-d072-82ae-dbea-b677e556f845"
+    },
+    {
+      "name": "press_iron_edge__hook_return_8",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        8.35,
+        19.8,
+        7.3
+      ],
+      "to": [
+        8.56,
+        20.3,
+        7.54
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.5
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.5
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.5
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.5
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.24
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.24
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "32a2824f-6a5a-638f-a96f-b38c23d49d6a"
+    },
+    {
+      "name": "press_iron_edge__hook_bend_8",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        7.88,
+        19.6,
+        7.3
+      ],
+      "to": [
+        8.56,
+        19.810000000000002,
+        7.54
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.21
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.21
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.21
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.21
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.24
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.24
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "39658f57-f4c9-bafc-c0f8-25f96038ec6d"
+    },
+    {
+      "name": "press_iron_edge__hook_shank_10.9",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10.780000000000001,
+        22.85,
+        2.7
+      ],
+      "to": [
+        11.02,
+        24.85,
+        2.9400000000000004
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            2
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.24
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.24
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "ec631847-a162-4674-ad65-3f59937746fa"
+    },
+    {
+      "name": "press_iron_edge__hook_return_10.9",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        11.25,
+        22.85,
+        2.7
+      ],
+      "to": [
+        11.46,
+        23.35,
+        2.9400000000000004
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.5
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.5
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.5
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.5
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.24
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.21,
+            0.24
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "18b7995a-963b-2485-ed02-cd2cdae3bc95"
+    },
+    {
+      "name": "press_iron_edge__hook_bend_10.9",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10.780000000000001,
+        22.650000000000002,
+        2.7
+      ],
+      "to": [
+        11.46,
+        22.860000000000003,
+        2.9400000000000004
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.21
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.21
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.21
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.24,
+            0.21
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.24
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.68,
+            0.24
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "c6687ad5-01e3-0158-5814-d3e322cefceb"
+    },
+    {
+      "name": "oven_soot__firebox_floor",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.8,
+        0.85,
+        1.2
+      ],
+      "to": [
+        13.2,
+        1.1,
+        13.15
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14.9,
+            10.4,
+            15.15
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            14.9,
+            11.95,
+            15.15
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            14.9,
+            10.4,
+            15.15
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            14.9,
+            11.95,
+            15.15
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            11.95
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10.4,
+            11.95
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "4e30dd59-df2d-171d-4c9a-7ec09add52bd"
+    },
+    {
+      "name": "oven_coal__coal_bed",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.6,
+        1.1,
+        3.3
+      ],
+      "to": [
+        12.4,
+        1.7,
+        11.8
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14.3,
+            8.8,
+            14.9
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            14.3,
+            8.5,
+            14.9
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            14.3,
+            8.8,
+            14.9
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            14.3,
+            8.5,
+            14.9
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8.8,
+            8.5
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8.8,
+            8.5
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "00cfbaea-a96e-a70a-3c4f-9179fd9d0a5c"
+    },
+    {
+      "name": "oven_ember__ember_patch_0",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.1,
+        1.7,
+        3.8
+      ],
+      "to": [
+        5.55,
+        1.86,
+        9.9
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14.14,
+            1.45,
+            14.3
+          ],
+          "texture": 6
+        },
+        "east": {
+          "uv": [
+            0,
+            14.14,
+            6.1,
+            14.3
+          ],
+          "texture": 6
+        },
+        "south": {
+          "uv": [
+            0,
+            14.14,
+            1.45,
+            14.3
+          ],
+          "texture": 6
+        },
+        "west": {
+          "uv": [
+            0,
+            14.14,
+            6.1,
+            14.3
+          ],
+          "texture": 6
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.45,
+            6.1
+          ],
+          "texture": 6
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.45,
+            6.1
+          ],
+          "texture": 6
+        }
+      },
+      "type": "cube",
+      "uuid": "1508387d-cd74-637f-9d4a-f5b7dd3d7e14"
+    },
+    {
+      "name": "oven_fireglow__heat_pocket_0",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.4,
+        1.86,
+        5.1
+      ],
+      "to": [
+        5.1,
+        2.45,
+        7.7
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13.55,
+            0.7,
+            14.14
+          ],
+          "texture": 7
+        },
+        "east": {
+          "uv": [
+            0,
+            13.55,
+            2.6,
+            14.14
+          ],
+          "texture": 7
+        },
+        "south": {
+          "uv": [
+            0,
+            13.55,
+            0.7,
+            14.14
+          ],
+          "texture": 7
+        },
+        "west": {
+          "uv": [
+            0,
+            13.55,
+            2.6,
+            14.14
+          ],
+          "texture": 7
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.7,
+            2.6
+          ],
+          "texture": 7
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.7,
+            2.6
+          ],
+          "texture": 7
+        }
+      },
+      "type": "cube",
+      "uuid": "07c7c20b-f2d5-ba83-4a16-02427e02a9b9"
+    },
+    {
+      "name": "oven_ember__ember_patch_1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.65,
+        1.7,
+        3.8
+      ],
+      "to": [
+        8.1,
+        1.86,
+        9.9
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14.14,
+            1.45,
+            14.3
+          ],
+          "texture": 6
+        },
+        "east": {
+          "uv": [
+            0,
+            14.14,
+            6.1,
+            14.3
+          ],
+          "texture": 6
+        },
+        "south": {
+          "uv": [
+            0,
+            14.14,
+            1.45,
+            14.3
+          ],
+          "texture": 6
+        },
+        "west": {
+          "uv": [
+            0,
+            14.14,
+            6.1,
+            14.3
+          ],
+          "texture": 6
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.45,
+            6.1
+          ],
+          "texture": 6
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.45,
+            6.1
+          ],
+          "texture": 6
+        }
+      },
+      "type": "cube",
+      "uuid": "b430c5dc-0e78-e4aa-899a-1d109793f001"
+    },
+    {
+      "name": "oven_fireglow__heat_pocket_1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.95,
+        1.86,
+        5.1
+      ],
+      "to": [
+        7.65,
+        2.45,
+        7.7
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13.55,
+            0.7,
+            14.14
+          ],
+          "texture": 7
+        },
+        "east": {
+          "uv": [
+            0,
+            13.55,
+            2.6,
+            14.14
+          ],
+          "texture": 7
+        },
+        "south": {
+          "uv": [
+            0,
+            13.55,
+            0.7,
+            14.14
+          ],
+          "texture": 7
+        },
+        "west": {
+          "uv": [
+            0,
+            13.55,
+            2.6,
+            14.14
+          ],
+          "texture": 7
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.7,
+            2.6
+          ],
+          "texture": 7
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.7,
+            2.6
+          ],
+          "texture": 7
+        }
+      },
+      "type": "cube",
+      "uuid": "a903f400-e55b-eea7-39a2-e63cd0bba931"
+    },
+    {
+      "name": "oven_ember__ember_patch_2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        9.2,
+        1.7,
+        3.8
+      ],
+      "to": [
+        10.65,
+        1.86,
+        9.9
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14.14,
+            1.45,
+            14.3
+          ],
+          "texture": 6
+        },
+        "east": {
+          "uv": [
+            0,
+            14.14,
+            6.1,
+            14.3
+          ],
+          "texture": 6
+        },
+        "south": {
+          "uv": [
+            0,
+            14.14,
+            1.45,
+            14.3
+          ],
+          "texture": 6
+        },
+        "west": {
+          "uv": [
+            0,
+            14.14,
+            6.1,
+            14.3
+          ],
+          "texture": 6
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.45,
+            6.1
+          ],
+          "texture": 6
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.45,
+            6.1
+          ],
+          "texture": 6
+        }
+      },
+      "type": "cube",
+      "uuid": "01b8db43-c8b3-8b24-4ab9-5ade3594a1b3"
+    },
+    {
+      "name": "oven_fireglow__heat_pocket_2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        9.5,
+        1.86,
+        5.1
+      ],
+      "to": [
+        10.2,
+        2.45,
+        7.7
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13.55,
+            0.7,
+            14.14
+          ],
+          "texture": 7
+        },
+        "east": {
+          "uv": [
+            0,
+            13.55,
+            2.6,
+            14.14
+          ],
+          "texture": 7
+        },
+        "south": {
+          "uv": [
+            0,
+            13.55,
+            0.7,
+            14.14
+          ],
+          "texture": 7
+        },
+        "west": {
+          "uv": [
+            0,
+            13.55,
+            2.6,
+            14.14
+          ],
+          "texture": 7
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.7,
+            2.6
+          ],
+          "texture": 7
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.7,
+            2.6
+          ],
+          "texture": 7
+        }
+      },
+      "type": "cube",
+      "uuid": "cf77d078-5790-9b61-f780-2e7dc5c70373"
+    },
+    {
+      "name": "press_iron__fire_grate_0",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.35,
+        1.1,
+        1.1
+      ],
+      "to": [
+        3.65,
+        4.82,
+        1.43
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "10c4d4e5-379a-969c-2686-b76f579a1f59"
+    },
+    {
+      "name": "press_iron__fire_grate_1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.77,
+        1.1,
+        1.1
+      ],
+      "to": [
+        5.07,
+        4.82,
+        1.43
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "97a520a7-57fe-66b8-e9c9-5212fe6a84f1"
+    },
+    {
+      "name": "press_iron__fire_grate_2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.19,
+        1.1,
+        1.1
+      ],
+      "to": [
+        6.49,
+        4.82,
+        1.43
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "1e222766-b05d-db8a-f80c-06a39fed4b03"
+    },
+    {
+      "name": "press_iron__fire_grate_3",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        7.61,
+        1.1,
+        1.1
+      ],
+      "to": [
+        7.91,
+        4.82,
+        1.43
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "7b0016dd-3601-ff42-eace-29a9eeded72d"
+    },
+    {
+      "name": "press_iron__fire_grate_4",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        9.03,
+        1.1,
+        1.1
+      ],
+      "to": [
+        9.33,
+        4.82,
+        1.43
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "da71658f-c2da-20d7-43a5-63b4b4aa78cc"
+    },
+    {
+      "name": "press_iron__fire_grate_5",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10.45,
+        1.1,
+        1.1
+      ],
+      "to": [
+        10.75,
+        4.82,
+        1.43
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "94194b1b-99a0-9f9d-93e8-0b82a3d7ca9d"
+    },
+    {
+      "name": "press_iron__fire_grate_6",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        11.87,
+        1.1,
+        1.1
+      ],
+      "to": [
+        12.17,
+        4.82,
+        1.43
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            11.18,
+            0.3,
+            14.9
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            11.18,
+            0.33,
+            14.9
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.33
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "4f34b16e-8321-1b30-f5f3-fe20718ab172"
+    },
+    {
+      "name": "press_iron__grate_upper_rail",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.2,
+        4.52,
+        0.98
+      ],
+      "to": [
+        12.9,
+        4.85,
+        1.45
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11.15,
+            9.7,
+            11.48
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            11.15,
+            0.47,
+            11.48
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            11.15,
+            9.7,
+            11.48
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            11.15,
+            0.47,
+            11.48
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            9.7,
+            0.47
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            9.7,
+            0.47
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "be8ac894-7729-c0aa-e4ba-f4cf0f8f626f"
+    },
+    {
+      "name": "press_iron__grate_lower_rail",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.2,
+        0.98,
+        0.98
+      ],
+      "to": [
+        12.9,
+        1.24,
+        1.45
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14.76,
+            9.7,
+            15.02
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            14.76,
+            0.47,
+            15.02
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            14.76,
+            9.7,
+            15.02
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            14.76,
+            0.47,
+            15.02
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            9.7,
+            0.47
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            9.7,
+            0.47
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "de5ba522-63c5-01a9-5daf-3cb88cae0c14"
+    },
+    {
+      "name": "press_iron_edge__inner_hanging_rail",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.05,
+        21.8,
+        7.2
+      ],
+      "to": [
+        12.95,
+        22.15,
+        7.7
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        22,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.35
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.35
+          ],
+          "texture": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.35
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.35
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.5
+          ],
+          "texture": 4
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.5
+          ],
+          "texture": 4
+        }
+      },
+      "type": "cube",
+      "uuid": "6e3ba049-75c1-4ac8-9116-90077f070256"
+    }
+  ],
+  "groups": [
+    {
+      "name": "brick_shell",
+      "uuid": "1e34857b-9ed4-de75-a280-0468f305858f",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "hanging_rail_and_hooks",
+      "uuid": "f5c1ec9d-2b93-9add-bd62-7def1dce3c5b",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        8,
+        0,
+        3.9000000000000004
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "firebox",
+      "uuid": "b6607f63-ece1-06e1-7ef6-32d021387506",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "1e34857b-9ed4-de75-a280-0468f305858f",
+      "isOpen": false,
+      "children": [
+        "3bd1ea87-3983-7097-f121-57bb642341d5",
+        "3a48836e-f27e-0bd0-8d87-74b4afc90229",
+        "d41dcf88-4c87-4ef7-8c16-1e81a614e602",
+        "acc03a11-3fcd-77aa-57dd-d398e102bab7",
+        "7955ba81-15c0-4c36-95fe-a4c02ea6b3f3",
+        "feeb4297-7c49-122d-f098-0362e382eb70",
+        "39df09b2-b274-4933-a62f-dee678ae9a40",
+        "061ff6a0-e8de-061d-d5cd-21963b9bb085",
+        "dd05dd5a-d2a0-49e3-ad45-831b60ecaae8",
+        "44a10292-c0bf-a54d-d9ef-3346924c4f69",
+        "0388a527-8632-418e-a98f-bafefab6050b",
+        "7e9e1e59-8d1a-e4cf-b4e2-be64168770cf",
+        "80fec9b0-be3f-437a-9159-036e8f7fc068",
+        "ed85c861-422c-168b-47c2-756c8e4f59a5",
+        "1d6127d1-121d-0021-c9af-16e3c8aafd82",
+        "f3e4b4ca-7afe-85e3-0e38-d50c61705470",
+        "b60c7d6a-e408-db57-4731-7670566a50b2",
+        "b47b7e3f-e644-83ee-24be-7330ffd6f378",
+        "95b940f0-6412-9f21-3414-f69f53126720",
+        "7d59afac-a620-4408-8fc6-08d9ff110733",
+        "5bfb2828-7c74-3fd1-57fb-371a4105a3a0",
+        "22af703f-1c6a-7e18-723b-ba8a9c2653e4",
+        "5e0072ea-520e-8050-6581-d5af402c2a92",
+        "97099213-0b26-47aa-9a06-56830ce8565f",
+        "aac588e5-7a50-5f49-ef59-7ca784a2aeab",
+        "34e8c96c-78d1-2477-189b-a4ce95a11d49",
+        "c2f50506-1007-e22e-e395-65167bdbf468",
+        "b41e49d5-c1ef-eb24-8683-46dbb98f3032",
+        "bbade562-212c-9416-c1e5-2a34ba3bcd8c",
+        "cdb2a469-4990-8627-c4ed-3c89d84e3519",
+        "39a1daeb-160d-40d9-26a0-a51514a24b8b",
+        "39ea4872-bb71-03dc-a002-f0acff85504c",
+        "e235db27-cdd7-ec8f-859a-c898a9ce5bc0",
+        "4e30dd59-df2d-171d-4c9a-7ec09add52bd"
+      ]
+    },
+    {
+      "uuid": "f5c1ec9d-2b93-9add-bd62-7def1dce3c5b",
+      "isOpen": false,
+      "children": [
+        "bccbd8e3-10b0-d1d8-ac3e-d69f3479737d",
+        "52a65b5e-2f15-ebfd-b3ff-9fcde2231193",
+        "968a4c46-9fe4-0001-9895-61ca459d28aa",
+        "10a5a896-6fd0-5cf5-64d7-4a84e45a82ad",
+        "a18c721f-d072-82ae-dbea-b677e556f845",
+        "32a2824f-6a5a-638f-a96f-b38c23d49d6a",
+        "39658f57-f4c9-bafc-c0f8-25f96038ec6d",
+        "ec631847-a162-4674-ad65-3f59937746fa",
+        "18b7995a-963b-2485-ed02-cd2cdae3bc95",
+        "c6687ad5-01e3-0158-5814-d3e322cefceb",
+        "6e3ba049-75c1-4ac8-9116-90077f070256"
+      ]
+    },
+    {
+      "uuid": "b6607f63-ece1-06e1-7ef6-32d021387506",
+      "isOpen": false,
+      "children": [
+        "00cfbaea-a96e-a70a-3c4f-9179fd9d0a5c",
+        "1508387d-cd74-637f-9d4a-f5b7dd3d7e14",
+        "07c7c20b-f2d5-ba83-4a16-02427e02a9b9",
+        "b430c5dc-0e78-e4aa-899a-1d109793f001",
+        "a903f400-e55b-eea7-39a2-e63cd0bba931",
+        "01b8db43-c8b3-8b24-4ab9-5ade3594a1b3",
+        "cf77d078-5790-9b61-f780-2e7dc5c70373",
+        "10c4d4e5-379a-969c-2686-b76f579a1f59",
+        "97a520a7-57fe-66b8-e9c9-5212fe6a84f1",
+        "1e222766-b05d-db8a-f80c-06a39fed4b03",
+        "7b0016dd-3601-ff42-eace-29a9eeded72d",
+        "da71658f-c2da-20d7-43a5-63b4b4aa78cc",
+        "94194b1b-99a0-9f9d-93e8-0b82a3d7ca9d",
+        "4f34b16e-8321-1b30-f5f3-fe20718ab172",
+        "be8ac894-7729-c0aa-e4ba-f4cf0f8f626f",
+        "de5ba522-63c5-01a9-5daf-3cb88cae0c14"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "oven_mortar.png",
+      "relative_path": "textures/oven_mortar.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "a306b250-1a2a-67e6-9143-200c1b27d828",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgElEQVR4AeyRtw6EMBBE1+GnLt/pmgskUZBB/P832B5CYQmJAgMlUz6NdmdnefI5oY3faKIXquCBwrsh+11Q+nfk/+uE1+HT8vR7Hv28FxljCAANYoyRC+u9fNsArTUJISYJXJhNIKWkQUope8ISxl22zSW1CY4Sd3jjUeL6EjsAAAD//x7PNx8AAAAGSURBVAMAN4g+esWtYhEAAAAASUVORK5CYII="
+    },
+    {
+      "name": "bricks.png",
+      "relative_path": "textures/minecraft_bricks.png",
+      "folder": "block",
+      "namespace": "minecraft",
+      "id": "1",
+      "group": "",
+      "scope": 0,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "c76f4e20-217c-ac12-e0c7-bcb3fae48f36",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAG1BMVEWplI2ihn3GaFGxYk2LbmebVkOPUD98RTZzPzGzwO+3AAAAeElEQVR42iXMsQ3DMAwF0T+CDWQCaQROYEALCBST2oWVWoVIl1KTeOyYSHHdw4FKiJQjQXYV2bvgHFc958eQlkfa7hCIb8EFXZ5Na23Ql41L3xMu1pQWUA6Rc/DPIdIOgU2rNrTCH/4CE5dInNHlr/A1Gx5crGnDD0ZzKBGoxix2AAAAAElFTkSuQmCC"
+    },
+    {
+      "name": "oven_soot.png",
+      "relative_path": "textures/oven_soot.png",
+      "folder": "",
+      "namespace": "",
+      "id": "2",
+      "group": "",
+      "scope": 0,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "5733747f-6211-ab70-2bb5-41183a89ce50",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4AeyRSw6AIAxEy+cW/kX8xvtfDhjFBQmJC1GXzPJl0k6nXDUF9kVjmxQW3WFSDXRXYR5ajH0d8XXsAx/a8vLzU+ScIwDkxRijFHZ6+bcB1loSQkQJUlhIIKUkL2NMOOEJ4ynb7pKGBLnEH96YS3xf4gEAAP//CcM0HQAAAAZJREFUAwAudjbaSekNPgAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "press_iron.png",
+      "relative_path": "textures/press_iron.png",
+      "folder": "",
+      "namespace": "",
+      "id": "3",
+      "group": "",
+      "scope": 0,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "dc9165ab-664a-c57e-7004-8a9d803ca215",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4AeyRSw6AIAxEy+dm/kX8xvtfBBjFBQmJC1GXzPJl0k6nvFAKet+htg3dsqCZJlRao51n1OMY8X5dAy+H4fLzU+ScIwDkxRijFHZ6+bcB1loSQkQJUlhIIKUkL2NMOOEJ4ynb7pKGBLnEH96YS3xf4gEAAP//bdMxHQAAAAZJREFUAwCzOD6awsJfFQAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "press_iron_edge.png",
+      "relative_path": "textures/press_iron_edge.png",
+      "folder": "",
+      "namespace": "",
+      "id": "4",
+      "group": "",
+      "scope": 0,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "27860943-8f77-7da7-c4d1-7980a1c3c275",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdElEQVR4AeyRyQ6AIAxEy/LB7iBu8b+BUTyQkHgQ9cgcXybtdMor1cDsM/RmMCwa3TSgGTv0s0Jr+oSrdYy81u3l56fIe08AKIgxRjns9PJvA5xzJIRIEuSwmEBKSUHW2njCE8Zztt0ljQlKiT+8sZT4vsQDAAD//+DBARwAAAAGSURBVAMANXhGmp2MyMwAAAAASUVORK5CYII="
+    },
+    {
+      "name": "oven_coal.png",
+      "relative_path": "textures/oven_coal.png",
+      "folder": "",
+      "namespace": "",
+      "id": "5",
+      "group": "",
+      "scope": 0,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "ab5ce3e3-7168-940b-b184-94ea705f4b5d",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAd0lEQVR4AeyRxw6AMAxD0/EX7L2H+P9Pa2vGoRISBwoc8fHJShyH16mHpS8wtxnGOkFfRmjzAEMVoyvCE5+a1PIm8w8/30TGGAJAuxhj5MI2L383QGtNQohTAhdmE0gpaZdSyp5wh3GXbVdJbYK/xA/e+Jf4vMQVAAD//4HvPyQAAAAGSURBVAMAJuQ3WoZp+y4AAAAASUVORK5CYII="
+    },
+    {
+      "name": "oven_ember.png",
+      "relative_path": "textures/oven_ember.png",
+      "folder": "",
+      "namespace": "",
+      "id": "6",
+      "group": "",
+      "scope": 0,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "37cf8ede-3dc8-173c-f96e-bbd65cabf1e6",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgElEQVR4AeyRRw6EMBAEx+EHm3e1P9lAEl8mg/iX7SYcLCFxwMCRPpZaMz09PPmc0MZvNNELVfBA4d2Q/S4o/Tvy/3XC6/Bpefo9j37ei4wxBIAGMcbIhfVevm2A1pqEEJMELswmkFLSIKWUPWEJ4y7b5pLaBEeJO7zxKHF9iR0AAAD//140WLYAAAAGSURBVAMA0Z1BaplEaDMAAAAASUVORK5CYII="
+    },
+    {
+      "name": "oven_fireglow.png",
+      "relative_path": "textures/oven_fireglow.png",
+      "folder": "",
+      "namespace": "",
+      "id": "7",
+      "group": "",
+      "scope": 0,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "486d858e-5d21-f1ac-f8a2-331db0a36d24",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgElEQVR4AeyRRw6EMBAEx+Efm3e1j9xAEh8lg3iB7SYcLCFxwMCRPpZaMz09PPmc0MZvNNELVfBA4d2Q/S4o/Tvy/3XC6/Bpefo9j37ei4wxBIAGMcbIhfVevm2A1pqEEJMELswmkFLSIKWUPWEJ4y7b5pLaBEeJO7zxKHF9iR0AAAD//7yyVisAAAAGSURBVAMA229JCsXSxLkAAAAASUVORK5CYII="
+    }
+  ]
+}

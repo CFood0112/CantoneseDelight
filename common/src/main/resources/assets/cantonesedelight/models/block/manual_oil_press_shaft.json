@@ -1,0 +1,152 @@
+{
+  "textures": {
+    "0": "cantonesedelight:block/press_endgrain",
+    "1": "cantonesedelight:block/press_wood",
+    "2": "cantonesedelight:block/press_iron",
+    "3": "cantonesedelight:block/press_iron_edge",
+    "4": "cantonesedelight:block/press_basket",
+    "5": "cantonesedelight:block/press_oil_mark",
+    "particle": "cantonesedelight:block/press_wood"
+  },
+  "elements": [
+    {
+      "name": "press_iron__telescoping_shaft",
+      "from": [
+        7,
+        9,
+        7
+      ],
+      "to": [
+        9,
+        14.15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            5.15
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            5.15
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            5.15
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            5.15
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "press_iron_edge__shaft_front_glint",
+      "from": [
+        7.08,
+        9.02,
+        6.96
+      ],
+      "to": [
+        7.34,
+        14.13,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.26,
+            5.11
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.04,
+            5.11
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.26,
+            5.11
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.04,
+            5.11
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.26,
+            0.04
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.26,
+            0.04
+          ],
+          "texture": "#3"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

@@ -1,0 +1,31 @@
+[18:39:29] [Server thread/INFO] (Minecraft) Preparing level "redteam-isolated"
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM fabric clay after3 stage=READY servings=-3 saved=-3
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM clay reload servings=0
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM crock missing result completed=READY inputs=0 result=0 minecraft:air
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM oil variant=0 output=1 cantonesedelight:cooking_oil escrow=0 minecraft:air processing=false
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM oil variant=1 output=0 minecraft:air escrow=0 minecraft:air processing=false
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM oil variant=2 output=0 minecraft:air escrow=4 cantonesedelight:soybean processing=false
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM drop selected=north pos=(16.5, 300.65, 15.5) safe other sides available
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM drop after160 removed=false pos=(16.5, 299.4375, 15.5)
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM fabric fish shrimp=true bass=true
+[18:39:34] [Server thread/INFO] (cantonesedelight) REDTEAM fabric COMPLETE
+[18:39:34] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:overworld
+[18:39:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:the_end
+[18:39:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:the_nether
+[18:39:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (redteam-isolated): All chunks are saved
+[18:39:51] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "redteam-isolated"
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM neoforge clay after3 stage=READY servings=-3 saved=-3
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM clay reload servings=0
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM crock missing result completed=READY inputs=0 result=0 minecraft:air
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM oil variant=0 output=1 cantonesedelight:cooking_oil escrow=0 minecraft:air processing=false
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM oil variant=1 output=0 minecraft:air escrow=0 minecraft:air processing=false
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM oil variant=2 output=0 minecraft:air escrow=4 cantonesedelight:soybean processing=false
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM drop selected=north pos=(16.5, 300.65, 15.5) safe other sides available
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM drop after160 removed=false pos=(16.5, 299.4375, 15.5)
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM neoforge fish shrimp=true bass=true
+[18:39:56] [Server thread/INFO] [cantonesedelight/]: REDTEAM neoforge COMPLETE
+[18:39:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:overworld
+[18:39:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:the_nether
+[18:39:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:the_end
+[18:39:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (redteam-isolated): All chunks are saved
+BUILD SUCCESSFUL in 50s

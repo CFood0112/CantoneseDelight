@@ -1,0 +1,10 @@
+{
+  "textures": {
+    "0": "cantonesedelight:block/water_spinach_stem_v3",
+    "1": "cantonesedelight:block/water_spinach_vein_v3",
+    "2": "cantonesedelight:block/water_spinach_leaf_v3",
+    "particle": "cantonesedelight:block/water_spinach_stem_v3"
+  },
+  "elements": [],
+  "ambientocclusion": false
+}

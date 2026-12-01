@@ -1,5 +1,11 @@
 # Gate 0 — Gameplay Spec 冲突与歧义
 
+> Gate14A.0（2026-10-28）：Owner撤销“开发美术/声音可作V1非阻塞Known Issue”的旧裁定，明确重分类为**RB-02 Final Art & Visual Assets / Release Blocker**。这不推翻旧Gate功能验收事实；只提升当前发布标准。RB-01保持CLOSED；Gate14.1暂停。当前美术需替换/打磨/签核的内容见 [完整清单](GATE14A0_FINAL_ART_INVENTORY.md)，不借审计改变玩法、数值或Recipe。
+
+> Gate14.0.1（2026-10-28）：**RB-01 CLOSED**。按Owner明确批准的FoodProperties OR既有cooking_ingredients接受普通材料，不依赖真实Recipe候选；水只受既有单charge容量约束。错误组合保持准备/可撤回，唯一完整原料+水匹配才封坛且失败无配方提示。未改两配方/时间/产量/容器/密封状态/存档结构，双端定向与新JVM验证通过。无新玩法歧义或Owner TBD；[Gate14.0.1](GATE1401_VALIDATION.md)。下方RB-01开放记录为修正前历史。
+
+> Gate14.0（2026-10-28）：确认现存跨Gate冲突RB-01：规格§2.1/§9.7要求后续迁移，但生产发酵坛仍用实际候选过滤投料/加水及缺料提示；两端空坛拒收胡萝卜已复现。其余已关闭Gate参数/菜谱/份数/交易与当前数据一致。旧锅铲战斗愿景按最终Gate112/113保持既有属性的要求记录为Stale，不借审计增加武器功能。旧C-02–05/C-07“未决”结论不能直接重开，逐项历史裁定见 [Gate14.0](GATE140_RELEASE_AUDIT.md)。本轮只记录，不改变Gameplay。
+
 > Gate13.1：未发现未解决的正式权威/生产Recipe冲突。发现旧§15.3行文示意曾写先虾酱后通菜，但Gate13.0的§15.0已明确示意不是阶段权威，Gate11.2生产JSON/§5.4/Validation始终一致为通菜+蒜→虾酱。记录并清理过时示意顺序，不改Gameplay，不将其录为配方，也无需新的Owner玩法选择。正式来源按生产Recipe优先逐条核对；缺失/无法读取的source会停止对应条目而不猜测，本轮28条全部通过。无Cookbook Owner TBD。见 [Gate13.1](GATE131_VALIDATION.md)。下方为历史记录。
 
 > Gate13.0：不改变Cookbook正式ID/stack1/Grocer获取，仅将普通Item换成Dedicated-safe只读使用类。权威目的“完整指南”是最终内容目标，本轮按Owner明确范围保留五分类为空，不自动扫描58条Recipe，不设解锁。旧规格§15.3写作风格示例不直接转作正式阶段数据；13.1编辑资料须以当前机器Recipe为玩法权威。测试条目全部审计隔离，正式生产零条目；无新增Gameplay设计冲突或需要Owner选择的基础架构问题。见 [Gate13.0](GATE130_VALIDATION.md)。下方为历史记录。

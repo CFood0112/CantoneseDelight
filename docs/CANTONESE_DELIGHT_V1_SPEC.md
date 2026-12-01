@@ -1,3 +1,5 @@
+ > Gate14A.X.3 Owner update (2026-10-28): Wok ordinary ingredients max16, Crock max8; resource charges excluded. Legacy excess inputs must not be truncated. Fishing uses the same cod+salmon pool recognition on both Loaders, including datapack tables; append without replacing entries when recognized, otherwise log and skip without failure. See GATE14AX3_VALIDATION.md.
+
 # Cantonese Delight V1 — Authoritative Gameplay Specification
 
 > **Status:** Gameplay design baseline for implementation  
@@ -94,7 +96,7 @@ Gate11.2 Wok-specific override: Wok now accepts arbitrary ordinary ItemStacks (i
 
 GUI cooking equipment may accept arbitrary items (Steamer includes dirt/diamonds). No-GUI world-interaction cookware may restrict preparation to broad **cooking materials**, using FoodProperties and coarse data tags, but **must never use actual Recipe membership or candidate viability to decide acceptance**. Legitimate but incorrect ingredients remain withdrawable with no progress, cooking-resource cost or input lock; no red cross, missing/correct ingredient hints or automatic ejection. Non-food materials such as dirt/diamonds/tools may be rejected by coarse classification in world cookware. Existing deliberate stage/start actions remain where specified.
 
-Steamer keeps its accepted arbitrary-input GUI behavior. Clay Pot implements broad cooking-material preparation in Gate10. Wok future specs and Fermentation Crock migration targets adopt this distinction; **neither Wok nor Crock production code is changed in Gate10**. Crock still needs a separate consistency adjustment from its legacy candidate filtering. Dedicated roast-blank slots and Oil Press source/bottle slots remain explicit exceptions.
+Steamer keeps its accepted arbitrary-input GUI behavior. Clay Pot implements broad cooking-material preparation in Gate10; Wok follows its Gate11.2 override above. Gate14.0.1 closes RB-01: Fermentation Crock preparation accepts FoodProperties OR the existing cantonesedelight:cooking_ingredients tag, independently of recipe candidates. Wrong/missing/extra preparations remain editable and silent; actual recipe matching is used only by empty-hand sealing. Dedicated roast-blank slots and Oil Press source/bottle slots remain explicit exceptions.
 
 ---
 
@@ -412,7 +414,7 @@ Counts are a baseline. If implementation discovers an unavoidable technical-only
 
 **Gate11 CLOSED / PASS — Gate11.3 current release (2026-10-27):** production `wok_cooking` RecipeType/Serializer and the eight recipes in §5.4 are active through the existing WokRuntime provider. Owner-frozen parameters: **4 charges/bottle,1 charge/batch,max8; Stage1=160 ticks,Stage2=160 ticks,DONE=300 ticks,OVERCOOKING=200 ticks**. Stage1 at160 waits indefinitely for the first effective stir; Stage2 preparation has no timeout. Every effective stir requests1 point of normal Vanilla tool damage; invalid/early/repeated actions request no damage. The previous batch-removal/oil-retention policy is Owner-approved.
 
-Ordinary ItemStacks of any kind may be inserted during IDLE or Stage2 preparation, regardless of FoodProperties/tags/recipe membership. The spatula and cooking-oil bottle retain their dedicated stir/refill interactions. Invalid combinations remain silent, retain their inputs and cannot start the corresponding stage. An invalid Stage2 does not consume any additional oil beyond the existing Stage1 reservation. Sneak-empty-hand LIFO withdrawal works in IDLE and for the Stage2 suffix only; it cannot cross `StageOneIngredientCount` or withdraw during active cooking. No capacity cap has been introduced.
+Ordinary ItemStacks of any kind may be inserted during IDLE or Stage2 preparation, regardless of FoodProperties/tags/recipe membership. The spatula and cooking-oil bottle retain their dedicated stir/refill interactions. Invalid combinations remain silent, retain their inputs and cannot start the corresponding stage. An invalid Stage2 does not consume any additional oil beyond the existing Stage1 reservation. Sneak-empty-hand LIFO withdrawal works in IDLE and for the Stage2 suffix only; it cannot cross `StageOneIngredientCount` or withdraw during active cooking. Gate14A.X.3: ordinary ingredients are capped at16 total across both stages. At capacity, reject silently before consuming the held item. Water/oil remain separate. Legacy over-capacity inputs load intact and remain withdrawable/removable; new insertion resumes only below16.
 
 Gate11.2 registered the eight planned result IDs; Gate11.3 makes all eight normally edible with Owner-frozen nutrition and existing FD Nourishment through DelightFoodItem, as specified in §5.11. Wok and spatula have the unique shaped Survival recipes in §5.12. No Wok Owner TBD remains. No duplicate ingredient/noodle item is created. Current counts: **74 Items (68 independent +6 BlockItems),19 Blocks,7 BEs,1 Entity,6 Recipe Types/Serializers,3 Menus,57 Recipes**; full planned V1 counts are unchanged. At Gate11.3 only three dishes had complete Survival chains; Gate12.1 now supplies the remaining seasonings through formal Grocer sales without changing Wok gameplay.
 
@@ -561,6 +563,8 @@ If the heat source is removed, overcooking stops.
 Bottled seasonings consumed by cooking must return glass bottles. If inventory insertion fails, drop the remainder next to the Wok rather than deleting it.
 
 ## 5.9 World feedback
+
+2026-11-09 sound/particle production revision: custom short Wok sizzle/stir/stage/ready/overcook/burnt events and paced Vanilla steam/smoke now implement the feedback below. Original timings/oil/yields remain frozen. Goose and Grocer custom sounds are also present as a listening-review revision; see [sound/particle update](SOUND_PARTICLE_UPDATE.md). Technical validation does not replace Owner listening/visual approval.
 
 No numeric HUD is required.
 
@@ -725,7 +729,7 @@ Current Gate10.1 counts: **65 Item (60 independent +5 BlockItems),18 Blocks,6 BE
 
 ## 7.1 Core behavior
 
-Gate 8 Owner revision: the Roasting Oven is a **single block with a dedicated GUI**.
+Owner revision (2026-11-08): the Roasting Oven is a **two-cell-tall appliance with one dedicated GUI**. This supersedes the Gate 8 single-block visual/placement constraint. Lower and upper cells share one Block ID; only the lower cell owns the inventory and ticker. Clicking either half opens that same menu. Placement must reserve both cells; removal of either half removes the pair without duplicate item/inventory drops. Legacy lower-only ovens may fill a safely replaceable upper cell; obstructed legacy ovens pause without overwriting blocks or consuming fuel. The targeted two-block implementation, both-loader server/restart/client-resource regressions, and audit-free builds are **PASS** (2026-11-08); see [two-block update record](ROASTING_OVEN_TWO_BLOCK_UPDATE.md).
 Its seven slots are **3 single-item raw slots, 3 corresponding single-item extraction-only output slots, and 1 shared fuel slot**.
 Each lane accepts any valid roasting recipe. One, two, or three lanes can process independently, including mixed recipes and staggered starts.
 
@@ -772,7 +776,7 @@ Finished roast remains stable indefinitely. No burnt-roast failure in V1.
 
 ## 7.7 Door behavior
 
-No door gameplay, hopper automation, pipes, multiblock, half-cooked items, auto-ejection, or new roast types.
+No door gameplay, hopper automation, pipes, general multiblock framework, half-cooked items, auto-ejection, or new roast types. The two-cell appliance introduced by the 2026-11-08 Owner revision is the sole structural exception.
 Persist all seven inventories, three full-width progress/duration counters, remaining and total fuel time. Advance only during real server block ticking; no world-time or offline catch-up.
 Breaking drops inventory exactly once, with no progress or consumed-heat refund. Reinserted raw blanks start from zero.
 
@@ -1015,14 +1019,14 @@ Opening an unfinished crock returns its original solid ingredients and resets fe
 
 Completed fermentation remains stable indefinitely. No spoilage system.
 
-## 9.7 Gate 4 accepted implementation and initial balance
+## 9.7 Gate 4 accepted balance / Gate14.0.1 exploration consistency
 
-The following describes the accepted **legacy Gate 4 code**, kept unchanged during Gate 9. Its candidate-filtered preparation differs from the new §2.1 target and needs a separate later consistency adjustment; do not treat its old ingredient rejection as the future exploration rule.
+Gate14.0.1 replaces legacy candidate-filtered preparation with the §2.1 broad cooking-material rule. All Gate4 recipe inputs, water requirements, times, yields, container handling, sealed/ready behavior and persistence remain unchanged. See GATE1401_VALIDATION.md; the prior RB-01 audit reproduction is historical.
 
 - Craft one crock with seven terracotta in a U shape. No GUI, heat, external fluid API or chunk tickets.
-- Open: add one valid ingredient per right-click; sneak + empty hand withdraws the last solid ingredient. Impossible combinations are rejected. Water is a separate charge, not an ingredient slot.
-- One water potion or water bucket supplies the single required water charge and immediately returns its glass bottle/bucket. Only plain water potions qualify. A second charge or water for a bean-curd-only partial batch is rejected. An open crock's water can be recovered using one empty glass bottle.
-- Empty hand seals exactly one matching complete recipe; ambiguous recipe matches refuse sealing. Sealed batches reject additional inputs; empty hand opens them early and refunds solids, retaining water and clearing progress.
+- Open: add one cooking material per right-click if it has FoodProperties OR belongs to cantonesedelight:cooking_ingredients. No recipe-candidate query is used for admission. Incorrect combinations remain in the open crock and can be withdrawn LIFO with sneak + empty hand, preserving components. Obvious non-food materials are silently rejected. Water is a separate charge, not an ingredient slot.
+- One water potion or water bucket supplies one water charge and immediately returns its glass bottle/bucket. Only plain water potions qualify. Admission checks only the existing one-charge capacity, not partial recipe viability; a second charge is silently rejected without consumption. Extra water does not change the zero-water bean-curd recipe: the open crock's water must be recovered using one supplied empty glass bottle before that recipe can seal.
+- Empty hand seals exactly one matching complete recipe. Missing/incorrect/extra/ambiguous combinations silently remain OPEN with no fermentation progress, water use, input lock or output; no invalid/incomplete/conflict hint is shown. Sealed batches reject additional inputs; empty hand opens them early and refunds solids, retaining water and clearing progress.
 - Initial soy sauce batch: **1 soy_sauce_mash + 1 water charge → 8 soy_sauce**, **120,000 server block-entity ticks** (5 Minecraft days at 20 TPS).
 - Initial bean curd batch: **1 tofu + 1 salt → 4 fermented_bean_curd**, **72,000 server block-entity ticks** (3 Minecraft days at 20 TPS), no extra water. Output reduced from 8 to 4 by the owner's post-Gate-4 balance decision; soy sauce stays at 8.
 - Ready soy sauce: each right-click with glass bottles consumes exactly one empty bottle and collects exactly one serving; remaining servings stay in the crock. Ready bean curd: empty hand collects up to four servings per interaction. Full inventories use the freed hand slot or world drops.
@@ -1051,7 +1055,7 @@ Do not display pressure, RPM, energy, mB or numeric percentages.
 
 The GUI prepares the batch, but the player starts pressing by interacting with the world model's lever/handle.
 
-One interaction starts one full cycle. No repeated clicking minigame.
+One interaction starts one full cycle, processing up to five recipe portions at once (owner update 2026-11-13). No repeated clicking minigame or automatic next cycle.
 
 ## 10.3 V1 oil sources
 
@@ -1092,7 +1096,9 @@ This avoids unnecessary fluid APIs and storage UI.
 - Breaking the block before completion returns inputs; processing progress is not preserved as a portable state.
 - Finished output remains stable indefinitely.
 
-## 10.7 Gate 5 initial balance and implementation
+## 10.7 Per-bottle balance and implementation (batch update 2026-11-13)
+
+The table below defines one recipe portion. One handle press reserves the largest whole number of portions from 1 to 5 allowed by source quantity, glass bottles, oil output space and required byproduct output space. A batch still takes 100 effective ticks, not 100 ticks per bottle. Five soybean portions consume 20 soybeans + 5 bottles and yield 5 oils + 10 meal; five seed portions consume 40 seeds + 5 bottles and yield 5 oils. Partial batches are allowed, but never partial recipe portions. Existing in-progress one-portion saves finish as originally reserved.
 
 | Source | Source count | Glass bottles | Output | Byproduct | Time |
 |---|---:|---:|---|---|---:|
@@ -1103,7 +1109,7 @@ This avoids unnecessary fluid APIs and storage UI.
 - Craft one press with two iron ingots, one stick, five planks and one barrel: `ISI / PBP / PPP` (I iron, S stick, P planks, B barrel).
 - Right-click the body to open the four-slot GUI. Right-click the upper horizontal handle to start exactly one batch. The handle quickly drops to its lowest position at start, then rises smoothly with the existing batch progress/duration and reaches its initial position at completion. This is visual only: 100-tick processing, locking, settlement and persistence are unchanged. Processing is independent of whether a menu remains open; the player may reopen it to watch progress or another player may start the handle while a viewer's menu stays open.
 - At start, the server validates the three-source whitelist, ingredient amount, one empty glass bottle, a unique recipe and both needed output capacities. A full unused byproduct slot does not block seed recipes with no byproduct.
-- Exactly one batch's original ingredients and glass bottle move into server-only escrow; spare input stacks remain visible but both input slots are locked until settlement. Normal clicks, shift-merge, swaps, throws and container removals cannot access the reserved batch. No automatic next batch.
+- Exactly one batch's original ingredients and glass bottles move into server-only escrow; spare input stacks remain visible but both input slots are locked until settlement. Normal clicks, shift-merge, swaps, throws and container removals cannot access the reserved batch. No automatic next batch.
 - Completion checks both output capacities again and commits oil/byproduct together. If an external change unexpectedly blocks output mid-batch, retain the complete escrow and wait; never settle only one product.
 - Unloading or restarting preserves progress, input escrow, unused inputs, processing flag and output snapshots. No world/wall-time catch-up and no chunk forcing. Breaking an unfinished machine drops escrow and unused inputs, losing only progress; breaking after completion drops stored outputs, without returning already consumed inputs.
 - Soybean meal has **65%** Vanilla Composter probability. Fabric uses the Vanilla compostability table; NeoForge uses its native `compostables` data map. `cantonesedelight:goose_food` includes soybean meal as data preparation only; no Goose implementation in Gate 5.
@@ -1285,7 +1291,7 @@ Attacking an adult immediately provokes it and adults within **10 blocks** in on
 
 Food uses `cantonesedelight:goose_food`: soybean, soybean meal, wheat seeds, pumpkin seeds, melon seeds and beetroot seeds. Vanilla TemptGoal, BreedGoal and FollowParentGoal provide attraction, two-parent breeding and gosling following. Parents receive 6000-tick cooldown; babies start at -24000 age ticks and grow normally. The custom `Domestic` flag plus Vanilla age/health/cooldown data persists; warning/attack targets and timers do not persist and restart calm. No owner UUID is introduced.
 
-One Vanilla `AmphibiousPathNavigation` handles land/water, with water path cost relaxed, server-side surface buoyancy and a small shore-collision lift only for dry navigation targets. Bounded local water/shore seeking and cohesion goals favor water and nearby companions without a migration or leader system. Development art is a code-native long-neck white model with orange bill/feet and black eyes, using Vanilla wool material; babies are half size. Temporary Vanilla parrot/goat/fox sounds distinguish calm, warning, attack and hurt. No new animation/sound library is required.
+One Vanilla `AmphibiousPathNavigation` handles land/water, with water path cost relaxed, server-side surface buoyancy and a small shore-collision lift only for dry navigation targets. Bounded local water/shore seeking and cohesion goals favor water and nearby companions without a migration or leader system. Development art is a code-native long-neck white model with orange bill/feet and black eyes, using Vanilla wool material; babies are half size. The 2026-11-09 listening-review revision replaces the temporary parrot/goat/fox proxies with custom mono goose calls for ambient, warning, attack, hurt and death; AI and behavior timings remain unchanged. No new animation/sound library is required.
 
 ## 12.11 Gate 7 post-adjustment — ordinary goose meat
 
@@ -1869,6 +1875,8 @@ Implement trades and the cookbook screen/content.
 ---
 
 # 25. Acceptance checklist
+
+**Current release-quality rule — Owner revision, Gate14A.0 (2026-10-28):** Placeholder/development-quality art and temporary identity resources must not ship in the formal V1 release. KI-01 is superseded by RB-02 Final Art & Visual Assets, an open Release Blocker. RB-01 remains closed by Gate14.0.1. Final integration regression (Gate14.1) is paused until art-blocker closure and further Owner approval. See GATE14A0_FINAL_ART_INVENTORY.md; prior Gate functional/resource-loading PASS records remain historical facts and are not final-art approval. This rule changes release acceptance only, not gameplay, recipes or balance.
 
 V1 should not be considered gameplay-complete until all of the following are true:
 

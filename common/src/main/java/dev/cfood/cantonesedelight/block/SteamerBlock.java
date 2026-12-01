@@ -23,12 +23,17 @@ import net.minecraft.world.phys.shapes.*;
 
 public final class SteamerBlock extends BaseEntityBlock {
     public static final BooleanProperty STEAMING=BooleanProperty.create("steaming");
-    private static final VoxelShape SHAPE=box(1,0,1,15,16,15);
-    public SteamerBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(STEAMING,false));}
+    public static final BooleanProperty COVERED=BooleanProperty.create("covered");
+    public SteamerBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(STEAMING,false).setValue(COVERED,false));}
     @Override public MapCodec<SteamerBlock> codec(){return simpleCodec(SteamerBlock::new);}
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(STEAMING);}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(STEAMING,COVERED);}
+    @Override protected BlockState updateShape(BlockState state,Direction direction,BlockState neighbor,LevelAccessor level,BlockPos pos,BlockPos neighborPos){
+        if(direction==Direction.UP)return state.setValue(COVERED,neighbor.is(this));
+        return super.updateShape(state,direction,neighbor,level,pos,neighborPos);
+    }
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
-    @Override protected VoxelShape getShape(BlockState state,BlockGetter l,BlockPos p,CollisionContext c){return SHAPE;}
+    @Override protected VoxelShape getShape(BlockState state,BlockGetter l,BlockPos p,CollisionContext c){return state.getValue(COVERED)?ModelInteractionShapes.STEAMER_OPEN_OUTLINE:ModelInteractionShapes.STEAMER_OUTLINE;}
+    @Override protected VoxelShape getCollisionShape(BlockState state,BlockGetter l,BlockPos p,CollisionContext c){return state.getValue(COVERED)?ModelInteractionShapes.STEAMER_OPEN:ModelInteractionShapes.STEAMER;}
     @Override public BlockEntity newBlockEntity(BlockPos p,BlockState state){return new SteamerBlockEntity(p,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide?null:createTickerHelper(type,ModBlockEntities.STEAMER.get(),SteamerBlockEntity::tick);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c){
@@ -59,6 +64,6 @@ public final class SteamerBlock extends BaseEntityBlock {
     @Override public void animateTick(BlockState state,Level level,BlockPos pos,RandomSource random){
         if(SteamerBlockEntity.isSteamer(level,pos.above()))return;int active=0;
         for(int i=0;i<3&&SteamerBlockEntity.isSteamer(level,pos.below(i));i++)if(level.getBlockState(pos.below(i)).getValue(STEAMING))active++;
-        if(active>0&&random.nextInt(4)<active)level.addParticle(ParticleTypes.CLOUD,pos.getX()+.3+random.nextDouble()*.4,pos.getY()+1.05,pos.getZ()+.3+random.nextDouble()*.4,0,.025,0);
+        if(active>0&&random.nextInt(5)<active)level.addParticle(ParticleTypes.CLOUD,pos.getX()+.38+random.nextDouble()*.24,pos.getY()+.36,pos.getZ()+.38+random.nextDouble()*.24,0,.018,0);
     }
 }

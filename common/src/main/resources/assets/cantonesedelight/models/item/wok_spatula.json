@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "cantonesedelight:item/placeholder_spatula"
+    "layer0": "cantonesedelight:item/wok_spatula"
   }
 }

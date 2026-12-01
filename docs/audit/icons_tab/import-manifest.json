@@ -1,0 +1,161 @@
+{
+  "dishes": 29,
+  "backup": "local/icon-revision/before-import-1794655966238",
+  "items": [
+    {
+      "id": "beef_chow_fun",
+      "source": "local/item-icon-drafts/beef_chow_fun.png",
+      "sha256": "7e47415efbef21915d7e2ca68411e6b7835733aa60682e9ef9c8c8fe8a0e7121"
+    },
+    {
+      "id": "shrimp_scrambled_eggs",
+      "source": "local/item-icon-drafts-v1/shrimp_scrambled_eggs.png",
+      "sha256": "11376ef2153b11ee2a69e6f1fb4831f2aee660a8fc6d1c5d357ef82c24a206c8"
+    },
+    {
+      "id": "pineapple_sweet_and_sour_pork",
+      "source": "local/item-icon-drafts-v1/pineapple_sweet_and_sour_pork.png",
+      "sha256": "0d10cd5e4c82e4db33ebaa58206e458a430ba74da8c29e6bb6b2d2860352797c"
+    },
+    {
+      "id": "soy_sauce_shrimp",
+      "source": "local/item-icon-drafts-v1/soy_sauce_shrimp.png",
+      "sha256": "0f0126a4782d08ccf777f0399d93dc9458981bcd6a81a4f195ce34c856562e09"
+    },
+    {
+      "id": "soy_sauce_fried_noodles",
+      "source": "local/item-icon-drafts-v1/soy_sauce_fried_noodles.png",
+      "sha256": "23babb07e494f5e86bf630237f2ffb8bd9110bc44892deb8cbc0e9722393e391"
+    },
+    {
+      "id": "ginger_scallion_beef",
+      "source": "local/item-icon-drafts-v1/ginger_scallion_beef.png",
+      "sha256": "d4837ebc2743453de13eabe97e069f4e9a909077a4211f1bfaad74e02a153920"
+    },
+    {
+      "id": "shrimp_paste_water_spinach",
+      "source": "local/item-icon-drafts-v1/shrimp_paste_water_spinach.png",
+      "sha256": "79805b7804b4daa97cb92aa9754084f594f6d46a5398ac43f396304c9ea54b40"
+    },
+    {
+      "id": "fermented_bean_curd_water_spinach",
+      "source": "local/item-icon-drafts-v1/fermented_bean_curd_water_spinach.png",
+      "sha256": "c11278d13986412b94a1e13d52df58c4f729396ed745762226c1dfd0f4f08dd5"
+    },
+    {
+      "id": "sizzling_chicken_claypot",
+      "source": "local/item-icon-drafts-v1/sizzling_chicken_claypot.png",
+      "sha256": "a924bcc83c16785d8fa00540f0456bf9e19cbee1de1f38c96f8ed1bb21370981"
+    },
+    {
+      "id": "hakka_stuffed_tofu_claypot",
+      "source": "local/item-icon-drafts-v1/hakka_stuffed_tofu_claypot.png",
+      "sha256": "d1101b33716c959a51323b5d9afcbd084e50bae95c3f77aab54d486355c7c39f"
+    },
+    {
+      "id": "cantonese_sausage_claypot_rice",
+      "source": "local/item-icon-drafts/cantonese_sausage_claypot_rice.png",
+      "sha256": "c4ec7d8c21c1ce1c7e7a3cfc3691673d6ff2c388a2d3b755dfbdb8c48ac16941"
+    },
+    {
+      "id": "fermented_bean_curd_chicken",
+      "source": "local/item-icon-drafts-v1/fermented_bean_curd_chicken.png",
+      "sha256": "bf19805b623b5796719d53d8607829cfa7eb03315b77f891330f059317a4830e"
+    },
+    {
+      "id": "shrimp_congee",
+      "source": "local/item-icon-drafts-v1/shrimp_congee.png",
+      "sha256": "3f09d5414059b6f94daeafb92d18061ecbc78ccd4e8df0238c2b0df7b170374a"
+    },
+    {
+      "id": "garlic_vermicelli_shrimp_claypot",
+      "source": "local/item-icon-drafts-v1/garlic_vermicelli_shrimp_claypot.png",
+      "sha256": "9376763c0acf9e644377003a90c855ad05e70182cfb889b3a29ae2e223ff4ef2"
+    },
+    {
+      "id": "steamed_sea_bass",
+      "source": "local/item-icon-drafts-v1/steamed_sea_bass.png",
+      "sha256": "d5869f49406dcd25a6773ff9dc2d29a48f7995ec6655bbbd7d0be667141ccf02"
+    },
+    {
+      "id": "stuffed_bell_pepper",
+      "source": "local/item-icon-drafts-v1/stuffed_bell_pepper.png",
+      "sha256": "e7ffb43a60d351e544ca69c26ecac84ee415391e4861cc71f104fbc9b9e20982"
+    },
+    {
+      "id": "steamed_garlic_vermicelli_shrimp",
+      "source": "local/item-icon-drafts-v1/steamed_garlic_vermicelli_shrimp.png",
+      "sha256": "4d5cb8e288c3bf21dab392aa3384e276e1c04124e58be4a0513cc1141687f092"
+    },
+    {
+      "id": "steamed_egg_custard",
+      "source": "local/item-icon-drafts-v1/steamed_egg_custard.png",
+      "sha256": "6d034068e1e24e137cab90cd4cd8f3080ccd32c157ff0dd566f6c440bac6069a"
+    },
+    {
+      "id": "roast_goose_portion",
+      "source": "local/item-icon-drafts-v1/roast_goose_portion.png",
+      "sha256": "af0328e1697f2e61e3b56ac1712cb4c1df731cd20fb9c61ce119bce9dfb4d762"
+    },
+    {
+      "id": "roast_chicken_portion",
+      "source": "local/item-icon-drafts-v1/roast_chicken_portion.png",
+      "sha256": "c590bbb9bb46b10bf23cb1cf201c779520b199c9157de1992e3d1d0d2ff83828"
+    },
+    {
+      "id": "crispy_roast_pork_portion",
+      "source": "local/item-icon-drafts-v1/crispy_roast_pork_portion.png",
+      "sha256": "23083118ec1dba3b4ad4c480e7250f6172e89a54c8fa7b24ce1e6146e2805f7c"
+    },
+    {
+      "id": "char_siu_portion",
+      "source": "local/item-icon-drafts/char_siu_portion.png",
+      "sha256": "76cbe33b6e49dabf5f982db0c59009e8a73996db42ccf9714a12af61fab03651"
+    },
+    {
+      "id": "roast_goose",
+      "source": "local/item-icon-drafts-v1/roast_goose.png",
+      "sha256": "b7af5a863e9df9606efb8b25e72bf0f01d2d2a0685d56c185e1d174572cbe459"
+    },
+    {
+      "id": "roast_chicken",
+      "source": "local/item-icon-drafts-v1/roast_chicken.png",
+      "sha256": "834eb0a4d848f9a3589499ee8b639e054ffd8208f7b7018258b609466acb5349"
+    },
+    {
+      "id": "crispy_roast_pork",
+      "source": "local/item-icon-drafts-v1/crispy_roast_pork.png",
+      "sha256": "07ed730e37cc2965361155c301f314461a3157283d5b564479516c2557091bde"
+    },
+    {
+      "id": "char_siu",
+      "source": "local/item-icon-drafts/char_siu.png",
+      "sha256": "f0e25d5af4e5ad727b672d6407ab83ed8cd3bbaea4b1f13913e8cdac34470589"
+    },
+    {
+      "id": "cantonese_sausage",
+      "source": "local/item-icon-drafts/cantonese_sausage.png",
+      "sha256": "8b016ce6659e3ad692dcfb245056992f49c56548c67b731d92cd0d2c0361966b"
+    },
+    {
+      "id": "cooked_goose_meat",
+      "source": "local/item-icon-drafts/cooked_goose_meat.png",
+      "sha256": "867efe7d88bf3da9bb1835638046bc70c02d7fb80a9e4d9090bb160824505c52"
+    },
+    {
+      "id": "crispy_rice",
+      "source": "local/item-icon-drafts-v1/crispy_rice.png",
+      "sha256": "b38511472231ab1b21bb291d254b7aa620945cc8f54f89f097c3762b179dfae6"
+    },
+    {
+      "id": "sea_bass",
+      "source": "local/icon-revision/sea_bass.png",
+      "sha256": "ff21d2137d38d8b194a8b2280ff5413c55e1eb9b840d37490e3571eb7797773f"
+    },
+    {
+      "id": "wok_spatula",
+      "source": "local/icon-revision/wok_spatula.png",
+      "sha256": "d0fe29211138e4c4a2f43d98bafa250d3f4044ef498dfdd8d57db36f4ee8193d"
+    }
+  ]
+}

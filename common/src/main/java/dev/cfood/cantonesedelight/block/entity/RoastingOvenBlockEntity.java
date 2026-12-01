@@ -48,6 +48,10 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     }
     public static void tick(Level level,BlockPos pos,BlockState state,RoastingOvenBlockEntity oven){
         if(level.isClientSide)return;
+        if(!RoastingOvenBlock.ensureStructure(level,pos,state)){
+            if(state.getValue(RoastingOvenBlock.LIT))level.setBlock(pos,state.setValue(RoastingOvenBlock.LIT,false),3);
+            return;
+        }
         var recipes=new RoastingRecipe[3];boolean work=false;
         for(int i=0;i<3;i++){
             recipes[i]=oven.eligible(i);work|=recipes[i]!=null;

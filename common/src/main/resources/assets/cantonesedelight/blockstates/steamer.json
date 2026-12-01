@@ -1,10 +1,10 @@
 {
   "variants": {
-    "steaming=false": {
+    "covered=false": {
       "model": "cantonesedelight:block/steamer"
     },
-    "steaming=true": {
-      "model": "cantonesedelight:block/steamer"
+    "covered=true": {
+      "model": "cantonesedelight:block/steamer_open"
     }
   }
 }

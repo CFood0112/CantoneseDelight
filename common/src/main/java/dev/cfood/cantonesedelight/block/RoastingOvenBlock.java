@@ -4,8 +4,10 @@ import com.mojang.serialization.MapCodec;
 import dev.cfood.cantonesedelight.block.entity.RoastingOvenBlockEntity;
 import dev.cfood.cantonesedelight.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -14,26 +16,90 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.*;
+import java.util.List;
 
+/** One two-block appliance: only the lower half owns inventory and ticks. */
 public final class RoastingOvenBlock extends BaseEntityBlock {
     public static final BooleanProperty LIT=BlockStateProperties.LIT;
     public static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;
-    public RoastingOvenBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(LIT,false).setValue(FACING,net.minecraft.core.Direction.NORTH));}
+    public static final EnumProperty<DoubleBlockHalf> HALF=BlockStateProperties.DOUBLE_BLOCK_HALF;
+    public RoastingOvenBlock(Properties properties){
+        super(properties);
+        registerDefaultState(stateDefinition.any().setValue(LIT,false).setValue(FACING,Direction.NORTH).setValue(HALF,DoubleBlockHalf.LOWER));
+    }
     @Override public MapCodec<RoastingOvenBlock> codec(){return simpleCodec(RoastingOvenBlock::new);}
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(LIT,FACING);}
-    @Override public BlockState getStateForPlacement(BlockPlaceContext context){return defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(LIT,FACING,HALF);}
+    @Override public BlockState getStateForPlacement(BlockPlaceContext context){
+        var level=context.getLevel();var pos=context.getClickedPos();
+        if(pos.getY()>=level.getMaxBuildHeight()-1||!level.getBlockState(pos.above()).canBeReplaced(context))return null;
+        var state=defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());
+        var collision=context.getPlayer()==null?CollisionContext.empty():CollisionContext.of(context.getPlayer());
+        return level.isUnobstructed(state.setValue(HALF,DoubleBlockHalf.UPPER),pos.above(),collision)?state:null;
+    }
+    @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,LivingEntity placer,ItemStack stack){
+        super.setPlacedBy(level,pos,state,placer,stack);
+        if(!level.isClientSide&&state.getValue(HALF)==DoubleBlockHalf.LOWER)
+            level.setBlock(pos.above(),state.setValue(HALF,DoubleBlockHalf.UPPER),Block.UPDATE_ALL);
+    }
+    public static BlockPos lowerPosition(BlockPos pos,BlockState state){return state.getValue(HALF)==DoubleBlockHalf.UPPER?pos.below():pos;}
+    private boolean lower(BlockState state){return state.is(this)&&state.getValue(HALF)==DoubleBlockHalf.LOWER;}
+    private boolean upper(BlockState state){return state.is(this)&&state.getValue(HALF)==DoubleBlockHalf.UPPER;}
+    @Override protected BlockState updateShape(BlockState state,Direction direction,BlockState neighbor,LevelAccessor level,BlockPos pos,BlockPos neighborPos){
+        if(state.getValue(HALF)==DoubleBlockHalf.UPPER&&direction==Direction.DOWN){
+            if(!lower(neighbor))return Blocks.AIR.defaultBlockState();
+            return state.setValue(FACING,neighbor.getValue(FACING)).setValue(LIT,neighbor.getValue(LIT));
+        }
+        // Lower halves in older saves keep their inventory until a safe upper cell is available.
+        return super.updateShape(state,direction,neighbor,level,pos,neighborPos);
+    }
+    /** Repairs legacy single-block ovens without overwriting blocks or consuming fuel. */
+    public static boolean ensureStructure(Level level,BlockPos pos,BlockState state){
+        if(state.getValue(HALF)!=DoubleBlockHalf.LOWER)return false;
+        var above=pos.above();var other=level.getBlockState(above);
+        if(above.getY()>=level.getMaxBuildHeight())return false;
+        var desired=state.setValue(HALF,DoubleBlockHalf.UPPER);
+        if(other.is(state.getBlock())&&other.getValue(HALF)==DoubleBlockHalf.UPPER){
+            if(other!=desired)level.setBlock(above,desired,Block.UPDATE_ALL);
+            return true;
+        }
+        // Command-created and legacy ovens also respect living entities in the upper cell.
+        if(other.canBeReplaced()&&level.isUnobstructed(desired,above,CollisionContext.empty()))
+            return level.setBlock(above,desired,Block.UPDATE_ALL);
+        return false;
+    }
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
-    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new RoastingOvenBlockEntity(pos,state);}
-    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide?null:createTickerHelper(type,ModBlockEntities.ROASTING_OVEN.get(),RoastingOvenBlockEntity::tick);}
-    private InteractionResult open(Level level,BlockPos pos,Player player){
-        if(!level.isClientSide&&player instanceof ServerPlayer sp&&level.getBlockEntity(pos) instanceof RoastingOvenBlockEntity oven)dev.architectury.registry.menu.MenuRegistry.openMenu(sp,oven);
+    @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.block();}
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return state.getValue(HALF)==DoubleBlockHalf.LOWER?new RoastingOvenBlockEntity(pos,state):null;}
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
+        return level.isClientSide||state.getValue(HALF)==DoubleBlockHalf.UPPER?null:createTickerHelper(type,ModBlockEntities.ROASTING_OVEN.get(),RoastingOvenBlockEntity::tick);
+    }
+    private InteractionResult open(BlockState state,Level level,BlockPos pos,Player player){
+        var root=lowerPosition(pos,state);
+        if(!level.isClientSide&&player instanceof ServerPlayer sp&&level.getBlockEntity(root) instanceof RoastingOvenBlockEntity oven)
+            dev.architectury.registry.menu.MenuRegistry.openMenu(sp,oven);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
-    @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){open(level,pos,player);return ItemInteractionResult.sidedSuccess(level.isClientSide);}
-    @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){return open(level,pos,player);}
+    @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){open(state,level,pos,player);return ItemInteractionResult.sidedSuccess(level.isClientSide);}
+    @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){return open(state,level,pos,player);}
+    @Override protected List<ItemStack> getDrops(BlockState state,LootParams.Builder builder){
+        return state.getValue(HALF)==DoubleBlockHalf.UPPER?List.of():super.getDrops(state,builder);
+    }
+    @Override public BlockState playerWillDestroy(Level level,BlockPos pos,BlockState state,Player player){
+        // Removing the lower cell directly avoids spawning a machine item for creative upper-half breaks.
+        if(!level.isClientSide&&player.isCreative()&&state.getValue(HALF)==DoubleBlockHalf.UPPER&&lower(level.getBlockState(pos.below())))
+            level.removeBlock(pos.below(),false);
+        return super.playerWillDestroy(level,pos,state,player);
+    }
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState replacement,boolean moving){
-        if(!state.is(replacement.getBlock())&&!level.isClientSide&&level.getBlockEntity(pos) instanceof RoastingOvenBlockEntity oven)oven.dropContents();
+        if(!state.is(replacement.getBlock())&&!level.isClientSide){
+            if(state.getValue(HALF)==DoubleBlockHalf.LOWER){
+                if(level.getBlockEntity(pos) instanceof RoastingOvenBlockEntity oven)oven.dropContents();
+                if(upper(level.getBlockState(pos.above())))level.removeBlock(pos.above(),false);
+            }else if(lower(level.getBlockState(pos.below())))level.destroyBlock(pos.below(),true);
+        }
         super.onRemove(state,level,pos,replacement,moving);
     }
 }

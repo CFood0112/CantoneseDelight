@@ -1,28 +1,52 @@
 {
   "variants": {
-    "age=0": {
+    "age=0,half=lower": {
       "model": "cantonesedelight:block/ginger_stage0"
     },
-    "age=1": {
+    "age=0,half=upper": {
+      "model": "cantonesedelight:block/ginger_upper_proxy"
+    },
+    "age=1,half=lower": {
       "model": "cantonesedelight:block/ginger_stage1"
     },
-    "age=2": {
+    "age=1,half=upper": {
+      "model": "cantonesedelight:block/ginger_upper_proxy"
+    },
+    "age=2,half=lower": {
       "model": "cantonesedelight:block/ginger_stage2"
     },
-    "age=3": {
+    "age=2,half=upper": {
+      "model": "cantonesedelight:block/ginger_upper_proxy"
+    },
+    "age=3,half=lower": {
       "model": "cantonesedelight:block/ginger_stage3"
     },
-    "age=4": {
+    "age=3,half=upper": {
+      "model": "cantonesedelight:block/ginger_upper_proxy"
+    },
+    "age=4,half=lower": {
       "model": "cantonesedelight:block/ginger_stage4"
     },
-    "age=5": {
+    "age=4,half=upper": {
+      "model": "cantonesedelight:block/ginger_upper_proxy"
+    },
+    "age=5,half=lower": {
       "model": "cantonesedelight:block/ginger_stage5"
     },
-    "age=6": {
+    "age=5,half=upper": {
+      "model": "cantonesedelight:block/ginger_upper_proxy"
+    },
+    "age=6,half=lower": {
       "model": "cantonesedelight:block/ginger_stage6"
     },
-    "age=7": {
+    "age=6,half=upper": {
+      "model": "cantonesedelight:block/ginger_upper_proxy"
+    },
+    "age=7,half=lower": {
       "model": "cantonesedelight:block/ginger_stage7"
+    },
+    "age=7,half=upper": {
+      "model": "cantonesedelight:block/ginger_upper_proxy"
     }
   }
 }

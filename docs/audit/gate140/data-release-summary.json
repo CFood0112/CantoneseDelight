@@ -1,0 +1,25 @@
+{
+  "OwnDataReferencesChecked": 335,
+  "DataProblems": [],
+  "MissingOptionalTagTranslations": [
+    "en_us/tag.item.cantonesedelight.cooking_ingredients",
+    "zh_cn/tag.item.cantonesedelight.cooking_ingredients",
+    "zh_hk/tag.item.cantonesedelight.cooking_ingredients"
+  ],
+  "Release": [
+    {
+      "LocalPathOrAuditLeaks": [],
+      "SHA256": "8eb49041c58869d73e0222d9ce2f5c7b51bf11bbca84d1047d9ab8e44d4c8f39",
+      "Side": "fabric",
+      "ForeignAssets": [],
+      "Recipes": 58
+    },
+    {
+      "LocalPathOrAuditLeaks": [],
+      "SHA256": "c227159be954afe0bcfc5ab69ca451d9fde35f33bd91770cc359bca8122c32cc",
+      "Side": "neoforge",
+      "ForeignAssets": [],
+      "Recipes": 58
+    }
+  ]
+}

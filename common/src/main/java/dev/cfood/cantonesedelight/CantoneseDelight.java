@@ -14,8 +14,10 @@ public final class CantoneseDelight {
     private CantoneseDelight() {}
 
     public static void init() {
+        dev.cfood.cantonesedelight.registry.ModSounds.register();
         ModBlocks.register();
         ModItems.register();
+        dev.cfood.cantonesedelight.registry.ModCreativeTabs.register();
         dev.cfood.cantonesedelight.registry.ModVillagers.register();
         dev.cfood.cantonesedelight.registry.ModEntities.register();
         dev.cfood.cantonesedelight.registry.ModBlockEntities.register();

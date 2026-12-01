@@ -10,6 +10,9 @@ public final class Gate1FabricClient implements ClientModInitializer {
     private int titleTicks;
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if(Boolean.getBoolean("cantonesedelight.soundParticleClientAudit")){SoundParticleClientAudit.tick(client,"fabric");return;}
+            if(Boolean.getBoolean("cantonesedelight.modelImportClientAudit")){ModelImportClientAudit.tick(client,"fabric",state -> net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(state)==net.minecraft.client.renderer.RenderType.solid());return;}
+            if(Boolean.getBoolean("cantonesedelight.twoBlockOvenClientAudit")){TwoBlockOvenClientAudit.tick(client,"fabric");return;}
             if(Boolean.getBoolean("cantonesedelight.gate131ClientAudit")){Gate131ClientAudit.tick(client,"fabric");return;}
             if(Boolean.getBoolean("cantonesedelight.gate130ClientAudit")){Gate130ClientAudit.tick(client,"fabric");return;}
             if(Boolean.getBoolean("cantonesedelight.gate10ClientAudit")){Gate10ClientAudit.tick(client,"fabric");return;}

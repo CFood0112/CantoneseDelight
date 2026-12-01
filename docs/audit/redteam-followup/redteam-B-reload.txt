@@ -1,0 +1,37 @@
+[18:44:54] [Server thread/INFO] (Minecraft) Preparing level "redteam-isolated"
+[18:44:56] [Server thread/INFO] (cantonesedelight) REDTEAM injected runtime fish fixture
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM fabric RELOAD SUCCESS
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM fabric clay after3 stage=READY servings=-3 saved=-3
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM clay reload servings=0
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM crock missing result completed=READY inputs=0 result=0 minecraft:air
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM oil variant=0 output=1 cantonesedelight:cooking_oil escrow=0 minecraft:air processing=false
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM oil variant=1 output=0 minecraft:air escrow=0 minecraft:air processing=false
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM oil variant=2 output=0 minecraft:air escrow=4 cantonesedelight:soybean processing=false
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM drop hazard=Block{minecraft:stone} selected=north pos=(16.5, 300.65, 15.5) safe other sides available
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM drop after160 removed=false pos=(16.5, 300.0, 15.5)
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM drop hazard=Block{minecraft:campfire} selected=north pos=(16.5, 300.65, 15.5) safe other sides available
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM drop after160 removed=false pos=(16.5, 299.4375, 15.5)
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM drop hazard=Block{minecraft:fire} selected=north pos=(16.5, 300.65, 15.5) safe other sides available
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM drop after160 removed=true pos=(16.5, 297.9839398794303, 15.5)
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM drop hazard=Block{minecraft:lava} selected=north pos=(16.5, 300.65, 15.5) safe other sides available
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM drop after160 removed=true pos=(16.5, 299.1548729078723, 15.5)
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM fabric pool entries=[minecraft:stick]
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM fabric fish no recognizable pool No recognizable cod/salmon pool; refusing to replace fishing loot
+[18:44:57] [Server thread/INFO] (cantonesedelight) REDTEAM fabric COMPLETE
+[18:44:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:overworld
+[18:44:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:the_end
+[18:44:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:the_nether
+[18:44:57] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (redteam-isolated): All chunks are saved
+[18:45:15] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "redteam-isolated"
+[18:45:16] [Server thread/INFO] [cantonesedelight/]: REDTEAM injected runtime fish fixture
+[18:45:17] [Worker-Main-1/ERROR] [ne.ne.bu.EventBus/EVENTBUS]: Exception caught during firing event: No recognizable cod/salmon pool; refusing to replace fishing loot
+[18:45:17] [Server thread/ERROR] [cantonesedelight/]: REDTEAM FAILED
+	at TRANSFORMER/generated_3121e79@1/dev.cfood.cantonesedelight.audit.RedTeamAudit$1.lambda$tick$0(RedTeamAudit.java:51) ~[13307320952864086868.jar%23206!/:?] {re:classloading}
+	at TRANSFORMER/generated_3121e79@1/dev.cfood.cantonesedelight.audit.RedTeamAudit$1.tick(RedTeamAudit.java:51) ~[13307320952864086868.jar%23206!/:?] {re:classloading}
+	at TRANSFORMER/generated_3121e79@1/dev.cfood.cantonesedelight.audit.RedTeamAudit$1.tick(RedTeamAudit.java:51) ~[13307320952864086868.jar%23206!/:?] {re:classloading}
+[18:45:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:overworld
+[18:45:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:the_nether
+[18:45:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[redteam-isolated]'/minecraft:the_end
+[18:45:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (redteam-isolated): All chunks are saved
+FAILURE: Build failed with an exception.
+BUILD FAILED in 42s

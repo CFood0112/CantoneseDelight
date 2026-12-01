@@ -1,0 +1,126 @@
+{
+  "Registry": [
+    {
+      "Kind": "Item",
+      "Planned": 75,
+      "Implemented": 75,
+      "Missing": [],
+      "Unexpected": [],
+      "Duplicate": []
+    },
+    {
+      "Kind": "Block",
+      "Planned": 20,
+      "Implemented": 20,
+      "Missing": [],
+      "Unexpected": [],
+      "Duplicate": []
+    },
+    {
+      "Kind": "BlockEntity",
+      "Planned": 7,
+      "Implemented": 7,
+      "Missing": [],
+      "Unexpected": [],
+      "Duplicate": []
+    },
+    {
+      "Kind": "Entity",
+      "Planned": 1,
+      "Implemented": 1,
+      "Missing": [],
+      "Unexpected": [],
+      "Duplicate": []
+    },
+    {
+      "Kind": "RecipeType",
+      "Planned": 6,
+      "Implemented": 6,
+      "Missing": [],
+      "Unexpected": [],
+      "Duplicate": []
+    },
+    {
+      "Kind": "Serializer",
+      "Planned": 6,
+      "Implemented": 6,
+      "Missing": [],
+      "Unexpected": [],
+      "Duplicate": []
+    },
+    {
+      "Kind": "Menu",
+      "Planned": 3,
+      "Implemented": 3,
+      "Missing": [],
+      "Unexpected": [],
+      "Duplicate": []
+    },
+    {
+      "Kind": "Profession",
+      "Planned": 1,
+      "Implemented": 1,
+      "Missing": [],
+      "Unexpected": [],
+      "Duplicate": []
+    },
+    {
+      "Kind": "POI",
+      "Planned": 1,
+      "Implemented": 1,
+      "Missing": [],
+      "Unexpected": [],
+      "Duplicate": []
+    }
+  ],
+  "ResourceProblems": [],
+  "ResourceReferencesChecked": 386,
+  "LanguageCounts": [
+    "en_us=226",
+    "zh_cn=226",
+    "zh_hk=226"
+  ],
+  "Recipes": 58,
+  "KeywordHits": 143,
+  "KeywordScope": [
+    {
+      "Name": "Audit/dev tooling",
+      "Count": 24
+    },
+    {
+      "Name": "Documentation/build",
+      "Count": 79
+    },
+    {
+      "Name": "Production",
+      "Count": 40
+    }
+  ],
+  "TrackedRuntimeFiles": [],
+  "LocalPathHits": 3,
+  "AllBlockItemSubclasses": [
+    "bell_pepper",
+    "clay_pot",
+    "fermentation_crock",
+    "garlic",
+    "ginger",
+    "grocery_shelf",
+    "manual_oil_press",
+    "raw_cantonese_sausage",
+    "roasting_oven",
+    "scallion",
+    "soybean",
+    "steamer",
+    "water_spinach",
+    "wok"
+  ],
+  "FunctionalBlockItems": [
+    "clay_pot",
+    "fermentation_crock",
+    "grocery_shelf",
+    "manual_oil_press",
+    "roasting_oven",
+    "steamer",
+    "wok"
+  ]
+}

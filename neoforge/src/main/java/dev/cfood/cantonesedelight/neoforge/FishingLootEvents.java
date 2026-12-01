@@ -12,7 +12,9 @@ public final class FishingLootEvents {
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void load(LootTableLoadEvent event){
         if(event.getName().equals(BuiltInLootTables.FISHING_FISH.location())){
-            var pool=FishingCandidates.primaryPool(event.getTable());
+            var found=FishingCandidates.findPool(event.getTable());
+            if(found.isEmpty()){FishingCandidates.skipped();return;}
+            var pool=found.get();
             if(pool.isFrozen())throw new IllegalStateException("Fishing pool frozen before append");
             FishingCandidates.append(pool);
         }

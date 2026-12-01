@@ -1,0 +1,20 @@
+[
+  {
+    "loader": "fabric",
+    "jar": "C:\\Users\\CFood\\Desktop\\work\\mcmod\\Cantonese_Delight\\fabric\\build\\libs\\cantonesedelight-fabric-0.1.0-gate13.1.jar",
+    "sha256": "BDD91E4CAB9E2F382A439BD66E08E20EDF0D9C1A85C87760885B0C202AE7142D",
+    "models": 74,
+    "textures": 72,
+    "packaged_files_verified": 146,
+    "result": "PASS"
+  },
+  {
+    "loader": "neoforge",
+    "jar": "C:\\Users\\CFood\\Desktop\\work\\mcmod\\Cantonese_Delight\\neoforge\\build\\libs\\cantonesedelight-neoforge-0.1.0-gate13.1.jar",
+    "sha256": "F2595645D51A7BBE1E5E762BFDDCE81938161FAE80CCE70024D4EDD30CDC9085",
+    "models": 74,
+    "textures": 72,
+    "packaged_files_verified": 146,
+    "result": "PASS"
+  }
+]

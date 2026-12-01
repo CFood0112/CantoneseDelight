@@ -1,35 +1,67 @@
 {
   "variants": {
-    "facing=north,lit=false": {
+    "facing=north,half=lower,lit=false": {
       "model": "cantonesedelight:block/roasting_oven",
       "y": 0
     },
-    "facing=north,lit=true": {
+    "facing=north,half=lower,lit=true": {
       "model": "cantonesedelight:block/roasting_oven_lit",
       "y": 0
     },
-    "facing=east,lit=false": {
+    "facing=north,half=upper,lit=false": {
+      "model": "cantonesedelight:block/roasting_oven_upper",
+      "y": 0
+    },
+    "facing=north,half=upper,lit=true": {
+      "model": "cantonesedelight:block/roasting_oven_upper",
+      "y": 0
+    },
+    "facing=east,half=lower,lit=false": {
       "model": "cantonesedelight:block/roasting_oven",
       "y": 90
     },
-    "facing=east,lit=true": {
+    "facing=east,half=lower,lit=true": {
       "model": "cantonesedelight:block/roasting_oven_lit",
       "y": 90
     },
-    "facing=south,lit=false": {
+    "facing=east,half=upper,lit=false": {
+      "model": "cantonesedelight:block/roasting_oven_upper",
+      "y": 90
+    },
+    "facing=east,half=upper,lit=true": {
+      "model": "cantonesedelight:block/roasting_oven_upper",
+      "y": 90
+    },
+    "facing=south,half=lower,lit=false": {
       "model": "cantonesedelight:block/roasting_oven",
       "y": 180
     },
-    "facing=south,lit=true": {
+    "facing=south,half=lower,lit=true": {
       "model": "cantonesedelight:block/roasting_oven_lit",
       "y": 180
     },
-    "facing=west,lit=false": {
+    "facing=south,half=upper,lit=false": {
+      "model": "cantonesedelight:block/roasting_oven_upper",
+      "y": 180
+    },
+    "facing=south,half=upper,lit=true": {
+      "model": "cantonesedelight:block/roasting_oven_upper",
+      "y": 180
+    },
+    "facing=west,half=lower,lit=false": {
       "model": "cantonesedelight:block/roasting_oven",
       "y": 270
     },
-    "facing=west,lit=true": {
+    "facing=west,half=lower,lit=true": {
       "model": "cantonesedelight:block/roasting_oven_lit",
+      "y": 270
+    },
+    "facing=west,half=upper,lit=false": {
+      "model": "cantonesedelight:block/roasting_oven_upper",
+      "y": 270
+    },
+    "facing=west,half=upper,lit=true": {
+      "model": "cantonesedelight:block/roasting_oven_upper",
       "y": 270
     }
   }

@@ -1,0 +1,237 @@
+{
+  "revision": "listening-review-1",
+  "events": 12,
+  "files": 23,
+  "sounds": [
+    {
+      "name": "cantonesedelight:wok/sizzle_1",
+      "seconds": 1.116,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -4.75,
+      "rmsDb": -20.97,
+      "sha256": "617d65f5618a3840e6acd60fcbae65e054050389e79d29caa60ffccf140057dd"
+    },
+    {
+      "name": "cantonesedelight:wok/stir_1",
+      "seconds": 0.4455,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -4.57,
+      "rmsDb": -19.6,
+      "sha256": "a701e8cba4eda6b197677223f57b4e1050b585fa3d297586fea7041eb2b6fffa"
+    },
+    {
+      "name": "cantonesedelight:wok/sizzle_2",
+      "seconds": 1.1131,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -5.94,
+      "rmsDb": -20.87,
+      "sha256": "835abc3e3aea26bf707d461a60ac7063da5ed3ae1194d36fa390fd71e1b60d31"
+    },
+    {
+      "name": "cantonesedelight:wok/stir_2",
+      "seconds": 0.4368,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -4.99,
+      "rmsDb": -19.82,
+      "sha256": "d0459474dfe2015141cbc4c65e8aed30b2d59441cca23dea19587ea9f3548a14"
+    },
+    {
+      "name": "cantonesedelight:wok/sizzle_3",
+      "seconds": 1.1131,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -5.15,
+      "rmsDb": -19.67,
+      "sha256": "ec6bd23f07ddf4c740c5fa273261b721676018afa01846f9b26df039ae69eab4"
+    },
+    {
+      "name": "cantonesedelight:wok/stir_3",
+      "seconds": 0.4455,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -4.33,
+      "rmsDb": -18.68,
+      "sha256": "844683a0b6b1a55c849dec838d4bdddb76862bc98944d9f0cabb27cbb47b7aa3"
+    },
+    {
+      "name": "cantonesedelight:wok/stage_ready",
+      "seconds": 0.2003,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -5.17,
+      "rmsDb": -18.38,
+      "sha256": "e98b87f996e183146c5c79cdb32418d1481bcc01f457673cbb79ec1b2495dbc1"
+    },
+    {
+      "name": "cantonesedelight:wok/dish_ready",
+      "seconds": 0.3657,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -4.81,
+      "rmsDb": -19.08,
+      "sha256": "0531acf3a8fc9d5dd00374f80bc564170d94472c16ee7193e2d4f2def04527c0"
+    },
+    {
+      "name": "cantonesedelight:wok/overcook_1",
+      "seconds": 1.116,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -5.54,
+      "rmsDb": -20.76,
+      "sha256": "b0eae3c31b431d43929727ceb4b2d7cea5931eecf1ed966be5e58d1dba14df04"
+    },
+    {
+      "name": "cantonesedelight:grocer/work_1",
+      "seconds": 0.7184,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -3.79,
+      "rmsDb": -15.93,
+      "sha256": "0bb24891cb4fdeec23e06063d192039045ce2ee1be53db00bea780c1d2ecaece"
+    },
+    {
+      "name": "cantonesedelight:wok/overcook_2",
+      "seconds": 1.1131,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -4.99,
+      "rmsDb": -21.07,
+      "sha256": "415263eb5d836f0b5891b16c0be58413ec3bd37d061fdb49aab7145c52cee81d"
+    },
+    {
+      "name": "cantonesedelight:grocer/work_2",
+      "seconds": 0.7387,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -3.77,
+      "rmsDb": -16.59,
+      "sha256": "1dfa345e83995e96e7ad7ec996dc1b32c6f83722f28f55815381648073f23b84"
+    },
+    {
+      "name": "cantonesedelight:wok/burnt",
+      "seconds": 0.4862,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -4.82,
+      "rmsDb": -16.16,
+      "sha256": "46d85b7933d3ca387d6bb378453024f028db5104d6e414b3066682a63cb8ccca"
+    },
+    {
+      "name": "cantonesedelight:goose/ambient_1",
+      "seconds": 0.3672,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -3.88,
+      "rmsDb": -15.31,
+      "sha256": "2f7df779b88600d61187c5cdf61701ce528f30fa73df41ec968b44840e6e7e84"
+    },
+    {
+      "name": "cantonesedelight:goose/ambient_2",
+      "seconds": 0.5355,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -3.35,
+      "rmsDb": -20.42,
+      "sha256": "367be67f63c7f7c9931f0170f185df7c7d786688897bba5de0a63274086ebc80"
+    },
+    {
+      "name": "cantonesedelight:goose/ambient_3",
+      "seconds": 0.5471,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -3.95,
+      "rmsDb": -16.62,
+      "sha256": "a6551a82de0c9d2108a7b9ef03c57c20965ef7ad12664ce1cb4fba40f7a36a13"
+    },
+    {
+      "name": "cantonesedelight:goose/warning_1",
+      "seconds": 0.6893,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -3.41,
+      "rmsDb": -17.91,
+      "sha256": "df430c8fb195e27a0b9dbc7b1e95317a4bcf61016cff7dd46a19226259895c66"
+    },
+    {
+      "name": "cantonesedelight:goose/attack_1",
+      "seconds": 0.7416,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -3.7,
+      "rmsDb": -16.61,
+      "sha256": "a3f4e57cae70882644624e6abeef425479152a8b37be7cee7cef5b5b3afccac3"
+    },
+    {
+      "name": "cantonesedelight:goose/hurt_1",
+      "seconds": 0.3585,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -4.15,
+      "rmsDb": -15.58,
+      "sha256": "bf364d8cc32143262c1645211f759c4feb2aae3802e61e63483c4ebfee058aaa"
+    },
+    {
+      "name": "cantonesedelight:goose/warning_2",
+      "seconds": 0.6893,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -4.05,
+      "rmsDb": -18.08,
+      "sha256": "1706645f692c7ae131e9ba57857548b9578c69461995679c911ada8f9d23296e"
+    },
+    {
+      "name": "cantonesedelight:goose/attack_2",
+      "seconds": 0.7155,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -2.46,
+      "rmsDb": -16.52,
+      "sha256": "c79da3d21b1c94d248a2cb331ffb7f23dfb5d9f98d3cc765c36edc6da64aa299"
+    },
+    {
+      "name": "cantonesedelight:goose/hurt_2",
+      "seconds": 0.3527,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -3.29,
+      "rmsDb": -19.06,
+      "sha256": "0b81654e8ae22a9501f28ab6b72e5940c0561118bf13521f63734c167b7ac757"
+    },
+    {
+      "name": "cantonesedelight:goose/death",
+      "seconds": 0.6458,
+      "channels": 1,
+      "sampleRate": 44100,
+      "codec": "vorbis",
+      "peakDb": -3.53,
+      "rmsDb": -20.39,
+      "sha256": "d09597159d7189043a6b061ada0cbfe3c4651c483b224509143ebe1bdc916151"
+    }
+  ]
+}

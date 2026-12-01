@@ -1,6 +1,7 @@
 package dev.cfood.cantonesedelight.entity;
 
 import dev.cfood.cantonesedelight.registry.ModEntities;
+import dev.cfood.cantonesedelight.registry.ModSounds;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -86,14 +87,14 @@ public final class GooseEntity extends Animal {
         if(tickCount%10!=0)return;
         var nearby=level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(warningRadius()),p->eligible(p)&&distanceToSqr(p)<=warningRadius()*warningRadius()&&(protectingYoung||!holdsFood(p))&&getSensing().hasLineOfSight(p));
         intruder=nearby.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
-        if(intruder!=null){warningTicks=0;setBehavior(Behavior.WARNING);navigation.stop();playSound(SoundEvents.GOAT_AMBIENT,.65F,1.5F);}
+        if(intruder!=null){warningTicks=0;setBehavior(Behavior.WARNING);navigation.stop();playSound(ModSounds.GOOSE_WARNING.get(),.65F,1F);}
     }
     private boolean eligible(Player player){return player!=null&&player.isAlive()&&!player.isCreative()&&!player.isSpectator()&&player.level()==level()&&canAttack(player);}
     private boolean holdsFood(Player player){return isFood(player.getMainHandItem())||isFood(player.getOffhandItem());}
     private void beginAttack(Player player){
         if(isBaby()||!eligible(player))return;
         if(behavior()==Behavior.ATTACK&&intruder==player)return; // Repeated damage never extends this pursuit.
-        intruder=player;chaseOrigin=position();attackTicks=CHASE_TICKS;unseenTicks=0;setTarget(player);setBehavior(Behavior.ATTACK);playSound(SoundEvents.FOX_AGGRO,.6F,1.5F);
+        intruder=player;chaseOrigin=position();attackTicks=CHASE_TICKS;unseenTicks=0;setTarget(player);setBehavior(Behavior.ATTACK);playSound(ModSounds.GOOSE_ATTACK.get(),.65F,1F);
     }
     private void calmDown(){intruder=null;setTarget(null);navigation.stop();setBehavior(Behavior.CALM);warningTicks=attackTicks=unseenTicks=0;chaseOrigin=null;calmCooldown=200;}
     @Override public boolean hurt(DamageSource source,float amount){
@@ -116,9 +117,9 @@ public final class GooseEntity extends Animal {
             if(horizontalCollision&&shore!=null&&level().hasChunkAt(shore)&&level().getFluidState(shore).isEmpty())setDeltaMovement(getDeltaMovement().add(0,.08,0));
         }else super.travel(input);
     }
-    @Override protected SoundEvent getAmbientSound(){return SoundEvents.PARROT_AMBIENT;}
-    @Override protected SoundEvent getHurtSound(DamageSource source){return SoundEvents.PARROT_HURT;}
-    @Override protected SoundEvent getDeathSound(){return SoundEvents.PARROT_DEATH;}
+    @Override protected SoundEvent getAmbientSound(){return ModSounds.GOOSE_AMBIENT.get();}
+    @Override protected SoundEvent getHurtSound(DamageSource source){return ModSounds.GOOSE_HURT.get();}
+    @Override protected SoundEvent getDeathSound(){return ModSounds.GOOSE_DEATH.get();}
     @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putBoolean("Domestic",isDomestic());}
     @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(DOMESTIC,tag.getBoolean("Domestic"));calmDown();}
     private final class WarningGoal extends Goal {

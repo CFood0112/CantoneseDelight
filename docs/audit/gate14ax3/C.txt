@@ -1,0 +1,117 @@
+[19:16:53] [Server thread/INFO] (Minecraft) Preparing level "gate14ax3-isolated"
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 0
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 1
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 2
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 3
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 4
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 5
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 6
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 7
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 8
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 9
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 10
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 11
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 12
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 13
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 14
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 15
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok admission 16
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok16
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 wok withdraw then insert
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 legacy wok intact
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 legacy refuses
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 legacy withdraw
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock admission 0
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock admission 1
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock admission 2
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock admission 3
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock admission 4
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock admission 5
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock admission 6
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock admission 7
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock admission 8
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 water independent
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 legacy crock intact
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 legacy crock refuses
+[19:16:55] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 crock recover below cap
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 drop present
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 avoids first lava candidate
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 drop survives
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 full inventory completion remainders
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 drop present
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 avoids first lava candidate
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 drop survives
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 avoids first lava candidate
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 drop survives
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 drop present
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 avoids first lava candidate
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 drop survives
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 stage1 plus stage2 total cap
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 no safe candidate fallback emits once
+[19:16:56] [Server thread/INFO] (cantonesedelight) GATE1 PASS: 14AX3 fish added
+[19:16:56] [Server thread/INFO] (cantonesedelight) 14AX3 POOL [minecraft:bone]
+[19:16:56] [Server thread/INFO] (cantonesedelight) 14AX3 POOL [minecraft:salmon, minecraft:cod, minecraft:stick, cantonesedelight:shrimp, cantonesedelight:sea_bass]
+[19:16:56] [Server thread/INFO] (cantonesedelight) 14AX3 SUCCESS fabric
+[19:16:56] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[gate14ax3-isolated]'/minecraft:overworld
+[19:16:56] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[gate14ax3-isolated]'/minecraft:the_end
+[19:16:56] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[gate14ax3-isolated]'/minecraft:the_nether
+[19:16:56] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (gate14ax3-isolated): All chunks are saved
+[19:17:12] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "gate14ax3-isolated"
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 0
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 1
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 2
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 3
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 4
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 5
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 6
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 7
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 8
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 9
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 10
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 11
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 12
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 13
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 14
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 15
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok admission 16
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok16
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 wok withdraw then insert
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 legacy wok intact
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 legacy refuses
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 legacy withdraw
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock admission 0
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock admission 1
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock admission 2
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock admission 3
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock admission 4
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock admission 5
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock admission 6
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock admission 7
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock admission 8
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 water independent
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 legacy crock intact
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 legacy crock refuses
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 crock recover below cap
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 drop present
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 avoids first lava candidate
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 drop survives
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 full inventory completion remainders
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 drop present
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 avoids first lava candidate
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 drop survives
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 avoids first lava candidate
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 drop survives
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 drop present
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 avoids first lava candidate
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 drop survives
+[19:17:14] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 stage1 plus stage2 total cap
+[19:17:15] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 no safe candidate fallback emits once
+[19:17:15] [Server thread/INFO] [cantonesedelight/]: GATE1 PASS: 14AX3 fish added
+[19:17:15] [Server thread/INFO] [cantonesedelight/]: 14AX3 POOL [minecraft:bone]
+[19:17:15] [Server thread/INFO] [cantonesedelight/]: 14AX3 POOL [minecraft:salmon, minecraft:cod, minecraft:stick, cantonesedelight:shrimp, cantonesedelight:sea_bass]
+[19:17:15] [Server thread/INFO] [cantonesedelight/]: 14AX3 SUCCESS neoforge
+[19:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[gate14ax3-isolated]'/minecraft:overworld
+[19:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[gate14ax3-isolated]'/minecraft:the_nether
+[19:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[gate14ax3-isolated]'/minecraft:the_end
+[19:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (gate14ax3-isolated): All chunks are saved
+BUILD SUCCESSFUL in 38s

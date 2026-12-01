@@ -1,5 +1,14 @@
 # Gate 0 — Repository Audit / 实施计划
 
+> 2026-11-08 挂炉两格更新：Owner 已要求两格占位、碰撞、上下半交互及拆除。代码与模型已保存，Fabric / NeoForge 服务端、磁盘重启、客户端资源及无审计构建专项检查均 **PASS**；项目整体 Release Ready 状态仍按既有 RB-02 记录。见 [更新记录](ROASTING_OVEN_TWO_BLOCK_UPDATE.md)。
+
+
+> Gate14A.0（2026-10-28）：**Final Art Asset Inventory完成；RB-02 Final Art & Visual Assets OPEN / Release Blocker**。Owner重新冻结：placeholder/development-quality art不得进入V1，旧KI-01撤销非阻塞资格。全部75Item/20Block已盘点，40显式占位+28Vanilla食物代理，另7BlockItem随机器模型；122逻辑资产表含Goose/UI/声音反馈。RB-01保持CLOSED。Gate14.1 Final Integration Regression **PAUSED**，等待美术阻塞关闭和Owner后续批准；本轮仅盘点，无资源制作/Gameplay变更。见 [美术清单](GATE14A0_FINAL_ART_INVENTORY.md)。
+
+> Gate14.0.1（2026-10-28）：**RB-01 CLOSED / PASS**。发酵坛普通投料改为FOOD或现有cooking_ingredients tag，加水只判单charge容量；Recipe仅封坛完整匹配时查询。错误/缺失/多余/冲突静默OPEN、可退料、不耗存水。双端定向发酵及容器、错误准备NBT/新JVM恢复、clean build/pins/release guard通过；时间120000/72000和产量8/4不变。见 [验证报告](GATE1401_VALIDATION.md)。只关闭RB-01，尚未进入14.1。
+
+> Gate14.0（2026-10-28）：**AUDIT PASS / 总审计完成，非Release Ready**。双端逐项Manifest/运行时ID一致，75 Item获取链可达，58Recipe加载；clean build/Java21/pins/release guard通过，正式JAR与Gate13.1相同。唯一确认发布阻塞RB-01：发酵坛仍使用旧候选过滤，未完成规格§2.1探索一致性迁移；本轮仅复现并记录，不改玩法。5组整合NEEDS TEST、4项非阻塞Known Issue建议及历史TBD清单见 [Gate14.0总审计](GATE140_RELEASE_AUDIT.md)。当前停止待Owner审核，不自动进入14.1。下方为历史记录。
+
 > Gate13.1 当前状态（2026-10-27）：**Gate 13 CLOSED / PASS**。28正式条目：Wok8/Clay6/Steam4/Oven4/关键加工6；按白名单从当前已加载Recipe读取Ingredient/结果等，仅展示。原料兼容Tag保留，group短注/操作页和代表物tooltip为最小适配，不重写Screen。虾粥3份/锅巴补充/整件烧味→3份斩件正确；六加工条目内含豆浆豆腐及培根肉馅链，未扩百科。三语言、双端数据/稳定排序/Dedicated、每端一次真实中文内容客户端及build/pins/release检查通过。无Cookbook Owner TBD；旧示意文案已按早已冻结的阶段权威清理。13.0+13.1统一提交并Push当前开发分支，停止不进入下一Gate。见 [Gate13.1](GATE131_VALIDATION.md)。下方为历史记录。
 
 > Gate13.0 当前状态（2026-10-27）：Cookbook UI Foundation / PASS。现有ID/stack1/6绿宝石学徒获取不变，右键客户端只读Screen；common Item的Runnable由现有ClientSetup接入，无新Menu/网络/BE/Recipe/解锁。五分类正式内容全空，审计源仅用于测试分页/详情，未写正式菜谱。展示模型Category/Entry/IngredientGroup/IngredientNote可供13.1填译文/资料，无需重写Screen。双端真实本地客户端三语言+Scale2/3、鼠标导航/ESC/手持槽切换、服务端守恒及Dedicated启动/售书通过；正式clean build/pins/JAR检查通过。注册75/20/7/1/6/3/1/1、Recipe58不变。见 [Gate13.0](GATE130_VALIDATION.md)。停止不进13.1。下方为历史记录。

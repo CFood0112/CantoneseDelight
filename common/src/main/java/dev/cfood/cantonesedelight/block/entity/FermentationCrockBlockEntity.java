@@ -6,8 +6,11 @@ import dev.cfood.cantonesedelight.recipe.FermentingRecipe;
 import dev.cfood.cantonesedelight.registry.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -18,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
 public final class FermentationCrockBlockEntity extends BlockEntity {
+    private static final TagKey<Item> COOKING_INGREDIENTS=TagKey.create(Registries.ITEM,ResourceLocation.parse("cantonesedelight:cooking_ingredients"));
     private final List<ItemStack> inputs=new ArrayList<>();
     private int water,remaining;
     private ItemStack result=ItemStack.EMPTY;
@@ -55,7 +59,7 @@ public final class FermentationCrockBlockEntity extends BlockEntity {
                 if(!inputs.isEmpty()){give(player,inputs.removeLast());changed();}
             } else {
                 var matches=recipes().stream().filter(r->r.complete(inputs,water)).toList();
-                if(matches.size()!=1){message(player,matches.isEmpty()?"incomplete":"conflict");return;}
+                if(matches.size()!=1)return;
                 var recipe=matches.getFirst();result=recipe.result().copy();remaining=recipe.time();stage=Stage.SEALED;changed();
             }
             return;
@@ -64,12 +68,13 @@ public final class FermentationCrockBlockEntity extends BlockEntity {
         if(held.is(Items.GLASS_BOTTLE)&&water>0){held.shrink(1);water--;give(player,PotionContents.createItemStack(Items.POTION,Potions.WATER));changed();return;}
         boolean waterBottle=held.is(Items.POTION)&&held.getOrDefault(DataComponents.POTION_CONTENTS,PotionContents.EMPTY).is(Potions.WATER);
         if(waterBottle||held.is(Items.WATER_BUCKET)) {
-            if(water!=0||recipes().stream().noneMatch(r->r.accepts(inputs,1))){message(player,"invalid");return;}
+            if(water!=0)return;
             Item remainder=waterBottle?Items.GLASS_BOTTLE:Items.BUCKET;
             held.shrink(1);water=1;give(player,new ItemStack(remainder));changed();return;
         }
-        var candidate=new ArrayList<>(inputs);candidate.add(held.copyWithCount(1));
-        if(recipes().stream().noneMatch(r->r.accepts(candidate,water))){message(player,"invalid");return;}
+        // Preparation is classified broadly, independently of any fermentation recipe.
+        if(!held.has(DataComponents.FOOD)&&!held.is(COOKING_INGREDIENTS))return;
+        if(inputs.size()>=8)return; // Admission only: never truncate legacy saved inputs.
         inputs.add(held.split(1));changed();
     }
     private void message(Player player,String key){player.displayClientMessage(Component.translatable("message.cantonesedelight.crock."+key),true);}

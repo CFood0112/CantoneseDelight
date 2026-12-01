@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "half=lower": {
       "model": "cantonesedelight:block/wild_scallions"
+    },
+    "half=upper": {
+      "model": "cantonesedelight:block/scallion_upper_proxy"
     }
   }
 }

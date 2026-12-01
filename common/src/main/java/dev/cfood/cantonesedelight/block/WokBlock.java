@@ -29,12 +29,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Server world interaction only; no menu, renderer or inventory automation. */
 public final class WokBlock extends BaseEntityBlock {
-    private static final VoxelShape SHAPE = Shapes.or(box(2, 0, 2, 14, 6, 14), box(0, 4, 6, 16, 6, 10));
 
     public WokBlock(Properties properties) { super(properties); }
     @Override public MapCodec<WokBlock> codec() { return simpleCodec(WokBlock::new); }
     @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return SHAPE; }
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return ModelInteractionShapes.WOK_OUTLINE; }
+    @Override protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return ModelInteractionShapes.WOK; }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new WokBlockEntity(pos, state); }
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide?null:createTickerHelper(type,ModBlockEntities.WOK.get(),WokBlockEntity::tick);}
     @Override protected ItemInteractionResult useItemOn(ItemStack held,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){

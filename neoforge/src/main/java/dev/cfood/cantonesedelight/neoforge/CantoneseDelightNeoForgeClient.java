@@ -8,11 +8,15 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 @EventBusSubscriber(modid="cantonesedelight",bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class CantoneseDelightNeoForgeClient {
+    @SubscribeEvent public static void models(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event){
+        event.register(net.minecraft.client.resources.model.ModelResourceLocation.standalone(dev.cfood.cantonesedelight.client.ManualOilPressRenderer.HANDLE));
+        event.register(net.minecraft.client.resources.model.ModelResourceLocation.standalone(dev.cfood.cantonesedelight.client.ManualOilPressRenderer.SHAFT));
+    }
     @SubscribeEvent public static void renderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event){
         event.registerBlockEntityRenderer(dev.cfood.cantonesedelight.registry.ModBlockEntities.OIL_PRESS.get(),dev.cfood.cantonesedelight.client.ManualOilPressRenderer::new);
         event.registerEntityRenderer(dev.cfood.cantonesedelight.registry.ModEntities.GOOSE.get(),dev.cfood.cantonesedelight.client.GooseRenderer::new);
     }
-    @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(ClientSetup::init);}
+    @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(()->{ClientSetup.init();dev.cfood.cantonesedelight.client.ManualOilPressRenderer.models=id -> net.minecraft.client.Minecraft.getInstance().getModelManager().getModel(net.minecraft.client.resources.model.ModelResourceLocation.standalone(id));});}
     @SubscribeEvent public static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event){
         event.register(dev.cfood.cantonesedelight.registry.ModMenus.STEAMER.get(),dev.cfood.cantonesedelight.client.SteamerScreen::new);
         event.register(dev.cfood.cantonesedelight.registry.ModMenus.ROASTING_OVEN.get(),dev.cfood.cantonesedelight.client.RoastingOvenScreen::new);

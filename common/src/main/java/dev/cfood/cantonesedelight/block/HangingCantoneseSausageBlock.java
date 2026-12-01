@@ -21,14 +21,13 @@ import net.minecraft.world.phys.shapes.*;
 public final class HangingCantoneseSausageBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final IntegerProperty AGE=BlockStateProperties.AGE_3;
     public static final BooleanProperty WATERLOGGED=BlockStateProperties.WATERLOGGED;
-    private static final VoxelShape SHAPE=box(4,2,5,12,16,11);
     public HangingCantoneseSausageBlock(Properties properties){
         super(properties);registerDefaultState(stateDefinition.any().setValue(AGE,0).setValue(WATERLOGGED,false));
     }
     @Override public MapCodec<HangingCantoneseSausageBlock> codec(){return simpleCodec(HangingCantoneseSausageBlock::new);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(AGE,WATERLOGGED);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
-    @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return SHAPE;}
+    @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return switch(state.getValue(AGE)){case 1 -> ModelInteractionShapes.HANGING_CANTONESE_SAUSAGE_1_OUTLINE;case 2 -> ModelInteractionShapes.HANGING_CANTONESE_SAUSAGE_2_OUTLINE;case 3 -> ModelInteractionShapes.HANGING_CANTONESE_SAUSAGE_3_OUTLINE;default -> ModelInteractionShapes.HANGING_CANTONESE_SAUSAGE_0_OUTLINE;};}
     @Override public net.minecraft.world.item.ItemStack getCloneItemStack(LevelReader level,BlockPos pos,BlockState state){return new net.minecraft.world.item.ItemStack(state.getValue(AGE)==3?ModItems.CANTONESE_SAUSAGE.get():ModItems.RAW_CANTONESE_SAUSAGE.get());}
     @Override protected boolean canSurvive(BlockState state,LevelReader level,BlockPos pos){return level.hasChunkAt(pos.above())&&Block.canSupportCenter(level,pos.above(),Direction.DOWN);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){
