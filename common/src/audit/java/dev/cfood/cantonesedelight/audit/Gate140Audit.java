@@ -57,7 +57,10 @@ public final class Gate140Audit {
         var translations=new TreeMap<String,JsonObject>();
         for(String lang:List.of("en_us","zh_cn","zh_hk"))try(var in=Gate140Audit.class.getResourceAsStream("/assets/"+NS+"/lang/"+lang+".json")){translations.put(lang,JsonParser.parseReader(new java.io.InputStreamReader(Objects.requireNonNull(in),java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject());}
         var missing=new TreeSet<String>();
+        var rawFish=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,ResourceLocation.parse("c:foods/raw_fish"));
+        check(new net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(NS+":sea_bass"))).is(rawFish),"sea bass resolves in c:foods/raw_fish");
         for(var lang:translations.entrySet()){
+            check(!lang.getValue().get("cookbook.cantonesedelight.close").getAsString().isBlank(),"close narration "+lang.getKey());
             for(String id:registries.get("Item")){String key=BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)).getDescriptionId();if(!lang.getValue().has(key))missing.add(lang.getKey()+":"+key);}
             for(String id:registries.get("Block")){String key=BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id)).getDescriptionId();if(!lang.getValue().has(key))missing.add(lang.getKey()+":"+key);}
         }

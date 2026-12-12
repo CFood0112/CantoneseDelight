@@ -24,7 +24,7 @@ public final class GooseSpawning {
     }
     public static boolean nearWater(LevelReader level,BlockPos pos){
         for(int x=-5;x<=5;x++)for(int z=-5;z<=5;z++)for(int y=-2;y<=2;y++){
-            var water=pos.offset(x,y,z);if(level.hasChunkAt(water)&&level.getFluidState(water).is(FluidTags.WATER))return true;
+            var water=pos.offset(x,y,z);if(LoadedChunks.contains(level,water)&&level.getFluidState(water).is(FluidTags.WATER))return true;
         }return false;
     }
     private GooseSpawning(){}

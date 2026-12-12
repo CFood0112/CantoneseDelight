@@ -43,10 +43,15 @@ public final class ModelBehaviorAudit {
             check(l.getBlockState(DISK).is(crop(CropKind.GINGER))&&l.getBlockState(DISK).getValue(CropBlock.AGE)==7,"disk lower age preserved");
             check(PlantHalves.upper(l.getBlockState(DISK.above()))&&l.getBlockState(DISK.above()).getValue(CropBlock.AGE)==7,"disk upper occupancy and age preserved");
             check(l.getBlockState(DISK.above()).canSurvive(l,DISK.above()),"reloaded upper retains valid lower link");
+            for(int i=0;i<3;i++)check(l.isEmptyBlock(DISK.offset(i,4,0)),"orphaned upper removed after real chunk load "+i);
+            check(l.getEntitiesOfClass(ItemEntity.class,new AABB(DISK.above(4)).inflate(3)).isEmpty(),"orphan cleanup produces no drops");
             CantoneseDelight.LOGGER.info("MODEL_BEHAVIOR SUCCESS platform={} reload=true",platform);
             return;
         }
         var actor=new Actor(l);
+        for(boolean explosion:new boolean[]{false,true}){
+            plant(l,crop(CropKind.BELL_PEPPER),7);BatchTwoHarvestAudit.upper(l,POS,actor,explosion);
+        }
         for(var kind:CropKind.values()){
             var c=crop(kind);
             for(int age=0;age<8;age++){
@@ -99,16 +104,37 @@ public final class ModelBehaviorAudit {
         for(var block:new Block[]{ModBlocks.WOK.get(),ModBlocks.CLAY_POT.get(),ModBlocks.STEAMER.get(),ModBlocks.CROCK.get(),ModBlocks.OIL_PRESS.get(),ModBlocks.GROCERY_SHELF.get(),ModBlocks.HANGING_SAUSAGE.get()}){
             for(var s:block.getStateDefinition().getPossibleStates()){var shape=s.getShape(l,POS);check(!shape.isEmpty()&&shape.min(Direction.Axis.Y)>=0&&shape.max(Direction.Axis.Y)<=1.001,"machine shape bounded: "+s);}
         }
+        for(int count=1;count<=3;count++){
+            var state=ModBlocks.STEAMER.get().defaultBlockState().setValue(dev.cfood.cantonesedelight.block.SteamerBlock.LAYERS,count);
+            double expected=(5.65+(count-1)*3.84)/16;
+            check(Math.abs(state.getCollisionShape(l,POS).max(Direction.Axis.Y)-expected)<.00001
+                &&Math.abs(state.getShape(l,POS).max(Direction.Axis.Y)-expected)<.00001,"steamer collision and outline follow exact tray height "+count);
+        }
         clear(l);l.setBlockAndUpdate(POS,ModBlocks.OIL_PRESS.get().defaultBlockState());var press=(ManualOilPressBlockEntity)l.getBlockEntity(POS);
-        var idle=l.getBlockState(POS).getShape(l,POS).bounds();var tag=press.saveCustomOnly(l.registryAccess());tag.putBoolean("Processing",true);tag.putInt("Duration",100);tag.putInt("Progress",0);press.loadCustomOnly(tag,l.registryAccess());
+        var idle=l.getBlockState(POS).getShape(l,POS).bounds();
+        Gate5Audit.fillPress(press,"soybean",4,1);
+        check(press.tryStart(actor),"real batch lowers handle");
         var down=l.getBlockState(POS).getShape(l,POS).bounds();check(down.maxY<idle.maxY,"press selection follows authoritative lowered handle");
-        l.setBlockAndUpdate(DISK.below(),Blocks.FARMLAND.defaultBlockState());l.setBlockAndUpdate(DISK,crop(CropKind.GINGER).getStateForAge(7));PlantHalves.sync(l,DISK,l.getBlockState(DISK));server.saveEverything(false,true,true);
+        l.setBlockAndUpdate(DISK.below(),Blocks.FARMLAND.defaultBlockState());l.setBlockAndUpdate(DISK,crop(CropKind.GINGER).getStateForAge(7));PlantHalves.sync(l,DISK,l.getBlockState(DISK));// Bypass placement/neighbor callbacks to model damaged disk data.
+        for(int i=0;i<3;i++){
+            var p=DISK.offset(i,4,0);
+            var upper=switch(i){
+                case 0 -> ModBlocks.ROASTING_OVEN.get().defaultBlockState();
+                case 1 -> crop(CropKind.GINGER).getStateForAge(7);
+                default -> ModBlocks.wild(CropKind.GINGER.wildId).get().defaultBlockState();
+            };
+            var chunk=l.getChunkAt(p);
+            chunk.getSection(chunk.getSectionIndex(p.getY())).setBlockState(p.getX()&15,p.getY()&15,p.getZ()&15,upper.setValue(PlantHalves.HALF,DoubleBlockHalf.UPPER));
+            chunk.setUnsaved(true);
+        }
+        server.saveEverything(false,true,true);
         CantoneseDelight.LOGGER.info("MODEL_BEHAVIOR SUCCESS platform={} reload={}",platform,Boolean.getBoolean("cantonesedelight.modelBehaviorReload"));
     }
     public static void run(MinecraftServer server,String platform){
         Gate131Audit.pending=true;
-        TickEvent.SERVER_POST.register(new TickEvent.Server(){int ticks;boolean done;public void tick(MinecraftServer s){if(s!=server||done||++ticks<8)return;done=true;
-            try{verify(server,platform);Gate1Audit.passed=true;}catch(Throwable e){Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("MODEL_BEHAVIOR FAILED "+platform,e);}finally{Gate131Audit.pending=false;server.halt(false);}
+        server.overworld().setChunkForced(DISK.getX()>>4,DISK.getZ()>>4,true);
+        TickEvent.SERVER_POST.register(new TickEvent.Server(){int ticks;boolean done;public void tick(MinecraftServer s){if(s!=server||done||++ticks<50)return;done=true;
+            try{verify(server,platform);Gate1Audit.passed=true;}catch(Throwable e){Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("MODEL_BEHAVIOR FAILED "+platform,e);}finally{server.overworld().setChunkForced(DISK.getX()>>4,DISK.getZ()>>4,false);Gate131Audit.pending=false;server.halt(false);}
         }});
     }
 }

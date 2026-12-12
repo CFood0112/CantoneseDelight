@@ -23,7 +23,7 @@ public final class Gate9ClientAudit {
     static int phase,elapsed,total,heatSamples;static boolean heatPause,drought,arrows,attemptedLock;
     static void check(boolean ok,String message){if(!ok)throw new IllegalStateException("GATE9 CLIENT: "+message);}
     static void shot(Minecraft mc,String platform,String label){Screenshot.grab(mc.gameDirectory,"gate9-"+platform+"-"+label+".png",mc.getMainRenderTarget(),c->{});}
-    static void open(Minecraft mc,int layer){var pos=Gate9Audit.POS.above(layer);mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,new BlockHitResult(new Vec3(16.5,300.5+layer,17),Direction.SOUTH,pos,false));elapsed=0;}
+    static void open(Minecraft mc,int layer){var pos=Gate9Audit.POS;mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,new BlockHitResult(new Vec3(16.5,300.15+.24*layer,17),Direction.SOUTH,pos,false));elapsed=0;}
     static boolean closed(Minecraft mc){return !(mc.screen instanceof SteamerScreen)&&mc.player!=null&&!(mc.player.containerMenu instanceof SteamerMenu);}
     static void size(SteamerMenu m,int count){check(m.layerCount()==count&&m.slots.size()==7*count+1+36&&m.rootPos().equals(Gate9Audit.POS),"shared root and exact dynamic topology count="+count);}
     static int count(Minecraft mc,String id){var item=BuiltInRegistries.ITEM.get(ResourceLocation.parse("cantonesedelight:"+id));int n=0;for(var s:mc.player.getInventory().items)if(s.is(item))n+=s.getCount();return n;}
@@ -42,10 +42,7 @@ public final class Gate9ClientAudit {
         }else if(phase==4&&closed(mc)){open(mc,1);phase=5;
         }else if(phase==5&&mc.player.containerMenu instanceof SteamerMenu m&&elapsed>4){size(m,2);shot(mc,platform,"two-layers");phase=6;
         }else if(phase==6&&closed(mc)){open(mc,1);phase=7;
-        }else if(phase==7&&mc.player.containerMenu instanceof SteamerMenu m&&elapsed>4){size(m,3);shot(mc,platform,"three-layers");phase=8;
-        }else if(phase==8&&closed(mc)){open(mc,0);phase=9;
-        }else if(phase==9&&mc.player.containerMenu instanceof SteamerMenu m&&elapsed>4){size(m,2);phase=10;
-        }else if(phase==10&&closed(mc)){open(mc,2);phase=11;
+        }else if(phase==7&&mc.player.containerMenu instanceof SteamerMenu m&&elapsed>4){size(m,3);shot(mc,platform,"three-layers");phase=11;
         }else if(phase==11&&mc.player.containerMenu instanceof SteamerMenu m){
             size(m,3);
             if(m.locked(0)&&m.locked(1)&&m.locked(2)){

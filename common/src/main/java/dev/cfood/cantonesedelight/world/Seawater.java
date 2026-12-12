@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 public final class Seawater {
     private Seawater() {}
     public static boolean canCollect(Level level, BlockPos pos) {
-        return level.hasChunkAt(pos) && level.getFluidState(pos).isSource()
+        return LoadedChunks.contains(level,pos) && level.getFluidState(pos).isSource()
             && level.getFluidState(pos).is(FluidTags.WATER) && level.getBiome(pos).is(BiomeTags.IS_OCEAN);
     }
 }

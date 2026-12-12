@@ -33,7 +33,7 @@ public final class RoastingOvenMenu extends AbstractContainerMenu {
     public int duration(int lane){return counter(lane+3);}
     public int progressPixels(int lane){return duration(lane)>0?Math.clamp((long)progress(lane)*24/duration(lane),0,24):0;}
     public int fuelPixels(){return counter(7)>0?Math.clamp((long)counter(6)*14/counter(7),0,14):0;}
-    @Override public boolean stillValid(Player player){return container.stillValid(player);}
+    @Override public boolean stillValid(Player player){return (!(container instanceof net.minecraft.world.level.block.entity.BlockEntity be)||player.level()==be.getLevel())&&container.stillValid(player);}
     @Override public void clicked(int slot,int button,ClickType type,Player player){
         // Vanilla repeats quickMoveStack while the original stack still matches. One physical click moves one blank.
         clickActive=true;blankMoved=false;

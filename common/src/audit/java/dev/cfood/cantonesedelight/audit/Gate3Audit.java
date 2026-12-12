@@ -60,8 +60,8 @@ public final class Gate3Audit {
             }
             log("DISK RELOAD SUCCESS platform="+platform);return;
         }
-        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==14,"six crop, six wild blocks and two approved machines registered");
-        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==44,"42 independent items plus two machines; no seeds, pineapple crop or fish entities");
+        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==20,"20 V1 blocks including cultivated and wild crops");
+        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==75,"75 V1 items");
         for(CropKind kind:CropKind.values())testCrop(level,kind);
         waterPause(level);
         testTrades(level);

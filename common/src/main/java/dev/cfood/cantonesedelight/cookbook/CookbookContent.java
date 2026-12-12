@@ -31,14 +31,11 @@ public final class CookbookContent {
         @Override public ItemStack result(){return result.copy();}
         public Component title(){return Component.translatable(titleKey);}
     }
-    private static final CookbookContent RELEASE=new CookbookContent(List.of());
     private final List<Entry> entries;
     public CookbookContent(List<Entry> entries){
         this.entries=List.copyOf(entries);
         if(this.entries.stream().map(Entry::id).distinct().count()!=this.entries.size())throw new IllegalArgumentException("Duplicate Cookbook entry ID");
     }
     public List<Entry> entries(Category category){return entries.stream().filter(entry->entry.category()==category).toList();}
-    /** Context-free empty catalog retained for foundation audit fixtures; actual books use loaded recipes. */
-    @Deprecated public static CookbookContent release(){return RELEASE;}
     public static CookbookContent release(net.minecraft.world.item.crafting.RecipeManager manager,net.minecraft.core.HolderLookup.Provider lookup){return FormalCookbookContent.create(manager,lookup);}
 }

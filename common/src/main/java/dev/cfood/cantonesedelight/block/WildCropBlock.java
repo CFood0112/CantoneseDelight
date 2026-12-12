@@ -31,13 +31,18 @@ public final class WildCropBlock extends BushBlock {
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(PlantHalves.HALF);}
     @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return PlantGeometry.shape(kind,8,PlantHalves.upper(s));}
     @Override protected boolean isRandomlyTicking(BlockState s){return !PlantHalves.upper(s)&&PlantHalves.needsUpper(s);}
-    @Override protected void onPlace(BlockState s,Level l,BlockPos p,BlockState old,boolean moving){super.onPlace(s,l,p,old,moving);if(!l.isClientSide&&!PlantHalves.upper(s))l.scheduleTick(p,this,1);}
-    @Override protected void tick(BlockState s,ServerLevel l,BlockPos p,RandomSource r){if(!PlantHalves.upper(s))PlantHalves.sync(l,p,s);}
+    @Override protected void onPlace(BlockState s,Level l,BlockPos p,BlockState old,boolean moving){super.onPlace(s,l,p,old,moving);if(!l.isClientSide)l.scheduleTick(p,this,1);}
+    @Override protected void tick(BlockState s,ServerLevel l,BlockPos p,RandomSource r){if(PlantHalves.upper(s))PairedBlocks.verifyUpper(l,p,s);else PlantHalves.sync(l,p,s);}
     @Override public void randomTick(BlockState s,ServerLevel l,BlockPos p,RandomSource r){tick(s,l,p,r);}
     @Override protected BlockState updateShape(BlockState s,Direction d,BlockState neighbor,LevelAccessor l,BlockPos p,BlockPos np){
         if(PlantHalves.upper(s)&&d==Direction.DOWN)return PlantHalves.lowerOf(s,neighbor)&&PlantHalves.needsUpper(neighbor)?s:Blocks.AIR.defaultBlockState();
         if(!PlantHalves.upper(s)&&d==Direction.UP)l.scheduleTick(p,this,1);
         return super.updateShape(s,d,neighbor,l,p,np);
+    }
+    @Override protected void onExplosionHit(BlockState s,Level level,BlockPos pos,Explosion explosion,java.util.function.BiConsumer<ItemStack,BlockPos> drops){
+        var owner=PairedBlocks.owner(level,pos);
+        if(!owner.equals(pos))level.getBlockState(owner).onExplosionHit(level,owner,explosion,drops);
+        else super.onExplosionHit(s,level,pos,explosion,drops);
     }
     @Override protected List<ItemStack> getDrops(BlockState s,LootParams.Builder b){return PlantHalves.upper(s)?List.of():super.getDrops(s,b);}
     @Override public BlockState playerWillDestroy(Level l,BlockPos p,BlockState s,Player player){

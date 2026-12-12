@@ -50,7 +50,7 @@ public final class Gate112Audit {
     static List<RecipeHolder<WokRecipe>> recipes(MinecraftServer s){return s.getRecipeManager().getAllRecipesFor(ModRecipes.WOK_COOKING.get());}
     static void registryAndMatching(MinecraftServer s){
         check(WokRuntime.setup(s).orElseThrow().parameters().equals(new WokParameters(4,1,8,160,160,300,200)),"release uses exact frozen parameters without audit overrides");
-        check(ModItems.ids().size()==74&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==55&&recipes(s).size()==8,"74 items /55 recipes /8 Wok recipes");
+        check(ModItems.ids().size()==75&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58&&recipes(s).size()==8,"75 items /58 recipes /8 Wok recipes");
         check(BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==6&&BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3,"one Wok type/serializer, no menu");
         for(String fd:List.of("farmersdelight:raw_pasta","farmersdelight:onion","farmersdelight:tomato_sauce"))check(BuiltInRegistries.ITEM.containsKey(id(fd)),"locked FD item exists: "+fd);
         for(int i=0;i<8;i++){
@@ -60,7 +60,8 @@ public final class Gate112Audit {
             var wrongFirst=new ArrayList<>(stacks(ONE[i]));var wrongSecond=new ArrayList<>(stacks(TWO[i]));wrongFirst.add(wrongSecond.removeFirst());check(recipes(s).stream().noneMatch(h->h.value().matches(new WokRecipe.Input(wrongFirst,wrongSecond),s.overworld())),"moving one second-stage ingredient to first fails: "+IDS[i]);
             for(int j=0;j<8;j++){var mix=new WokRecipe.Input(stacks(ONE[i]),stacks(TWO[j]));long found=recipes(s).stream().filter(h->h.value().matches(mix,s.overworld())).count();boolean same=new HashSet<>(List.of(ONE[i])).equals(new HashSet<>(List.of(ONE[j])));check(found==(same?1:0),"cross-recipe stage pairs only share identical legitimate first stages "+i+"/"+j);}
             var buf=new RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),s.registryAccess());try{var serializer=ModRecipes.WOK_SERIALIZER.get();serializer.streamCodec().encode(buf,matching.getFirst().value());var roundtrip=serializer.streamCodec().decode(buf);check(roundtrip.matches(input,s.overworld())&&roundtrip.result().is(item(IDS[index])),"network codec preserves both stages and output");}finally{buf.release();}
-            check(!new ItemStack(item(IDS[i])).has(DataComponents.FOOD),"previously absent Wok food properties not invented: "+IDS[i]);
+            var food=new ItemStack(item(IDS[i])).get(DataComponents.FOOD);
+            check(food!=null&&food.nutrition()==List.of(7,5,7,6,6,6,4,4).get(i),"released dish has registered nutrition: "+IDS[i]);
         }
         var beef=stacks(ONE[0]);check(recipes(s).stream().filter(h->h.value().matchesFirst(beef)).count()==2,"beef first stage intentionally keeps both candidates");
         check(recipes(s).stream().filter(h->h.value().matchesFirst(stacks(ONE[6]))).count()==2,"spinach/garlic first stage intentionally keeps both candidates");

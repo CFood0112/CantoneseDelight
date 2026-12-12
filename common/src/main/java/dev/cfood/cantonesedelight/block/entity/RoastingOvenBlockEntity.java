@@ -21,6 +21,11 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     private final NonNullList<ItemStack> items=NonNullList.withSize(7,ItemStack.EMPTY);
     private final int[] progress=new int[3],duration=new int[3];
     private int burnTime,totalBurnTime;
+    private final net.minecraft.resources.ResourceLocation[] laneRecipes=new net.minecraft.resources.ResourceLocation[3];
+    private final ItemStack[] laneInputs={ItemStack.EMPTY,ItemStack.EMPTY,ItemStack.EMPTY};
+    private final RoastingRecipe[] cachedRecipes=new RoastingRecipe[3];
+    private final ItemStack[] checkedInputs={ItemStack.EMPTY,ItemStack.EMPTY,ItemStack.EMPTY};
+    private Object generation;
     // Container packets carry signed shorts. Split full-width counters into unsigned halves.
     public final ContainerData data=new ContainerData(){
         public int getCount(){return 16;}
@@ -32,15 +37,29 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     public int duration(int lane){return duration[lane];}
     public int burnTime(){return burnTime;}
     public int totalBurnTime(){return totalBurnTime;}
-    public static RoastingRecipe recipe(Level level,ItemStack stack){
+    private static net.minecraft.world.item.crafting.RecipeHolder<RoastingRecipe> match(Level level,ItemStack stack){
         if(level==null||stack.isEmpty())return null;
-        var matches=level.getRecipeManager().getAllRecipesFor(ModRecipes.ROASTING.get()).stream().filter(h->h.value().matches(new SingleRecipeInput(stack),level)).limit(2).toList();
-        return matches.size()==1?matches.getFirst().value():null;
+        var input=new SingleRecipeInput(stack);
+        var matches=level.getRecipeManager().getAllRecipesFor(ModRecipes.ROASTING.get()).stream().filter(h->h.value().matches(input,level)).limit(2).toList();
+        return matches.size()==1?matches.getFirst():null;
     }
-    private RoastingRecipe eligible(int lane){return items.get(lane).getCount()==1&&items.get(lane+3).isEmpty()?recipe(level,items.get(lane)):null;}
+    public static RoastingRecipe recipe(Level level,ItemStack stack){var match=match(level,stack);return match==null?null:match.value();}
+    private RoastingRecipe resolve(int i){
+        var stack=items.get(i);
+        if(stack.getCount()!=1){if(duration[i]!=0||laneRecipes[i]!=null)reset(i);return null;}
+        if(!ItemStack.matches(stack,checkedInputs[i])){
+            var holder=match(level,stack);
+            var id=holder==null?null:holder.id();int time=holder==null?0:holder.value().cookingTime();
+            if(!java.util.Objects.equals(id,laneRecipes[i])||!ItemStack.matches(stack,laneInputs[i])||duration[i]!=time){
+                progress[i]=0;duration[i]=time;laneRecipes[i]=id;laneInputs[i]=id==null?ItemStack.EMPTY:stack.copy();setChanged();
+            }
+            checkedInputs[i]=stack.copy();cachedRecipes[i]=holder==null?null:holder.value();
+        }
+        return items.get(i+3).isEmpty()?cachedRecipes[i]:null;
+    }
     private boolean ignite(){
         var fuel=items.get(6);int ticks=RoastingFuel.duration(fuel);if(ticks==0)return false;
-        var leftover=RoastingFuel.remainder(fuel);
+        var leftover=RoastingFuel.fuelRemainder(fuel);
         // A stackable custom fuel must not lose a container when the single fuel slot cannot hold it.
         if(fuel.getCount()>1&&!leftover.isEmpty())return false;
         fuel.shrink(1);if(fuel.isEmpty())items.set(6,leftover);
@@ -52,30 +71,25 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
             if(state.getValue(RoastingOvenBlock.LIT))level.setBlock(pos,state.setValue(RoastingOvenBlock.LIT,false),3);
             return;
         }
+        var nextGeneration=level.getRecipeManager().getRecipes();
+        if(oven.generation!=nextGeneration){oven.generation=nextGeneration;java.util.Arrays.fill(oven.checkedInputs,ItemStack.EMPTY);}
         var recipes=new RoastingRecipe[3];boolean work=false;
-        for(int i=0;i<3;i++){
-            recipes[i]=oven.eligible(i);work|=recipes[i]!=null;
-            if(oven.items.get(i).isEmpty()){oven.progress[i]=oven.duration[i]=0;}
-            else if(recipes[i]!=null){
-                if(oven.duration[i]!=0&&oven.duration[i]!=recipes[i].cookingTime())oven.progress[i]=0;
-                oven.duration[i]=recipes[i].cookingTime();
-            }
-        }
+        for(int i=0;i<3;i++){recipes[i]=oven.resolve(i);work|=recipes[i]!=null;}
         boolean advanced=work&&(oven.burnTime>0||oven.ignite());
         if(advanced){
             oven.burnTime--;
             for(int i=0;i<3;i++)if(recipes[i]!=null&&++oven.progress[i]>=oven.duration[i]){
-                oven.items.set(i,ItemStack.EMPTY);oven.items.set(i+3,recipes[i].result().copy());oven.progress[i]=oven.duration[i]=0;
+                oven.items.set(i,ItemStack.EMPTY);oven.items.set(i+3,recipes[i].result().copy());oven.reset(i);recipes[i]=null;
             }
             oven.setChanged();
         }
-        boolean lit=advanced&&oven.burnTime>0&&(oven.eligible(0)!=null||oven.eligible(1)!=null||oven.eligible(2)!=null);
+        boolean lit=advanced&&oven.burnTime>0&&(recipes[0]!=null||recipes[1]!=null||recipes[2]!=null);
         if(state.getValue(RoastingOvenBlock.LIT)!=lit)level.setBlock(pos,state.setValue(RoastingOvenBlock.LIT,lit),3);
     }
     @Override public int getContainerSize(){return 7;}
     @Override public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}
     @Override public ItemStack getItem(int slot){return items.get(slot);}
-    private void reset(int slot){if(slot<3){progress[slot]=duration[slot]=0;}setChanged();}
+    private void reset(int slot){if(slot<3){progress[slot]=duration[slot]=0;laneRecipes[slot]=null;laneInputs[slot]=checkedInputs[slot]=ItemStack.EMPTY;cachedRecipes[slot]=null;}setChanged();}
     @Override public ItemStack removeItem(int slot,int count){var removed=ContainerHelper.removeItem(items,slot,count);if(!removed.isEmpty())reset(slot);return removed;}
     @Override public ItemStack removeItemNoUpdate(int slot){var removed=ContainerHelper.takeItem(items,slot);if(!removed.isEmpty())reset(slot);return removed;}
     @Override public void setItem(int slot,ItemStack stack){
@@ -98,12 +112,20 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return new RoastingOvenMenu(id,inventory,this,data);}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
         super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);
+        for(int i=0;i<3;i++)if(laneRecipes[i]!=null){tag.putString("Recipe"+i,laneRecipes[i].toString());tag.put("Input"+i,laneInputs[i].save(lookup));}
         tag.putIntArray("Progress",progress);tag.putIntArray("Duration",duration);tag.putInt("BurnTime",burnTime);tag.putInt("TotalBurnTime",totalBurnTime);
     }
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
         super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);
         int[] p=tag.getIntArray("Progress"),d=tag.getIntArray("Duration");
         for(int i=0;i<3;i++){duration[i]=d.length>i?Math.max(0,d[i]):0;progress[i]=p.length>i?Math.clamp(p[i],0,duration[i]):0;}
+        generation=null;
+        for(int i=0;i<3;i++){
+            laneRecipes[i]=tag.getString("Recipe"+i).isBlank()?null:net.minecraft.resources.ResourceLocation.tryParse(tag.getString("Recipe"+i));
+            laneInputs[i]=ItemStack.parseOptional(lookup,tag.getCompound("Input"+i));
+            if(laneRecipes[i]==null||laneInputs[i].getCount()!=1||!ItemStack.matches(laneInputs[i],items.get(i))
+                ||i>=p.length||p[i]<0||p[i]>=duration[i]){progress[i]=duration[i]=0;laneRecipes[i]=null;laneInputs[i]=ItemStack.EMPTY;}
+        }
         burnTime=Math.max(0,tag.getInt("BurnTime"));totalBurnTime=Math.max(burnTime,tag.getInt("TotalBurnTime"));
     }
 }

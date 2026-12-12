@@ -1,5 +1,6 @@
 package dev.cfood.cantonesedelight.menu;
 
+import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.block.entity.*;
 import dev.cfood.cantonesedelight.registry.ModMenus;
 import net.minecraft.core.BlockPos;
@@ -17,17 +18,18 @@ public final class SteamerMenu extends AbstractContainerMenu {
     private final ContainerData data;
     private final Level level;
     private final BlockPos rootPos;
-    private final List<SteamerBlockEntity> layers;
-    private final int count;
+    private final List<SteamerBlockEntity.Layer> layers;
+    private final int count,revision;
     private boolean clickActive,moved;
     public SteamerMenu(int id,Inventory inventory,FriendlyByteBuf buf){this(id,inventory,buf.readBlockPos(),buf.readVarInt());}
     private SteamerMenu(int id,Inventory inventory,BlockPos pos,int count){this(id,inventory,pos,count,new SimpleContainer(checked(count)*7+1),new SimpleContainerData(count*5+1),List.of());}
-    public SteamerMenu(int id,Inventory inventory,SteamerBlockEntity root,List<SteamerBlockEntity> layers){
-        this(id,inventory,root.getBlockPos(),layers.size(),new TowerInventory(root,layers),new TowerData(root,layers),List.copyOf(layers));
+    public SteamerMenu(int id,Inventory inventory,SteamerBlockEntity root){
+        this(id,inventory,root.getBlockPos(),root.layers().size(),new TowerInventory(root,root.layers()),new TowerData(root,root.layers()),root.layers());
     }
     private static int checked(int count){if(count<1||count>3)throw new IllegalArgumentException("Steamer tower must have1..3 layers");return count;}
-    private SteamerMenu(int id,Inventory inventory,BlockPos pos,int count,Container container,ContainerData data,List<SteamerBlockEntity> layers){
+    private SteamerMenu(int id,Inventory inventory,BlockPos pos,int count,Container container,ContainerData data,List<SteamerBlockEntity.Layer> layers){
         super(ModMenus.STEAMER.get(),id);this.count=checked(count);this.level=inventory.player.level();this.rootPos=pos;this.layers=layers;this.container=container;this.data=data;
+        revision=layers.isEmpty()?0:layers.getFirst().owner().topologyRevision();
         checkContainerSize(container,count*7+1);checkContainerDataCount(data,count*5+1);
         for(int layer=0;layer<count;layer++)for(int i=0;i<7;i++){
             final int l=layer,slot=i;
@@ -59,17 +61,14 @@ public final class SteamerMenu extends AbstractContainerMenu {
     public int waterPixels(){return Math.clamp((long)water()*132/SteamerWater.CAPACITY,0,132);}
     public boolean topologyValid(){
         if(level.isClientSide)return true;
-        if(!SteamerBlockEntity.base(level,rootPos).equals(rootPos))return false;
-        if(SteamerBlockEntity.isSteamer(level,rootPos.above(count)))return false;
-        var current=SteamerBlockEntity.tower(level,rootPos);if(current.size()!=layers.size())return false;
-        for(int i=0;i<current.size();i++)if(current.get(i)!=layers.get(i)||current.get(i).isRemoved())return false;
-        return true;
+        return LoadedChunks.contains(level,rootPos)&&level.getBlockEntity(rootPos) instanceof SteamerBlockEntity be
+            &&be==layers.getFirst().owner()&&!be.isRemoved()&&be.layers().size()==count&&be.topologyRevision()==revision;
     }
     public static void closeChanged(Level level){
         if(level.isClientSide)return;
         for(var player:level.players())if(player instanceof net.minecraft.server.level.ServerPlayer sp&&sp.containerMenu instanceof SteamerMenu m&&!m.topologyValid())sp.closeContainer();
     }
-    @Override public boolean stillValid(Player player){return level.isClientSide||topologyValid()&&player.distanceToSqr(rootPos.getX()+.5,rootPos.getY()+.5,rootPos.getZ()+.5)<=64;}
+    @Override public boolean stillValid(Player player){return player.level()==level&&(level.isClientSide||layers.getFirst().owner().getLevel()==player.level()&&topologyValid()&&player.distanceToSqr(rootPos.getX()+.5,rootPos.getY()+.5,rootPos.getZ()+.5)<=64);}
     @Override public void clicked(int slot,int button,ClickType type,Player player){
         if(!stillValid(player))return;clickActive=true;moved=false;try{super.clicked(slot,button,type,player);}finally{clickActive=false;moved=false;}
     }
@@ -86,7 +85,7 @@ public final class SteamerMenu extends AbstractContainerMenu {
         }
         if(stack.isEmpty())slot.setByPlayer(ItemStack.EMPTY);else slot.setChanged();slot.onTake(player,stack);return original;
     }
-    private record TowerData(SteamerBlockEntity root,List<SteamerBlockEntity> layers) implements ContainerData {
+    private record TowerData(SteamerBlockEntity root,List<SteamerBlockEntity.Layer> layers) implements ContainerData {
         public int getCount(){return layers.size()*5+1;}
         public int get(int index){
             if(index==layers.size()*5)return root.water();var layer=layers.get(index/5);int part=index%5;
@@ -94,8 +93,8 @@ public final class SteamerMenu extends AbstractContainerMenu {
         }
         public void set(int index,int value){}
     }
-    private record TowerInventory(SteamerBlockEntity root,List<SteamerBlockEntity> layers) implements Container {
-        private SteamerBlockEntity layer(int slot){return slot==layers.size()*7?root:layers.get(slot/7);}
+    private record TowerInventory(SteamerBlockEntity root,List<SteamerBlockEntity.Layer> layers) implements Container {
+        private SteamerBlockEntity.Layer layer(int slot){return slot==layers.size()*7?layers.getFirst():layers.get(slot/7);}
         private int local(int slot){return slot==layers.size()*7?7:slot%7;}
         public int getContainerSize(){return layers.size()*7+1;}
         public boolean isEmpty(){for(int i=0;i<getContainerSize();i++)if(!getItem(i).isEmpty())return false;return true;}
@@ -104,8 +103,8 @@ public final class SteamerMenu extends AbstractContainerMenu {
         public ItemStack removeItemNoUpdate(int slot){return layer(slot).removeItemNoUpdate(local(slot));}
         public void setItem(int slot,ItemStack stack){layer(slot).setItem(local(slot),stack);}
         public boolean canPlaceItem(int slot,ItemStack stack){return layer(slot).canPlaceItem(local(slot),stack);}
-        public void setChanged(){layers.forEach(SteamerBlockEntity::setChanged);}
-        public boolean stillValid(Player p){return root.stillValid(p);}
-        public void clearContent(){layers.forEach(SteamerBlockEntity::clearContent);}
+        public void setChanged(){root.setChanged();}
+        public boolean stillValid(Player p){return Container.stillValidBlockEntity(root,p);}
+        public void clearContent(){for(int i=0;i<getContainerSize();i++)removeItemNoUpdate(i);}
     }
 }

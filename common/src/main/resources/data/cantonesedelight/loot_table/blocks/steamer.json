@@ -6,7 +6,35 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "cantonesedelight:steamer"
+          "name": "cantonesedelight:steamer",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cantonesedelight:steamer",
+                  "properties": {
+                    "layers": "2"
+                  }
+                }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cantonesedelight:steamer",
+                  "properties": {
+                    "layers": "3"
+                  }
+                }
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

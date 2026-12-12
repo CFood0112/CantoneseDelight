@@ -36,7 +36,7 @@ public final class CookbookScreen extends Screen {
     @Override protected void init(){
         bookWidth=Math.min(360,width-12);bookHeight=Math.min(228,height-12);
         x=(width-bookWidth)/2;y=(height-bookHeight)/2;pageWidth=(bookWidth-36)/2;left=x+12;right=x+24+pageWidth;
-        addRenderableWidget(new PaperButton(x+bookWidth-23,y+5,16,16,Component.literal("×"),b->onClose()));
+        addRenderableWidget(new PaperButton(x+bookWidth-23,y+5,16,16,text("close"),Component.literal("×"),b->onClose()));
         if(view==View.HOME){
             int n=0;for(var value:Category.values())addRenderableWidget(new PaperButton(right+4,y+52+n++*27,pageWidth-8,24,value.title(),b->{category=value;view=View.ENTRIES;listPage=0;rebuildWidgets();}));
         }else{
@@ -108,11 +108,16 @@ public final class CookbookScreen extends Screen {
     }
     /** Original pixel-paper widgets, no copied GUI assets or external fonts. */
     private static final class PaperButton extends Button {
-        PaperButton(int x,int y,int w,int h,Component label,OnPress action){super(x,y,w,h,label,action,DEFAULT_NARRATION);}
+        private final Component visualLabel;
+        PaperButton(int x,int y,int w,int h,Component label,OnPress action){this(x,y,w,h,label,label,action);}
+        PaperButton(int x,int y,int w,int h,Component label,Component visualLabel,OnPress action){
+            super(x,y,w,h,label,action,DEFAULT_NARRATION);
+            this.visualLabel=visualLabel;
+        }
         @Override protected void renderWidget(GuiGraphics g,int mouseX,int mouseY,float partial){
             int edge=active?0xFF8D6B43:0xFFB8A47F,fill=active&&(isHoveredOrFocused())?0xFFE2C893:0xFFF0DDB0;
             g.fill(getX(),getY(),getX()+width,getY()+height,edge);g.fill(getX()+1,getY()+1,getX()+width-1,getY()+height-1,fill);
-            var font=Minecraft.getInstance().font;var lines=font.split(getMessage(),Math.max(1,width-6));int count=Math.min(2,lines.size());
+            var font=Minecraft.getInstance().font;var lines=font.split(visualLabel,Math.max(1,width-6));int count=Math.min(2,lines.size());
             for(int i=0;i<count;i++)g.drawString(font,lines.get(i),getX()+(width-font.width(lines.get(i)))/2,getY()+(height-count*font.lineHeight)/2+i*font.lineHeight,active?INK:0xFF9A8868,false);
         }
     }

@@ -40,12 +40,31 @@ final class PlantGeometry {
 }
 `;
 fs.writeFileSync(path.join(root,'common/src/main/java/dev/cfood/cantonesedelight/block/PlantGeometry.java'),java);
-const body=read('manual_oil_press_body'),idle=read('manual_oil_press_idle'),pressed=read('manual_oil_press_pressed');
+const body=read('manual_oil_press_body'),idle=read('manual_oil_press_idle'),pressed=JSON.parse(fs.readFileSync(path.join(__dirname,'inputs','manual_oil_press_pressed.json'),'utf8'));
 const fixed=new Set(body.elements.map(e=>JSON.stringify(e)));
 const moving=idle.elements.filter(e=>!fixed.has(JSON.stringify(e)));
 if(moving.length!==8||pressed.elements.length!==body.elements.length+8)throw Error('Oil press source changed');
 for(const [part,es]of [['handle',moving.slice(0,6)],['shaft',moving.slice(6)]])write('models/block/manual_oil_press_'+part+'.json',{textures:idle.textures,elements:es,ambientocclusion:false});
 // Envelope in horizontal slices: closed containers stay solid, silhouettes stay compact.
+// Stack open baskets under a single lid; rotating an element also rotates about its translated origin.
+const openTray=read('steamer_open'),liddedTray=read('steamer');
+const trayHeight=envelope(openTray.elements.map(bounds))[1][1];
+for(let count=2;count<=3;count++){
+ const model={...liddedTray,textures:{...openTray.textures,...liddedTray.textures},elements:[]};
+ delete model.groups;
+ for(let index=0;index<count;index++){
+  const source=index===count-1?liddedTray:openTray;
+  for(const original of source.elements){
+   const element=structuredClone(original);
+   for(const point of [element.from,element.to,...(element.rotation?[element.rotation.origin]:[])])
+    point[1]=Math.round((point[1]+index*trayHeight)*1e6)/1e6;
+   model.elements.push(element);
+  }
+ }
+ // A line per mesh element keeps these large generated assets reviewable.
+ const json=JSON.stringify(model).replaceAll('},{"name"', '},\n{"name"');
+ fs.writeFileSync(path.join(assets,'models/block',`steamer_${count}.json`),json+'\n');
+}
 const names=['wok','clay_pot','clay_pot_closed','fermentation_crock_open','fermentation_crock_sealed','fermentation_crock_ready','steamer','steamer_open','grocery_shelf','manual_oil_press_body',...Array.from({length:4},(_,i)=>'hanging_cantonese_sausage_'+i)];
 let fields=[];
 for(const name of names){const bs=read(name).elements.map(bounds),boxes=[];fields.push(`    static final VoxelShape ${name.toUpperCase()}_OUTLINE=${box(envelope(bs))};`);for(let y=0;y<16;y+=1){const selected=bs.filter(b=>b[1][0]<y+1&&b[1][1]>y);if(!selected.length)continue;const b=envelope(selected);b[1]=[Math.max(y,b[1][0]),Math.min(y+1,b[1][1])];boxes.push(box(b));}fields.push(`    static final VoxelShape ${name.toUpperCase()}=Shapes.or(Shapes.empty(), ${boxes.join(', ')}).optimize();`);}

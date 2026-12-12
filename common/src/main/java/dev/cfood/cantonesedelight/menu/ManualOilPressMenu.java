@@ -26,7 +26,7 @@ public final class ManualOilPressMenu extends AbstractContainerMenu {
     }
     public boolean isProcessing(){return data.get(2)!=0;}
     public int progressPixels(){return data.get(1)>0?Math.clamp((long)data.get(0)*24/data.get(1),0,24):0;}
-    @Override public boolean stillValid(Player player){return container.stillValid(player);}
+    @Override public boolean stillValid(Player player){return (!(container instanceof net.minecraft.world.level.block.entity.BlockEntity be)||player.level()==be.getLevel())&&container.stillValid(player);}
     @Override public ItemStack quickMoveStack(Player player,int index){
         if(index<0||index>=slots.size())return ItemStack.EMPTY;
         var slot=slots.get(index);if(!slot.hasItem()||!slot.mayPickup(player))return ItemStack.EMPTY;

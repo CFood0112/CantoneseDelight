@@ -1,8 +1,8 @@
 package dev.cfood.cantonesedelight.block.entity;
 
+import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.block.SteamerBlock;
 import dev.cfood.cantonesedelight.menu.SteamerMenu;
-import dev.cfood.cantonesedelight.recipe.SteamingRecipe;
 import dev.cfood.cantonesedelight.registry.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -21,100 +21,137 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import java.util.*;
 
-/** One layer owns its batch. Only the bottom layer ticks the tower and owns water. */
-public final class SteamerBlockEntity extends BlockEntity implements WorldlyContainer,MenuProvider {
-    private final NonNullList<ItemStack> items=NonNullList.withSize(8,ItemStack.EMPTY);
-    private final NonNullList<ItemStack> remainders=NonNullList.withSize(6,ItemStack.EMPTY);
-    private ItemStack result=ItemStack.EMPTY;
-    private ResourceLocation recipeId;
-    private int progress,duration,water,nextLayer;
-    private boolean locked;
+/** One block owns the water reserve and all installed trays. Only the menu adapts it to Container. */
+public final class SteamerBlockEntity extends BlockEntity implements MenuProvider {
+    private final List<Layer> trays=List.of(new Layer(true),new Layer(false),new Layer(false));
+    private int water,nextLayer;
     public SteamerBlockEntity(BlockPos pos,BlockState state){super(ModBlockEntities.STEAMER.get(),pos,state);}
-    public int progress(){return progress;}
-    public int duration(){return duration;}
-    public int water(){return water;}
-    public boolean locked(){return locked;}
-    public ResourceLocation recipeId(){return recipeId;}
-    public static boolean isSteamer(LevelReader level,BlockPos pos){return level.hasChunkAt(pos)&&level.getBlockState(pos).is(ModBlocks.STEAMER.get());}
-    public static BlockPos base(LevelReader level,BlockPos pos){var p=pos;for(int i=0;i<2&&isSteamer(level,p.below());i++)p=p.below();return p;}
-    public static List<SteamerBlockEntity> tower(Level level,BlockPos root){
-        var list=new ArrayList<SteamerBlockEntity>();for(int i=0;i<3;i++){var p=root.above(i);if(!isSteamer(level,p)||!(level.getBlockEntity(p) instanceof SteamerBlockEntity b))break;list.add(b);}return list;
+    public List<Layer> layers(){return trays.subList(0,getBlockState().getValue(SteamerBlock.LAYERS));}
+    private int topologyRevision;
+    public int topologyRevision(){return topologyRevision;}
+    @Override public void setBlockState(BlockState state){
+        if(state.getValue(SteamerBlock.LAYERS)!=getBlockState().getValue(SteamerBlock.LAYERS))topologyRevision++;
+        super.setBlockState(state);
     }
+    public int water(){return water;}
     public static boolean heatSource(BlockState state){return state.is(BlockTags.CAMPFIRES)||state.is(TagKey.create(Registries.BLOCK,ResourceLocation.parse("farmersdelight:heat_sources")));}
     public boolean heated(){
-        var p=worldPosition.below();if(level==null||!level.hasChunkAt(p))return false;var state=level.getBlockState(p);
+        var p=worldPosition.below();if(level==null||!LoadedChunks.contains(level,p))return false;var state=level.getBlockState(p);
         return heatSource(state)&&(!state.hasProperty(BlockStateProperties.LIT)||state.getValue(BlockStateProperties.LIT));
     }
     public boolean canFill(ItemStack stack){int charge=SteamerWater.charge(stack);return charge>0&&water<=SteamerWater.CAPACITY-charge;}
     private void refill(){
-        var source=items.get(7);if(source.getCount()!=1||!canFill(source))return;
+        var items=trays.getFirst().items;var source=items.get(7);if(source.getCount()!=1||!canFill(source))return;
         water+=SteamerWater.charge(source);items.set(7,SteamerWater.remainder(source));setChanged();
     }
-    private RecipeInput input(){return new RecipeInput(){public int size(){return 6;}public ItemStack getItem(int i){return items.get(i);}};}
-    private boolean start(){
-        if(locked||!items.get(6).isEmpty())return false;
-        var recipes=level.getRecipeManager().getAllRecipesFor(ModRecipes.STEAMING.get()).stream().filter(h->h.value().matches(input(),level)).limit(2).toList();if(recipes.size()!=1)return false;
-        var holder=recipes.getFirst();var recipe=holder.value();recipeId=holder.id();duration=recipe.cookingTime();progress=0;result=recipe.result().copy();locked=true;
-        for(int i=0;i<6;i++){
-            // Detach all references acquired before the batch locked. Locked getItem() also returns copies.
-            items.set(i,items.get(i).copy());remainders.set(i,SteamerWater.remainder(items.get(i)));
-        }setChanged();return true;
-    }
-    private void advance(){
-        if(++progress>=duration){
-            for(int i=0;i<6;i++){
-                var r=remainders.get(i);items.set(i,r.isEmpty()?ItemStack.EMPTY:r.copyWithCount(1));
-                if(r.getCount()>1)Containers.dropItemStack(level,worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5,r.copyWithCount(r.getCount()-1));
+    public final class Layer {
+        // Only the first tray has the shared water-container slot.
+        private final NonNullList<ItemStack> items;
+        private Layer(boolean bottom){items=NonNullList.withSize(bottom?8:7,ItemStack.EMPTY);}
+        private final NonNullList<ItemStack> reserved=NonNullList.withSize(6,ItemStack.EMPTY);
+        private ItemStack result=ItemStack.EMPTY;
+        private ResourceLocation recipeId;
+        private int progress,duration;
+        private boolean locked;
+        public SteamerBlockEntity owner(){return SteamerBlockEntity.this;}
+        public int progress(){return progress;}
+        public int duration(){return duration;}
+        public boolean locked(){return locked;}
+        public ResourceLocation recipeId(){return recipeId;}
+        private RecipeInput input(){return new RecipeInput(){public int size(){return 6;}public ItemStack getItem(int i){return items.get(i);}};}
+        private Object matchedGeneration;
+        private boolean noMatch;
+        private boolean start(){
+            if(locked||!items.get(6).isEmpty())return false;
+            if(items.subList(0,6).stream().allMatch(ItemStack::isEmpty))return false;
+            var generation=level.getRecipeManager().getRecipes();
+            if(noMatch&&generation==matchedGeneration&&sameInputs())return false;
+            var recipes=level.getRecipeManager().getAllRecipesFor(ModRecipes.STEAMING.get()).stream().filter(h->h.value().matches(input(),level)).limit(2).toList();if(recipes.size()!=1){
+                for(int i=0;i<6;i++)reserved.set(i,items.get(i).copy());
+                noMatch=true;matchedGeneration=generation;return false;
             }
-            items.set(6,result.copy());locked=false;progress=duration=0;recipeId=null;result=ItemStack.EMPTY;remainders.clear();
-        }setChanged();
+            noMatch=false;matchedGeneration=null;
+            var holder=recipes.getFirst();var recipe=holder.value();recipeId=holder.id();duration=recipe.cookingTime();progress=0;result=recipe.result().copy();locked=true;
+            for(int i=0;i<6;i++){
+                // Detach all references acquired before the batch locked. Locked getItem() also returns copies.
+                items.set(i,items.get(i).copy());reserved.set(i,items.get(i).copy());
+            }setChanged();return true;
+        }
+        private boolean sameInputs(){
+            for(int i=0;i<6;i++)if(!ItemStack.matches(items.get(i),reserved.get(i)))return false;
+            return true;
+        }
+        private void advance(){
+            if(++progress>=duration){
+                for(int i=0;i<6;i++){
+                    var r=SteamerWater.remainder(reserved.get(i));items.set(i,r.isEmpty()?ItemStack.EMPTY:r.copyWithCount(1));
+                    if(r.getCount()>1)Containers.dropItemStack(level,worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5,r.copyWithCount(r.getCount()-1));
+                }
+                items.set(6,result.copy());locked=false;progress=duration=0;recipeId=null;result=ItemStack.EMPTY;reserved.clear();
+            }setChanged();
+        }
+        public ItemStack getItem(int slot){return locked&&slot<6?items.get(slot).copy():items.get(slot);}
+        public ItemStack removeItem(int slot,int count){if(locked&&slot<6)return ItemStack.EMPTY;var s=ContainerHelper.removeItem(items,slot,count);if(!s.isEmpty())setChanged();return s;}
+        public ItemStack removeItemNoUpdate(int slot){if(locked&&slot<6)return ItemStack.EMPTY;var s=ContainerHelper.takeItem(items,slot);if(!s.isEmpty())setChanged();return s;}
+        public void setItem(int slot,ItemStack stack){
+            if(locked&&slot<6)return;
+            if(!stack.isEmpty()){
+                if(stack.getCount()>1)return;
+                if(slot==6&&(!ItemStack.isSameItemSameComponents(stack,items.get(slot))||stack.getCount()>items.get(slot).getCount()))return;
+                if(slot==7&&SteamerWater.charge(stack)==0)return;
+            }items.set(slot,stack);setChanged();
+        }
+        public boolean canPlaceItem(int slot,ItemStack stack){return slot<6?!locked:slot==7&&SteamerWater.charge(stack)>0;}
+        private void save(CompoundTag t,HolderLookup.Provider lookup){
+            ContainerHelper.saveAllItems(t,items,lookup);
+            if(!locked)return;
+            t.putInt("Progress",progress);t.putInt("Duration",duration);t.putString("Recipe",recipeId.toString());
+            t.put("Result",result.save(lookup));
+            t.put("Reserved",ContainerHelper.saveAllItems(new CompoundTag(),reserved,lookup));
+        }
+        private void load(CompoundTag t,HolderLookup.Provider lookup){
+            noMatch=false;matchedGeneration=null;items.clear();ContainerHelper.loadAllItems(t,items,lookup);
+            reserved.clear();ContainerHelper.loadAllItems(t.getCompound("Reserved"),reserved,lookup);
+            duration=t.getInt("Duration");progress=t.getInt("Progress");
+            recipeId=t.getString("Recipe").isBlank()?null:ResourceLocation.tryParse(t.getString("Recipe"));result=ItemStack.parseOptional(lookup,t.getCompound("Result"));
+            locked=duration>0&&progress>=0&&progress<duration&&recipeId!=null&&result.getCount()==1
+                &&items.get(6).isEmpty()&&reserved.stream().anyMatch(stack->!stack.isEmpty());
+            for(int i=0;i<6&&locked;i++)locked=items.get(i).getCount()<=1&&ItemStack.matches(items.get(i),reserved.get(i));
+            if(!locked){progress=duration=0;recipeId=null;result=ItemStack.EMPTY;reserved.clear();}
+        }
+
     }
     public static void tick(Level level,BlockPos pos,BlockState state,SteamerBlockEntity root){
-        if(level.isClientSide||!base(level,pos).equals(pos))return;
-        var layers=tower(level,pos);if(layers.isEmpty())return;root.refill();boolean heat=root.heated();boolean[] active=new boolean[layers.size()];
-        // Round-robin only allocates the final scarce water ticks; with sufficient water every layer advances once.
-        int first=root.nextLayer%layers.size();for(int j=0;j<layers.size();j++){
-            int i=(first+j)%layers.size();var layer=layers.get(i);
-            if(heat&&root.water>0&&layer.items.get(6).isEmpty()&&(layer.locked||layer.start())){root.water--;layer.advance();active[i]=true;root.setChanged();}
+        if(level.isClientSide)return;
+        root.refill();
+        var layers=root.layers();int count=layers.size(),first=root.nextLayer%count;
+        boolean steaming=false;
+        if(root.water>0&&root.heated()){
+            for(int j=0;j<count&&root.water>0;j++){
+                int i=(first+j)%count;var tray=layers.get(i);
+                if(!tray.locked&&!tray.start())continue;
+                root.water--;tray.advance();root.nextLayer=(i+1)%count;
+                steaming|=tray.locked;root.setChanged();
+            }
         }
-        root.nextLayer=(first+1)%layers.size();
-        for(int i=0;i<layers.size();i++){
-            var layer=layers.get(i);boolean visible=active[i]&&layer.locked&&root.water>0&&heat;
-            if(layer.getBlockState().getValue(SteamerBlock.STEAMING)!=visible)level.setBlock(layer.worldPosition,layer.getBlockState().setValue(SteamerBlock.STEAMING,visible),3);
-        }
+        boolean visible=steaming&&root.water>0;
+        if(state.getValue(SteamerBlock.STEAMING)!=visible)level.setBlock(pos,state.setValue(SteamerBlock.STEAMING,visible),3);
     }
-    @Override public int getContainerSize(){return 8;}
-    @Override public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}
-    @Override public ItemStack getItem(int slot){return locked&&slot<6?items.get(slot).copy():items.get(slot);}
-    @Override public ItemStack removeItem(int slot,int count){if(locked&&slot<6)return ItemStack.EMPTY;var s=ContainerHelper.removeItem(items,slot,count);if(!s.isEmpty())setChanged();return s;}
-    @Override public ItemStack removeItemNoUpdate(int slot){if(locked&&slot<6)return ItemStack.EMPTY;var s=ContainerHelper.takeItem(items,slot);if(!s.isEmpty())setChanged();return s;}
-    @Override public void setItem(int slot,ItemStack stack){
-        if(locked&&slot<6)return;
-        if(!stack.isEmpty()){
-            if(stack.getCount()>1)return;
-            if(slot==6&&(!ItemStack.isSameItemSameComponents(stack,items.get(slot))||stack.getCount()>items.get(slot).getCount()))return;
-            if(slot==7&&(!base(level,worldPosition).equals(worldPosition)||SteamerWater.charge(stack)==0))return;
-        }items.set(slot,stack);setChanged();
-    }
-    @Override public boolean canPlaceItem(int slot,ItemStack stack){return slot<6?!locked:slot==7&&level!=null&&base(level,worldPosition).equals(worldPosition)&&SteamerWater.charge(stack)>0;}
-    @Override public void clearContent(){for(int i=0;i<8;i++)if(!locked||i>=6)items.set(i,ItemStack.EMPTY);setChanged();}
-    @Override public int[] getSlotsForFace(Direction face){return new int[0];}
-    @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction face){return false;}
-    @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction face){return false;}
-    @Override public boolean stillValid(Player player){return Container.stillValidBlockEntity(this,player);}
     public void dropContents(){
-        Containers.dropContents(level,worldPosition,items);items.clear();remainders.clear();result=ItemStack.EMPTY;recipeId=null;locked=false;progress=duration=water=0;
+        for(var tray:trays){Containers.dropContents(level,worldPosition,tray.items);tray.items.clear();}
+        water=0;setChanged();
     }
     @Override public Component getDisplayName(){return Component.translatable("block.cantonesedelight.steamer");}
-    @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return new SteamerMenu(id,inventory,this,tower(level,worldPosition));}
+    @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return new SteamerMenu(id,inventory,this);}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("Water",water);tag.putInt("NextLayer",nextLayer);tag.putInt("Progress",progress);tag.putInt("Duration",duration);tag.putBoolean("Locked",locked);
-        if(locked){tag.putString("Recipe",recipeId.toString());tag.put("Result",result.save(lookup));var returns=new CompoundTag();ContainerHelper.saveAllItems(returns,remainders,lookup);tag.put("Remainders",returns);}
+        super.saveAdditional(tag,lookup);var list=new ListTag();
+        for(var tray:layers()){var entry=new CompoundTag();tray.save(entry,lookup);list.add(entry);}
+        tag.put("Layers",list);tag.putInt("Water",water);tag.putInt("NextLayer",nextLayer);
     }
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);water=Math.clamp(tag.getInt("Water"),0,SteamerWater.CAPACITY);nextLayer=Math.floorMod(tag.getInt("NextLayer"),3);
-        duration=Math.max(0,tag.getInt("Duration"));progress=Math.clamp(tag.getInt("Progress"),0,duration);recipeId=ResourceLocation.tryParse(tag.getString("Recipe"));result=ItemStack.parseOptional(lookup,tag.getCompound("Result"));
-        remainders.clear();ContainerHelper.loadAllItems(tag.getCompound("Remainders"),remainders,lookup);locked=tag.getBoolean("Locked")&&duration>0&&recipeId!=null&&!result.isEmpty();
-        if(!locked){progress=duration=0;recipeId=null;result=ItemStack.EMPTY;remainders.clear();}
+        super.loadAdditional(tag,lookup);var list=tag.getList("Layers",Tag.TAG_COMPOUND);
+        var layers=layers();for(int i=0;i<layers.size();i++)layers.get(i).load(list.getCompound(i),lookup);
+        water=Math.clamp(tag.getInt("Water"),0,SteamerWater.CAPACITY);
+        nextLayer=Math.floorMod(tag.getInt("NextLayer"),layers.size());
     }
 }

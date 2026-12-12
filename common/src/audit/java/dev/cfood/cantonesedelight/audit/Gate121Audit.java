@@ -41,7 +41,7 @@ public final class Gate121Audit {
             for(var o:fresh.getOffers())check(!o.getResult().is(Items.EMERALD),"no V1 buyback or other currency result");
         }
         check(GrocerTrades.products(GrocerTrades.Tier.EXPERT).isEmpty()&&GrocerTrades.products(GrocerTrades.Tier.MASTER).isEmpty(),"Expert/Master deliberately have no extra products");
-        check(new ItemStack(ModItems.CANTONESE_COOKBOOK.get()).getMaxStackSize()==1&&ModItems.CANTONESE_COOKBOOK.get().getClass()==Item.class,"Cookbook unchanged plain stack1 item");
+        check(new ItemStack(ModItems.CANTONESE_COOKBOOK.get()).getMaxStackSize()==1&&ModItems.CANTONESE_COOKBOOK.get() instanceof dev.cfood.cantonesedelight.item.CantoneseCookbookItem,"registered cookbook trades as a single book");
     }
     static List<ItemStack> grid(Item plank){return new ArrayList<>(List.of(new ItemStack(plank),new ItemStack(plank),new ItemStack(plank),new ItemStack(Items.STICK),ItemStack.EMPTY,new ItemStack(Items.STICK),new ItemStack(plank),new ItemStack(plank),new ItemStack(plank)));}
     static void crafting(MinecraftServer s){
@@ -55,7 +55,10 @@ public final class Gate121Audit {
         for(int i=0;i<9;i++){var copy=new ArrayList<>(proper);if(i==4)copy.set(i,new ItemStack(Items.STICK));else copy.set(i,ItemStack.EMPTY);check(!r.matches(CraftingInput.of(3,3,copy),s.overworld()),"missing/extra material rejected at cell "+i);}
         var wrong=new ArrayList<>(proper);Collections.swap(wrong,0,4);check(!r.matches(CraftingInput.of(3,3,wrong),s.overworld()),"same material counts but wrong pattern rejected");
         var mirrored=new ArrayList<ItemStack>();for(int y=0;y<3;y++)for(int x=0;x<3;x++)mirrored.add(proper.get(y*3+2-x));check(r.matches(CraftingInput.of(3,3,mirrored),s.overworld()),"normal Vanilla shaped mirror accepted");
-        check(ModBlocks.GROCERY_SHELF.get().getClass()==Block.class&&s.overworld().getBlockEntity(new net.minecraft.core.BlockPos(8,300,8))==null,"shelf remains ordinary non-BE block");
+        var pos=new net.minecraft.core.BlockPos(8,300,8);
+        var level=s.overworld();
+        level.setBlockAndUpdate(pos,ModBlocks.GROCERY_SHELF.get().defaultBlockState());
+        check(level.getBlockState(pos).is(ModBlocks.GROCERY_SHELF.get())&&!level.getBlockState(pos).hasBlockEntity()&&level.getBlockEntity(pos)==null,"placed shelf has no block entity");
     }
     static MerchantMenu open(Villager v,ServerPlayer p,int i){v.setTradingPlayer(p);var menu=new MerchantMenu(1,p.getInventory(),v);menu.setSelectionHint(i);return menu;}
     static void purchase(Villager v,ServerPlayer p,MerchantMenu menu,int index){
@@ -85,6 +88,19 @@ public final class Gate121Audit {
             var other=EntityType.VILLAGER.create(level);other.setVillagerData(other.getVillagerData().setProfession(profession));var offers=other.getOffers();var original=List.copyOf(offers);GrocerTrades.append(other,offers);check(offers.equals(original),"Grocer hook leaves existing "+profession+" offers unchanged");
         }
     }
+    private static void farmerFilter(MinecraftServer server){
+        var level=server.overworld();
+        var farmer=net.minecraft.world.entity.EntityType.VILLAGER.create(level);
+        farmer.setVillagerData(farmer.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.FARMER).setLevel(1));
+        var wanted=dev.cfood.cantonesedelight.world.AcquisitionTrades.unlocked(farmer.getUUID(),farmer.getVillagerData().getProfession(),1);
+        var obsolete=dev.cfood.cantonesedelight.world.AcquisitionTrades.ENTRIES.stream().filter(e->e.level()==1&&e.profession()==farmer.getVillagerData().getProfession()&&!wanted.contains(e)).findFirst().orElseThrow();
+        var old=dev.cfood.cantonesedelight.world.AcquisitionTrades.create(obsolete);
+        var other=new net.minecraft.world.item.trading.MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD,9),old.getResult().copy(),12,2,.05F);
+        other.increaseUses();
+        var offers=new net.minecraft.world.item.trading.MerchantOffers();offers.add(old);offers.add(other);
+        dev.cfood.cantonesedelight.world.AcquisitionTrades.append(farmer,offers);
+        check(!offers.contains(old)&&offers.contains(other)&&other.getUses()==1,"farmer retires only the old signature; preserves modified terms and uses");
+    }
     static void counts(MinecraftServer s){
         check(ModItems.ids().size()==75&&Gate120Audit.count(BuiltInRegistries.ITEM)==75&&Gate120Audit.count(BuiltInRegistries.BLOCK)==20&&Gate120Audit.count(BuiltInRegistries.VILLAGER_PROFESSION)==1&&Gate120Audit.count(BuiltInRegistries.POINT_OF_INTEREST_TYPE)==1,"75 items /20 blocks /1 profession /1 POI");
         check(Gate120Audit.count(BuiltInRegistries.BLOCK_ENTITY_TYPE)==7&&Gate120Audit.count(BuiltInRegistries.MENU)==3&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"7 BE /3 Menu /58 recipes");
@@ -92,6 +108,6 @@ public final class Gate121Audit {
     }
     public static void run(MinecraftServer s,String platform){
         pending=true;s.overworld().getChunk(1,1);
-        dev.architectury.event.events.common.TickEvent.SERVER_POST.register(new dev.architectury.event.events.common.TickEvent.Server(){int warm;boolean finished;public void tick(MinecraftServer current){if(current!=s||finished||++warm<10)return;finished=true;try{counts(s);crafting(s);tiers(s);transactions(s);Gate1Audit.passed=true;CantoneseDelight.LOGGER.info("GATE121 TRADES AND CRAFTING SUCCESS platform={}",platform);}catch(Throwable failure){Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("GATE121 FAILED platform="+platform,failure);}finally{pending=false;s.halt(false);}}});
+        dev.architectury.event.events.common.TickEvent.SERVER_POST.register(new dev.architectury.event.events.common.TickEvent.Server(){int warm;boolean finished;public void tick(MinecraftServer current){if(current!=s||finished||++warm<10)return;finished=true;try{counts(s);farmerFilter(s);crafting(s);tiers(s);transactions(s);Gate1Audit.passed=true;CantoneseDelight.LOGGER.info("GATE121 TRADES AND CRAFTING SUCCESS platform={}",platform);}catch(Throwable failure){Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("GATE121 FAILED platform="+platform,failure);}finally{pending=false;s.halt(false);}}});
     }
 }

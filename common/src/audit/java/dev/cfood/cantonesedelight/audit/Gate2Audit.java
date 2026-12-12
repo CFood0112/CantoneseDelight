@@ -21,7 +21,7 @@ public final class Gate2Audit {
     public static void run(MinecraftServer server, String platform) throws Exception {
         Set<String> actual = BuiltInRegistries.ITEM.keySet().stream().filter(k -> k.getNamespace().equals("cantonesedelight"))
             .map(ResourceLocation::getPath).collect(Collectors.toSet());
-        check(actual.equals(ModItems.ids()) && actual.size() == 44, "42 independent items including two Gate 7 post-adjustment meats, plus two machine BlockItems");
+        check(actual.equals(ModItems.ids()) && actual.size() == 75, "75 registered V1 items match the declared IDs");
         var knives = BuiltInRegistries.ITEM.stream().filter(item -> new ItemStack(item).is(
             TagKey.create(Registries.ITEM, id("c:tools/knife")))).toList();
         check(knives.size() == 5, "five actual FD knife variants loaded");

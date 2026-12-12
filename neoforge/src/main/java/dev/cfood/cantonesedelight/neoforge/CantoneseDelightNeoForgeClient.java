@@ -6,7 +6,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
-@EventBusSubscriber(modid="cantonesedelight",bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+@EventBusSubscriber(modid="cantonesedelight",value=Dist.CLIENT)
 public final class CantoneseDelightNeoForgeClient {
     @SubscribeEvent public static void models(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event){
         event.register(net.minecraft.client.resources.model.ModelResourceLocation.standalone(dev.cfood.cantonesedelight.client.ManualOilPressRenderer.HANDLE));

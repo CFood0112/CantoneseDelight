@@ -1,10 +1,13 @@
 {
   "variants": {
-    "covered=false": {
+    "layers=1": {
       "model": "cantonesedelight:block/steamer"
     },
-    "covered=true": {
-      "model": "cantonesedelight:block/steamer_open"
+    "layers=2": {
+      "model": "cantonesedelight:block/steamer_2"
+    },
+    "layers=3": {
+      "model": "cantonesedelight:block/steamer_3"
     }
   }
 }

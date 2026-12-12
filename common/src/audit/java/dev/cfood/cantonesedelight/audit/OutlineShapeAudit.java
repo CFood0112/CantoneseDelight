@@ -16,6 +16,11 @@ public final class OutlineShapeAudit {
         for(Block block:new Block[]{ModBlocks.WOK.get(),ModBlocks.CLAY_POT.get(),ModBlocks.CROCK.get(),ModBlocks.STEAMER.get(),ModBlocks.GROCERY_SHELF.get(),ModBlocks.HANGING_SAUSAGE.get()})
             for(var s:block.getStateDefinition().getPossibleStates()){
                 Gate1Audit.require(edges(s.getShape(l,pos))==12,"OUTLINE: single 12-edge outline "+s);
+                if(block==ModBlocks.STEAMER.get()){
+                    var height=(5.65+3.84*(s.getValue(dev.cfood.cantonesedelight.block.SteamerBlock.LAYERS)-1))/16;
+                    var hit=s.getShape(l,pos).clip(new Vec3(pos.getX()+.5,pos.getY()+1,pos.getZ()+.5),Vec3.atBottomCenterOf(pos),pos);
+                    Gate1Audit.require(hit!=null&&Math.abs(hit.getLocation().y-pos.getY()-height)<.00001,"top hit reaches installed lid");
+                }
                 if(block==ModBlocks.HANGING_SAUSAGE.get())Gate1Audit.require(s.getCollisionShape(l,pos).isEmpty(),"OUTLINE: sausage stays non-colliding");
             }
         var press=Gate5Audit.fresh(l);var s=press.getBlockState();var outline=s.getShape(l,pos);var collision=s.getCollisionShape(l,pos);

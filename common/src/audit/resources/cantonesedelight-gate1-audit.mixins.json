@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.cfood.cantonesedelight.audit.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["FurnaceProbeMixin", "SoundAuditPlayers"],
+  "mixins": ["FurnaceProbeMixin", "SoundAuditPlayers", "RecipeScanProbe", "PressSyncProbe", "HarvestContextProbe"],
   "injectors": {"defaultRequire": 1}
 }

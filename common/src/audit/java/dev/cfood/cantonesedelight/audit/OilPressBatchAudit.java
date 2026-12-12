@@ -13,6 +13,30 @@ public final class OilPressBatchAudit {
     private static void check(boolean ok,String text){Gate1Audit.require(ok,"OIL_BATCH: "+text);}
     private static void verify(MinecraftServer server){
         var l=server.overworld();l.getChunk(Gate5Audit.POS);var actor=Gate2ContentAudit.actor(l);
+        var codec=dev.cfood.cantonesedelight.recipe.OilPressingRecipe.CODEC.codec();
+        var ops=net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE,server.registryAccess());
+        var recipes=server.getRecipeManager().getAllRecipesFor(dev.cfood.cantonesedelight.registry.ModRecipes.OIL_PRESSING.get());
+        check(recipes.size()==3,"three registered V1 oil sources");
+        var json=codec.encodeStart(ops,recipes.getFirst().value()).getOrThrow().getAsJsonObject();
+        var allowed=json.get("ingredient");
+        var foreign=new com.google.gson.JsonObject();foreign.addProperty("item","minecraft:wheat_seeds");
+        json.add("ingredient",foreign);
+        check(codec.parse(ops,json).error().isPresent(),"fourth source rejected by serializer");
+        var mixed=new com.google.gson.JsonArray();mixed.add(allowed);mixed.add(foreign);json.add("ingredient",mixed);
+        check(codec.parse(ops,json).error().isPresent(),"mixed allowed and unsupported source rejected");
+        var testPress=Gate5Audit.fresh(l);Gate5Audit.fillPress(testPress,"soybean",28,8);
+        MachineStorageAudit.press.accept(testPress);
+        Gate5Audit.seedOutput(testPress,2,new ItemStack(ModItems.COOKING_OIL.get(),2));
+        check(testPress.tryStart(actor),"start with earlier outputs");Gate5Audit.ticks(testPress,7);
+        MachineStorageAudit.press.accept(testPress);
+        check(testPress.getItem(2).getCount()==1&&testPress.progress()==7,"commit changes exactly one output");
+        var below=testPress.getBlockPos().below();
+        l.setBlockAndUpdate(below,net.minecraft.world.level.block.Blocks.HOPPER.defaultBlockState());
+        var hopper=(net.minecraft.world.level.block.entity.HopperBlockEntity)l.getBlockEntity(below);
+        net.minecraft.world.level.block.entity.HopperBlockEntity.pushItemsTick(l,below,l.getBlockState(below),hopper);
+        check(hopper.getItem(0).is(ModItems.COOKING_OIL.get())&&testPress.getItem(2).isEmpty()
+            &&testPress.getItem(0).getCount()==8&&testPress.getItem(1).getCount()==3,"hopper skips both locked leftovers");
+        l.setBlockAndUpdate(below,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
         var p=Gate5Audit.fresh(l);Gate5Audit.fillPress(p,"soybean",28,8);
         check(p.tryStart(actor),"start five portions");
         check(p.lockedSource().getCount()==20&&p.lockedBottle().getCount()==5&&p.getItem(0).getCount()==8&&p.getItem(1).getCount()==3,"exact reservation and leftovers");
@@ -45,7 +69,7 @@ public final class OilPressBatchAudit {
     public static void run(MinecraftServer server,String platform){
         Gate131Audit.pending=true;
         TickEvent.SERVER_POST.register(new TickEvent.Server(){int age;boolean done;public void tick(MinecraftServer s){if(s!=server||done||++age<10)return;done=true;
-            try{verify(s);Gate1Audit.passed=true;CantoneseDelight.LOGGER.info("OIL_BATCH SUCCESS platform={}",platform);}catch(Throwable e){Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("OIL_BATCH FAILED "+platform,e);}finally{Gate131Audit.pending=false;s.halt(false);}
+            try{BatchTwoPerformanceAudit.run(s);verify(s);Gate1Audit.passed=true;CantoneseDelight.LOGGER.info("OIL_BATCH SUCCESS platform={}",platform);}catch(Throwable e){Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("OIL_BATCH FAILED "+platform,e);}finally{Gate131Audit.pending=false;s.halt(false);}
         }});
     }
 }

@@ -2,12 +2,20 @@ package dev.cfood.cantonesedelight.fabric;
 
 import dev.cfood.cantonesedelight.CantoneseDelight;
 import net.fabricmc.api.ModInitializer;
+import dev.cfood.cantonesedelight.registry.ModBlockEntities;
+import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.minecraft.core.Direction;
 
 public final class CantoneseDelightFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         dev.cfood.cantonesedelight.recipe.RoastingFuel.install(s->{Integer t=net.fabricmc.fabric.api.registry.FuelRegistry.INSTANCE.get(s.getItem());return t==null?0:t;},s->((net.fabricmc.fabric.api.item.v1.FabricItemStack)(Object)s).getRecipeRemainder());
         CantoneseDelight.init();
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register(dev.cfood.cantonesedelight.block.PairedBlocks::checkChunk);
+        ItemStorage.SIDED.registerForBlockEntity((oven,side)->Storage.empty(),ModBlockEntities.ROASTING_OVEN.get());
+        ItemStorage.SIDED.registerForBlockEntity((press,side)->InventoryStorage.of(press,side==null?Direction.UP:side),ModBlockEntities.OIL_PRESS.get());
         net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY.register((key,builder,source,registries)->{
             if(key.equals(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING_FISH)){
                 var added=new java.util.concurrent.atomic.AtomicBoolean();

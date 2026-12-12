@@ -11,7 +11,7 @@ import java.util.*;
 
 /** Gate 12.1 Owner-frozen sales; no Expert/Master additions, bulk discounts or buybacks in V1. */
 public final class GrocerTrades {
-    private static Map<Tier,List<VillagerTrades.ItemListing>> registeredSales=Map.of();
+    private static final Map<Product,VillagerTrades.ItemListing> registeredSales=new LinkedHashMap<>();
     public enum Tier {
         NOVICE(1),APPRENTICE(2),JOURNEYMAN(3),EXPERT(4),MASTER(5);
         public final int level;
@@ -56,16 +56,21 @@ public final class GrocerTrades {
         return Collections.unmodifiableMap(result);
     }
     public static void register(){
-        registeredSales=listings(approvedTerms());
+        var tiers=listings(approvedTerms());
+        for(var tier:Tier.values()){
+            var goods=products(tier);for(int i=0;i<goods.size();i++)registeredSales.put(goods.get(i),tiers.get(tier).get(i));
+        }
     }
     /** Include every approved reached-tier good, bypassing Vanilla's two-random-candidates limit. */
     public static void append(Villager villager,MerchantOffers offers){
         if(villager.level().isClientSide||villager.getVillagerData().getProfession()!=ModVillagers.GROCER.get())return;
-        for(var tier:Tier.values())if(tier.level<=villager.getVillagerData().getLevel())
-            for(var listing:registeredSales.getOrDefault(tier,List.of())){
-                var offer=listing.getOffer(villager,villager.getRandom());
-                if(offer!=null&&offers.stream().noneMatch(o->o.getResult().is(offer.getResult().getItem())))offers.add(offer);
-            }
+        var existing=new HashSet<Item>();
+        for(var offer:offers)existing.add(offer.getResult().getItem());
+        int level=villager.getVillagerData().getLevel();
+        registeredSales.forEach((product,listing)->{
+            if(product.tier().level<=level&&existing.add(BuiltInRegistries.ITEM.get(product.item())))
+                offers.add(listing.getOffer(villager,villager.getRandom()));
+        });
     }
     private GrocerTrades(){}
 }

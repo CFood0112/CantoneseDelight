@@ -17,6 +17,14 @@ import java.util.function.Supplier;
 
 /** Curated display adapters over existing loaded recipes. Never scans all recipes or executes matching. */
 public final class FormalCookbookContent {
+    // The manager replaces its immutable recipe map on reload. Keep only a weak reference to its values view.
+    private static java.lang.ref.WeakReference<Collection<?>> loggedGeneration=new java.lang.ref.WeakReference<>(null);
+    private static final Set<String> loggedEntries=new HashSet<>();
+    private static synchronized boolean firstFailure(RecipeManager manager,String entry){
+        var generation=manager.getRecipes();
+        if(loggedGeneration.get()!=generation){loggedGeneration=new java.lang.ref.WeakReference<>(generation);loggedEntries.clear();}
+        return loggedEntries.add(entry);
+    }
     private final RecipeManager manager;
     private final HolderLookup.Provider lookup;
     private final RegistryOps<JsonElement> ops;
@@ -36,7 +44,7 @@ public final class FormalCookbookContent {
     private IngredientGroup input(String title,String path,String text){return group(title,notes(source(path).getIngredients()),text);}
     private IngredientGroup prose(String text){return group("instructions",List.of(),text);}
     private Entry entry(String name,Category category,ItemStack result,String method,List<IngredientGroup> groups,String description,String... sources){return new Entry(id("cookbook/"+name),category,category==Category.PROCESSING?key("entry."+name):"item.cantonesedelight."+name,result,key("method."+method),groups,key("note."+description),Arrays.stream(sources).map(FormalCookbookContent::id).toList());}
-    private void add(String name,Supplier<Entry> build){try{entries.add(build.get());}catch(RuntimeException failure){CantoneseDelight.LOGGER.error("Cookbook entry omitted due to unresolved source: "+name,failure);}}
+    private void add(String name,Supplier<Entry> build){try{entries.add(build.get());}catch(RuntimeException failure){if(firstFailure(manager,name))CantoneseDelight.LOGGER.error("Cookbook entry omitted due to unresolved source: "+name,failure);}}
     private Entry wok(String name){String path="wok_cooking/"+name;var r=(WokRecipe)source(path);return entry(name,Category.WOK,r.result(),"wok",List.of(group("stage_one",notes(r.stageOne()),"wok_stage_one"),group("stage_two",notes(r.stageTwo()),"wok_stage_two"),prose("wok_instructions")),"wok_summary",path);}
     private Entry clay(String name){String path="clay_pot_cooking/"+name;var r=(ClayPotRecipe)source(path);var groups=new ArrayList<IngredientGroup>();groups.add(input("ingredients",path,"clay_ingredients"));
         groups.add(group("water",r.water()==0?List.of():List.of(note(PotionContents.createItemStack(Items.POTION,Potions.WATER).copyWithCount(r.water()))),r.water()==0?"clay_dry":"clay_water"));groups.add(prose(r.servings()==3?"congee_servings":"clay_instructions"));if(r.crispyRice())groups.add(group("crispy_rice",List.of(note(stack("crispy_rice",1))),"crispy_rice"));

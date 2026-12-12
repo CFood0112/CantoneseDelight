@@ -70,6 +70,10 @@ public final class RoastingOvenBlock extends BaseEntityBlock {
             return level.setBlock(above,desired,Block.UPDATE_ALL);
         return false;
     }
+    @Override protected void onPlace(BlockState s,Level l,BlockPos p,BlockState old,boolean moving){
+        super.onPlace(s,l,p,old,moving);if(!l.isClientSide&&upper(s)&&!old.is(this))l.scheduleTick(p,this,1);
+    }
+    @Override protected void tick(BlockState s,net.minecraft.server.level.ServerLevel l,BlockPos p,net.minecraft.util.RandomSource r){PairedBlocks.verifyUpper(l,p,s);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.block();}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return state.getValue(HALF)==DoubleBlockHalf.LOWER?new RoastingOvenBlockEntity(pos,state):null;}
@@ -84,6 +88,11 @@ public final class RoastingOvenBlock extends BaseEntityBlock {
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){open(state,level,pos,player);return ItemInteractionResult.sidedSuccess(level.isClientSide);}
     @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){return open(state,level,pos,player);}
+    @Override protected void onExplosionHit(BlockState s,Level level,BlockPos pos,Explosion explosion,java.util.function.BiConsumer<ItemStack,BlockPos> drops){
+        var owner=PairedBlocks.owner(level,pos);
+        if(!owner.equals(pos))level.getBlockState(owner).onExplosionHit(level,owner,explosion,drops);
+        else super.onExplosionHit(s,level,pos,explosion,drops);
+    }
     @Override protected List<ItemStack> getDrops(BlockState state,LootParams.Builder builder){
         return state.getValue(HALF)==DoubleBlockHalf.UPPER?List.of():super.getDrops(state,builder);
     }

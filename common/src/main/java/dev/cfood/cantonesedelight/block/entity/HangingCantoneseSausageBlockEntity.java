@@ -26,5 +26,5 @@ public final class HangingCantoneseSausageBlockEntity extends BlockEntity {
             level.setBlock(pos,state.setValue(HangingCantoneseSausageBlock.AGE,age),3);
     }
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);tag.putInt("DryingTicks",dryingTicks);}
-    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);dryingTicks=Math.clamp(tag.getInt("DryingTicks"),0,DRYING_TICKS);}
+    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);dryingTicks=Math.clamp(tag.contains("DryingTicks",net.minecraft.nbt.Tag.TAG_INT)?tag.getInt("DryingTicks"):0,getBlockState().getValue(HangingCantoneseSausageBlock.AGE)*(DRYING_TICKS/3),DRYING_TICKS);}
 }

@@ -21,6 +21,7 @@ public final class WokRuntime {
         if(!server.isSameThread())throw new IllegalStateException("Wok configuration is server-thread owned");
         SERVERS.put(server,Objects.requireNonNull(setup));
     }
+    static Setup override(MinecraftServer server){return SERVERS.get(server);}
     public static Optional<Setup> setup(MinecraftServer server){var override=SERVERS.get(server);return Optional.of(override!=null?override:production(server));}
     private static Setup production(MinecraftServer server){
         return new Setup(WokParameters.RELEASE,

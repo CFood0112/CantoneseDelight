@@ -51,7 +51,7 @@ public final class Gate130ClientAudit {
         if(mc.screen instanceof AccessibilityOnboardingScreen&&mc.getOverlay()==null){mc.options.onboardAccessibility=false;mc.setScreen(new TitleScreen());}
         if(phase==0&&mc.screen instanceof TitleScreen&&mc.getOverlay()==null){
             originalScale=mc.options.guiScale().get();originalLanguage=mc.options.languageCode;
-            for(var category:Category.values())check(CookbookContent.release().entries(category).isEmpty(),"production content empty "+category);
+            for(var category:Category.values())check(new CookbookContent(java.util.List.of()).entries(category).isEmpty(),"production content empty "+category);
             for(String lang:LANGS){var resource=mc.getResourceManager().getResource(ResourceLocation.parse("cantonesedelight:lang/"+lang+".json")).orElseThrow();try(var reader=resource.openAsReader()){var json=JsonParser.parseReader(reader).getAsJsonObject();for(String name:List.of("title","intro","categories","category_intro","entries","empty","back","previous","next","page","method","no_ingredients"))check(json.has("cookbook.cantonesedelight."+name),"localized "+lang+"/"+name);for(var category:Category.values())check(json.has(category.translationKey()),"localized category "+category);}}
             String address="127.0.0.1:"+Integer.getInteger("cantonesedelight.auditServerPort",25631);ConnectScreen.startConnecting(mc.screen,mc,ServerAddress.parseString(address),new ServerData("Gate13.0",address,ServerData.Type.OTHER),false,null);phase=1;elapsed=0;
         }else if(phase==1&&mc.player!=null&&mc.level!=null&&mc.player.getY()>299&&mc.player.getInventory().getItem(0).is(ModItems.CANTONESE_COOKBOOK.get())&&elapsed>25){

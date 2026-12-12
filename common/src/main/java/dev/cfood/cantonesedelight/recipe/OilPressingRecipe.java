@@ -11,15 +11,24 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
 public record OilPressingRecipe(Ingredient ingredient,int ingredientCount,int time,ItemStack oil,ItemStack byproduct) implements Recipe<SingleRecipeInput> {
+    /** V1 accepts only these three oil sources, including in data-pack and network recipes. */
+    public static boolean isOilSource(ItemStack stack){
+        return stack.is(dev.cfood.cantonesedelight.registry.ModItems.SOYBEAN.get())
+            ||stack.is(net.minecraft.world.item.Items.PUMPKIN_SEEDS)||stack.is(net.minecraft.world.item.Items.MELON_SEEDS);
+    }
     public static final MapCodec<OilPressingRecipe> CODEC=RecordCodecBuilder.mapCodec(i->i.group(
-        Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(OilPressingRecipe::ingredient),
+        Ingredient.CODEC_NONEMPTY.validate(ingredient->{
+            var items=ingredient.getItems();
+            return items.length>0&&java.util.Arrays.stream(items).allMatch(OilPressingRecipe::isOilSource)
+                ?DataResult.success(ingredient):DataResult.error(()->"V1 oil sources: soybean, pumpkin seeds, melon seeds");
+        }).fieldOf("ingredient").forGetter(OilPressingRecipe::ingredient),
         Codec.intRange(1,64).fieldOf("ingredient_count").forGetter(OilPressingRecipe::ingredientCount),
         Codec.intRange(1,32767).fieldOf("processing_time").forGetter(OilPressingRecipe::time),
         ItemStack.STRICT_CODEC.fieldOf("oil_result").forGetter(OilPressingRecipe::oil),
         ItemStack.STRICT_CODEC.optionalFieldOf("byproduct",ItemStack.EMPTY).forGetter(OilPressingRecipe::byproduct)
     ).apply(i,OilPressingRecipe::new));
     public OilPressingRecipe {oil=oil.copy();byproduct=byproduct.copy();}
-    @Override public boolean matches(SingleRecipeInput input,Level level){return input.item().getCount()>=ingredientCount&&ingredient.test(input.item());}
+    @Override public boolean matches(SingleRecipeInput input,Level level){return isOilSource(input.item())&&input.item().getCount()>=ingredientCount&&ingredient.test(input.item());}
     @Override public ItemStack assemble(SingleRecipeInput input,HolderLookup.Provider lookup){return oil.copy();}
     @Override public ItemStack getResultItem(HolderLookup.Provider lookup){return oil.copy();}
     @Override public boolean canCraftInDimensions(int width,int height){return false;}

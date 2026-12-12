@@ -1,5 +1,6 @@
 package dev.cfood.cantonesedelight.entity;
 
+import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.registry.ModEntities;
 import dev.cfood.cantonesedelight.registry.ModSounds;
 import net.minecraft.core.*;
@@ -73,7 +74,11 @@ public final class GooseEntity extends Animal {
         if(level().isClientSide)return;
         waterTicks=isInWater()?waterTicks+1:0;
         if(isBaby()){if(behavior()!=Behavior.CALM||getTarget()!=null)calmDown();return;}
-        if(tickCount%20==0)protectingYoung=!level().getEntitiesOfClass(GooseEntity.class,getBoundingBox().inflate(6),g->g!=this&&g.isAlive()&&g.isBaby()&&distanceToSqr(g)<=36).isEmpty();
+        if(tickCount%20==0){
+            var found=new ArrayList<GooseEntity>(1);
+            level().getEntities(ModEntities.GOOSE.get(),getBoundingBox().inflate(6),g->g!=this&&g.isAlive()&&g.isBaby()&&distanceToSqr(g)<=36,found,1);
+            protectingYoung=!found.isEmpty();
+        }
         if(behavior()==Behavior.ATTACK){
             if(!eligible(intruder)||--attackTicks<=0||distanceToSqr(intruder)>CHASE_RADIUS*CHASE_RADIUS||chaseOrigin==null||position().distanceToSqr(chaseOrigin)>CHASE_RADIUS*CHASE_RADIUS){calmDown();return;}
             unseenTicks=getSensing().hasLineOfSight(intruder)?0:unseenTicks+1;if(unseenTicks>=40)calmDown();return;
@@ -114,7 +119,7 @@ public final class GooseEntity extends Animal {
             setDeltaMovement(getDeltaMovement().scale(.8).add(0,lift,0));
             // Swimming feet are not grounded, so ordinary ground-step logic can stall at a bank.
             var shore=navigation.getTargetPos();
-            if(horizontalCollision&&shore!=null&&level().hasChunkAt(shore)&&level().getFluidState(shore).isEmpty())setDeltaMovement(getDeltaMovement().add(0,.08,0));
+            if(horizontalCollision&&shore!=null&&LoadedChunks.contains(level(),shore)&&level().getFluidState(shore).isEmpty())setDeltaMovement(getDeltaMovement().add(0,.08,0));
         }else super.travel(input);
     }
     @Override protected SoundEvent getAmbientSound(){return ModSounds.GOOSE_AMBIENT.get();}
@@ -146,14 +151,15 @@ public final class GooseEntity extends Animal {
         WaterAndShoreGoal(){setFlags(EnumSet.of(Flag.MOVE));}
         public boolean canUse(){
             if(behavior()!=Behavior.CALM||random.nextInt(60)!=0||(isInWater()&&waterTicks<200))return false;
-            boolean seekWater=!isInWater();
+            boolean seekWater=!isInWater();int pathBudget=2;
             for(int i=0;i<24;i++){
                 var pos=blockPosition().offset(random.nextInt(13)-6,random.nextInt(5)-2,random.nextInt(13)-6);
-                if(!level().hasChunkAt(pos))continue;
+                if(!LoadedChunks.contains(level(),pos))continue;
                 boolean water=level().getFluidState(pos).is(FluidTags.WATER)&&level().getFluidState(pos.above()).isEmpty();
                 boolean land=level().getBlockState(pos).isAir()&&level().getBlockState(pos.above()).isAir()&&level().getBlockState(pos.below()).isFaceSturdy(level(),pos.below(),Direction.UP);
                 if(!(seekWater?water:land))continue;
                 path=navigation.createPath(pos,0);if(path!=null&&path.canReach())return true;
+                if(--pathBudget==0)break;
             }return false;
         }
         public void start(){remaining=160;navigation.moveTo(path,1);}

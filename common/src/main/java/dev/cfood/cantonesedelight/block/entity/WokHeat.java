@@ -1,5 +1,6 @@
 package dev.cfood.cantonesedelight.block.entity;
 
+import dev.cfood.cantonesedelight.world.LoadedChunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -14,7 +15,7 @@ public final class WokHeat {
     private static final TagKey<Block> FD_HEAT = TagKey.create(Registries.BLOCK, ResourceLocation.parse("farmersdelight:heat_sources"));
     public static boolean present(Level level, BlockPos pos) {
         var below = pos.below();
-        if (!level.hasChunkAt(below)) return false;
+        if (!LoadedChunks.contains(level,below)) return false;
         var state = level.getBlockState(below);
         return (state.is(BlockTags.CAMPFIRES) || state.is(FD_HEAT))
             && (!state.hasProperty(BlockStateProperties.LIT) || state.getValue(BlockStateProperties.LIT));

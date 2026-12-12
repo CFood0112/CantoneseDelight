@@ -1,12 +1,9 @@
 {
   "textures": {
     "0": "cantonesedelight:block/ginger_skin",
-    "1": "cantonesedelight:block/ginger_bud",
     "2": "cantonesedelight:block/ginger_stem",
     "3": "cantonesedelight:block/ginger_sheath",
     "4": "cantonesedelight:block/ginger_leaf",
-    "5": "cantonesedelight:block/ginger_dry_tip",
-    "6": "cantonesedelight:block/ginger_vein",
     "particle": "cantonesedelight:block/ginger_skin"
   },
   "elements": [],

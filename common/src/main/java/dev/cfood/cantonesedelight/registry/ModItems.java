@@ -130,6 +130,6 @@ public final class ModItems {
 
     public static void register() {
         ITEMS.register();
-        ENTRIES.values().forEach(item -> CreativeTabRegistry.append(CreativeModeTabs.INGREDIENTS, item));
+        ENTRIES.values().forEach(item -> CreativeTabRegistry.appendStack(CreativeModeTabs.INGREDIENTS, ()->new net.minecraft.world.item.ItemStack(item.get())));
     }
 }

@@ -64,6 +64,15 @@ public final class TwoBlockOvenAudit {
     }
     private static void verify(MinecraftServer s){
         var l=s.overworld();l.getChunkAt(POS);l.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false,s);var p=new Actor(l);
+        var fuel=new ItemStack(Items.LAVA_BUCKET);
+        fuel.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("audit"));
+        for(var stack:List.of(fuel,new ItemStack(Items.LAVA_BUCKET))){
+            check(dev.cfood.cantonesedelight.recipe.RoastingFuel.duration(stack)==20000
+                &&ItemStack.matches(dev.cfood.cantonesedelight.recipe.RoastingFuel.fuelRemainder(stack),new ItemStack(Items.BUCKET)),"item fuel contract: named and plain lava both return one plain bucket after 20000 ticks");
+        }
+        for(boolean explosion:List.of(false,true)){
+            place(l,p,POS,Direction.NORTH);BatchTwoHarvestAudit.upper(l,POS,p,explosion);
+        }
         for(var direction:Direction.Plane.HORIZONTAL){var b=place(l,p,POS,direction);for(var pos:List.of(POS,POS.above())){
             check(l.getBlockState(pos).getCollisionShape(l,pos).bounds().equals(new AABB(0,0,0,1,1,1)),"each half occupies its own collision cell");
             check(l.getBlockState(pos).getBlock().getCloneItemStack(l,pos,l.getBlockState(pos)).is(block().asItem()),"pick-block either half returns oven");
@@ -79,6 +88,7 @@ public final class TwoBlockOvenAudit {
         var b=place(l,p,POS,Direction.NORTH);for(int i=0;i<3;i++)b.setItem(i,stack(RAW[i]));b.setItem(6,new ItemStack(Items.COAL,2));ticks(b,1);
         check(l.getBlockState(POS).getValue(RoastingOvenBlock.LIT)&&l.getBlockState(POS.above()).getValue(RoastingOvenBlock.LIT),"processing light syncs to upper half");
         check(l.getBlockState(POS).getLightEmission()==13&&l.getBlockState(POS.above()).getLightEmission()==0,"only firebox emits block light");
+        MachineStorageAudit.closed.accept(b,b.getItem(0).copy());
         check(b.progress(0)==1&&b.progress(1)==1&&b.progress(2)==1&&b.burnTime()==1599,"one lower ticker advances three lanes and burns one shared tick");ticks(b,1199);
         for(int i=0;i<3;i++)check(b.getItem(i).isEmpty()&&b.getItem(i+3).is(item(DONE[i])),"unchanged 1200-tick roasting output lane "+i);
         check(!l.getBlockState(POS).getValue(RoastingOvenBlock.LIT)&&!l.getBlockState(POS.above()).getValue(RoastingOvenBlock.LIT),"finished oven unlights both halves");int heat=b.burnTime();ticks(b,20);check(b.burnTime()==heat,"idle oven preserves retained fuel");
@@ -94,7 +104,7 @@ public final class TwoBlockOvenAudit {
         clear(l,POS);l.setBlockAndUpdate(POS,block().defaultBlockState());b=(RoastingOvenBlockEntity)l.getBlockEntity(POS);b.setItem(0,stack(RAW[0]));b.setItem(6,new ItemStack(Items.COAL,2));l.setBlockAndUpdate(POS.above(),Blocks.STONE.defaultBlockState());ticks(b,10);
         check(b.progress(0)==0&&b.getItem(6).getCount()==2&&b.burnTime()==0&&l.getBlockState(POS.above()).is(Blocks.STONE),"legacy blocked upper does not overwrite blocks, cook or consume fuel");l.setBlockAndUpdate(POS.above(),Blocks.AIR.defaultBlockState());ticks(b,1);
         check(l.getBlockState(POS.above()).is(block())&&b.progress(0)==1&&b.burnTime()==1599,"legacy oven safely fills free upper cell and resumes");
-        var disk=place(l,p,DISK,Direction.WEST);fillAll(disk,l);var tag=disk.saveCustomOnly(l.registryAccess());tag.putIntArray("Progress",new int[]{21,33,45});tag.putIntArray("Duration",new int[]{1200,1200,1200});tag.putInt("BurnTime",777);tag.putInt("TotalBurnTime",1600);disk.loadCustomOnly(tag,l.registryAccess());disk.setChanged();s.saveEverything(false,true,true);
+        var disk=place(l,p,DISK,Direction.WEST);fillAll(disk,l);ticks(disk,1);var tag=disk.saveCustomOnly(l.registryAccess());tag.putIntArray("Progress",new int[]{21,33,45});tag.putIntArray("Duration",new int[]{1200,1200,1200});tag.putInt("BurnTime",777);tag.putInt("TotalBurnTime",1600);disk.loadCustomOnly(tag,l.registryAccess());disk.setChanged();s.saveEverything(false,true,true);
         CantoneseDelight.LOGGER.info("TWO_BLOCK_OVEN CORE SUCCESS; disk fixture saved");
     }
     private static void reload(MinecraftServer s){

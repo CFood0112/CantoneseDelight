@@ -25,6 +25,7 @@ public final class FermentationCrockBlockEntity extends BlockEntity {
     private final List<ItemStack> inputs=new ArrayList<>();
     private int water,remaining;
     private ItemStack result=ItemStack.EMPTY;
+    private boolean repairState,verifyLoadedRecipe;
     private Stage stage=Stage.OPEN;
     public FermentationCrockBlockEntity(BlockPos pos,BlockState state){super(ModBlockEntities.CROCK.get(),pos,state);}
     public int remainingTicks(){return remaining;}
@@ -85,7 +86,16 @@ public final class FermentationCrockBlockEntity extends BlockEntity {
             level.setBlock(worldPosition,getBlockState().setValue(FermentationCrockBlock.STAGE,stage),3);
     }
     public static void tick(Level level,BlockPos pos,BlockState state,FermentationCrockBlockEntity crock){
-        if(level.isClientSide||crock.stage!=Stage.SEALED)return;
+        if(level.isClientSide)return;
+        if(crock.verifyLoadedRecipe){
+            crock.verifyLoadedRecipe=false;
+            boolean proven=crock.stage==Stage.SEALED&&crock.recipes().stream().anyMatch(r->r.complete(crock.inputs,crock.water)
+                &&r.time()>=crock.remaining&&ItemStack.matches(r.result(),crock.result));
+            if(crock.stage==Stage.SEALED&&!proven){crock.stage=Stage.OPEN;crock.remaining=0;crock.result=ItemStack.EMPTY;}
+            crock.changed();
+        }
+        if(crock.repairState){crock.repairState=false;crock.changed();}
+        if(crock.stage!=Stage.SEALED)return;
         // Only the normal server BE ticker calls this; never consult game/day/wall time.
         if(crock.remaining>0)crock.remaining--;
         if(crock.remaining==0){crock.inputs.clear();crock.water=0;crock.stage=Stage.READY;crock.changed();}
@@ -99,7 +109,7 @@ public final class FermentationCrockBlockEntity extends BlockEntity {
     }
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
         super.saveAdditional(tag,lookup);
-        var list=new ListTag();for(var input:inputs)list.add(input.save(lookup));tag.put("Inputs",list);
+        var list=new ListTag();for(var input:inputs)list.add(input.save(lookup));tag.put("Inputs",list);if(!verifyLoadedRecipe&&stage==Stage.SEALED)tag.put("SealedInputs",list.copy());
         tag.putInt("Water",water);tag.putInt("RemainingTicks",remaining);tag.putString("Stage",stage.getSerializedName());
         if(!result.isEmpty())tag.put("Result",result.save(lookup));
     }
@@ -109,5 +119,12 @@ public final class FermentationCrockBlockEntity extends BlockEntity {
         water=Math.clamp(tag.getInt("Water"),0,1);remaining=Math.max(0,tag.getInt("RemainingTicks"));
         try{stage=Stage.valueOf(tag.getString("Stage").toUpperCase(Locale.ROOT));}catch(IllegalArgumentException e){stage=Stage.OPEN;}
         result=tag.contains("Result",Tag.TAG_COMPOUND)?ItemStack.parseOptional(lookup,tag.getCompound("Result")):ItemStack.EMPTY;
+        repairState=stage==Stage.SEALED&&(!tag.contains("RemainingTicks",Tag.TAG_INT)||remaining<=0||result.isEmpty()
+            ||!tag.contains("Water",Tag.TAG_INT)||tag.getInt("Water")!=water||inputs.isEmpty()||inputs.size()>8
+            ||inputs.stream().anyMatch(stack->stack.getCount()!=1)
+            ||(tag.contains("SealedInputs")&&!Objects.equals(tag.get("Inputs"),tag.get("SealedInputs"))))
+            ||stage==Stage.READY&&(result.isEmpty()||!inputs.isEmpty());
+        verifyLoadedRecipe=stage==Stage.SEALED&&!repairState&&!tag.contains("SealedInputs");
+        if(repairState){stage=Stage.OPEN;result=ItemStack.EMPTY;remaining=0;}
     }
 }

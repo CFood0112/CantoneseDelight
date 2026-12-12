@@ -9,13 +9,20 @@ import net.neoforged.neoforge.event.LootTableLoadEvent;
 
 @EventBusSubscriber(modid="cantonesedelight")
 public final class FishingLootEvents {
+    private static java.lang.ref.WeakReference<net.minecraft.world.level.storage.loot.LootTable> lastFrozen=new java.lang.ref.WeakReference<>(null);
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void load(LootTableLoadEvent event){
         if(event.getName().equals(BuiltInLootTables.FISHING_FISH.location())){
             var found=FishingCandidates.findPool(event.getTable());
             if(found.isEmpty()){FishingCandidates.skipped();return;}
             var pool=found.get();
-            if(pool.isFrozen())throw new IllegalStateException("Fishing pool frozen before append");
+            // This event is emitted once for this table in each loot reload.
+            if(pool.isFrozen()){
+                if(lastFrozen.get()==event.getTable())return;
+                lastFrozen=new java.lang.ref.WeakReference<>(event.getTable());
+                dev.cfood.cantonesedelight.CantoneseDelight.LOGGER.warn("Frozen fishing/fish pool preserved during loot reload");
+                return;
+            }
             FishingCandidates.append(pool);
         }
     }

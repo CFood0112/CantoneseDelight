@@ -1,5 +1,6 @@
 package dev.cfood.cantonesedelight.block;
 
+import dev.cfood.cantonesedelight.world.LoadedChunks;
 import com.mojang.serialization.MapCodec;
 import dev.cfood.cantonesedelight.block.entity.HangingCantoneseSausageBlockEntity;
 import dev.cfood.cantonesedelight.registry.ModBlockEntities;
@@ -29,7 +30,7 @@ public final class HangingCantoneseSausageBlock extends BaseEntityBlock implemen
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return switch(state.getValue(AGE)){case 1 -> ModelInteractionShapes.HANGING_CANTONESE_SAUSAGE_1_OUTLINE;case 2 -> ModelInteractionShapes.HANGING_CANTONESE_SAUSAGE_2_OUTLINE;case 3 -> ModelInteractionShapes.HANGING_CANTONESE_SAUSAGE_3_OUTLINE;default -> ModelInteractionShapes.HANGING_CANTONESE_SAUSAGE_0_OUTLINE;};}
     @Override public net.minecraft.world.item.ItemStack getCloneItemStack(LevelReader level,BlockPos pos,BlockState state){return new net.minecraft.world.item.ItemStack(state.getValue(AGE)==3?ModItems.CANTONESE_SAUSAGE.get():ModItems.RAW_CANTONESE_SAUSAGE.get());}
-    @Override protected boolean canSurvive(BlockState state,LevelReader level,BlockPos pos){return level.hasChunkAt(pos.above())&&Block.canSupportCenter(level,pos.above(),Direction.DOWN);}
+    @Override protected boolean canSurvive(BlockState state,LevelReader level,BlockPos pos){return LoadedChunks.contains(level,pos.above())&&Block.canSupportCenter(level,pos.above(),Direction.DOWN);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){
         if(context.getClickedFace()!=Direction.DOWN||context.getLevel().getFluidState(context.getClickedPos()).is(net.minecraft.tags.FluidTags.WATER))return null;
         var state=defaultBlockState();
