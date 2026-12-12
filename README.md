@@ -60,7 +60,13 @@
 
 ### 游戏截图（Showcase）
 
-> *待实机验收后补充游戏内实拍截图（灶台厨房、炒锅抛翻、挂炉烧鹅、食神食谱与满桌粤菜）。*
+| 岭南粤菜院落与鹅塘农田 | 炒锅、砂煲、1–3 层蒸笼与烧腊挂炉 |
+| :---: | :---: |
+| ![岭南粤菜院落](docs/screenshots/01_courtyard_overview.png) | ![炒锅砂煲蒸笼与挂炉](docs/screenshots/02_wok_claypot_steamer.png) |
+
+| 发酵坛三态、手动榨油器与杂货商 | 《食神食谱》界面 |
+| :---: | :---: |
+| ![发酵坛与杂货商](docs/screenshots/03_fermentation_crock_grocer.png) | ![食神食谱界面](docs/screenshots/04_cookbook_ui.png) |
 
 ---
 
