@@ -34,6 +34,8 @@ public final class RoastingOvenRenderer implements BlockEntityRenderer<RoastingO
     public void render(RoastingOvenBlockEntity oven, float partialTick, PoseStack pose, MultiBufferSource buffers, int packedLight, int packedOverlay) {
         var level = oven.getLevel();
         if (level == null) return;
+        // Keep off-screen eligibility for the second block, but skip light and pose work on empty ovens.
+        if (oven.displayItem(0).isEmpty() && oven.displayItem(1).isEmpty() && oven.displayItem(2).isEmpty()) return;
         var state = oven.getBlockState();
         if (!state.hasProperty(RoastingOvenBlock.FACING)) return;
 

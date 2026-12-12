@@ -1,6 +1,8 @@
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),base=path.join(root,'common/src/main/resources/assets/cantonesedelight');
-const read=n=>JSON.parse(fs.readFileSync(path.join(base,'models/block',n+'.json'),'utf8'));
+const read=n=>JSON.parse(fs.readFileSync(n==='steamer_open'
+    ?path.join(__dirname,'inputs','steamer_open.json')
+    :path.join(base,'models/block',n+'.json'),'utf8'));
 const body=read('manual_oil_press_body'),idle=read('manual_oil_press_idle'),pressed=JSON.parse(fs.readFileSync(path.join(__dirname,'inputs','manual_oil_press_pressed.json'),'utf8'));
 const fixed=new Set(body.elements.map(e=>JSON.stringify(e))),moving=idle.elements.filter(e=>!fixed.has(JSON.stringify(e)));
 const handle=read('manual_oil_press_handle'),shaft=read('manual_oil_press_shaft');

@@ -94,7 +94,12 @@ public final class ModItems {
     public static final RegistrySupplier<Item> CRISPY_RICE = add("crispy_rice",()->new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(.6F).build())));
     public static final RegistrySupplier<Item> BURNT_MESS = add("burnt_mess", () -> new BurntMessItem(new Item.Properties()));
     public static final RegistrySupplier<Item> CANTONESE_COOKBOOK = add("cantonese_cookbook", () -> new dev.cfood.cantonesedelight.item.CantoneseCookbookItem(new Item.Properties().stacksTo(1)));
-    public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new Item(new Item.Properties().durability(256)));
+    public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new Item(new Item.Properties().durability(256)) {
+        @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {
+            tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.cantonesedelight.wok_spatula").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.ITALIC));
+            tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.cantonesedelight.wok_spatula.sub").withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    });
 
     private static FoodProperties nutrition(int amount) { return new FoodProperties.Builder().nutrition(amount).saturationModifier(0.2F).build(); }
     private static RegistrySupplier<Item> portion(String id,int amount,int nourishmentTicks,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,int effectTicks){
@@ -128,8 +133,11 @@ public final class ModItems {
 
     private ModItems() {}
 
-    public static void register() {
+    public static void register(java.util.function.Supplier<Item> eggFactory) {
+        var egg = add("goose_spawn_egg", eggFactory);
         ITEMS.register();
-        ENTRIES.values().forEach(item -> CreativeTabRegistry.appendStack(CreativeModeTabs.INGREDIENTS, ()->new net.minecraft.world.item.ItemStack(item.get())));
+        ENTRIES.values().forEach(item -> CreativeTabRegistry.appendStack(
+            item == egg ? CreativeModeTabs.SPAWN_EGGS : CreativeModeTabs.INGREDIENTS,
+            () -> new net.minecraft.world.item.ItemStack(item.get())));
     }
 }

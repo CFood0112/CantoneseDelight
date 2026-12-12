@@ -10,7 +10,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class ModEntities {
     private static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create("cantonesedelight",Registries.ENTITY_TYPE);
-    public static final RegistrySupplier<EntityType<GooseEntity>> GOOSE=TYPES.register("goose",()->EntityType.Builder.of(GooseEntity::new,MobCategory.CREATURE).sized(.8F,1.15F).eyeHeight(.95F).clientTrackingRange(8).updateInterval(3).build("cantonesedelight:goose"));
+    public static final RegistrySupplier<EntityType<GooseEntity>> GOOSE=TYPES.register("goose",()->EntityType.Builder.of(GooseEntity::new,MobCategory.CREATURE).sized(.8F,1.15F).eyeHeight(.95F).clientTrackingRange(8).updateInterval(3)
+        // Fabric API treats a null choice as a mod type without a vanilla DFU schema.
+        .build(dev.architectury.platform.Platform.isFabric() ? null : "cantonesedelight:goose"));
     public static void register(){TYPES.register();EntityAttributeRegistry.register(GOOSE,GooseEntity::attributes);SpawnPlacementsRegistry.register(GOOSE,SpawnPlacementTypes.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,GooseSpawning::canSpawn);}
     private ModEntities(){}
 }

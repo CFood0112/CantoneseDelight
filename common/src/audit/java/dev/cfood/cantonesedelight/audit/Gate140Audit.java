@@ -37,7 +37,7 @@ public final class Gate140Audit {
         var report=new LinkedHashMap<String,Object>();report.put("platform",platform);
         var registries=new LinkedHashMap<String,List<String>>();
         registries.put("Item",ids(BuiltInRegistries.ITEM));registries.put("Block",ids(BuiltInRegistries.BLOCK));registries.put("BlockEntity",ids(BuiltInRegistries.BLOCK_ENTITY_TYPE));registries.put("Entity",ids(BuiltInRegistries.ENTITY_TYPE));registries.put("RecipeType",ids(BuiltInRegistries.RECIPE_TYPE));registries.put("Serializer",ids(BuiltInRegistries.RECIPE_SERIALIZER));registries.put("Menu",ids(BuiltInRegistries.MENU));registries.put("Profession",ids(BuiltInRegistries.VILLAGER_PROFESSION));registries.put("POI",ids(BuiltInRegistries.POINT_OF_INTEREST_TYPE));report.put("registries",registries);
-        int[] counts={75,20,7,1,6,6,3,1,1};int n=0;for(var row:registries.entrySet())check(row.getValue().size()==counts[n++],"registry count "+row.getKey());
+        int[] counts={76,20,7,1,6,6,3,1,1};int n=0;for(var row:registries.entrySet())check(row.getValue().size()==counts[n++],"registry count "+row.getKey());
         report.put("functionalBlockItems",ModItems.ids().stream().filter(id->BuiltInRegistries.ITEM.get(ResourceLocation.parse(NS+":"+id)).getClass()==BlockItem.class).sorted().toList());
         report.put("allBlockItemSubclasses",ModItems.ids().stream().filter(id->BuiltInRegistries.ITEM.get(ResourceLocation.parse(NS+":"+id)) instanceof BlockItem).sorted().toList());
         var resources=s.getResourceManager().listResources("recipe",id->id.getNamespace().equals(NS)&&id.getPath().endsWith(".json"));
@@ -81,7 +81,7 @@ public final class Gate140Audit {
         report.put("blockerStatus", "RB-01 CLOSED by Gate14.0.1; see targeted validation for complete conservation/sealing checks. Gate14.0 stored inventory remains a historical baseline.");
         level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
         Files.writeString(Path.of("gate140-runtime.json"),JSON.toJson(report));
-        CantoneseDelight.LOGGER.info("GATE140 DATA AUDIT SUCCESS platform={} recipes=58 registry=75/20/7/1/6/6/3/1/1 RB-01=closed missingRegistryTranslations={}",platform,missing.size());
+        CantoneseDelight.LOGGER.info("GATE140 DATA AUDIT SUCCESS platform={} recipes=58 registry=76/20/7/1/6/6/3/1/1 RB-01=closed missingRegistryTranslations={}",platform,missing.size());
     }
     public static void run(MinecraftServer s,String platform){
         Gate131Audit.pending=true;

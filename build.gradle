@@ -20,6 +20,10 @@ allprojects {
             forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
             filter { includeGroup 'maven.modrinth' }
         }
+        exclusiveContent {
+            forRepository { maven { name = 'BlameJared'; url = 'https://maven.blamejared.com/' } }
+            filter { includeGroup 'mezz.jei' }
+        }
     }
 }
 
@@ -53,6 +57,8 @@ tasks.register('verifyPinnedModArtifacts') {
         report.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(records))
     }
 }
+
+apply from: 'gradle/verify-loom.gradle'
 
 subprojects {
     apply plugin: 'java-library'
@@ -175,11 +181,12 @@ subprojects {
             if (name == 'server' && rootProject.hasProperty('gooseMeatAudit')) { runDir 'run/goose-meat-audit' }
         }
     }
+    def resourceVersion = project.version.toString()
     tasks.withType(ProcessResources).configureEach {
         inputs.property 'gate1Audit', rootProject.hasProperty('gate1Audit')
-        inputs.property 'version', project.version
+        inputs.property 'version', resourceVersion
         filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
-            expand version: project.version
+            expand version: resourceVersion
         }
         if (project.name == 'fabric' && rootProject.hasProperty('gate1Audit')) {
             doLast {

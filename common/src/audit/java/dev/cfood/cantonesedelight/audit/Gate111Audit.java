@@ -34,7 +34,7 @@ public final class Gate111Audit {
         WokRuntime.configure(s,new WokRuntime.Setup(parameters,
             items->matches(items,Items.CARROT,ModItems.SOY_SAUCE.get()),
             (one,two)->matches(one,Items.CARROT,ModItems.SOY_SAUCE.get())&&matches(two,Items.POTATO,Items.SUGAR)
-                ?Optional.of(new WokRuntime.Outcome(ResourceLocation.parse("cantonesedelight:audit_wok_only"),new ItemStack(Items.BAKED_POTATO,2))):Optional.empty()));
+                ?Optional.of(new WokRuntime.Outcome(ResourceLocation.parse("cantonesedelight:audit_wok_only"),new ItemStack(Items.BAKED_POTATO,1))):Optional.empty()));
     }
     static boolean matches(List<ItemStack> items,Item a,Item b){return items.size()==2&&items.stream().allMatch(i->i.getCount()==1)&&items.stream().filter(i->i.is(a)).count()==1&&items.stream().filter(i->i.is(b)).count()==1;}
     static ServerPlayer actor(WokBlockEntity wok){var p=(ServerPlayer)Gate2ContentAudit.actor((ServerLevel)wok.getLevel());p.setPos(wok.getBlockPos().getX()+.5,300,wok.getBlockPos().getZ()+2.5);return p;}
@@ -56,8 +56,9 @@ public final class Gate111Audit {
     static WokBlockEntity stageTwo(ServerLevel l,BlockPos pos){var b=stageTwoPrep(l,pos);var p=actor(b);two(b,p);click(b,p,spatula());return b;}
     static WokBlockEntity done(ServerLevel l,BlockPos pos){var b=stageTwo(l,pos);ticks(b,5);return b;}
     static void defaultsAndInputs(MinecraftServer s){var l=s.overworld();var b=fresh(l,POS);var p=actor(b);
-        check(WokRuntime.setup(s).isEmpty(),"release has no implicit test parameters or recipe provider");
-        var bottle=new ItemStack(ModItems.COOKING_OIL.get(),2);click(b,p,bottle);check(bottle.getCount()==2&&b.oilCharges()==0,"unconfigured oil safely refused without consuming bottle");
+        check(WokRuntime.setup(s).orElseThrow().parameters().equals(WokParameters.RELEASE),"release parameters active before test override");
+        var bottle=new ItemStack(ModItems.COOKING_OIL.get(),2);
+        check(b.oilCharges()==0,"fresh wok starts empty");
         configure(s,TEST);
         var carrots=namedCarrot();carrots.setCount(3);click(b,p,carrots);check(carrots.getCount()==2&&b.ingredients().size()==1,"one successful world interaction consumes exactly one component-preserving item");
         var sauce=new ItemStack(ModItems.SOY_SAUCE.get(),2);click(b,p,sauce);check(sauce.getCount()==1&&b.ingredients().get(0).is(Items.CARROT)&&b.ingredients().get(1).is(ModItems.SOY_SAUCE.get()),"actual insertion order persisted");
@@ -96,7 +97,7 @@ public final class Gate111Audit {
         heat(b,false);ticks(b,50);check(b.phaseElapsedTicks()==0&&b.phase()==Phase.OVERCOOKING,"overcooking pauses without heat");heat(b,true);ticks(b,2);check(b.phase()==Phase.BURNT,"overcooking reaches burnt");
         p.getInventory().clearContent();click(b,p,ItemStack.EMPTY);click(b,p,ItemStack.EMPTY);ticks(b,30);check(inventory(p,ModItems.BURNT_MESS.get())==1&&inventory(p,Items.BAKED_POTATO)==0&&b.phase()==Phase.IDLE&&drops(b,Items.GLASS_BOTTLE)==1,"burnt collected once, no cooked result or repeated glass");
         configure(s,TEST);
-        for(boolean warning:List.of(false,true)){b=done(l,POS);if(warning)ticks(b,3);p=actor(b);click(b,p,ItemStack.EMPTY);click(b,p,ItemStack.EMPTY);check(inventory(p,Items.BAKED_POTATO)==2&&b.phase()==Phase.IDLE,"DONE/OVERCOOKING result remains collectible exactly once");}
+        for(boolean warning:List.of(false,true)){b=done(l,POS);if(warning)ticks(b,3);p=actor(b);click(b,p,ItemStack.EMPTY);click(b,p,ItemStack.EMPTY);check(inventory(p,Items.BAKED_POTATO)==1&&b.phase()==Phase.IDLE,"DONE/OVERCOOKING result remains collectible exactly once");}
     }
     static void breakCases(MinecraftServer s){var l=s.overworld();for(int scenario=0;scenario<7;scenario++){
         WokBlockEntity b;
@@ -110,7 +111,7 @@ public final class Gate111Audit {
         check(Gate2ContentAudit.drops(l,box(POS),ModItems.WOK.get())==1,"one Wok item, repeated removal cannot duplicate contents");
         check(Gate2ContentAudit.drops(l,box(POS),Items.CARROT)==(scenario<=3?1:0)&&Gate2ContentAudit.drops(l,box(POS),ModItems.SOY_SAUCE.get())==(scenario<=3?1:0),"raw inputs refunded only before completion");
         check(Gate2ContentAudit.drops(l,box(POS),Items.POTATO)==(scenario==3?1:0)&&Gate2ContentAudit.drops(l,box(POS),Items.SUGAR)==(scenario==3?1:0),"second-stage raw inputs refunded without extra products");
-        check(Gate2ContentAudit.drops(l,box(POS),Items.BAKED_POTATO)==(scenario==4||scenario==5?2:0)&&Gate2ContentAudit.drops(l,box(POS),ModItems.BURNT_MESS.get())==(scenario==6?1:0),"phase-specific finished/burnt settlement only");
+        check(Gate2ContentAudit.drops(l,box(POS),Items.BAKED_POTATO)==(scenario==4||scenario==5?1:0)&&Gate2ContentAudit.drops(l,box(POS),ModItems.BURNT_MESS.get())==(scenario==6?1:0),"phase-specific finished/burnt settlement only");
         check(Gate2ContentAudit.drops(l,box(POS),Items.GLASS_BOTTLE)==glassBefore,"breaking never emits sauce remainder a second time");
         var dropped=l.getEntitiesOfClass(ItemEntity.class,box(POS)).stream().filter(e->e.getItem().is(ModItems.WOK.get())).findFirst().orElseThrow();var wokItem=dropped.getItem().copy();dropped.discard();
         int expectedOil=scenario<=3?4:3;check(wokItem.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("WokOilCharges")==expectedOil,"remaining plus interrupted reserved oil retained on dropped Wok");
@@ -137,12 +138,12 @@ public final class Gate111Audit {
         if(i==1){heat(b,true);ticks(b,2);check(b.phaseElapsedTicks()==4&&!b.stageOneStirred(),"restored first stage resumes then waits for stir");}
         if(i==2){var p=actor(b);heat(b,true);two(b,p);click(b,p,spatula());ticks(b,5);check(b.phase()==Phase.DONE,"restored preparation accepts second stage and finishes normally");}
         if(i==3){int bottles=drops(b,Items.GLASS_BOTTLE);heat(b,true);ticks(b,3);check(b.phase()==Phase.DONE&&drops(b,Items.GLASS_BOTTLE)==bottles+1,"restored active batch finishes and emits one saved sauce remainder");}
-        if(i>=4){int bottles=drops(b,Items.GLASS_BOTTLE);var p=actor(b);click(b,p,ItemStack.EMPTY);click(b,p,ItemStack.EMPTY);check(inventory(p,i==6?ModItems.BURNT_MESS.get():Items.BAKED_POTATO)==(i==6?1:2)&&drops(b,Items.GLASS_BOTTLE)==bottles,"restored finished/burnt batch settles once without replaying remainder");}
+        if(i>=4){int bottles=drops(b,Items.GLASS_BOTTLE);var p=actor(b);click(b,p,ItemStack.EMPTY);click(b,p,ItemStack.EMPTY);check(inventory(p,i==6?ModItems.BURNT_MESS.get():Items.BAKED_POTATO)==1&&drops(b,Items.GLASS_BOTTLE)==bottles,"restored finished/burnt batch settles once without replaying remainder");}
     }}
     private static void verify(MinecraftServer s,String platform){
         if(Boolean.getBoolean("cantonesedelight.gate111Reload")){configure(s,TEST);reload(s);}
         else {defaultsAndInputs(s);stagesAndHeat(s);breakCases(s);preparePersistence(s);}
-        check(ModItems.ids().size()==66&&s.getRecipeManager().getRecipes().stream().filter(r->r.id().getNamespace().equals("cantonesedelight")).count()==47,"no formal dishes or recipes added");
+        check(ModItems.ids().size()==76&&s.getRecipeManager().getRecipes().stream().filter(r->r.id().getNamespace().equals("cantonesedelight")).count()==58,"76 items /58 recipes");
         Gate1Audit.passed=true;CantoneseDelight.LOGGER.info("GATE111 {} SUCCESS platform={}",Boolean.getBoolean("cantonesedelight.gate111Reload")?"NEW JVM RELOAD":"CORE AND SAVE",platform);
     }
     public static void run(MinecraftServer s,String platform){

@@ -60,7 +60,10 @@ public final class FermentationCrockBlockEntity extends BlockEntity {
                 if(!inputs.isEmpty()){give(player,inputs.removeLast());changed();}
             } else {
                 var matches=recipes().stream().filter(r->r.complete(inputs,water)).toList();
-                if(matches.size()!=1)return;
+                if(matches.size()!=1){
+                    if(!inputs.isEmpty())message(player,"cannot_seal");
+                    return;
+                }
                 var recipe=matches.getFirst();result=recipe.result().copy();remaining=recipe.time();stage=Stage.SEALED;changed();
             }
             return;

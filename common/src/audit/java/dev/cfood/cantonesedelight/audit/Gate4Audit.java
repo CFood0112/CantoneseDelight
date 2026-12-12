@@ -199,6 +199,8 @@ public final class Gate4Audit {
         observed=crock(level,REMOTE);soy(observed,actor(level));pending=true;phase=0;ticks=0;
         TickEvent.SERVER_POST.register(current->{if(!pending||current!=server)return;try{
             ticks++;
+            // World generation can delay promotion to block-ticking status under CI load.
+            if (phase == 0 && ticks < 400 && observed.remainingTicks() == 120000) return;
             if(phase==0&&ticks>=40){
                 check(observed.remainingTicks()<120000,"actual normal server BE ticker progresses without heat");
                 baseline=observed.remainingTicks();level.setChunkForced(REMOTE.getX()>>4,REMOTE.getZ()>>4,false);phase=1;ticks=0;

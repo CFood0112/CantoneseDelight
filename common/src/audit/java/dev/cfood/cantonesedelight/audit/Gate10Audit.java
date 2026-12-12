@@ -51,7 +51,7 @@ public final class Gate10Audit {
         if(Boolean.getBoolean("cantonesedelight.gate10Reload")){reload(s);finish(s,platform,"NEW JVM SUCCESS",null);return;}if(Boolean.getBoolean("cantonesedelight.gate10ClientServer")){Gate10ClientFixture.start(s,platform);return;}
         registry(s);SingleBlockRecoveryAudit.run(s);ingredients(s);waterChecks(s);recipes(s);collectAndBreak(s);unload(s,platform);
     }catch(Throwable f){finish(s,platform,"",f);}}});}
-    static void registry(MinecraftServer s){check(ModItems.ids().size()==75&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"75 Item /58 Recipe");check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==20&&BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==7,"20 Block /7 BE");check(BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==6&&BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3,"6 Types /3 unchanged Menus");for(String id:RESULTS)check(stack(id,1).has(DataComponents.FOOD),"Gate10.1 food: "+id);check(new ItemStack(ModItems.CRISPY_RICE.get()).has(DataComponents.FOOD),"Gate10.1 crispy rice food");check(s.getRecipeManager().getRecipes().stream().anyMatch(h->h.value().getResultItem(s.registryAccess()).is(ModItems.CLAY_POT.get())),"Gate10.1 clay pot crafting");}
+    static void registry(MinecraftServer s){check(ModItems.ids().size()==76&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"76 Item /58 Recipe");check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==20&&BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==7,"20 Block /7 BE");check(BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==6&&BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3,"6 Types /3 unchanged Menus");for(String id:RESULTS)check(stack(id,1).has(DataComponents.FOOD),"Gate10.1 food: "+id);check(new ItemStack(ModItems.CRISPY_RICE.get()).has(DataComponents.FOOD),"Gate10.1 crispy rice food");check(s.getRecipeManager().getRecipes().stream().anyMatch(h->h.value().getResultItem(s.registryAccess()).is(ModItems.CLAY_POT.get())),"Gate10.1 clay pot crafting");}
     static void ingredients(MinecraftServer s){
         var l=s.overworld();var b=fresh(l,POS,true);var p=actor(l);water(b,3);
         for(Item item:List.of(Items.CARROT,Items.POTATO,Items.APPLE,Items.BEEF,Items.EGG,Items.SUGAR,Items.PUMPKIN_SEEDS))check(ClayPotBlockEntity.accepts(new ItemStack(item)),"broad cooking material accepted independently: "+item);
@@ -77,6 +77,25 @@ public final class Gate10Audit {
     }
     static void malformedReady(MinecraftServer s){
         var l=s.overworld();var p=actor(l);p.getInventory().selected=8;
+        for (int recipe : new int[]{2, 4}) {
+            var pot = fresh(l,POS,true);
+            put(pot,recipe);water(pot,3);ticks(pot,TIME[recipe]);
+            if (recipe == 4) click(pot,p,ItemStack.EMPTY);
+            var saved = tag(pot);
+            saved.putInt("Servings", 64);
+            if (recipe == 2) saved.remove("BatchTotal");
+            load(pot,saved);
+            load(pot,tag(pot));
+            int expected = recipe == 2 ? 1 : 2;
+            if (recipe == 2) {
+                click(pot,p,ItemStack.EMPTY);
+                check(inventoryCount(p,item(RESULTS[recipe]))==1 && pot.servings()==0,"one rice even with corrupt positive servings");
+            } else {
+                pot.dropContents();
+                check(drops(l,BOX,item(RESULTS[recipe]))==expected,"only unclaimed congee drops on immediate break after reload");
+            }
+            p.getInventory().clearContent();
+        }
         for(String bad:List.of("missing","wrong type","zero","negative")){
             var b=fresh(l,POS,false);var t=tag(b);t.putString("Stage","ready");t.put("Result",stack(RESULTS[0],1).save(l.registryAccess()));
             t.remove("Servings");if(bad.equals("wrong type"))t.putString("Servings","1");

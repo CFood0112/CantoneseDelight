@@ -51,9 +51,12 @@ public final class Gate110Audit {
         return tag; // Artificial storage sentinels, not recipe/balance defaults or playable batches.
     }
     private static void stored(WokBlockEntity wok, Phase phase) {
-        check(wok.phase()==phase && wok.phaseElapsedTicks()==ELAPSED && wok.phaseDurationTicks()==DURATION
-            && wok.oilCharges()==7 && wok.stageOneStirred() && wok.stageTwoStirred()==(phase.ordinal()%2==0)
-            && wok.stageOneIngredientCount()==1 && ResourceLocation.parse("cantonesedelight:audit_unresolved_wok").equals(wok.recipeId()), "phase/timers/oil/stir markers/stage boundary/optional recipe persisted: " + phase);
+        // The synthetic v1 snapshot has no batch parameters, carries stacked raw
+        // inputs and cannot mint a result. V1 must normalize it, including after restart.
+        check(wok.phase()==Phase.IDLE && wok.phaseElapsedTicks()==0 && wok.phaseDurationTicks()==0
+            && wok.oilCharges()==7 && !wok.stageOneStirred() && !wok.stageTwoStirred()
+            && wok.stageOneIngredientCount()==0 && wok.recipeId()==null && wok.displayResult().isEmpty(),
+            "invalid legacy phase safely normalized without a result: " + phase);
         var actual=wok.ingredients(); var expected=ingredients();
         check(actual.size()==expected.size(), "ordered ingredient count preserved");
         for(int i=0;i<actual.size();i++) check(ItemStack.matches(actual.get(i),expected.get(i)), "ingredient order/count/components preserved index="+i);
@@ -61,12 +64,12 @@ public final class Gate110Audit {
     }
     public static void run(MinecraftServer server, String platform) {
         var level=server.overworld();
-        check(ModItems.ids().size()==66 && BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==66, "66 unique Item IDs, spatula/burnt reused");
-        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==19
-            && BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==7, "19 blocks /7 BE types");
+        check(ModItems.ids().size()==76 && BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==76, "76 unique Item IDs, spatula/burnt reused");
+        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==20
+            && BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==7, "20 blocks /7 BE types");
         check(BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3
-            && BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==5
-            && server.getRecipeManager().getRecipes().stream().filter(r->r.id().getNamespace().equals("cantonesedelight")).count()==47, "no new menu, recipe type or cooking recipes");
+            && BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==6
+            && server.getRecipeManager().getRecipes().stream().filter(r->r.id().getNamespace().equals("cantonesedelight")).count()==58, "3 menus, 6 recipe types and 58 recipes");
         check(((BlockItem)ModItems.WOK.get()).getBlock()==ModBlocks.WOK.get() && ModBlockEntities.WOK.get().isValid(ModBlocks.WOK.get().defaultBlockState()), "Wok item/block/BE registry links");
         check(BuiltInRegistries.ITEM.get(ResourceLocation.parse("cantonesedelight:wok_spatula"))==ModItems.WOK_SPATULA.get()
             && BuiltInRegistries.ITEM.get(ResourceLocation.parse("cantonesedelight:burnt_mess"))==ModItems.BURNT_MESS.get(), "existing item registry links");
@@ -80,7 +83,7 @@ public final class Gate110Audit {
             check(held.useOn(new UseOnContext(player,InteractionHand.MAIN_HAND,hit)).consumesAction() && held.getCount()==1, "actual BlockItem placement consumes one");
             var be=wok(level,POS); defaults(be);
             defaults((WokBlockEntity)BlockEntity.loadStatic(POS,be.getBlockState(),be.saveWithFullMetadata(server.registryAccess()),server.registryAccess()));
-            check(((EntityBlock)ModBlocks.WOK.get()).getTicker(level,be.getBlockState(),ModBlockEntities.WOK.get())==null, "foundation has no cooking ticker");
+            check(((EntityBlock)ModBlocks.WOK.get()).getTicker(level,be.getBlockState(),ModBlockEntities.WOK.get())!=null, "registered server cooking ticker");
             check(!net.minecraft.world.Container.class.isInstance(be) && !net.minecraft.world.MenuProvider.class.isInstance(be), "no Container/Menu provider");
             var box=new AABB(POS).inflate(2); level.getEntitiesOfClass(ItemEntity.class,box).forEach(ItemEntity::discard);
             player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_PICKAXE));

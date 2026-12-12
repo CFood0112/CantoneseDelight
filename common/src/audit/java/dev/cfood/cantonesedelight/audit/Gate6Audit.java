@@ -54,7 +54,7 @@ public final class Gate6Audit {
     }
     static void fail(MinecraftServer server,String platform,Throwable failure){tickets(server.overworld(),false);server.overworld().setChunkForced(REMOTE.getX()>>4,REMOTE.getZ()>>4,false);pending=false;Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("GATE6 FAILED platform="+platform,failure);server.halt(false);}
     static void registry(MinecraftServer server){
-        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==75,"75 current item IDs, no independent hanging-sausage item");
+        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==76,"76 current item IDs, no independent hanging-sausage item");
         check(!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("cantonesedelight:hanging_cantonese_sausage"))&&ModBlocks.HANGING_SAUSAGE.get().asItem()==ModItems.RAW_CANTONESE_SAUSAGE.get(),"technical block aliases raw item only");
         check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==20,"20 V1 blocks including technical sausage");
         check(BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==7,"7 V1 block entities including drying clock");

@@ -27,7 +27,7 @@ public final class GooseMeatClientAudit {
                 if(language.equals("zh_cn")&&(!json.get("item.cantonesedelight.raw_goose").getAsString().equals("整只生鹅")||!json.get("item.cantonesedelight.raw_goose_meat").getAsString().equals("生鹅肉")||!json.get("item.cantonesedelight.cooked_goose_meat").getAsString().equals("熟鹅肉")))throw new IllegalStateException("whole and divided goose names ambiguous");
             }
         }
-        if(ModItems.ids().size()!=44)throw new IllegalStateException("unexpected item registry size");
+        if(ModItems.ids().size()!=76)throw new IllegalStateException("unexpected item registry size");
         CantoneseDelight.LOGGER.info("GOOSE MEAT CLIENT RESOURCES SUCCESS platform={} checkedItems=3 languages=3",platform);mc.stop();titleTicks=-100000;
     }catch(Throwable failure){CantoneseDelight.LOGGER.error("GOOSE MEAT CLIENT RESOURCE FAILED platform="+platform,failure);System.exit(1);}}
 }

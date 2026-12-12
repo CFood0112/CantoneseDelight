@@ -6,7 +6,36 @@ configurations {
     runtimeClasspath.extendsFrom common
     developmentFabric.extendsFrom common
 }
+// TinyRemapper sees two identical package annotations in the pinned Fabric API.
+// Filter just the duplicate from a local development input, never the Maven cache.
+def tags = configurations.create('tagRemapInputs') {
+    canBeConsumed = false
+    transitive = false
+}
+configurations.modImplementation.exclude group: 'net.fabricmc.fabric-api', module: 'fabric-tag-api-v1'
+def tagForLoom = providers.provider {
+    def duplicate = 'net/fabricmc/fabric/mixin/tag/package-info.class'
+    def modules = tags.files
+    def annotations = modules.collect { input ->
+        new java.util.zip.ZipFile(input).withCloseable { jar ->
+            jar.getInputStream(jar.getEntry(duplicate)).bytes
+        }
+    }
+    if (annotations.size() != 2 || !Arrays.equals(annotations[0], annotations[1])) {
+        throw new GradleException('Recheck Fabric tag package annotations after API update')
+    }
+    def input = modules.find { it.name.startsWith('fabric-tag-api-v1-') }
+    def output = file('.gradle/loom-cache/tag-input/' + input.name)
+    output.parentFile.mkdirs()
+    ant.zip(destfile: output, whenempty: 'fail') {
+        zipfileset(src: input, excludes: duplicate)
+    }
+    output
+}
 dependencies {
+    tagRemapInputs "net.fabricmc.fabric-api:fabric-tag-api-v1:1.3.0+1eb36c0719"
+    tagRemapInputs "net.fabricmc.fabric-api:fabric-convention-tags-v2:2.12.0+c3656daa19"
+    modImplementation files(tagForLoom)
     modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
     modImplementation "dev.architectury:architectury-fabric:${rootProject.architectury_version}"

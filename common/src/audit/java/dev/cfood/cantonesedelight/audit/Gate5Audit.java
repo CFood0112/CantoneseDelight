@@ -64,11 +64,11 @@ public final class Gate5Audit {
     }
     static void fail(MinecraftServer server,String platform,Throwable failure){forcePlots(server.overworld(),false);server.overworld().setChunkForced(REMOTE.getX()>>4,REMOTE.getZ()>>4,false);pending=false;Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("GATE5 FAIL platform="+platform,failure);server.halt(false);}
     static void registryAndCodec(MinecraftServer server){
-        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==44,"44 approved items including goose meat, no extra oil containers");
-        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==15,"15 approved blocks including Gate 6 technical hanging sausage");
-        check(BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3,"crock, press and Gate 6 technical drying clock block entities");
-        check(BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==1,"only oil press menu");
-        check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==26,"26 own recipes including four Gate 5 and four goose-meat additions");
+        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==76,"76 V1 items including goose spawn egg");
+        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==20,"20 V1 blocks");
+        check(BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==7,"7 V1 block entity types");
+        check(BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3,"3 V1 menus");
+        check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"58 V1 recipes");
         var recipes=server.getRecipeManager().getAllRecipesFor(ModRecipes.OIL_PRESSING.get());check(recipes.size()==3,"exactly three oil-source recipes");
         var ops=net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE,server.registryAccess());
         for(var holder:recipes){
@@ -83,14 +83,14 @@ public final class Gate5Audit {
     static void cycles(MinecraftServer server){
         var level=server.overworld();var p=actor(level);
         for(String source:List.of("soybean","minecraft:pumpkin_seeds","minecraft:melon_seeds")){
-            int count=source.equals("soybean")?4:8,meal=source.equals("soybean")?2:0;var press=fresh(level);fillPress(press,source,count*2,2);
+            int count=source.equals("soybean")?4:8,meal=source.equals("soybean")?2:0;var press=fresh(level);fillPress(press,source,count+1,2);
             check(press.tryStart(p),"starts "+source);check(!press.tryStart(p),"one click cannot start a second "+source+" batch");
-            check(press.lockedSource().getCount()==count&&press.lockedBottle().getCount()==1&&press.getItem(0).getCount()==count&&press.getItem(1).getCount()==1,"one batch reserved; extra inputs retained: "+source);
+            check(press.lockedSource().getCount()==count&&press.lockedBottle().getCount()==1&&press.getItem(0).getCount()==1&&press.getItem(1).getCount()==1,"one batch reserved; extra inputs retained: "+source);
             check(press.getBlockState().getValue(ManualOilPressBlock.PROCESSING),"handle pressed during processing");
             ticks(press,99);check(press.isProcessing()&&press.getItem(2).isEmpty()&&press.getItem(3).isEmpty(),"no early output at 99 ticks");ticks(press,1);
             check(!press.isProcessing()&&press.getItem(2).is(ModItems.COOKING_OIL.get())&&press.getItem(2).getCount()==1&&press.getItem(3).getCount()==meal,"100 ticks settle one oil and correct optional meal: "+source);
             check(!press.getBlockState().getValue(ManualOilPressBlock.PROCESSING),"handle rebounds after completion");ticks(press,200);
-            check(press.getItem(2).getCount()==1&&press.getItem(0).getCount()==count&&press.getItem(1).getCount()==1,"no automatic second batch or duplicate output");
+            check(press.getItem(2).getCount()==1&&press.getItem(0).getCount()==1&&press.getItem(1).getCount()==1,"no automatic second batch or duplicate output");
         }
         var press=fresh(level);fillPress(press,"soybean",4,0);check(!press.tryStart(p)&&press.getItem(0).getCount()==4,"missing glass cannot start or consume source");
         press.setItem(1,new ItemStack(Items.GLASS_BOTTLE));press.setItem(0,stack("soybean",3));check(!press.tryStart(p),"insufficient source count refuses start");
@@ -108,8 +108,8 @@ public final class Gate5Audit {
     }
     static void menus(MinecraftServer server){
         var level=server.overworld();var p=actor(level);var press=fresh(level);var menu=new ManualOilPressMenu(7,p.getInventory(),press,press.data);
-        p.getInventory().setItem(9,stack("soybean",8));p.getInventory().setItem(10,new ItemStack(Items.GLASS_BOTTLE,2));menu.quickMoveStack(p,4);menu.quickMoveStack(p,5);
-        check(press.getItem(0).getCount()==8&&press.getItem(1).getCount()==2,"GUI shift-click loads the two intended input slots");
+        p.getInventory().setItem(9,stack("soybean",7));p.getInventory().setItem(10,new ItemStack(Items.GLASS_BOTTLE,2));menu.quickMoveStack(p,4);menu.quickMoveStack(p,5);
+        check(press.getItem(0).getCount()==7&&press.getItem(1).getCount()==2,"GUI shift-click loads the two intended input slots");
         check(!menu.getSlot(2).mayPlace(stack("cooking_oil",1))&&!menu.getSlot(3).mayPlace(stack("soybean_meal",1)),"output slots refuse all manual insertion");
         check(press.tryStart(p),"menu-prepared batch starts by server handle action");
         var snapshot=press.saveCustomOnly(level.registryAccess());
@@ -179,13 +179,13 @@ public final class Gate5Audit {
     }
     static BlockPos fixture(int index){return new BlockPos(80+index*3,300,80);}
     static void saveFixtures(MinecraftServer server){
-        var level=server.overworld();var p=actor(level);p.setPos(80.5,300,80.5);var press=fresh(level,fixture(0));fillPress(press,"soybean",8,2);check(press.tryStart(p),"restart fixture starts");ticks(press,37);press.setChanged();
+        var level=server.overworld();var p=actor(level);p.setPos(80.5,300,80.5);var press=fresh(level,fixture(0));fillPress(press,"soybean",7,2);check(press.tryStart(p),"restart fixture starts");ticks(press,37);press.setChanged();
         var idle=fresh(level,fixture(1));fillPress(idle,"minecraft:pumpkin_seeds",8,1);idle.setChanged();
         var done=fresh(level,fixture(2));p.setPos(86.5,300,80.5);fillPress(done,"soybean",4,1);check(done.tryStart(p),"completed restart fixture starts");ticks(done,100);done.setChanged();
     }
     static void reload(MinecraftServer server,String platform){
         var level=server.overworld();var press=(ManualOilPressBlockEntity)level.getBlockEntity(fixture(0));
-        check(press!=null&&press.isProcessing()&&press.progress()==37&&press.duration()==100&&press.lockedSource().getCount()==4&&press.lockedBottle().getCount()==1&&press.getItem(0).getCount()==4&&press.getItem(1).getCount()==1,"real JVM restart preserves exact progress, escrow, extra inputs and processing state");
+        check(press!=null&&press.isProcessing()&&press.progress()==37&&press.duration()==100&&press.lockedSource().getCount()==4&&press.lockedBottle().getCount()==1&&press.getItem(0).getCount()==3&&press.getItem(1).getCount()==1,"real JVM restart preserves exact progress, escrow, extra inputs and processing state");
         ticks(press,62);check(press.getItem(2).isEmpty()&&press.progress()==99,"restarted batch still requires remaining ticks");ticks(press,1);check(!press.isProcessing()&&press.getItem(2).getCount()==1&&press.getItem(3).getCount()==2,"restarted batch completes exactly one oil plus two meal");ticks(press,100);check(press.getItem(2).getCount()==1,"restart causes no automatic next batch");
         var idle=(ManualOilPressBlockEntity)level.getBlockEntity(fixture(1));check(!idle.isProcessing()&&idle.getItem(0).getCount()==8&&idle.getItem(1).getCount()==1,"unstarted inputs persist without auto-start");
         var done=(ManualOilPressBlockEntity)level.getBlockEntity(fixture(2));check(!done.isProcessing()&&done.getItem(2).getCount()==1&&done.getItem(3).getCount()==2&&done.lockedBottle().isEmpty(),"completed outputs persist without refunded or duplicated batch");log("DISK RESTART AUDIT SUCCESS platform="+platform);

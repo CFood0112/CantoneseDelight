@@ -61,10 +61,10 @@ public final class ModelImportClientAudit {
         }
         var tab=dev.cfood.cantonesedelight.registry.ModCreativeTabs.MAIN.get();
         tab.buildContents(new net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters(net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS,false,net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY)));
-        if(!tab.shouldDisplay()||tab.getDisplayItems().size()!=75)throw new IllegalStateException("Creative tab missing entries: "+tab.getDisplayItems().size());
+        if(!tab.shouldDisplay()||tab.getDisplayItems().size()!=76)throw new IllegalStateException("Creative tab missing entries: "+tab.getDisplayItems().size());
         for(String id:ModItems.ids())if(!tab.contains(new ItemStack(BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cantonesedelight",id)))))throw new IllegalStateException("Missing creative entry: "+id);
-        CantoneseDelight.LOGGER.info("CREATIVE TAB SUCCESS platform={} count=75",platform);
-        if(blocks!=20||items!=75)throw new IllegalStateException("Unexpected registry baseline "+blocks+"/"+items);
+        CantoneseDelight.LOGGER.info("CREATIVE TAB SUCCESS platform={} count=76",platform);
+        if(blocks!=20||items!=76)throw new IllegalStateException("Unexpected registry baseline "+blocks+"/"+items);
         CantoneseDelight.LOGGER.info("MODEL IMPORT CLIENT SUCCESS platform={} blocks={} states={} items={} quads={}",platform,blocks,states,items,quads);
         mc.stop();
     }catch(Throwable e){CantoneseDelight.LOGGER.error("MODEL IMPORT CLIENT FAILED platform="+platform,e);System.exit(1);}}

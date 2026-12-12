@@ -8,7 +8,9 @@ configurations {
 }
 dependencies {
     neoForge "net.neoforged:neoforge:${rootProject.neoforge_version}"
-    modImplementation "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
+    // This NeoForge artifact already uses official Mojang names. Avoid remapping
+    // its literal Mixin selector as a symbolic method reference a second time.
+    implementation "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
     modImplementation "maven.modrinth:farmers-delight:${rootProject.fd_neoforge_version}"
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')

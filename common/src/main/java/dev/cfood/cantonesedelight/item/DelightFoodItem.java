@@ -1,11 +1,14 @@
 package dev.cfood.cantonesedelight.item;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.*;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import java.util.List;
 
 /** Shared consumption path; resolve one existing FD effect after registry bootstrap. */
 public final class DelightFoodItem extends Item {
@@ -16,6 +19,10 @@ public final class DelightFoodItem extends Item {
     public DelightFoodItem(Properties properties,ResourceKey<MobEffect> effect,int effectTicks){super(properties);this.effect=effect;this.effectTicks=effectTicks;}
     public ResourceKey<MobEffect> delightEffect(){return effect;}
     public int delightEffectTicks(){return effectTicks;}
+    @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> tooltip,TooltipFlag flag){
+        String key=effect.equals(COMFORT)?"tooltip.cantonesedelight.dish.comfort":"tooltip.cantonesedelight.dish.nourishment";
+        tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY,ChatFormatting.ITALIC));
+    }
     @Override public ItemStack finishUsingItem(ItemStack stack,Level level,LivingEntity consumer){
         var result=super.finishUsingItem(stack,level,consumer);
         if(!level.isClientSide)consumer.addEffect(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.getHolderOrThrow(effect),effectTicks,0));

@@ -82,7 +82,7 @@ public final class Gate131Audit {
         }
         check(s.getAdvancements().get(id("god_of_cookery")).value().criteria().size()==22,"god_of_cookery covers all 22 dishes");
         for(String lang:List.of("en_us","zh_cn","zh_hk")){try(var stream=Gate131Audit.class.getResourceAsStream("/assets/cantonesedelight/lang/"+lang+".json")){var translations=JsonParser.parseReader(new java.io.InputStreamReader(Objects.requireNonNull(stream),java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();for(String key:keys)check(translations.has(key)&&!translations.get(key).getAsString().isBlank(),"formal key "+lang+"/"+key);}catch(java.io.IOException failure){throw new IllegalStateException(failure);}}
-        check(ModItems.ids().size()==75&&Gate120Audit.count(BuiltInRegistries.BLOCK)==20&&Gate120Audit.count(BuiltInRegistries.BLOCK_ENTITY_TYPE)==7&&Gate120Audit.count(BuiltInRegistries.MENU)==3&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"registry and58 Recipe unchanged");
+        check(ModItems.ids().size()==76&&Gate120Audit.count(BuiltInRegistries.BLOCK)==20&&Gate120Audit.count(BuiltInRegistries.BLOCK_ENTITY_TYPE)==7&&Gate120Audit.count(BuiltInRegistries.MENU)==3&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"registry and58 Recipe unchanged");
         CantoneseDelight.LOGGER.info("GATE131 FORMAL DATA SUCCESS entries=29 categories=8,6,4,4,7");
     }
 

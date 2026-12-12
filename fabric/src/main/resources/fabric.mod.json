@@ -3,10 +3,21 @@
   "id": "cantonesedelight",
   "version": "${version}",
   "name": "Cantonese Delight / 粤菜乐事",
-  "description": "Cantonese ingredients, crops and natural acquisition for Farmer's Delight.",
+  "description": "Authentic Cantonese cuisine for Farmer's Delight: Wok stir-fry, Clay Pot rice & congee, 1-3 layer Bamboo Steamer, Roasting Oven siu mei, Fermentation Crock, Manual Oil Press, Grocer trades, Geese, and the God of Cookery Cookbook.",
   "authors": ["CFood"],
+  "contact": {
+    "homepage": "https://github.com/CFood0112/CantoneseDelight",
+    "sources": "https://github.com/CFood0112/CantoneseDelight",
+    "issues": "https://github.com/CFood0112/CantoneseDelight/issues"
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/cantonesedelight/icon.png",
   "environment": "*",
-  "entrypoints": {"main": ["dev.cfood.cantonesedelight.fabric.CantoneseDelightFabric"], "client": ["dev.cfood.cantonesedelight.fabric.CantoneseDelightFabricClient"]},
+  "entrypoints": {
+    "main": ["dev.cfood.cantonesedelight.fabric.CantoneseDelightFabric"],
+    "client": ["dev.cfood.cantonesedelight.fabric.CantoneseDelightFabricClient"],
+    "jei_mod_plugin": ["dev.cfood.cantonesedelight.compat.jei.CantoneseJeiPlugin"]
+  },
   "mixins": ["cantonesedelight.mixins.json"],
   "depends": {
     "java": ">=21",
@@ -14,6 +25,6 @@
     "fabricloader": ">=0.20.1",
     "fabric-api": ">=0.116.17+1.21.1",
     "architectury": ">=13.0.11",
-    "farmersdelight": "1.21.1-3.3.6+refabricated"
+    "farmersdelight": ">=1.21.1-3.3.6"
   }
 }

@@ -50,7 +50,7 @@ public final class Gate112Audit {
     static List<RecipeHolder<WokRecipe>> recipes(MinecraftServer s){return s.getRecipeManager().getAllRecipesFor(ModRecipes.WOK_COOKING.get());}
     static void registryAndMatching(MinecraftServer s){
         check(WokRuntime.setup(s).orElseThrow().parameters().equals(new WokParameters(4,1,8,160,160,300,200)),"release uses exact frozen parameters without audit overrides");
-        check(ModItems.ids().size()==75&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58&&recipes(s).size()==8,"75 items /58 recipes /8 Wok recipes");
+        check(ModItems.ids().size()==76&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58&&recipes(s).size()==8,"76 items /58 recipes /8 Wok recipes");
         check(BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==6&&BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3,"one Wok type/serializer, no menu");
         for(String fd:List.of("farmersdelight:raw_pasta","farmersdelight:onion","farmersdelight:tomato_sauce"))check(BuiltInRegistries.ITEM.containsKey(id(fd)),"locked FD item exists: "+fd);
         for(int i=0;i<8;i++){
@@ -100,11 +100,20 @@ public final class Gate112Audit {
     static void selfTaughtAdvancement(MinecraftServer s){
         var adv=s.getAdvancements().get(id("self_taught_chef"));check(adv!=null,"self_taught_chef advancement registered");
         var l=s.overworld();
+        var wokHei=s.getAdvancements().get(id("wok_hei"));
+        check(wokHei!=null && wokHei.value().criteria().containsKey("cook_wok_dish"),"manual wok milestone");
         var b=done(l,POS,0);ticks(b,500);var p=actor(b);click(b,p,ItemStack.EMPTY);
         check(inv(p,ModItems.BURNT_MESS.get())==1&&!p.getAdvancements().getOrStartProgress(adv).isDone(),"burnt mess does not grant self_taught_chef");
-        b=done(l,POS,0);p=actor(b);p.getInventory().setItem(8,new ItemStack(ModItems.CANTONESE_COOKBOOK.get()));click(b,p,ItemStack.EMPTY);
-        check(inv(p,item(IDS[0]))==1&&!p.getAdvancements().getOrStartProgress(adv).isDone(),"carrying cookbook does not grant self_taught_chef");
         b=done(l,POS,0);p=actor(b);click(b,p,ItemStack.EMPTY);
+        check(!p.getAdvancements().getOrStartProgress(wokHei).isDone() && !p.getAdvancements().getOrStartProgress(adv).isDone(),"collecting someone else's dish grants neither award");
+        b=start(l,POS,0);p=actor(b);ticks(b,160);click(b,p,spatula());
+        put(b,p,TWO[0],false);click(b,p,spatula());ticks(b,160);
+        p.getInventory().setItem(8,new ItemStack(ModItems.CANTONESE_COOKBOOK.get()));click(b,p,ItemStack.EMPTY);
+        check(p.getAdvancements().getOrStartProgress(wokHei).isDone(),"both stirs unlock wok hei even carrying a book");
+        check(inv(p,item(IDS[0]))==1&&!p.getAdvancements().getOrStartProgress(adv).isDone(),"carrying cookbook does not grant self_taught_chef");
+        b=start(l,POS,0);p=actor(b);ticks(b,160);click(b,p,spatula());
+        b.loadCustomOnly(b.saveCustomOnly(s.registryAccess()),s.registryAccess());
+        put(b,p,TWO[0],false);click(b,p,spatula());ticks(b,160);click(b,p,ItemStack.EMPTY);
         check(inv(p,item(IDS[0]))==1&&p.getAdvancements().getOrStartProgress(adv).isDone(),"cooking wok dish without cookbook grants self_taught_chef");
     }
     public static void run(MinecraftServer s,String platform){pending=true;for(int x=0;x<=6;x++)for(int z=0;z<=2;z++)s.overworld().setChunkForced(x,z,true);dev.architectury.event.events.common.TickEvent.SERVER_POST.register(new dev.architectury.event.events.common.TickEvent.Server(){int warm;boolean finished;public void tick(MinecraftServer current){if(current!=s||finished||++warm<30)return;finished=true;try{registryAndMatching(s);if(Boolean.getBoolean("cantonesedelight.gate112Reload"))reload(s);else{exploration(s);eightDishes(s);windowsAndConflict(s);selfTaughtAdvancement(s);breaking(s);save(s);}Gate1Audit.passed=true;CantoneseDelight.LOGGER.info("GATE112 {} SUCCESS platform={}",Boolean.getBoolean("cantonesedelight.gate112Reload")?"NEW JVM RELOAD":"RECIPES AND SAVE",platform);}catch(Throwable f){Gate1Audit.passed=false;CantoneseDelight.LOGGER.error("GATE112 FAILED platform="+platform,f);}finally{pending=false;for(int x=0;x<=6;x++)for(int z=0;z<=2;z++)s.overworld().setChunkForced(x,z,false);s.halt(false);}}});}

@@ -61,7 +61,7 @@ public final class Gate3Audit {
             log("DISK RELOAD SUCCESS platform="+platform);return;
         }
         check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==20,"20 V1 blocks including cultivated and wild crops");
-        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==75,"75 V1 items");
+        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==76,"76 V1 items");
         for(CropKind kind:CropKind.values())testCrop(level,kind);
         waterPause(level);
         testTrades(level);

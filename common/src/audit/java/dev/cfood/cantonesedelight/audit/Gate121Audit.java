@@ -102,7 +102,7 @@ public final class Gate121Audit {
         check(!offers.contains(old)&&offers.contains(other)&&other.getUses()==1,"farmer retires only the old signature; preserves modified terms and uses");
     }
     static void counts(MinecraftServer s){
-        check(ModItems.ids().size()==75&&Gate120Audit.count(BuiltInRegistries.ITEM)==75&&Gate120Audit.count(BuiltInRegistries.BLOCK)==20&&Gate120Audit.count(BuiltInRegistries.VILLAGER_PROFESSION)==1&&Gate120Audit.count(BuiltInRegistries.POINT_OF_INTEREST_TYPE)==1,"75 items /20 blocks /1 profession /1 POI");
+        check(ModItems.ids().size()==76&&Gate120Audit.count(BuiltInRegistries.ITEM)==76&&Gate120Audit.count(BuiltInRegistries.BLOCK)==20&&Gate120Audit.count(BuiltInRegistries.VILLAGER_PROFESSION)==1&&Gate120Audit.count(BuiltInRegistries.POINT_OF_INTEREST_TYPE)==1,"76 items /20 blocks /1 profession /1 POI");
         check(Gate120Audit.count(BuiltInRegistries.BLOCK_ENTITY_TYPE)==7&&Gate120Audit.count(BuiltInRegistries.MENU)==3&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"7 BE /3 Menu /58 recipes");
         for(String product:List.of("white_vinegar","oyster_sauce","shrimp_paste"))check(GrocerTrades.PRODUCTS.stream().anyMatch(entry->entry.item().equals(id(product)))&&GrocerTrades.approvedTerms().containsKey(id(product)),"formal reached-tier Survival source: "+product);
     }

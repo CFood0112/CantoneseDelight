@@ -47,11 +47,11 @@ public final class Gate8Audit {
     }
     static void core(MinecraftServer s){
         var l=s.overworld();
-        check(ModItems.ids().size()==49,"49 items, 46 independent and 3 machine block items");
-        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==16,"16 blocks");
-        check(BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==4,"4 block entity types");
-        check(BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==2&&BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3,"2 menus, 3 recipe types");
-        check(s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==31,"31 own recipes load without errors");
+        check(ModItems.ids().size()==76,"76 V1 items");
+        check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==20,"20 blocks");
+        check(BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==7,"7 block entity types");
+        check(BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3&&BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==6,"3 menus, 6 recipe types");
+        check(s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"58 own recipes load without errors");
         for(int r=0;r<4;r++){
             var b=fresh(l,POS);var rec=RoastingOvenBlockEntity.recipe(l,stack(RAW[r],1));
             check(rec!=null&&rec.cookingTime()==1200&&rec.result().is(item(DONE[r]))&&rec.result().getCount()==1,"frozen recipe pair and 1200 time: "+RAW[r]);
@@ -93,7 +93,7 @@ public final class Gate8Audit {
         fill(p);var before=b.getItem(4).copy();m.clicked(4,0,ClickType.QUICK_MOVE,p);check(ItemStack.matches(before,b.getItem(4)),"full player inventory leaves output safely in oven");
         var grid=new TransientCraftingContainer(m,3,3);for(int i=0;i<9;i++)grid.setItem(i,new ItemStack(i<3||i>=6?Items.BRICKS:i==4?Items.FURNACE:Items.IRON_BARS));
         check(s.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING,grid.asCraftInput(),l).orElseThrow().value().assemble(grid.asCraftInput(),s.registryAccess()).is(ModItems.ROASTING_OVEN.get()),"oven ordinary crafting recipe produces correct block item");
-        for(String id:DONE)check(stack(id,1).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,net.minecraft.resources.ResourceLocation.parse("c:foods/cooked_meat"))),"new roast common cooked meat tag loads: "+id);
+        for(String id:DONE)check(stack(id+"_portion",1).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,net.minecraft.resources.ResourceLocation.parse("c:foods/cooked_meat"))),"new roast common cooked meat tag loads: "+id);
         var t=tag(b);t.putInt("BurnTime",99999);t.putInt("TotalBurnTime",200000);load(b,t);var data=new SimpleContainerData(16);for(int i=0;i<16;i++)data.set(i,(short)b.data.get(i));var client=new RoastingOvenMenu(2,p.getInventory(),new net.minecraft.world.SimpleContainer(7),data);
         check(client.counter(6)==99999&&client.counter(7)==200000,"signed-short wire round trip preserves full fuel counters");
         log("NATIVE MENU SLOTS SHIFT SYNC SUCCESS");

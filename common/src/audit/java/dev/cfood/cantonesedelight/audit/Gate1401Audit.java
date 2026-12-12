@@ -112,7 +112,7 @@ public final class Gate1401Audit {
         // Persist a genuinely invalid preparation for a new server JVM; no RecipeManager fixtures survive.
         c=Gate4Audit.crock(l,DISK);p.getInventory().clearContent();p.messages.clear();click(c,p,namedCarrot());click(c,p,new ItemStack(Items.POTATO));click(c,p,stack("salt",1));click(c,p,new ItemStack(Items.SUGAR));click(c,p,new ItemStack(Items.WATER_BUCKET));click(c,p,ItemStack.EMPTY);
         unchangedOpen(c,4,1);check(p.messages.isEmpty(),"disk fixture has invalid broad ingredients and no recipe hints");c.setChanged();
-        check(s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58&&ModItems.ids().size()==75,"58 production recipes/75 items unchanged; isolated duplicate fixture removed");
+        check(s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58&&ModItems.ids().size()==76,"58 production recipes/76 items unchanged; isolated duplicate fixture removed");
         CantoneseDelight.LOGGER.info("GATE1401 TARGETED SUCCESS platform={} recipes=2 timings=120000,72000 yields=8,4; wrong preparation saved for new JVM",platform);
     }
     static void reload(MinecraftServer s,String platform){

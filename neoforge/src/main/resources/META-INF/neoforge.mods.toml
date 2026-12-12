@@ -1,12 +1,16 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="All Rights Reserved"
+issueTrackerURL="https://github.com/CFood0112/CantoneseDelight/issues"
 [[mods]]
 modId="cantonesedelight"
 version="${version}"
 displayName="Cantonese Delight / 粤菜乐事"
+displayURL="https://github.com/CFood0112/CantoneseDelight"
+logoFile="assets/cantonesedelight/icon.png"
+logoBlur=false
 authors="CFood"
-description='''Cantonese ingredients, crops and natural acquisition for Farmer's Delight.'''
+description='''Authentic Cantonese cuisine for Farmer's Delight: Wok stir-fry, Clay Pot rice & congee, 1-3 layer Bamboo Steamer, Roasting Oven siu mei, Fermentation Crock, Manual Oil Press, Grocer trades, Geese, and the God of Cookery Cookbook.'''
 [[mixins]]
 config="cantonesedelight.mixins.json"
 [[dependencies.cantonesedelight]]
@@ -30,6 +34,6 @@ side="BOTH"
 [[dependencies.cantonesedelight]]
 modId="farmersdelight"
 type="required"
-versionRange="[1.3.4]"
+versionRange="[1.3.4,)"
 ordering="AFTER"
 side="BOTH"

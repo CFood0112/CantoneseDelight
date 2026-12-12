@@ -44,7 +44,7 @@ public final class Gate81Audit {
         }catch(Throwable f){finish(s,platform,f);}}});
     }
     static void food(MinecraftServer s){
-        var l=s.overworld();check(ModItems.ids().size()==53&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==35,"53 items /35 recipes");
+        var l=s.overworld();check(ModItems.ids().size()==76&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"76 items /58 recipes");
         var tag=TagKey.create(Registries.ITEM,ResourceLocation.parse("c:foods/cooked_meat"));var nourishment=BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse("farmersdelight:nourishment")).orElseThrow();
         var buffs=List.of(MobEffects.DAMAGE_RESISTANCE,MobEffects.MOVEMENT_SPEED,MobEffects.DAMAGE_BOOST,MobEffects.DIG_SPEED);
         int[] nutrition={6,5,5,4},nourishTicks={6000,3600,3600,3600},buffTicks={600,600,400,900};

@@ -4,17 +4,59 @@ import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import dev.cfood.cantonesedelight.CantoneseDelight;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import java.util.LinkedHashSet;
+import java.util.List;
 
+/** Dedicated Cantonese Delight Creative Tab with curated gallery ordering across all 76 items. */
 public final class ModCreativeTabs {
-    private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(CantoneseDelight.MOD_ID,Registries.CREATIVE_MODE_TAB);
-    public static final RegistrySupplier<CreativeModeTab> MAIN=TABS.register("main",()->CreativeTabRegistry.create(builder->builder
+    private static final List<String> ORDERED_IDS = List.of(
+        // 1. Cookbook, Cookware & Workstations
+        "cantonese_cookbook", "wok", "wok_spatula", "clay_pot", "steamer",
+        "roasting_oven", "fermentation_crock", "manual_oil_press", "grocery_shelf",
+        // 2. Wok Dishes (8)
+        "beef_chow_fun", "shrimp_scrambled_eggs", "pineapple_sweet_and_sour_pork", "soy_sauce_shrimp",
+        "soy_sauce_fried_noodles", "ginger_scallion_beef", "shrimp_paste_water_spinach", "fermented_bean_curd_water_spinach",
+        // 3. Clay Pot Dishes (6) + Crispy Rice
+        "cantonese_sausage_claypot_rice", "sizzling_chicken_claypot", "hakka_stuffed_tofu_claypot",
+        "fermented_bean_curd_chicken", "shrimp_congee", "garlic_vermicelli_shrimp_claypot", "crispy_rice",
+        // 4. Steamer Dishes (4)
+        "steamed_sea_bass", "stuffed_bell_pepper", "steamed_garlic_vermicelli_shrimp", "steamed_egg_custard",
+        // 5. Siu Mei Portions (4) & Burnt Mess
+        "roast_goose_portion", "roast_chicken_portion", "crispy_roast_pork_portion", "char_siu_portion", "burnt_mess",
+        // 6. Whole Roasts, Raw Blanks & Cantonese Sausage
+        "roast_goose", "roast_chicken", "crispy_roast_pork", "char_siu",
+        "raw_roast_goose", "raw_roast_chicken", "raw_crispy_roast_pork", "raw_char_siu",
+        "cantonese_sausage", "raw_cantonese_sausage",
+        // 7. Bottled Seasonings, Condiments & Processed Ingredients
+        "cooking_oil", "soy_sauce", "oyster_sauce", "white_vinegar", "maltose", "seawater_bottle", "soy_milk",
+        "salt", "five_spice_powder", "shrimp_paste", "fermented_bean_curd", "soy_sauce_mash",
+        "tofu", "starch", "rice_noodles", "vermicelli", "soybean_meal", "minced_pork",
+        // 8. Crops, Produce, Seafood, Goose & Spawn Egg
+        "soybean", "bean_sprouts", "scallion", "ginger", "garlic", "water_spinach", "bell_pepper", "pineapple",
+        "shrimp", "peeled_shrimp", "sea_bass", "raw_goose", "raw_goose_meat", "cooked_goose_meat", "goose_spawn_egg"
+    );
+
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.CREATIVE_MODE_TAB);
+    public static final RegistrySupplier<CreativeModeTab> MAIN = TABS.register("main", () -> CreativeTabRegistry.create(builder -> builder
         .title(Component.translatable("itemGroup.cantonesedelight"))
-        .icon(()->new ItemStack(ModItems.WOK.get()))
-        .displayItems((parameters,output)->ModItems.ids().forEach(id->output.accept(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID,id)))))));
+        .icon(() -> new ItemStack(ModItems.WOK.get()))
+        .displayItems((parameters, output) -> {
+            var all = new LinkedHashSet<String>();
+            for (String id : ORDERED_IDS) {
+                if (ModItems.ids().contains(id)) all.add(id);
+            }
+            all.addAll(ModItems.ids());
+            for (String id : all) {
+                output.accept(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID, id)));
+            }
+        })));
+
     private ModCreativeTabs() {}
-    public static void register(){TABS.register();}
+    public static void register() { TABS.register(); }
 }

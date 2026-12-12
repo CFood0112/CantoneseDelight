@@ -38,6 +38,8 @@ final class CompletionAudit {
         var players = ((SoundAuditPlayers) server.getPlayerList()).cantonesedelight$soundAuditPlayers();
         var first = new Listener(server, "ChefA");
         var second = new Listener(server, "ChefB");
+        for (int i = 0; i < 1024; i++) second.addTag("full_" + i);
+        Gate1Audit.require(!second.addTag("overflow"), "test player has exhausted vanilla tags");
         players.add(first);
         players.add(second);
         try {

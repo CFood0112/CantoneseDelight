@@ -13,13 +13,13 @@ public final class CantoneseDelight {
 
     private CantoneseDelight() {}
 
-    public static void init() {
+    public static void init(java.util.function.Supplier<net.minecraft.world.item.Item> gooseEgg) {
         dev.cfood.cantonesedelight.registry.ModSounds.register();
         ModBlocks.register();
-        ModItems.register();
+        dev.cfood.cantonesedelight.registry.ModEntities.register();
+        ModItems.register(gooseEgg);
         dev.cfood.cantonesedelight.registry.ModCreativeTabs.register();
         dev.cfood.cantonesedelight.registry.ModVillagers.register();
-        dev.cfood.cantonesedelight.registry.ModEntities.register();
         dev.cfood.cantonesedelight.registry.ModBlockEntities.register();
         dev.cfood.cantonesedelight.registry.ModRecipes.register();
         dev.cfood.cantonesedelight.registry.ModMenus.register();

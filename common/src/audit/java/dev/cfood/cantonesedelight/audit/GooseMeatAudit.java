@@ -42,7 +42,7 @@ public final class GooseMeatAudit {
         });
     }
     static void registry(MinecraftServer server){
-        check(ModItems.ids().size()==44&&server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==26,"exactly two new items and four recipes");
+        check(ModItems.ids().size()==76&&server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"76 V1 items, 58 recipes including goose meat");
         var raw=stack("raw_goose_meat",1).get(DataComponents.FOOD);var cooked=stack("cooked_goose_meat",1).get(DataComponents.FOOD);
         check(raw.equals(Foods.CHICKEN)&&cooked.equals(Foods.COOKED_CHICKEN),"food properties exactly match vanilla raw/cooked chicken");
         check(raw.nutrition()==2&&Math.abs(raw.saturation()-1.2)<.001&&cooked.nutrition()==6&&Math.abs(cooked.saturation()-7.2)<.001,"nutrition/saturation raw 2/1.2; cooked 6/7.2");

@@ -71,7 +71,7 @@ public final class Gate9Audit {
         }catch(Throwable f){finish(s,platform,"",f);}}});
     }
     static void registry(MinecraftServer s){
-        check(ModItems.ids().size()==75&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"75 item IDs /58 recipes in V1");
+        check(ModItems.ids().size()==76&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"76 item IDs /58 recipes in V1");
         check(BuiltInRegistries.BLOCK.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==20&&BuiltInRegistries.BLOCK_ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==7,"20 blocks /7 BEs");
         check(BuiltInRegistries.MENU.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==3&&BuiltInRegistries.RECIPE_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==6,"3 menus /6 recipe types");
         for(String id:RESULTS)check(stack(id,1).has(DataComponents.FOOD),"Gate9.1 approved edible result: "+id);

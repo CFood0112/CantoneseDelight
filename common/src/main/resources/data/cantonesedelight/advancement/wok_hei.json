@@ -16,24 +16,8 @@
     "hidden": false
   },
   "criteria": {
-    "has_wok_dish": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "cantonesedelight:beef_chow_fun",
-              "cantonesedelight:shrimp_scrambled_eggs",
-              "cantonesedelight:pineapple_sweet_and_sour_pork",
-              "cantonesedelight:soy_sauce_shrimp",
-              "cantonesedelight:soy_sauce_fried_noodles",
-              "cantonesedelight:ginger_scallion_beef",
-              "cantonesedelight:shrimp_paste_water_spinach",
-              "cantonesedelight:fermented_bean_curd_water_spinach"
-            ]
-          }
-        ]
-      }
+    "cook_wok_dish": {
+      "trigger": "minecraft:impossible"
     }
   }
 }

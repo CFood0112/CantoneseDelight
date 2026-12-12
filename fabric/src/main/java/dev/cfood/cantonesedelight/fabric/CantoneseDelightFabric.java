@@ -12,7 +12,9 @@ public final class CantoneseDelightFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         dev.cfood.cantonesedelight.recipe.RoastingFuel.install(s->{Integer t=net.fabricmc.fabric.api.registry.FuelRegistry.INSTANCE.get(s.getItem());return t==null?0:t;},s->((net.fabricmc.fabric.api.item.v1.FabricItemStack)(Object)s).getRecipeRemainder());
-        CantoneseDelight.init();
+        CantoneseDelight.init(() -> new net.minecraft.world.item.SpawnEggItem(
+            dev.cfood.cantonesedelight.registry.ModEntities.GOOSE.get(),
+            0xF3F0E4, 0xE49030, new net.minecraft.world.item.Item.Properties()));
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register(dev.cfood.cantonesedelight.block.PairedBlocks::checkChunk);
         ItemStorage.SIDED.registerForBlockEntity((oven,side)->Storage.empty(),ModBlockEntities.ROASTING_OVEN.get());
         ItemStorage.SIDED.registerForBlockEntity((press,side)->InventoryStorage.of(press,side==null?Direction.UP:side),ModBlockEntities.OIL_PRESS.get());

@@ -1,7 +1,9 @@
 // Derive compact interaction bounds and moving parts from the production models.
 const fs=require('fs'),path=require('path');
 const root=path.resolve(__dirname,'..'),assets=path.join(root,'common/src/main/resources/assets/cantonesedelight');
-const read=n=>JSON.parse(fs.readFileSync(path.join(assets,'models/block',n+'.json'),'utf8'));
+const read=n=>JSON.parse(fs.readFileSync(n==='steamer_open'
+    ?path.join(__dirname,'inputs','steamer_open.json')
+    :path.join(assets,'models/block',n+'.json'),'utf8'));
 const write=(p,j)=>fs.writeFileSync(path.join(assets,p),JSON.stringify(j,null,2)+'\n');
 function bounds(e){
  const points=[];

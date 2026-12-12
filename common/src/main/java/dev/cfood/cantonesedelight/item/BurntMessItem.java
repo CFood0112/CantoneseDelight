@@ -1,12 +1,16 @@
 package dev.cfood.cantonesedelight.item;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import java.util.List;
 
 /** Burnt wok dish: edible at any hunger with unpredictable Cantonese kitchen-disaster outcomes. */
 public final class BurntMessItem extends Item {
@@ -17,6 +21,11 @@ public final class BurntMessItem extends Item {
     @Override
     public boolean isFoil(ItemStack stack) {
         return true;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.cantonesedelight.burnt_mess").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
     }
 
     @Override

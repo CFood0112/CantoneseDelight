@@ -55,7 +55,11 @@ public final class Gate7Audit {
     static void registry(MinecraftServer server){
         check(BuiltInRegistries.ENTITY_TYPE.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==1,"only Goose entity registered");
         check(!Chicken.class.isAssignableFrom(GooseEntity.class)&&!TamableAnimal.class.isAssignableFrom(GooseEntity.class),"Animal implementation has no Chicken or pet inheritance");
-        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==75&&!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("cantonesedelight:goose_egg")),"75 V1 items, no egg or spawn egg");
+        check(BuiltInRegistries.ITEM.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count()==76&&!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("cantonesedelight:goose_egg")),"76 V1 items, no edible goose egg");
+        var egg = BuiltInRegistries.ITEM.get(ResourceLocation.parse("cantonesedelight:goose_spawn_egg"));
+        check(egg instanceof net.minecraft.world.item.SpawnEggItem spawn
+            && spawn.getType(new ItemStack(egg)) == ModEntities.GOOSE.get()
+            && net.minecraft.world.item.SpawnEggItem.byId(ModEntities.GOOSE.get()) == egg, "goose spawn egg resolves both ways");
         check(server.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"58 V1 recipes including goose meat");
         var g=ModEntities.GOOSE.get().create(server.overworld());check(g.getMaxHealth()==10&&g.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)==2,"ten health, two HP attack defaults");check(g.getNavigation() instanceof AmphibiousPathNavigation,"single vanilla amphibious navigator");
         for(String food:new String[]{"soybean","soybean_meal","minecraft:wheat_seeds","minecraft:pumpkin_seeds","minecraft:melon_seeds","minecraft:beetroot_seeds"})check(g.isFood(stack(food,1)),"tag accepts "+food);

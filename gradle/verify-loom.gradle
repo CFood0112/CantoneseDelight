@@ -1,0 +1,42 @@
+// Loom regenerates these four local archives with wall-clock ZIP timestamps.
+// SHA256 over sorted (UTF-8 path, NUL, SHA256(uncompressed bytes)) records.
+// Only these exact artifacts delegate verification here. Maven inputs stay pinned.
+def expected = [
+    'mappings-layered+hash.40545.jar': 'c0d318d22308a4eb7cc0974af9e109cf7220089d6460346df8a4670494b82e7b',
+    'minecraft-merged-5c87a6c9d7-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2.jar': '590493ff24a2d969f595f9b7877cca1b62714c40b690f953c2d2403b729805bb',
+    'minecraft-merged-e7795f1124-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2.jar': 'de12f2c41d6280b0f1bbc32b438a19754a08045c5e8e636a560adf5554012581',
+    'neoforge-21.1.265-minecraft-merged-1.21.1-loom.mappings.1_21_1.layered+hash.40545-v2-neoforge-21.1.265.jar': 'e42a3353d0b6d8c1a3ba758373655ca915f2934ed39a8cc9688a538bedd7be2f',
+]
+def checked = java.util.concurrent.ConcurrentHashMap.newKeySet()
+subprojects {
+    configurations.configureEach { cfg ->
+        if (!(cfg.name in ['mappings', 'compileClasspath', 'runtimeClasspath'])) return
+        cfg.incoming.afterResolve { incoming ->
+            def local = incoming.artifactView {
+                componentFilter { id -> id instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier &&
+                    id.group in ['loom', 'net.minecraft'] }
+            }
+            local.files.each { file ->
+                if (!expected.containsKey(file.name)) return
+                def key = [file.absolutePath, file.length(), file.lastModified()]
+                if (checked.contains(key)) return
+                def digest = java.security.MessageDigest.getInstance('SHA-256')
+                def entryHash = java.security.MessageDigest.getInstance('SHA-256')
+                new java.util.zip.ZipFile(file).withCloseable { zip ->
+                    zip.entries().toList().findAll { !it.directory }.sort { it.name }.each { entry ->
+                        digest.update(entry.name.getBytes('UTF-8'))
+                        digest.update((byte) 0)
+                        zip.getInputStream(entry).withCloseable { stream ->
+                            digest.update(entryHash.digest(stream.bytes))
+                        }
+                    }
+                }
+                if (digest.digest().encodeHex().toString() != expected[file.name]) {
+                    throw new GradleException("Loom entry checksum mismatch: $file")
+                }
+                checked.add(key)
+                logger.info("Verified Loom entries: $file")
+            }
+        }
+    }
+}

@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.cfood.cantonesedelight.block.entity.WokBlockEntity;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -22,11 +21,13 @@ public final class WokRenderer implements BlockEntityRenderer<WokBlockEntity> {
         var level = wok.getLevel();
         if (level == null) return;
 
-        int light = LevelRenderer.getLightColor(level, wok.getBlockPos());
+        var items = wok.renderIngredients();
+        var finished = wok.renderResult();
+        if (items.isEmpty() && finished.isEmpty()) return;
+        int light = packedLight;
         var itemRenderer = Minecraft.getInstance().getItemRenderer();
         int seedBase = (int) wok.getBlockPos().asLong();
 
-        var finished = wok.displayResult();
         if (!finished.isEmpty()) {
             pose.pushPose();
             pose.translate(0.5F, 3.26F / 16.0F, 0.5F);
@@ -37,8 +38,6 @@ public final class WokRenderer implements BlockEntityRenderer<WokBlockEntity> {
             return;
         }
 
-        var items = wok.ingredients();
-        if (items.isEmpty()) return;
 
         long stirTick = wok.clientStirTick();
         int stirCount = wok.clientStirCount();
@@ -70,7 +69,9 @@ public final class WokRenderer implements BlockEntityRenderer<WokBlockEntity> {
                 radius = baseRadius * (1.0F - 0.35F * arc);
                 flipX = 90.0F + u * 360.0F;
                 flipZ = arc * ((i % 2 == 0) ? 38.0F : -38.0F);
-                yaw += u * 90.0F;
+                // Interpolate from the previous resting pose to the current one.
+                yaw -= (1.0F - u) * 53.0F;
+                angle -= (1.0F - u) * 0.95F;
             }
 
             float x = 0.5F + (float) Math.cos(angle) * radius;

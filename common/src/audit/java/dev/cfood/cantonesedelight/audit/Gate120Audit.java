@@ -30,11 +30,11 @@ public final class Gate120Audit {
     static ResourceLocation id(String path){return ResourceLocation.parse("cantonesedelight:"+path);}
     static long count(net.minecraft.core.Registry<?> r){return r.keySet().stream().filter(k->k.getNamespace().equals("cantonesedelight")).count();}
     static void data(MinecraftServer s){
-        check(ModItems.ids().size()==75&&count(BuiltInRegistries.ITEM)==75&&count(BuiltInRegistries.BLOCK)==20,"75 unique items /20 blocks");
+        check(ModItems.ids().size()==76&&count(BuiltInRegistries.ITEM)==76&&count(BuiltInRegistries.BLOCK)==20,"76 unique items /20 blocks");
         check(count(BuiltInRegistries.POINT_OF_INTEREST_TYPE)==1&&count(BuiltInRegistries.VILLAGER_PROFESSION)==1,"one POI and one Grocer profession");
-        check(count(BuiltInRegistries.BLOCK_ENTITY_TYPE)==7&&count(BuiltInRegistries.MENU)==3&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==57,"no new BE/Menu/Recipe, previous counts preserved");
+        check(count(BuiltInRegistries.BLOCK_ENTITY_TYPE)==7&&count(BuiltInRegistries.MENU)==3&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"7 BE /3 menus /58 recipes");
         check(ModItems.GROCERY_SHELF.get() instanceof BlockItem b&&b.getBlock()==ModBlocks.GROCERY_SHELF.get(),"shelf BlockItem points to correct block");
-        check(ModBlocks.GROCERY_SHELF.get().getClass()==Block.class,"ordinary decorative Block, no custom interactions or EntityBlock");
+        check(ModBlocks.GROCERY_SHELF.get() instanceof dev.cfood.cantonesedelight.block.GroceryShelfBlock && !(ModBlocks.GROCERY_SHELF.get() instanceof net.minecraft.world.level.block.EntityBlock),"shaped grocery shelf without a block entity");
         check(ModBlocks.GROCERY_SHELF.get().defaultBlockState().is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE)&&ModBlocks.STEAMER.get().defaultBlockState().is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE)&&ModBlocks.OIL_PRESS.get().defaultBlockState().is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE),"shelf axe tag appended, existing steamer/oil-press entries retained");
         for(var state:ModBlocks.GROCERY_SHELF.get().getStateDefinition().getPossibleStates())check(PoiTypes.forState(state).orElseThrow().is(ModVillagers.SHELF_KEY),"all shelf states bound in Vanilla POI index");
         var holder=BuiltInRegistries.POINT_OF_INTEREST_TYPE.getHolderOrThrow(ModVillagers.SHELF_KEY);
@@ -43,7 +43,7 @@ public final class Gate120Audit {
         check(ModVillagers.GROCER.get().heldJobSite().test(holder)&&ModVillagers.GROCER.get().acquirableJobSite().test(holder),"Grocer holds/acquires own shelf");
         for(var profession:BuiltInRegistries.VILLAGER_PROFESSION)if(profession!=ModVillagers.GROCER.get()&&profession!=VillagerProfession.NONE)check(!profession.heldJobSite().test(holder)&&!profession.acquirableJobSite().test(holder),"other profession does not own/acquire shelf: "+profession);
         for(var h:BuiltInRegistries.POINT_OF_INTEREST_TYPE.holders().toList())if(!h.is(ModVillagers.SHELF_KEY))check(!ModVillagers.GROCER.get().heldJobSite().test(h)&&!ModVillagers.GROCER.get().acquirableJobSite().test(h),"Grocer cannot claim another workstation");
-        check(GrocerTrades.approvedTerms().isEmpty()&&GrocerTrades.listings(GrocerTrades.approvedTerms()).values().stream().allMatch(List::isEmpty),"release has zero approved sale terms or numeric fallback trades");
+        check(GrocerTrades.approvedTerms().size()==9&&GrocerTrades.listings(GrocerTrades.approvedTerms()).values().stream().mapToInt(List::size).sum()==9,"all nine production sales have approved terms");
         String[][] expected={{"salt","white_vinegar","soy_sauce"},{"oyster_sauce","fermented_bean_curd","cantonese_cookbook"},{"maltose","shrimp_paste","five_spice_powder"},{},{}};
         var testTerms=new HashMap<ResourceLocation,GrocerTrades.SaleTerms>();
         for(var tier:Tier.values()){
@@ -114,7 +114,7 @@ public final class Gate120Audit {
                                     check(json.has(((net.minecraft.network.chat.contents.TranslatableContents)name).getKey())&&json.has("block.cantonesedelight.grocery_shelf")&&json.has("item.cantonesedelight.cantonese_cookbook"),"actual platform profession name /shelf /Cookbook localized: "+lang);
                                 }
                             }
-                            check(villager.getOffers().isEmpty(),"production Grocer has no provisional or audit-priced offers");
+                            check(!villager.getOffers().isEmpty() && villager.getOffers().stream().allMatch(o -> GrocerTrades.approvedTerms().containsKey(BuiltInRegistries.ITEM.getKey(o.getResult().getItem()))),"production Grocer has approved offers");
                             l.setBlockAndUpdate(POS,Blocks.AIR.defaultBlockState());phase=4;age=0;
                         }else check(age<1000,"natural profession acquisition within bounded audit time");
                     }else if(phase==4){
