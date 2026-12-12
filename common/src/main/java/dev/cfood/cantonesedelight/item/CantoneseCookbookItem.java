@@ -10,6 +10,7 @@ import java.util.Objects;
 public final class CantoneseCookbookItem extends Item {
     private static Runnable clientOpener=()->{};
     public CantoneseCookbookItem(Properties properties){super(properties);}
+    @Override public boolean isFoil(ItemStack stack){return true;}
     public static void setClientOpener(Runnable opener){clientOpener=Objects.requireNonNull(opener);}
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
         var stack=player.getItemInHand(hand);

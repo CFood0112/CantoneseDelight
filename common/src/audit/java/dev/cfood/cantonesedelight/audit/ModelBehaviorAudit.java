@@ -111,10 +111,11 @@ public final class ModelBehaviorAudit {
                 &&Math.abs(state.getShape(l,POS).max(Direction.Axis.Y)-expected)<.00001,"steamer collision and outline follow exact tray height "+count);
         }
         clear(l);l.setBlockAndUpdate(POS,ModBlocks.OIL_PRESS.get().defaultBlockState());var press=(ManualOilPressBlockEntity)l.getBlockEntity(POS);
-        var idle=l.getBlockState(POS).getShape(l,POS).bounds();
+        var cube=net.minecraft.world.phys.shapes.Shapes.block().bounds();
+        check(l.getBlockState(POS).getShape(l,POS).bounds().equals(cube)&&l.getBlockState(POS).getCollisionShape(l,POS).bounds().equals(cube),"press uses 1x1x1 cube outline and collision");
         Gate5Audit.fillPress(press,"soybean",4,1);
         check(press.tryStart(actor),"real batch lowers handle");
-        var down=l.getBlockState(POS).getShape(l,POS).bounds();check(down.maxY<idle.maxY,"press selection follows authoritative lowered handle");
+        check(l.getBlockState(POS).getShape(l,POS).bounds().equals(cube),"press selection stays clean 1x1x1 during processing");
         l.setBlockAndUpdate(DISK.below(),Blocks.FARMLAND.defaultBlockState());l.setBlockAndUpdate(DISK,crop(CropKind.GINGER).getStateForAge(7));PlantHalves.sync(l,DISK,l.getBlockState(DISK));// Bypass placement/neighbor callbacks to model damaged disk data.
         for(int i=0;i<3;i++){
             var p=DISK.offset(i,4,0);

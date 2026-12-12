@@ -37,6 +37,13 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     public int duration(int lane){return duration[lane];}
     public int burnTime(){return burnTime;}
     public int totalBurnTime(){return totalBurnTime;}
+    public ItemStack displayItem(int lane){
+        if(lane<0||lane>=3)return ItemStack.EMPTY;
+        return !items.get(lane).isEmpty()?items.get(lane):items.get(lane+3);
+    }
+    private void sync(){
+        if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);
+    }
     private static net.minecraft.world.item.crafting.RecipeHolder<RoastingRecipe> match(Level level,ItemStack stack){
         if(level==null||stack.isEmpty())return null;
         var input=new SingleRecipeInput(stack);
@@ -78,10 +85,12 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
         boolean advanced=work&&(oven.burnTime>0||oven.ignite());
         if(advanced){
             oven.burnTime--;
+            boolean completed=false;
             for(int i=0;i<3;i++)if(recipes[i]!=null&&++oven.progress[i]>=oven.duration[i]){
-                oven.items.set(i,ItemStack.EMPTY);oven.items.set(i+3,recipes[i].result().copy());oven.reset(i);recipes[i]=null;
+                oven.items.set(i,ItemStack.EMPTY);oven.items.set(i+3,recipes[i].result().copy());oven.reset(i);recipes[i]=null;completed=true;
             }
             oven.setChanged();
+            if(completed)oven.sync();
         }
         boolean lit=advanced&&oven.burnTime>0&&(recipes[0]!=null||recipes[1]!=null||recipes[2]!=null);
         if(state.getValue(RoastingOvenBlock.LIT)!=lit)level.setBlock(pos,state.setValue(RoastingOvenBlock.LIT,lit),3);
@@ -90,8 +99,8 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     @Override public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}
     @Override public ItemStack getItem(int slot){return items.get(slot);}
     private void reset(int slot){if(slot<3){progress[slot]=duration[slot]=0;laneRecipes[slot]=null;laneInputs[slot]=checkedInputs[slot]=ItemStack.EMPTY;cachedRecipes[slot]=null;}setChanged();}
-    @Override public ItemStack removeItem(int slot,int count){var removed=ContainerHelper.removeItem(items,slot,count);if(!removed.isEmpty())reset(slot);return removed;}
-    @Override public ItemStack removeItemNoUpdate(int slot){var removed=ContainerHelper.takeItem(items,slot);if(!removed.isEmpty())reset(slot);return removed;}
+    @Override public ItemStack removeItem(int slot,int count){var removed=ContainerHelper.removeItem(items,slot,count);if(!removed.isEmpty()){reset(slot);if(slot<6)sync();}return removed;}
+    @Override public ItemStack removeItemNoUpdate(int slot){var removed=ContainerHelper.takeItem(items,slot);if(!removed.isEmpty()){reset(slot);if(slot<6)sync();}return removed;}
     @Override public void setItem(int slot,ItemStack stack){
         if(!stack.isEmpty()){
             if(slot<6&&stack.getCount()>1)return;
@@ -99,11 +108,11 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
             if((slot<3||slot==6)&&!canPlaceItem(slot,stack))return;
         }
         if(items.get(slot)!=stack)reset(slot);
-        items.set(slot,stack);setChanged();
+        items.set(slot,stack);setChanged();if(slot<6)sync();
     }
     @Override public boolean canPlaceItem(int slot,ItemStack stack){return slot<3?recipe(level,stack)!=null:slot==6&&RoastingFuel.duration(stack)>0;}
     @Override public boolean stillValid(Player player){return Container.stillValidBlockEntity(this,player);}
-    @Override public void clearContent(){items.clear();java.util.Arrays.fill(progress,0);java.util.Arrays.fill(duration,0);setChanged();}
+    @Override public void clearContent(){items.clear();java.util.Arrays.fill(progress,0);java.util.Arrays.fill(duration,0);setChanged();sync();}
     @Override public int[] getSlotsForFace(Direction face){return new int[0];}
     @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction face){return false;}
     @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction face){return false;}
@@ -127,5 +136,13 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
                 ||i>=p.length||p[i]<0||p[i]>=duration[i]){progress[i]=duration[i]=0;laneRecipes[i]=null;laneInputs[i]=ItemStack.EMPTY;}
         }
         burnTime=Math.max(0,tag.getInt("BurnTime"));totalBurnTime=Math.max(burnTime,tag.getInt("TotalBurnTime"));
+    }
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup){
+        var tag=new CompoundTag();
+        ContainerHelper.saveAllItems(tag,items,true,lookup);
+        return tag;
+    }
+    @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket(){
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 }

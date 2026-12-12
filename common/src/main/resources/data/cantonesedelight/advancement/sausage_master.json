@@ -1,0 +1,30 @@
+{
+  "parent": "cantonesedelight:first_seasonings",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:cantonese_sausage"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.sausage_master.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.sausage_master.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_sausage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cantonesedelight:cantonese_sausage"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -72,6 +72,7 @@ public final class Gate140Audit {
             record.put("effects",food.effects().stream().map(e->Map.of("id",BuiltInRegistries.MOB_EFFECT.getKey(e.effect().getEffect().value()).toString(),"amplifier",e.effect().getAmplifier(),"ticks",e.effect().getDuration(),"probability",e.probability())).toList());
             if(item instanceof DelightFoodItem delight){record.put("fdEffect",delight.delightEffect().location().toString());record.put("fdTicks",delight.delightEffectTicks());}foods.put(id,record);
         }report.put("foods",foods);
+        CompletionAudit.verify(s);
         Gate131Audit.verify(s); // Current Cookbook/Recipe cross-check, data only.
         var level=s.overworld();var pos=new BlockPos(16,300,16);level.getChunkAt(pos);
         var crock=Gate4Audit.crock(level,pos);var player=Gate2ContentAudit.actor(level);

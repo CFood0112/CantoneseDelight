@@ -8,6 +8,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -25,6 +26,7 @@ public final class WokBlockEntity extends BlockEntity {
         public String serializedName(){return name().toLowerCase(Locale.ROOT);}
         static Phase parse(String value){try{return valueOf(value.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ignored){return IDLE;}}
     }
+    private static final ResourceLocation SELF_TAUGHT_CHEF=ResourceLocation.fromNamespaceAndPath("cantonesedelight","self_taught_chef");
     private Phase phase=Phase.IDLE;
     private long phaseElapsedTicks,phaseDurationTicks;
     private int oilCharges;
@@ -41,6 +43,9 @@ public final class WokBlockEntity extends BlockEntity {
     private int removalOil;
     // Presentation cadence only: never saved, never contributes to cooking progress.
     private int ambienceTicks;
+    private long lastTossFeedbackTick=Long.MIN_VALUE;
+    private long clientStirTick=Long.MIN_VALUE;
+    private int clientStirCount;
     private Object checkedRecipes,checkedSetup;
     private boolean firstStageMismatch;
 
@@ -52,11 +57,19 @@ public final class WokBlockEntity extends BlockEntity {
     public boolean stageOneStirred(){return stageOneStirred;}
     public boolean stageTwoStirred(){return stageTwoStirred;}
     public List<ItemStack> ingredients(){return ingredients.stream().map(ItemStack::copy).toList();}
+    public ItemStack displayResult(){
+        if(phase==Phase.BURNT)return new ItemStack(ModItems.BURNT_MESS.get());
+        return (phase==Phase.DONE||phase==Phase.OVERCOOKING)?result.copy():ItemStack.EMPTY;
+    }
+    public long clientStirTick(){return clientStirTick;}
+    public int clientStirCount(){return clientStirCount;}
     public int stageOneIngredientCount(){return stageOneIngredientCount;}
     public ResourceLocation recipeId(){return recipeId;}
     public boolean heated(){return level!=null&&WokHeat.present(level,worldPosition);}
     private boolean live(){return level!=null&&!level.isClientSide&&!isRemoved()&&!contentsReleased&&level.getBlockEntity(worldPosition)==this;}
     private boolean preparingSecond(){return phase==Phase.STAGE_2&&stageOneStirred&&!stageTwoStirred&&batchParameters!=null;}
+    private void sync(){if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);}
+    private void triggerStirVisual(){if(level!=null&&!level.isClientSide)level.blockEvent(worldPosition,getBlockState().getBlock(),1,0);}
 
     public void interact(Player player,InteractionHand hand){
         if(!live()||player.isSpectator()||hand!=InteractionHand.MAIN_HAND||player.level()!=level||player.distanceToSqr(worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5)>64)return;
@@ -67,11 +80,12 @@ public final class WokBlockEntity extends BlockEntity {
             // Incomplete legacy snapshots do not mint a result; breaking remains the safe recovery path.
             if(phase!=Phase.BURNT&&result.isEmpty())return;
             var output=phase==Phase.BURNT?new ItemStack(ModItems.BURNT_MESS.get()):result.copy();
-            resetBatch();setChanged();give(player,output);return;
+            boolean cookedDish=phase!=Phase.BURNT&&!output.is(ModItems.BURNT_MESS.get());
+            resetBatch();setChanged();sync();give(player,output);if(cookedDish)awardSelfTaughtChef(player);return;
         }
         if(held.isEmpty()){
             if(player.isShiftKeyDown()&&((phase==Phase.IDLE&&!ingredients.isEmpty())||(preparingSecond()&&ingredients.size()>stageOneIngredientCount))){
-                firstStageMismatch=false;var returned=ingredients.removeLast();setChanged();give(player,returned);
+                firstStageMismatch=false;var returned=ingredients.removeLast();setChanged();sync();give(player,returned);
             }
             return;
         }
@@ -85,22 +99,31 @@ public final class WokBlockEntity extends BlockEntity {
         }
         if(phase!=Phase.IDLE&&!preparingSecond())return;
         if(ingredients.size()>=16)return; // Fixed total across both stages; legacy contents remain intact.
-        firstStageMismatch=false;ingredients.add(held.split(1));setChanged();feedback(SoundEvents.ITEM_PICKUP,false);
+        firstStageMismatch=false;ingredients.add(held.split(1));setChanged();sync();feedback(SoundEvents.ITEM_PICKUP,false);
+    }
+
+    private void cosmeticToss(){
+        if(ingredients.isEmpty()||level==null)return;
+        long now=level.getGameTime();
+        if(lastTossFeedbackTick!=Long.MIN_VALUE&&now-lastTossFeedbackTick<8)return;
+        lastTossFeedbackTick=now;
+        triggerStirVisual();
+        feedback(ModSounds.WOK_STIR.get(),false);
     }
 
     private void stir(Player player,InteractionHand hand){
-        if(batchParameters==null||!heated())return;
+        if(batchParameters==null||!heated()){cosmeticToss();return;}
         if(phase==Phase.STAGE_1&&!stageOneStirred&&phaseElapsedTicks>=phaseDurationTicks){
-            stageOneStirred=true;enter(Phase.STAGE_2,batchParameters.stageTwoTicks());player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));feedback(ModSounds.WOK_STIR.get(),false);return;
+            stageOneStirred=true;enter(Phase.STAGE_2,batchParameters.stageTwoTicks());player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));lastTossFeedbackTick=level.getGameTime();triggerStirVisual();feedback(ModSounds.WOK_STIR.get(),false);sync();return;
         }
-        if(phase!=Phase.STAGE_2||!stageOneStirred||stageTwoStirred)return;
-        var setup=WokRuntime.setup(level.getServer());if(setup.isEmpty())return;
+        if(phase!=Phase.STAGE_2||!stageOneStirred||stageTwoStirred){cosmeticToss();return;}
+        var setup=WokRuntime.setup(level.getServer());if(setup.isEmpty()){cosmeticToss();return;}
         var copy=ingredients();
         var match=setup.get().stageTwo().apply(copy.subList(0,stageOneIngredientCount),copy.subList(stageOneIngredientCount,copy.size()));
-        if(match.isEmpty())return;
+        if(match.isEmpty()){cosmeticToss();return;}
         recipeId=match.get().recipe();result=match.get().result();
         remainders.clear();for(var input:ingredients){var remainder=RoastingFuel.remainder(input);if(!remainder.isEmpty())remainders.add(remainder);}
-        stageTwoStirred=true;phaseElapsedTicks=0;setChanged();player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));feedback(ModSounds.WOK_STIR.get(),false);
+        stageTwoStirred=true;phaseElapsedTicks=0;setChanged();player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));lastTossFeedbackTick=level.getGameTime();triggerStirVisual();feedback(ModSounds.WOK_STIR.get(),false);sync();
         // This interaction only locks/starts stage two. Its timer can advance only on subsequent ticks.
     }
 
@@ -134,32 +157,52 @@ public final class WokBlockEntity extends BlockEntity {
                 if(!wok.stageOneStirred||!wok.stageTwoStirred||wok.result.isEmpty())return;
                 var returns=wok.remainders.stream().map(ItemStack::copy).toList();
                 wok.remainders.clear();wok.ingredients.clear();wok.stageOneIngredientCount=0;wok.reservedOil=0;
-                wok.enter(Phase.DONE,wok.batchParameters.safeTicks());returns.forEach(wok::drop);wok.feedback(ModSounds.WOK_DISH_READY.get(),false);
+                wok.enter(Phase.DONE,wok.batchParameters.safeTicks());wok.sync();returns.forEach(wok::drop);wok.feedback(ModSounds.WOK_DISH_READY.get(),false);
             }
-            case DONE -> {wok.enter(Phase.OVERCOOKING,wok.batchParameters.overcookTicks());wok.feedback(ModSounds.WOK_OVERCOOK.get(),true);wok.ambienceTicks=1;}
-            case OVERCOOKING -> {wok.result=ItemStack.EMPTY;wok.enter(Phase.BURNT,0);wok.feedback(ModSounds.WOK_BURNT.get(),true);}
+            case DONE -> {wok.enter(Phase.OVERCOOKING,wok.batchParameters.overcookTicks());wok.sync();wok.feedback(ModSounds.WOK_OVERCOOK.get(),true);wok.ambienceTicks=1;}
+            case OVERCOOKING -> {wok.result=ItemStack.EMPTY;wok.enter(Phase.BURNT,0);wok.sync();wok.feedback(ModSounds.WOK_BURNT.get(),true);}
             default -> {}
         }
     }
-    private void enter(Phase next,long duration){phase=next;phaseElapsedTicks=0;phaseDurationTicks=duration;ambienceTicks=0;setChanged();}
+    private void enter(Phase next,long duration){phase=next;phaseElapsedTicks=0;phaseDurationTicks=duration;setChanged();}
     private void ambientFeedback(boolean heated){
-        boolean cooking=batchParameters!=null&&phaseElapsedTicks<phaseDurationTicks&&(phase==Phase.STAGE_1||(phase==Phase.STAGE_2&&stageTwoStirred));
-        if(!heated||batchParameters==null||phaseDurationTicks<=0||(!cooking&&phase!=Phase.DONE&&phase!=Phase.OVERCOOKING)||!(level instanceof ServerLevel server)){ambienceTicks=0;return;}
-        int tick=ambienceTicks++;double x=worldPosition.getX()+.5,y=worldPosition.getY()+.23,z=worldPosition.getZ()+.5;
-        if(cooking){
-            if(tick%24==0)level.playSound(null,worldPosition,ModSounds.WOK_SIZZLE.get(),SoundSource.BLOCKS,.32F,.98F+level.random.nextFloat()*.04F);
-            if(tick%8==0)server.sendParticles(ParticleTypes.CLOUD,x,y,z,1,.10,.015,.10,.004);
-        }else if(phase==Phase.OVERCOOKING){
-            if(tick%24==0)level.playSound(null,worldPosition,ModSounds.WOK_OVERCOOK.get(),SoundSource.BLOCKS,.45F,1F);
+        if(!heated||batchParameters==null||phase==Phase.IDLE||!(level instanceof ServerLevel server)){
+            ambienceTicks=0;
+            return;
+        }
+        // Keep the pan audible between steps. Only active cooking produces frequent steam.
+        int tick=ambienceTicks++;
+        double x=worldPosition.getX()+.5,y=worldPosition.getY()+.23,z=worldPosition.getZ()+.5;
+        if(phase==Phase.OVERCOOKING){
+            if(tick%24==0)level.playSound(null,worldPosition,ModSounds.WOK_OVERCOOK.get(),SoundSource.BLOCKS,.78F,1F);
             if(tick%6==0)server.sendParticles(ParticleTypes.SMOKE,x,y,z,2,.12,.025,.12,.012);
-        }else if(tick%48==24)server.sendParticles(ParticleTypes.CLOUD,x,y,z,1,.055,.01,.055,.003);
+            return;
+        }
+        if(tick%24==0)level.playSound(null,worldPosition,ModSounds.WOK_SIZZLE.get(),SoundSource.BLOCKS,.55F,.96F+level.random.nextFloat()*.08F);
+        boolean cooking=phaseElapsedTicks<phaseDurationTicks&&(phase==Phase.STAGE_1||(phase==Phase.STAGE_2&&stageTwoStirred));
+        if(cooking&&tick%8==0)server.sendParticles(ParticleTypes.CLOUD,x,y,z,1,.10,.015,.10,.004);
+        if(phase==Phase.DONE&&tick%48==24)server.sendParticles(ParticleTypes.CLOUD,x,y,z,1,.055,.01,.055,.003);
     }
     private void feedback(SoundEvent sound,boolean smoke){
-        level.playSound(null,worldPosition,sound,SoundSource.BLOCKS,.45F,1F);
+        float volume=sound==ModSounds.WOK_STIR.get()?0.95F:(sound==ModSounds.WOK_STAGE_READY.get()||sound==ModSounds.WOK_DISH_READY.get()||sound==ModSounds.WOK_BURNT.get()||sound==ModSounds.WOK_OVERCOOK.get()?0.90F:0.65F);
+        float pitch=sound==ModSounds.WOK_STIR.get()?(0.95F+level.random.nextFloat()*0.10F):1.0F;
+        level.playSound(null,worldPosition,sound,SoundSource.BLOCKS,volume,pitch);
         if(level instanceof ServerLevel server){
-            int count=smoke?7:(sound==ModSounds.WOK_STIR.get()?2:(sound==ModSounds.WOK_DISH_READY.get()?1:0));
+            int count=smoke?7:(sound==ModSounds.WOK_STIR.get()?3:(sound==ModSounds.WOK_DISH_READY.get()?2:0));
             if(count>0)server.sendParticles(smoke?ParticleTypes.SMOKE:ParticleTypes.CLOUD,worldPosition.getX()+.5,worldPosition.getY()+.23,worldPosition.getZ()+.5,count,.12,.025,.12,smoke?.015:.005);
         }
+    }
+    private static boolean hasCookbook(ServerPlayer player){
+        var book=ModItems.CANTONESE_COOKBOOK.get();
+        if(player.containerMenu!=null&&player.containerMenu.getCarried().is(book))return true;
+        var inv=player.getInventory();
+        for(int i=0;i<inv.getContainerSize();i++)if(inv.getItem(i).is(book))return true;
+        return false;
+    }
+    private static void awardSelfTaughtChef(Player player){
+        if(!(player instanceof ServerPlayer sp)||sp.server==null||sp.getAdvancements()==null||hasCookbook(sp))return;
+        var adv=sp.server.getAdvancements().get(SELF_TAUGHT_CHEF);
+        if(adv!=null)sp.getAdvancements().award(adv,"cook_without_cookbook");
     }
     private void give(Player player,ItemStack stack){if(!player.getInventory().add(stack))drop(stack);}
     private void drop(ItemStack stack){
@@ -230,5 +273,20 @@ public final class WokBlockEntity extends BlockEntity {
         }else if(terminal){reservedOil=0;remainders.clear();}
         firstStageMismatch=false;checkedSetup=checkedRecipes=null;
         contentsReleased=false;removalOil=0;ambienceTicks=0;
+    }
+    @Override public boolean triggerEvent(int id,int type){
+        if(id==1){
+            if(level!=null&&level.isClientSide){clientStirTick=level.getGameTime();clientStirCount++;}
+            return true;
+        }
+        return super.triggerEvent(id,type);
+    }
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup){
+        var tag=new CompoundTag();
+        saveAdditional(tag,lookup);
+        return tag;
+    }
+    @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket(){
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 }

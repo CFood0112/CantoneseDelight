@@ -1,1 +1,8 @@
-{"variants":{"":{"model":"cantonesedelight:block/wok"}}}
+{
+  "variants": {
+    "facing=north": { "model": "cantonesedelight:block/wok", "y": 0 },
+    "facing=east": { "model": "cantonesedelight:block/wok", "y": 90 },
+    "facing=south": { "model": "cantonesedelight:block/wok", "y": 180 },
+    "facing=west": { "model": "cantonesedelight:block/wok", "y": 270 }
+  }
+}

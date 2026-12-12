@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:wok"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.root.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.root.description"
+    },
+    "background": "minecraft:textures/block/terracotta.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "entered_world": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "cantonesedelight:wok_hei",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:burnt_mess"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.burnt_taboo.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.burnt_taboo.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_burnt_mess": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cantonesedelight:burnt_mess"
+          }
+        ]
+      }
+    }
+  }
+}

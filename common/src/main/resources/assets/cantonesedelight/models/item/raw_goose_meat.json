@@ -1,1 +1,6 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/chicken"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cantonesedelight:item/raw_goose_meat"
+  }
+}

@@ -38,11 +38,28 @@ public final class SoundParticleAudit {
         level.setBlockAndUpdate(POS.below(),Blocks.CAMPFIRE.defaultBlockState());
         level.setBlockAndUpdate(POS,ModBlocks.WOK.get().defaultBlockState());
         var wok=(WokBlockEntity)level.getBlockEntity(POS);var tag=wok.saveCustomOnly(level.registryAccess());
+        boolean active="stage_1".equals(phase)||"stage_2".equals(phase);
         tag.putString("Phase",phase);tag.putLong("PhaseElapsedTicks",elapsed);tag.putLong("PhaseDurationTicks",duration);
-        tag.put("BatchParameters",WokParameters.RELEASE.save());tag.putBoolean("StageOneStirred",true);tag.putBoolean("StageTwoStirred",stirred);
+        tag.put("BatchParameters",WokParameters.RELEASE.save());tag.putBoolean("StageOneStirred",!"stage_1".equals(phase));tag.putBoolean("StageTwoStirred",stirred);
+        var inputs=new net.minecraft.nbt.ListTag();
+        if(active){
+            inputs.add(new ItemStack(Items.BEEF).save(level.registryAccess()));
+            tag.putInt("StageOneIngredientCount",1);tag.putInt("ReservedOil",WokParameters.RELEASE.chargesPerBatch());
+            if(stirred)tag.putString("Recipe","cantonesedelight:wok_cooking/beef_chow_fun");
+        }
+        tag.put("Ingredients",inputs);
         tag.put("Result",new ItemStack(Items.COOKED_CHICKEN).save(level.registryAccess()));wok.loadWithComponents(tag,level.registryAccess());return wok;
     }
     private static void ticks(WokBlockEntity wok,int ticks){for(int i=0;i<ticks;i++)WokBlockEntity.tick(wok.getLevel(),POS,wok.getBlockState(),wok);}
+    private static void collectAndCheckSilence(WokBlockEntity wok,Observer observer){
+        observer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        wok.interact(observer,net.minecraft.world.InteractionHand.MAIN_HAND);
+        check(wok.phase()==WokBlockEntity.Phase.IDLE,"collection empties the pan");
+        observer.packets.clear();
+        ticks(wok,48);
+        check(observer.packets.stream().noneMatch(p->p instanceof ClientboundSoundPacket||p instanceof ClientboundLevelParticlesPacket),
+            "no further sounds or particles after collection");
+    }
     private static void verify(MinecraftServer server,String platform){
         var level=server.overworld();level.getChunkAt(POS);var observer=new Observer(level);
         var players=((dev.cfood.cantonesedelight.audit.mixin.SoundAuditPlayers)server.getPlayerList()).cantonesedelight$soundAuditPlayers();
@@ -55,24 +72,26 @@ public final class SoundParticleAudit {
             level.setBlockAndUpdate(POS.below(),Blocks.STONE.defaultBlockState());observer.packets.clear();ticks(wok,48);
             check(observer.sound("block.wok.sizzle")==0&&observer.particles()==0&&wok.phaseElapsedTicks()==48,"heat pause is silent, particle-free and timer-frozen");
             wok=fixture(level,"stage_1",160,160,false);observer.packets.clear();ticks(wok,48);
-            check(observer.packets.stream().noneMatch(p->p instanceof ClientboundSoundPacket||p instanceof ClientboundLevelParticlesPacket),"first-stir wait stays quiet");
+            check(observer.sound("block.wok.sizzle")==2&&observer.particles()==0&&wok.phaseElapsedTicks()==160,"first stir wait sizzles without advancing");
             wok=fixture(level,"stage_2",0,160,false);observer.packets.clear();ticks(wok,48);
-            check(observer.sound("block.wok.sizzle")==0&&observer.particles()==0&&wok.phaseElapsedTicks()==0,"second-stage preparation stays quiet");
+            check(observer.sound("block.wok.sizzle")==2&&observer.particles()==0&&wok.phaseElapsedTicks()==0,"second-stage preparation sizzles without advancing");
             wok=fixture(level,"stage_2",0,160,true);observer.packets.clear();ticks(wok,48);
             check(observer.sound("block.wok.sizzle")==2&&observer.particles()==6,"stirred second stage cooks audibly");
             wok=fixture(level,"done",0,300,true);observer.packets.clear();ticks(wok,48);
-            check(observer.sound("block.wok.sizzle")==0&&observer.particles()==1,"ready phase calmer than cooking");
+            check(observer.sound("block.wok.sizzle")==2&&observer.particles()==1,"ready dish keeps sizzling with lighter steam");
+            collectAndCheckSilence(wok,observer);
             wok=fixture(level,"overcooking",0,200,true);observer.packets.clear();ticks(wok,48);
-            check(observer.sound("block.wok.overcook")==2&&observer.particles()==8,"overcook sustained changed sound and denser smoke");
+            check(observer.sound("block.wok.overcook")==2&&observer.sound("block.wok.sizzle")==0&&observer.particles()==8,"overcook sustained changed sound and denser smoke");
             wok=fixture(level,"overcooking",199,200,true);observer.packets.clear();ticks(wok,1);
             check(wok.phase()==WokBlockEntity.Phase.BURNT&&observer.sound("block.wok.burnt")==1,"burnt transition has one sound");
-            observer.packets.clear();ticks(wok,48);check(observer.sound("block.wok.burnt")==0&&observer.particles()==0,"burnt state does not loop feedback");
+            observer.packets.clear();ticks(wok,48);check(observer.sound("block.wok.burnt")==0&&observer.sound("block.wok.sizzle")==2&&observer.particles()==0,"burnt food keeps sizzling without repeating the burnt cue");
+            collectAndCheckSilence(wok,observer);
             check(!wok.saveCustomOnly(level.registryAccess()).contains("AmbienceTicks"),"presentation counter not persisted");
             wok=fixture(level,"overcooking",0,200,true);var legacy=wok.saveCustomOnly(level.registryAccess());legacy.remove("BatchParameters");wok.loadWithComponents(legacy,level.registryAccess());observer.packets.clear();ticks(wok,48);
             check(observer.sound("block.wok.overcook")==0&&observer.particles()==0&&wok.phaseElapsedTicks()==0,"incomplete legacy snapshot stays paused and quiet");
         }finally{level.removePlayerImmediately(observer,Entity.RemovalReason.DISCARDED);players.remove(observer);}
         Gate112Audit.eightDishes(server);
-        CantoneseDelight.LOGGER.info("SOUND PARTICLE SERVER SUCCESS platform={} packetCadence=true heatPause=true waitingSilent=true readyCalmer=true smokePersistent=true eightProductionRecipes=true",platform);
+        CantoneseDelight.LOGGER.info("SOUND PARTICLE SERVER SUCCESS platform={} packetCadence=true heatPause=true waitingSizzle=true readySizzle=true collectionSilent=true smokePersistent=true eightProductionRecipes=true",platform);
     }
     public static void run(MinecraftServer server,String platform){
         Gate131Audit.pending=true;

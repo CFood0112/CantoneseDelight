@@ -1,0 +1,111 @@
+{
+  "parent": "cantonesedelight:root",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:beef_chow_fun"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.god_of_cookery.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.god_of_cookery.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "rewards": {
+    "experience": 100
+  },
+  "criteria": {
+    "beef_chow_fun": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:beef_chow_fun" } }
+    },
+    "shrimp_scrambled_eggs": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:shrimp_scrambled_eggs" } }
+    },
+    "pineapple_sweet_and_sour_pork": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:pineapple_sweet_and_sour_pork" } }
+    },
+    "soy_sauce_shrimp": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:soy_sauce_shrimp" } }
+    },
+    "soy_sauce_fried_noodles": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:soy_sauce_fried_noodles" } }
+    },
+    "ginger_scallion_beef": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:ginger_scallion_beef" } }
+    },
+    "shrimp_paste_water_spinach": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:shrimp_paste_water_spinach" } }
+    },
+    "fermented_bean_curd_water_spinach": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:fermented_bean_curd_water_spinach" } }
+    },
+    "sizzling_chicken_claypot": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:sizzling_chicken_claypot" } }
+    },
+    "hakka_stuffed_tofu_claypot": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:hakka_stuffed_tofu_claypot" } }
+    },
+    "cantonese_sausage_claypot_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:cantonese_sausage_claypot_rice" } }
+    },
+    "fermented_bean_curd_chicken": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:fermented_bean_curd_chicken" } }
+    },
+    "shrimp_congee": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:shrimp_congee" } }
+    },
+    "garlic_vermicelli_shrimp_claypot": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:garlic_vermicelli_shrimp_claypot" } }
+    },
+    "steamed_sea_bass": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:steamed_sea_bass" } }
+    },
+    "stuffed_bell_pepper": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:stuffed_bell_pepper" } }
+    },
+    "steamed_garlic_vermicelli_shrimp": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:steamed_garlic_vermicelli_shrimp" } }
+    },
+    "steamed_egg_custard": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:steamed_egg_custard" } }
+    },
+    "roast_goose_portion": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:roast_goose_portion" } }
+    },
+    "roast_chicken_portion": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:roast_chicken_portion" } }
+    },
+    "crispy_roast_pork_portion": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:crispy_roast_pork_portion" } }
+    },
+    "char_siu_portion": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:char_siu_portion" } }
+    }
+  }
+}

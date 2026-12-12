@@ -1,0 +1,30 @@
+{
+  "parent": "cantonesedelight:root",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:raw_goose"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.dont_provoke_goose.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.dont_provoke_goose.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hurt_by_goose": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "type": "cantonesedelight:goose"
+          }
+        }
+      }
+    }
+  }
+}

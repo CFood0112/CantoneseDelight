@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "cantonesedelight:item/placeholder_ingredient"
+    "layer0": "cantonesedelight:item/bean_sprouts"
   }
 }

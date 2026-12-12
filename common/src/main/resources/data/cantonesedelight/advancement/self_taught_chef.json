@@ -1,0 +1,23 @@
+{
+  "parent": "cantonesedelight:wok_hei",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:wok"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.self_taught_chef.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.self_taught_chef.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cook_without_cookbook": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

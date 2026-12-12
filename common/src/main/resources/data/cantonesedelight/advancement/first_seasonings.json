@@ -1,0 +1,50 @@
+{
+  "parent": "cantonesedelight:root",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:soy_sauce"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.first_seasonings.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.first_seasonings.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_salt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cantonesedelight:salt"
+          }
+        ]
+      }
+    },
+    "has_cooking_oil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cantonesedelight:cooking_oil"
+          }
+        ]
+      }
+    },
+    "has_soy_sauce": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cantonesedelight:soy_sauce"
+          }
+        ]
+      }
+    }
+  }
+}

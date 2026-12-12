@@ -25,6 +25,7 @@ public final class CantoneseDelight {
         dev.cfood.cantonesedelight.registry.ModMenus.register();
         dev.architectury.event.events.common.LifecycleEvent.SETUP.register(()->net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.put(ModItems.SOYBEAN_MEAL.get(),.65F));
         NaturalAcquisition.init();
+        dev.architectury.event.events.common.PlayerEvent.PLAYER_ADVANCEMENT.register(dev.cfood.cantonesedelight.world.CookeryCompletion::onAward);
         dev.cfood.cantonesedelight.world.GooseSpawning.init();
         LOGGER.info("Cantonese Delight initialized; Java {}", Runtime.version());
     }

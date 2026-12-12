@@ -14,6 +14,8 @@ public final class CantoneseDelightNeoForgeClient {
     }
     @SubscribeEvent public static void renderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event){
         event.registerBlockEntityRenderer(dev.cfood.cantonesedelight.registry.ModBlockEntities.OIL_PRESS.get(),dev.cfood.cantonesedelight.client.ManualOilPressRenderer::new);
+        event.registerBlockEntityRenderer(dev.cfood.cantonesedelight.registry.ModBlockEntities.ROASTING_OVEN.get(),dev.cfood.cantonesedelight.client.RoastingOvenRenderer::new);
+        event.registerBlockEntityRenderer(dev.cfood.cantonesedelight.registry.ModBlockEntities.WOK.get(),dev.cfood.cantonesedelight.client.WokRenderer::new);
         event.registerEntityRenderer(dev.cfood.cantonesedelight.registry.ModEntities.GOOSE.get(),dev.cfood.cantonesedelight.client.GooseRenderer::new);
     }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(()->{ClientSetup.init();dev.cfood.cantonesedelight.client.ManualOilPressRenderer.models=id -> net.minecraft.client.Minecraft.getInstance().getModelManager().getModel(net.minecraft.client.resources.model.ModelResourceLocation.standalone(id));});}

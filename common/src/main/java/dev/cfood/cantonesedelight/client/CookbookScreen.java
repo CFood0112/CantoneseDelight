@@ -14,7 +14,7 @@ import java.util.*;
 /** A read-only paper book; all state belongs to this Screen instance, never to an ItemStack/world. */
 public final class CookbookScreen extends Screen {
     public enum View {HOME,ENTRIES,DETAIL}
-    private static final int PAGE_SIZE=5,INK=0xFF49321F;
+    private static final int PAGE_SIZE=5,DETAIL_PAGE_SIZE=6,INK=0xFF49321F;
     private final CookbookContent content;
     private View view=View.HOME;
     private Category category;
@@ -55,9 +55,8 @@ public final class CookbookScreen extends Screen {
     private List<Section> sections(){
         var result=new ArrayList<Section>();
         for(var group:entry.groups()){
-            int size=group.noteKey().isEmpty()?PAGE_SIZE:4;
-            if(group.ingredients().isEmpty())result.add(new Section(group.titleKey(),List.of(),group.noteKey()));
-            for(int i=0;i<group.ingredients().size();i+=size)result.add(new Section(group.titleKey(),group.ingredients().subList(i,Math.min(i+size,group.ingredients().size())),group.noteKey()));
+            if(group.ingredients().isEmpty())continue;
+            for(int i=0;i<group.ingredients().size();i+=DETAIL_PAGE_SIZE)result.add(new Section(group.titleKey(),group.ingredients().subList(i,Math.min(i+DETAIL_PAGE_SIZE,group.ingredients().size())),""));
         }
         return result;
     }
@@ -87,17 +86,16 @@ public final class CookbookScreen extends Screen {
             paragraph(g,text("entries"),right+6,y+24,pageWidth-18,20);
             if(content.entries(category).isEmpty())paragraph(g,text("empty"),right+8,y+87,pageWidth-16,70);
         }else{
-            paragraph(g,entry.title(),left+8,y+24,pageWidth-16,32);g.renderItem(entry.result(),left+pageWidth/2-8,y+66);g.renderItemDecorations(font,entry.result(),left+pageWidth/2-8,y+66);
-            paragraph(g,text("method"),left+8,y+94,pageWidth-16,12);paragraph(g,Component.translatable(entry.methodKey()),left+8,y+108,pageWidth-16,24);
-            paragraph(g,Component.translatable(entry.descriptionKey()),left+8,y+143,pageWidth-16,bookHeight-178);
+            paragraph(g,entry.title(),left+8,y+24,pageWidth-16,32);g.renderItem(entry.result(),left+pageWidth/2-8,y+62);g.renderItemDecorations(font,entry.result(),left+pageWidth/2-8,y+62);
+            paragraph(g,text("method"),left+8,y+88,pageWidth-16,12);paragraph(g,Component.translatable(entry.methodKey()),left+8,y+102,pageWidth-16,22);
+            paragraph(g,Component.translatable(entry.descriptionKey()),left+8,y+130,pageWidth-16,bookHeight-162);
             var sections=sections();
             if(sections.isEmpty())paragraph(g,text("no_ingredients"),right+8,y+72,pageWidth-16,80);
             else{
-                var section=sections.get(detailPage);paragraph(g,Component.translatable(section.titleKey()),right+6,y+24,pageWidth-16,24);
-                if(!section.noteKey().isEmpty())paragraph(g,Component.translatable(section.noteKey()),right+6,y+51,pageWidth-16,section.ingredients().isEmpty()?bookHeight-98:27);
+                var section=sections.get(detailPage);paragraph(g,Component.translatable(section.titleKey()),right+6,y+24,pageWidth-16,20);
                 for(int i=0;i<section.ingredients().size();i++){
-                    var note=section.ingredients().get(i);var options=note.ingredient().getItems();if(options.length==0)continue;var stack=options[0].copy();stack.setCount(note.count());int iy=y+(section.noteKey().isEmpty()?53:84)+i*25;
-                    g.renderItem(stack,right+5,iy);g.renderItemDecorations(font,stack,right+5,iy);paragraph(g,stack.getHoverName(),right+27,iy+1,pageWidth-33,20);
+                    var note=section.ingredients().get(i);var options=note.ingredient().getItems();if(options.length==0)continue;var stack=options[0].copy();stack.setCount(note.count());int iy=y+48+i*22;
+                    g.renderItem(stack,right+5,iy);g.renderItemDecorations(font,stack,right+5,iy);paragraph(g,stack.getHoverName(),right+27,iy+3,pageWidth-33,18);
                     if(mouseX>=right+5&&mouseX<right+21&&mouseY>=iy&&mouseY<iy+16){hovered=stack;alternatives=options.length>1;}
                 }
             }

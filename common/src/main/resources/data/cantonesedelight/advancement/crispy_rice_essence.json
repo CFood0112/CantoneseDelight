@@ -1,0 +1,30 @@
+{
+  "parent": "cantonesedelight:cantonese_steam",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:crispy_rice"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.crispy_rice_essence.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.crispy_rice_essence.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_crispy_rice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cantonesedelight:crispy_rice"
+          }
+        ]
+      }
+    }
+  }
+}

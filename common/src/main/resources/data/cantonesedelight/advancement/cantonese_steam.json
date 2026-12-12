@@ -1,0 +1,35 @@
+{
+  "parent": "cantonesedelight:root",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:steamed_sea_bass"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.cantonese_steam.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.cantonese_steam.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_steamed_dish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cantonesedelight:steamed_sea_bass",
+              "cantonesedelight:stuffed_bell_pepper",
+              "cantonesedelight:steamed_garlic_vermicelli_shrimp",
+              "cantonesedelight:steamed_egg_custard"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

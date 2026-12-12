@@ -26,7 +26,7 @@ public final class Gate131Audit {
         {"sizzling_chicken_claypot","hakka_stuffed_tofu_claypot","cantonese_sausage_claypot_rice","fermented_bean_curd_chicken","shrimp_congee","garlic_vermicelli_shrimp_claypot"},
         {"steamed_sea_bass","stuffed_bell_pepper","steamed_garlic_vermicelli_shrimp","steamed_egg_custard"},
         {"roast_goose","roast_chicken","crispy_roast_pork","char_siu"},
-        {"salt","cooking_oil","soy_sauce","fermented_bean_curd","cantonese_sausage","grocer"}};
+        {"salt","cooking_oil","soy_sauce","fermented_bean_curd","cantonese_sausage","grocer","culinary_taboo"}};
     static ResourceLocation id(String path){return ResourceLocation.parse(path.contains(":")?path:"cantonesedelight:"+path);}
     static void check(boolean ok,String m){Gate1Audit.require(ok,"Gate13.1: "+m);}
     static Recipe<?> recipe(MinecraftServer s,String path){return s.getRecipeManager().byKey(id(path)).orElseThrow().value();}
@@ -42,6 +42,7 @@ public final class Gate131Audit {
             check(list.stream().map(Entry::id).toList().equals(repeat.entries(category).stream().map(Entry::id).toList()),"repeat construction has identical ordering");
             for(int n=0;n<list.size();n++){
                 var e=list.get(n);String name=expected.get(n);keys.add(e.titleKey());keys.add(e.methodKey());keys.add(e.descriptionKey());
+                if(category!=Category.PROCESSING)check(e.descriptionKey().equals("cookbook.cantonesedelight.dish."+name),"per-dish culinary description "+name);
                 check(!e.result().isEmpty()&&BuiltInRegistries.ITEM.getKey(e.result().getItem())!=null,"registered result "+name);
                 e.sourceRecipes().forEach(r->check(s.getRecipeManager().byKey(r).isPresent(),"existing source "+r));
                 for(var group:e.groups()){
@@ -71,9 +72,18 @@ public final class Gate131Audit {
         same(s,processing.get(4).groups().get(2).ingredients(),recipe(s,"crafting/raw_cantonese_sausage").getIngredients(),"sausage blank inputs exact");same(s,processing.get(5).groups().get(0).ingredients(),recipe(s,"crafting/grocery_shelf").getIngredients(),"shelf retains planks tag with counted ingredients");
         check(Ingredient.CODEC_NONEMPTY.encodeStart(RegistryOps.create(JsonOps.INSTANCE,s.registryAccess()),processing.get(5).groups().get(0).ingredients().getFirst().ingredient()).getOrThrow().getAsJsonObject().has("tag"),"compatible planks not collapsed to one wood");
         String[][] goods={{"white_vinegar"},{"oyster_sauce"},{"maltose","shrimp_paste","five_spice_powder"}};for(int i=0;i<3;i++){final int level=i+1;var actual=processing.get(5).groups().get(i+1).ingredients();check(actual.size()==goods[i].length,"curated Grocer tier count");for(int j=0;j<goods[i].length;j++){String name=goods[i][j];check(actual.get(j).ingredient().getItems()[0].is(BuiltInRegistries.ITEM.get(id(name)))&&dev.cfood.cantonesedelight.world.GrocerTrades.PRODUCTS.stream().anyMatch(p->p.item().equals(id(name))&&p.tier().level==level),"actual Grocer tier source "+name);}}
+        var taboo=processing.get(6);result(taboo.result(),new ItemStack(ModItems.BURNT_MESS.get()),"culinary taboo shows burnt mess result");check(taboo.groups().getFirst().ingredients().size()==1&&taboo.groups().getFirst().ingredients().getFirst().ingredient().getItems()[0].is(ModItems.BURNT_MESS.get()),"culinary taboo warning icon shows burnt mess");
+        var advIds=List.of("root","first_seasonings","sausage_master","cookbook_in_hand","wok_hei","self_taught_chef","burnt_taboo","cantonese_steam","crispy_rice_essence","siu_mei_chop","dont_provoke_goose","god_of_cookery");
+        for(String advId:advIds){
+            var holder=s.getAdvancements().get(id(advId));check(holder!=null&&holder.value().display().isPresent(),"advancement loaded with display: "+advId);
+            if(advId.equals("root"))check(holder.value().parent().isEmpty(),"root advancement defines Cantonese Delight tab");
+            else check(holder.value().parent().isPresent()&&holder.value().parent().get().getNamespace().equals("cantonesedelight"),"advancement attached to Cantonese Delight tab: "+advId);
+            keys.add("advancement.cantonesedelight."+advId+".title");keys.add("advancement.cantonesedelight."+advId+".description");
+        }
+        check(s.getAdvancements().get(id("god_of_cookery")).value().criteria().size()==22,"god_of_cookery covers all 22 dishes");
         for(String lang:List.of("en_us","zh_cn","zh_hk")){try(var stream=Gate131Audit.class.getResourceAsStream("/assets/cantonesedelight/lang/"+lang+".json")){var translations=JsonParser.parseReader(new java.io.InputStreamReader(Objects.requireNonNull(stream),java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();for(String key:keys)check(translations.has(key)&&!translations.get(key).getAsString().isBlank(),"formal key "+lang+"/"+key);}catch(java.io.IOException failure){throw new IllegalStateException(failure);}}
         check(ModItems.ids().size()==75&&Gate120Audit.count(BuiltInRegistries.BLOCK)==20&&Gate120Audit.count(BuiltInRegistries.BLOCK_ENTITY_TYPE)==7&&Gate120Audit.count(BuiltInRegistries.MENU)==3&&s.getRecipeManager().getRecipes().stream().filter(h->h.id().getNamespace().equals("cantonesedelight")).count()==58,"registry and58 Recipe unchanged");
-        CantoneseDelight.LOGGER.info("GATE131 FORMAL DATA SUCCESS entries=28 categories=8,6,4,4,6");
+        CantoneseDelight.LOGGER.info("GATE131 FORMAL DATA SUCCESS entries=29 categories=8,6,4,4,7");
     }
 
     public static void run(MinecraftServer s,String platform){pending=true;var l=s.overworld();l.getChunk(1,1);

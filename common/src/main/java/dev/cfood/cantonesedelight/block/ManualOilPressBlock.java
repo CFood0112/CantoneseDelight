@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import dev.cfood.cantonesedelight.block.entity.ManualOilPressBlockEntity;
 import dev.cfood.cantonesedelight.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.*;
@@ -19,25 +20,20 @@ import net.minecraft.world.phys.shapes.*;
 
 public final class ManualOilPressBlock extends BaseEntityBlock {
     public static final BooleanProperty PROCESSING=BooleanProperty.create("processing");
-    public ManualOilPressBlock(Properties properties){super(properties.dynamicShape());registerDefaultState(stateDefinition.any().setValue(PROCESSING,false));}
+    public ManualOilPressBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(PROCESSING,false));}
     @Override public MapCodec<ManualOilPressBlock> codec(){return simpleCodec(ManualOilPressBlock::new);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(PROCESSING);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
-    // Few structural boxes: no horizontal slice envelopes spanning empty air.
-    private static final VoxelShape OUTLINE_BODY=Shapes.or(
-        box(1,0,1,15,2,15), box(3.1,2,3.1,12.9,9.4,12.9),
-        box(.82,2,5.1,2.08,13.25,10.9), box(13.92,2,5.1,15.18,13.25,10.9),
-        box(1.9,11.9,10.8,14.1,13,11.7));
-    @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){float h=level.getBlockEntity(pos) instanceof ManualOilPressBlockEntity press?(level instanceof Level world&&world.isClientSide?press.handleHeight(0):press.isProcessing()&&press.duration()>0?(float)press.progress()/press.duration():1F):1F;return Shapes.or(OUTLINE_BODY,box(2.1,10+4*h,6.5,13.9,11.85+4*h,9.5),box(7,9,6.96,9,10.03+4.12*h,9));}
-    @Override protected VoxelShape getCollisionShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){float h=level.getBlockEntity(pos) instanceof ManualOilPressBlockEntity press?(level instanceof Level world&&world.isClientSide?press.handleHeight(0):press.isProcessing()&&press.duration()>0?(float)press.progress()/press.duration():1F):1F;return Shapes.or(ModelInteractionShapes.MANUAL_OIL_PRESS_BODY,box(2.1,10+4*h,6.5,13.9,11.85+4*h,9.5),box(7,9,6.96,9,10.03+4.12*h,9));}
+    @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.block();}
+    @Override protected VoxelShape getCollisionShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.block();}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new ManualOilPressBlockEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return createTickerHelper(type,ModBlockEntities.OIL_PRESS.get(),level.isClientSide?ManualOilPressBlockEntity::clientTick:ManualOilPressBlockEntity::tick);}
-    public static boolean isHandle(BlockPos pos,BlockHitResult hit){var v=hit.getLocation().subtract(pos.getX(),pos.getY(),pos.getZ());return v.y>=10.0/16&&v.x>=2.1/16&&v.x<=13.9/16&&v.z>=6.5/16&&v.z<=9.5/16;}
+    public static boolean isHandle(BlockPos pos,BlockHitResult hit){
+        var v=hit.getLocation().subtract(pos.getX(),pos.getY(),pos.getZ());
+        return hit.getDirection()==Direction.UP||v.y>=10.0/16.0;
+    }
     public static boolean isHandle(BlockGetter level,BlockPos pos,BlockHitResult hit){
-        if(!(level.getBlockEntity(pos) instanceof ManualOilPressBlockEntity press))return false;
-        float h=level instanceof Level world&&world.isClientSide?press.handleHeight(0):press.isProcessing()&&press.duration()>0?(float)press.progress()/press.duration():1F;
-        double y=hit.getLocation().y-pos.getY();
-        return isHandle(pos,hit)&&y>=(10+4*h)/16.0-.001&&y<=(11.85+4*h)/16.0+.001;
+        return level.getBlockEntity(pos) instanceof ManualOilPressBlockEntity&&isHandle(pos,hit);
     }
     private InteractionResult interact(Level level,BlockPos pos,Player player,BlockHitResult hit){
         if(!level.isClientSide&&player instanceof ServerPlayer serverPlayer&&level.getBlockEntity(pos) instanceof ManualOilPressBlockEntity press){

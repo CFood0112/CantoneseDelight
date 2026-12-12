@@ -67,6 +67,9 @@ public final class Gate7Audit {
     static void states(MinecraftServer server){
         var level=server.overworld();clear(level);var p=player(level,18.5,16.5);var g=goose(level,16.5,300,16.5);g.tickCount=20;brain(g,1);check(g.behavior()==Behavior.WARNING,"calm adult warns about player inside three blocks before attacking");brain(g,39);check(g.behavior()==Behavior.WARNING,"no attack before warning time or closer intrusion");p.setPos(17.5,300,16.5);brain(g,1);check(g.behavior()==Behavior.ATTACK&&g.getTarget()==p,"continued close approach after forty ticks attacks");
         var unarmored=EntityType.COW.create(level);unarmored.setPos(17.5,300,16.5);level.addFreshEntity(unarmored);float health=unarmored.getHealth();check(g.doHurtTarget(unarmored)&&Math.abs(unarmored.getHealth()-(health-2))<.01,"actual attack deals two HP to unarmored target (avoids vanilla player spawn protection)");unarmored.discard();
+        var gooseAdv=server.getAdvancements().get(ResourceLocation.parse("cantonesedelight:dont_provoke_goose"));check(gooseAdv!=null,"dont_provoke_goose advancement loaded");
+        for(int t=0;t<65;t++)p.tick();
+        check(g.doHurtTarget(p)&&p.getAdvancements().getOrStartProgress(gooseAdv).isDone(),"goose attack triggers dont_provoke_goose advancement");
         p.setPos(40,300,16.5);brain(g,1);check(g.behavior()==Behavior.CALM&&g.getTarget()==null,"distant escaping player immediately ends pursuit");
         clear(level);p.setPos(18.5,300,16.5);g=goose(level,16.5,300,16.5);g.tickCount=20;brain(g,1);p.setPos(21,300,16.5);brain(g,1);check(g.behavior()==Behavior.CALM,"backing away during warning de-escalates");
         clear(level);p.setPos(17.5,300,16.5);g=goose(level,16.5,300,16.5);var ally=goose(level,25.5,300,16.5);var far=goose(level,35.5,300,16.5);var baby=goose(level,17.5,300,18.5);baby.setAge(-24000);
