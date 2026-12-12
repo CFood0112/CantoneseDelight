@@ -32,7 +32,7 @@ for(const stage of ['idle','cooking','paused','ready','crispy_rice_ready']){
  const open=stage==='idle'||stage==='crispy_rice_ready';
  assert.equal(potStates['stage='+stage].model,'cantonesedelight:block/'+(open?'clay_pot':'clay_pot_closed'));
 }
-for(const [name,height] of Object.entries({clay_pot:6,clay_pot_closed:9,steamer_open:4,steamer:8,steamer_2:12,steamer_3:16})){
+for(const [name,height] of Object.entries({clay_pot:6,clay_pot_closed:9,steamer_open:4,steamer:8,steamer_2:12,steamer_3:16,fermentation_crock_open:13,fermentation_crock_sealed:15,fermentation_crock_ready:15})){
  const m=read(name),occupied=new Set();
  assert.equal(Math.max(...m.elements.map(e=>e.to[1])),height);
  for(const e of m.elements){

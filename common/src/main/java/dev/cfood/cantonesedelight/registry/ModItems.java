@@ -96,8 +96,7 @@ public final class ModItems {
     public static final RegistrySupplier<Item> CANTONESE_COOKBOOK = add("cantonese_cookbook", () -> new dev.cfood.cantonesedelight.item.CantoneseCookbookItem(new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new Item(new Item.Properties().durability(256)) {
         @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {
-            tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.cantonesedelight.wok_spatula").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.ITALIC));
-            tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.cantonesedelight.wok_spatula.sub").withStyle(net.minecraft.ChatFormatting.GRAY));
+            tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.cantonesedelight.wok_spatula").withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
         }
     });
 

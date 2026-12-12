@@ -256,10 +256,8 @@
   "tag.item.cantonesedelight.bottled_ingredients": "Bottled Ingredients",
   "tag.item.cantonesedelight.goose_food": "Goose Food",
   "tooltip.cantonesedelight.burnt_mess": "Leave a dish too long on the fire, and you get this... oddly glowing lump.",
-  "tooltip.cantonesedelight.cantonese_cookbook": "With heart, anyone can be the God of Cookery — just don't burn it.",
-  "tooltip.cantonesedelight.cantonese_cookbook.sub": "Gleaming with golden wok-oil; recipes also work by pure instinct.",
+  "tooltip.cantonesedelight.cantonese_cookbook": "With heart, anyone can be the God of Cookery",
   "tooltip.cantonesedelight.dish.comfort": "Cantonese Clay Pot · Comforting",
   "tooltip.cantonesedelight.dish.nourishment": "Cantonese Specialty · Nourishing",
-  "tooltip.cantonesedelight.wok_spatula": "One flip for true wok hei; hesitate and meet the burnt mess.",
-  "tooltip.cantonesedelight.wok_spatula.sub": "Listen for the sizzle, then toss the wok right on cue."
+  "tooltip.cantonesedelight.wok_spatula": "One flip for true wok hei"
 }

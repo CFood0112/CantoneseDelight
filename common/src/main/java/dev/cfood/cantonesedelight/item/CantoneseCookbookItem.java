@@ -16,7 +16,6 @@ public final class CantoneseCookbookItem extends Item {
     @Override public boolean isFoil(ItemStack stack){return true;}
     @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> tooltip,TooltipFlag flag){
         tooltip.add(Component.translatable("tooltip.cantonesedelight.cantonese_cookbook").withStyle(ChatFormatting.GOLD,ChatFormatting.ITALIC));
-        tooltip.add(Component.translatable("tooltip.cantonesedelight.cantonese_cookbook.sub").withStyle(ChatFormatting.GRAY));
     }
     public static void setClientOpener(Runnable opener){clientOpener=Objects.requireNonNull(opener);}
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){

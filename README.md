@@ -30,11 +30,11 @@
 #### 1. 六大原创广式厨具（拒绝枯燥合成表）
 | 厨具 | 玩法亮点 |
 | :--- | :--- |
-| **铁炒锅 & 锅铲** | 置于营火或农夫乐事炉灶上方，倒油起锅、分段下料；食材会真实铺在锅内，听见滋滋声后挥铲翻炒并伴随抛锅动画。火候既到便应出锅——贪火则会烧出泛着神秘紫光、效果随机的**「一坨黑糊糊」**！ |
-| **瓦罉砂煲** | 纯世界交互、无 GUI。按类投料、明火焖煮，出锅支持多份盛取并附带酥香**锅巴**，赋予农夫乐事 *Comfort* 与特色增益。 |
+| **铁炒锅 & 锅铲** | 置于营火或农夫乐事炉灶上方，倒油起锅、分段下料；食材会真实铺在锅内，听见滋滋声后挥铲翻炒并伴随抛锅动画。火候既到便应及时出锅，切莫贪火。 |
+| **瓦罉砂煲** | 纯世界交互、无 GUI。按类投料、明火焖煮，出锅支持多份盛取，赋予农夫乐事 *Comfort* 与特色增益。 |
 | **竹制蒸笼** | **单格 1–3 层叠加**：手持蒸笼右键顶面即可原地加层（最多 3 层），不额外占用上方方块；底层共享注水槽，每层独立蒸汽计时。 |
 | **双格烧腊挂炉** | 两格高砖炉结构，内置 3 条独立铁钩炉道；挂入生胚后可在世界中直观看到烤制过程。整只烧味出炉后需在农夫乐事砧板上用厨刀斩件成 3 份例牌享用。 |
-| **瓦缸发酵坛** | 纯世界交互，投入黄豆或豆腐等原料封坛静候，自然酿造**广式酱油**与**腐乳**。 |
+| **瓦缸发酵坛** | 纯世界交互，投入原料封坛静候，自然酿造**广式酱油**与**腐乳**。 |
 | **手动榨油器** | 投入黄豆、南瓜种子或西瓜种子与空瓶，按下压柄批量压榨**食用油**（黄豆还附产可喂鹅的**豆粕**）。 |
 
 #### 2. 22 道地道广府名菜
@@ -50,11 +50,11 @@
 - **悬挂腊肠**：将腊肠生胚悬于屋檐或方块底面自然风干熟成（遇雨或浸水暂停）。
 - **新村民职业「杂货商」**：以**杂货架**为工作站，供应基础广式调味料与《食神食谱》。
 
-#### 4. 《食神食谱》与轻量探索进度
-- **不锁配方、自由摸索**：无需持有食谱即可自己试出菜谱，第一次成功摸索出炒锅料理还能解锁成就**「无师自通」**。
-- **手写厨艺笔记**：右键翻开附魔金辉的《食神食谱》，内含 29 条正式条目（22 道成菜笔记 + 6 条食材加工指南 + 压轴「烹饪大忌」）。
-- **独立「粤菜乐事」进度页**：12 条轻量成就与趣味彩蛋（含「无师自通」「惹鹅干什么？」「贪火大忌」「食神」等）。
-- **完整本地化与可选 JEI**：内置 `zh_cn`（简体中文）、`zh_hk`（繁體中文/粵語風味）、`en_us`（English）三语，共 263 项完整词条；安装 **JEI** 后自动显示全部 6 种粤菜厨具配方与催化剂，未安装 JEI 时零报错独立运行。
+#### 4. 《食神食谱》与自由探索
+- **不锁配方、自由摸索**：无需持有食谱即可自己试出菜谱，按照现实里的做菜直觉一样能做出佳肴。
+- **手写厨艺笔记**：右键翻开《食神食谱》，随时翻阅广式厨艺笔记与食材加工心得。
+- **独立「粤菜乐事」进度页**：轻量进度体系，并藏有若干小彩蛋留待各位大厨在厨房里亲手发掘。
+- **完整本地化与可选 JEI**：内置 `zh_cn`（简体中文）、`zh_hk`（繁體中文/粵語風味）、`en_us`（English）三语完整词条；安装 **JEI** 后自动显示全部 6 种粤菜厨具配方与催化剂，未安装 JEI 时零报错独立运行。
 
 ---
 
@@ -80,14 +80,14 @@
 **Cantonese Delight** is a **Farmer's Delight** addon for **Minecraft 1.21.1** (dual-loader parity across **Fabric** and **NeoForge**). It brings the lively craft of Cantonese cuisine into Minecraft with tactile, world-interactive cookware rather than plain crafting grids:
 
 - **6 Signature Kitchen Appliances**:
-  - **Wok & Spatula**: Oil the wok over heat, add ingredients in two stages, watch them toss in the pan when you stir-fry, and plate on time before they char into an oddly enchanted **Burnt Mess** with randomized effects.
-  - **Clay Pot**: GUI-free simmering for multi-serving dishes and crispy rice crust.
+  - **Wok & Spatula**: Oil the wok over heat, add ingredients in two stages, watch them toss in the pan when you stir-fry, and plate right on time.
+  - **Clay Pot**: GUI-free simmering for rich, multi-serving Cantonese pot dishes.
   - **1–3 Layer Single-Block Steamer**: Stack up to 3 bamboo tiers inside a single block space with a shared bottom water reservoir.
   - **Two-Block Roasting Oven**: 3 visible hanging iron hooks for roasting whole Siu Mei meats, ready to carve on a Farmer's Delight cutting board.
   - **Fermentation Crock & Manual Oil Press**: Brew soy sauce and fermented bean curd, or press cooking oil from soybeans and seeds.
 - **22 Classic Cantonese Dishes**: Stir-fries (Beef Chow Fun, Pineapple Sweet & Sour Pork, Shrimp Scrambled Eggs, etc.), Clay Pot Rice & Braises, Steamed Sea Bass & Egg Custard, and Roast Goose / Char Siu / Crispy Roast Pork platters.
 - **Living Ingredients**: 6 crops (soybeans/sprouts, scallion, ginger, garlic, water spinach, bell pepper), sea-salt evaporation, shrimp & sea bass fishing, hanging air-dried Cantonese sausages, protective **Geese**, and the **Grocer** villager.
-- **Cookbook, Advancements & Optional JEI**: Read *The God of Cookery's Cookbook* (29 illustrated entries) or discover recipes freely to earn the dedicated **Cantonese Delight** advancement tab (12 advancements). Full optional **JEI** integration covers all 6 custom machine categories.
+- **Cookbook, Advancements & Optional JEI**: Read *The God of Cookery's Cookbook* or experiment freely to explore the dedicated **Cantonese Delight** advancement tab (with hidden surprises waiting to be discovered). Full optional **JEI** integration covers all 6 custom machine categories.
 - **Languages**: `en_us`, `zh_cn`, and `zh_hk`.
 
 ---
