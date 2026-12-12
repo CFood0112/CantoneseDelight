@@ -1,9 +1,7 @@
 {
   "textures": {
-    "0": "cantonesedelight:block/scallion_white",
-    "1": "cantonesedelight:block/scallion_light",
-    "2": "cantonesedelight:block/scallion_green",
-    "particle": "cantonesedelight:block/scallion_white"
+    "crop": "cantonesedelight:block/scallion_crop_4",
+    "particle": "cantonesedelight:block/scallion_crop_4"
   },
   "elements": [],
   "ambientocclusion": false

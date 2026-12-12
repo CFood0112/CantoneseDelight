@@ -1,10 +1,7 @@
 {
   "textures": {
-    "0": "cantonesedelight:block/garlic_bulb",
-    "1": "cantonesedelight:block/garlic_sheath",
-    "2": "cantonesedelight:block/garlic_leaf",
-    "3": "cantonesedelight:block/garlic_leaf_light",
-    "particle": "cantonesedelight:block/garlic_bulb"
+    "crop": "cantonesedelight:block/garlic_crop_4",
+    "particle": "cantonesedelight:block/garlic_crop_4"
   },
   "elements": [],
   "ambientocclusion": false

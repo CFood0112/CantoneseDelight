@@ -1,10 +1,7 @@
 {
   "textures": {
-    "0": "cantonesedelight:block/soybean_vein_v2",
-    "1": "cantonesedelight:block/soybean_leaf_dry_v2",
-    "2": "cantonesedelight:block/soybean_leaf_v2",
-    "3": "cantonesedelight:block/soybean_pod_dry_v2",
-    "particle": "cantonesedelight:block/soybean_vein_v2"
+    "crop": "cantonesedelight:block/soybean_crop_4",
+    "particle": "cantonesedelight:block/soybean_crop_4"
   },
   "elements": [],
   "ambientocclusion": false

@@ -1,11 +1,7 @@
 {
   "textures": {
-    "0": "cantonesedelight:block/pepper_stem",
-    "1": "cantonesedelight:block/pepper_leaf",
-    "2": "cantonesedelight:block/pepper_orange",
-    "3": "cantonesedelight:block/pepper_flower",
-    "4": "cantonesedelight:block/pepper_red",
-    "particle": "cantonesedelight:block/pepper_stem"
+    "crop": "cantonesedelight:block/bell_pepper_crop_4",
+    "particle": "cantonesedelight:block/bell_pepper_crop_4"
   },
   "elements": [],
   "ambientocclusion": false
