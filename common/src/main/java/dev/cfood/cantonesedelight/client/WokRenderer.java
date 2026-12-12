@@ -29,9 +29,9 @@ public final class WokRenderer implements BlockEntityRenderer<WokBlockEntity> {
         var finished = wok.displayResult();
         if (!finished.isEmpty()) {
             pose.pushPose();
-            pose.translate(0.5F, 2.25F / 16.0F, 0.5F);
+            pose.translate(0.5F, 3.26F / 16.0F, 0.5F);
             pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-            pose.scale(0.56F, 0.56F, 0.56F);
+            pose.scale(0.48F, 0.48F, 0.48F);
             itemRenderer.renderStatic(finished, ItemDisplayContext.FIXED, light, packedOverlay, pose, buffers, level, seedBase);
             pose.popPose();
             return;
@@ -51,8 +51,10 @@ public final class WokRenderer implements BlockEntityRenderer<WokBlockEntity> {
 
             // Organic phyllotaxis spread inside the curved wok basin (re-shuffled cleanly after every toss)
             float angle = i * GOLDEN_ANGLE + stirCount * 0.95F;
-            float baseRadius = i == 0 ? 0.03F : Math.min(0.24F, 0.088F * (float) Math.sqrt(i));
-            float baseY = (1.30F / 16.0F) + baseRadius * 0.24F + (i % 5) * 0.0045F;
+            // The narrow foot sits below the two usable ingredient tiers at y=2 and y=3.
+            float baseRadius = i == 0 ? 0.0F : i == 1 ? 0.06F : 0.12F;
+            float scale = i == 0 ? 0.19F : 0.22F;
+            float baseY = ((i == 0 ? 2.14F : i == 1 ? 2.45F : 3.14F) + i * 0.035F) / 16.0F;
 
             float lift = 0.0F;
             float flipX = 90.0F;
@@ -79,7 +81,7 @@ public final class WokRenderer implements BlockEntityRenderer<WokBlockEntity> {
             pose.mulPose(Axis.YP.rotationDegrees(yaw));
             pose.mulPose(Axis.XP.rotationDegrees(flipX));
             if (flipZ != 0.0F) pose.mulPose(Axis.ZP.rotationDegrees(flipZ));
-            pose.scale(0.35F, 0.35F, 0.35F);
+            pose.scale(scale, scale, scale);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, packedOverlay, pose, buffers, level, seedBase + i + 1);
             pose.popPose();
         }

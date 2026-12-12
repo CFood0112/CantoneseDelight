@@ -3,6 +3,7 @@ package dev.cfood.cantonesedelight.block.entity;
 import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.recipe.RoastingFuel;
 import dev.cfood.cantonesedelight.registry.*;
+import dev.cfood.cantonesedelight.block.WokBlock;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.*;
@@ -127,8 +128,16 @@ public final class WokBlockEntity extends BlockEntity {
         // This interaction only locks/starts stage two. Its timer can advance only on subsequent ticks.
     }
 
+    // Existing placements have no handle flags. Recheck once per load, including after structure placement.
+    private boolean handlesChecked;
+
     public static void tick(Level level,BlockPos pos,BlockState state,WokBlockEntity wok){
         if(!wok.live())return;
+        if (!wok.handlesChecked) {
+            wok.handlesChecked = true;
+            BlockState adjusted = WokBlock.withHandles(state, level, pos);
+            if (adjusted != state) level.setBlock(pos, adjusted, 2);
+        }
         if(wok.phase==Phase.IDLE&&wok.ingredients.isEmpty())return;
         boolean heated=wok.heated();wok.ambientFeedback(heated);
         if(!heated)return;

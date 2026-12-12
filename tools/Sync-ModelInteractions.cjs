@@ -65,8 +65,33 @@ for(let count=2;count<=3;count++){
  const json=JSON.stringify(model).replaceAll('},{"name"', '},\n{"name"');
  fs.writeFileSync(path.join(assets,'models/block',`steamer_${count}.json`),json+'\n');
 }
+// The item and freestanding block share the full wok. Turn an obstructed loop
+// upright over its own attachment points. Keep all four visual variants in sync.
+const wok=read('wok'),wokVariants={};
+for(const left of [false,true])for(const right of [false,true]){
+ const suffix=(left?'_left':'')+(right?'_right':'');
+ if(suffix){
+  const elements=wok.elements.filter(e=>!(left&&e.from[0]<0 || right&&e.to[0]>16));
+  for(const x of [1,14])if(x===1?left:right){
+   const grip=structuredClone(wok.elements.find(e=>e.name.startsWith('Grip_')));
+   grip.name='Folded_'+x;
+   grip.from=[x,4,5];grip.to=[x+1,5,11];
+   for(const [face,f] of Object.entries(grip.faces))
+    f.uv=face==='up'||face==='down'?[x,5,x+1,11]:[0,0,face==='east'||face==='west'?6:1,1];
+   elements.push(grip);
+  }
+  const data=JSON.stringify({...wok,elements}).replaceAll('},{"name"', '},\n{"name"');
+  fs.writeFileSync(path.join(assets,'models/block/wok'+suffix+'.json'),data+'\n');
+ }
+ for(const [i,facing] of ['north','east','south','west'].entries())
+  wokVariants['facing='+facing+',left_folded='+left+',right_folded='+right]={model:'cantonesedelight:block/wok'+suffix,y:i*90};
+}
+write('blockstates/wok.json',{variants:wokVariants});
 const names=['wok','clay_pot','clay_pot_closed','fermentation_crock_open','fermentation_crock_sealed','fermentation_crock_ready','steamer','steamer_open','grocery_shelf','manual_oil_press_body',...Array.from({length:4},(_,i)=>'hanging_cantonese_sausage_'+i)];
 let fields=[];
-for(const name of names){const bs=read(name).elements.map(bounds),boxes=[];fields.push(`    static final VoxelShape ${name.toUpperCase()}_OUTLINE=${box(envelope(bs))};`);for(let y=0;y<16;y+=1){const selected=bs.filter(b=>b[1][0]<y+1&&b[1][1]>y);if(!selected.length)continue;const b=envelope(selected);b[1]=[Math.max(y,b[1][0]),Math.min(y+1,b[1][1])];boxes.push(box(b));}fields.push(`    static final VoxelShape ${name.toUpperCase()}=Shapes.or(Shapes.empty(), ${boxes.join(', ')}).optimize();`);}
+for(const name of names){const bs=read(name).elements.map(bounds),boxes=[];
+ // Handles are decoration outside the cell, never a pick or collision target there.
+ if(name==='wok')for(const b of bs)b[0]=[Math.max(0,b[0][0]),Math.min(16,b[0][1])];
+ fields.push(`    static final VoxelShape ${name.toUpperCase()}_OUTLINE=${box(envelope(bs))};`);for(let y=0;y<16;y+=1){const selected=bs.filter(b=>b[1][0]<y+1&&b[1][1]>y);if(!selected.length)continue;const b=envelope(selected);b[1]=[Math.max(y,b[1][0]),Math.min(y+1,b[1][1])];boxes.push(box(b));}fields.push(`    static final VoxelShape ${name.toUpperCase()}=Shapes.or(Shapes.empty(), ${boxes.join(', ')}).optimize();`);}
 fs.writeFileSync(path.join(root,'common/src/main/java/dev/cfood/cantonesedelight/block/ModelInteractionShapes.java'),`package dev.cfood.cantonesedelight.block;\nimport net.minecraft.world.level.block.Block;\nimport net.minecraft.world.phys.shapes.*;\n/** Generated conservative slice envelopes; not per-pixel collision geometry. */\nfinal class ModelInteractionShapes {\n${fields.join('\n')}\n}\n`);
 console.log(JSON.stringify({heights:heights,movingParts:moving.length,interactionModels:names.length}));

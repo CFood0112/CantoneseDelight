@@ -5,6 +5,7 @@ import dev.cfood.cantonesedelight.block.entity.WokBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import dev.cfood.cantonesedelight.registry.ModBlockEntities;
+import dev.cfood.cantonesedelight.world.LoadedChunks;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.*;
@@ -14,6 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -38,23 +41,67 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Server world interaction only; no menu, renderer or inventory automation. */
 public final class WokBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    private static final VoxelShape WOK_OUTLINE_EW = Block.box(1.4882, 0, 0, 14.5118, 3.18, 16);
-    private static final VoxelShape WOK_EW = Shapes.or(
-        Block.box(3.7657, 0, 3.7657, 12.2343, 1, 12.2343),
-        Block.box(2.4358, 1, 2.4358, 13.5642, 2, 13.5642),
-        Block.box(1.4882, 2, 0, 14.5118, 3, 16),
-        Block.box(1.4882, 3, 0, 14.5118, 3.18, 16)
-    ).optimize();
+    public static final BooleanProperty LEFT_FOLDED = BooleanProperty.create("left_folded");
+    public static final BooleanProperty RIGHT_FOLDED = BooleanProperty.create("right_folded");
+    private static final VoxelShape WOK_OUTLINE_EW = quarterTurn(ModelInteractionShapes.WOK_OUTLINE);
+    private static final VoxelShape WOK_EW = quarterTurn(ModelInteractionShapes.WOK);
+
+    private static VoxelShape quarterTurn(VoxelShape shape) {
+        VoxelShape rotated = Shapes.empty();
+        for (var box : shape.toAabbs()) {
+            rotated = Shapes.or(rotated, Shapes.box(1 - box.maxZ, box.minY, box.minX,
+                    1 - box.minZ, box.maxY, box.maxX));
+        }
+        return rotated.optimize();
+    }
 
     public WokBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
+                .setValue(LEFT_FOLDED, false).setValue(RIGHT_FOLDED, false));
     }
     @Override public MapCodec<WokBlock> codec() { return simpleCodec(WokBlock::new); }
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
-    @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()); }
-    @Override protected BlockState rotate(BlockState state, Rotation rotation) { return state.setValue(FACING, rotation.rotate(state.getValue(FACING))); }
-    @Override protected BlockState mirror(BlockState state, Mirror mirror) { return state.rotate(mirror.getRotation(state.getValue(FACING))); }
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, LEFT_FOLDED, RIGHT_FOLDED); }
+
+    // Fold only the visual overhang; neither interaction shape depends on the neighbours.
+    private static BlockState adjustHandle(BlockState state, Direction side, BlockState neighbor) {
+        Direction facing = state.getValue(FACING);
+        if (side.getAxis() == facing.getAxis() || !side.getAxis().isHorizontal()) return state;
+        var property = side == facing.getCounterClockWise() ? LEFT_FOLDED : RIGHT_FOLDED;
+        return state.setValue(property, !neighbor.isAir());
+    }
+
+    public static BlockState withHandles(BlockState state, Level level, BlockPos pos) {
+        Direction left = state.getValue(FACING).getCounterClockWise();
+        for (Direction side : new Direction[]{left, left.getOpposite()}) {
+            BlockPos next = pos.relative(side);
+            if (LoadedChunks.contains(level, next))
+                state = adjustHandle(state, side, level.getBlockState(next));
+        }
+        return state;
+    }
+
+    @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        return withHandles(state, context.getLevel(), context.getClickedPos());
+    }
+
+    @Override protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
+                                               LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        return adjustHandle(state, side, neighbor);
+    }
+
+    @Override protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override protected BlockState mirror(BlockState state, Mirror mirror) {
+        if (mirror == Mirror.NONE) return state;
+        return state.rotate(mirror.getRotation(state.getValue(FACING)))
+                .setValue(LEFT_FOLDED, state.getValue(RIGHT_FOLDED))
+                .setValue(RIGHT_FOLDED, state.getValue(LEFT_FOLDED));
+    }
+
     @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return state.getValue(FACING).getAxis() == Direction.Axis.X ? WOK_OUTLINE_EW : ModelInteractionShapes.WOK_OUTLINE;

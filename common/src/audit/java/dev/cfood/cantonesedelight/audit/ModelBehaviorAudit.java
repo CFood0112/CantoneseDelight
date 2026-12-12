@@ -5,6 +5,7 @@ import dev.architectury.event.events.common.TickEvent;
 import dev.cfood.cantonesedelight.CantoneseDelight;
 import dev.cfood.cantonesedelight.block.*;
 import dev.cfood.cantonesedelight.block.entity.ManualOilPressBlockEntity;
+import dev.cfood.cantonesedelight.block.entity.WokBlockEntity;
 import dev.cfood.cantonesedelight.registry.ModBlocks;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,6 +50,25 @@ public final class ModelBehaviorAudit {
             return;
         }
         var actor=new Actor(l);
+        var wokPos = POS.offset(3,0,3);
+        var wokState = ModBlocks.WOK.get().defaultBlockState();
+        l.setBlockAndUpdate(wokPos, wokState);
+        var wok = (WokBlockEntity) l.getBlockEntity(wokPos);
+        wok.restorePlacedOil(1);
+        actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BEEF));
+        wok.interact(actor, InteractionHand.MAIN_HAND);
+        l.setBlockAndUpdate(wokPos.west(), Blocks.STONE.defaultBlockState());
+        l.setBlockAndUpdate(wokPos.east(), WokBlock.withHandles(wokState,l,wokPos.east()));
+        check(l.getBlockState(wokPos).getValue(WokBlock.LEFT_FOLDED)
+                && l.getBlockState(wokPos).getValue(WokBlock.RIGHT_FOLDED), "both handles beside occupied cells");
+        l.removeBlock(wokPos.west(),false);
+        l.removeBlock(wokPos.east(),false);
+        check(l.getBlockState(wokPos)==wokState && l.getBlockEntity(wokPos)==wok
+                && wok.oilForDrop()==1 && wok.ingredients().size()==1 && wok.ingredients().getFirst().is(Items.BEEF)
+                && actor.getMainHandItem().isEmpty() && drops(l)==0, "handle changes preserve oil and ingredient");
+        l.removeBlock(wokPos,false);
+        check(drops(l)==1, "one ingredient on wok removal");
+        clean(l);
         for(boolean explosion:new boolean[]{false,true}){
             plant(l,crop(CropKind.BELL_PEPPER),7);BatchTwoHarvestAudit.upper(l,POS,actor,explosion);
         }
@@ -106,7 +126,7 @@ public final class ModelBehaviorAudit {
         }
         for(int count=1;count<=3;count++){
             var state=ModBlocks.STEAMER.get().defaultBlockState().setValue(dev.cfood.cantonesedelight.block.SteamerBlock.LAYERS,count);
-            double expected=(5.65+(count-1)*3.84)/16;
+            double expected=(4+4*count)/16.0;
             check(Math.abs(state.getCollisionShape(l,POS).max(Direction.Axis.Y)-expected)<.00001
                 &&Math.abs(state.getShape(l,POS).max(Direction.Axis.Y)-expected)<.00001,"steamer collision and outline follow exact tray height "+count);
         }

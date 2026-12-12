@@ -1,8 +1,68 @@
 {
   "variants": {
-    "facing=north": { "model": "cantonesedelight:block/wok", "y": 0 },
-    "facing=east": { "model": "cantonesedelight:block/wok", "y": 90 },
-    "facing=south": { "model": "cantonesedelight:block/wok", "y": 180 },
-    "facing=west": { "model": "cantonesedelight:block/wok", "y": 270 }
+    "facing=north,left_folded=false,right_folded=false": {
+      "model": "cantonesedelight:block/wok",
+      "y": 0
+    },
+    "facing=east,left_folded=false,right_folded=false": {
+      "model": "cantonesedelight:block/wok",
+      "y": 90
+    },
+    "facing=south,left_folded=false,right_folded=false": {
+      "model": "cantonesedelight:block/wok",
+      "y": 180
+    },
+    "facing=west,left_folded=false,right_folded=false": {
+      "model": "cantonesedelight:block/wok",
+      "y": 270
+    },
+    "facing=north,left_folded=false,right_folded=true": {
+      "model": "cantonesedelight:block/wok_right",
+      "y": 0
+    },
+    "facing=east,left_folded=false,right_folded=true": {
+      "model": "cantonesedelight:block/wok_right",
+      "y": 90
+    },
+    "facing=south,left_folded=false,right_folded=true": {
+      "model": "cantonesedelight:block/wok_right",
+      "y": 180
+    },
+    "facing=west,left_folded=false,right_folded=true": {
+      "model": "cantonesedelight:block/wok_right",
+      "y": 270
+    },
+    "facing=north,left_folded=true,right_folded=false": {
+      "model": "cantonesedelight:block/wok_left",
+      "y": 0
+    },
+    "facing=east,left_folded=true,right_folded=false": {
+      "model": "cantonesedelight:block/wok_left",
+      "y": 90
+    },
+    "facing=south,left_folded=true,right_folded=false": {
+      "model": "cantonesedelight:block/wok_left",
+      "y": 180
+    },
+    "facing=west,left_folded=true,right_folded=false": {
+      "model": "cantonesedelight:block/wok_left",
+      "y": 270
+    },
+    "facing=north,left_folded=true,right_folded=true": {
+      "model": "cantonesedelight:block/wok_left_right",
+      "y": 0
+    },
+    "facing=east,left_folded=true,right_folded=true": {
+      "model": "cantonesedelight:block/wok_left_right",
+      "y": 90
+    },
+    "facing=south,left_folded=true,right_folded=true": {
+      "model": "cantonesedelight:block/wok_left_right",
+      "y": 180
+    },
+    "facing=west,left_folded=true,right_folded=true": {
+      "model": "cantonesedelight:block/wok_left_right",
+      "y": 270
+    }
   }
 }
