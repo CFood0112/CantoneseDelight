@@ -63,12 +63,13 @@ public final class WokBlock extends BaseEntityBlock {
     @Override public MapCodec<WokBlock> codec() { return simpleCodec(WokBlock::new); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, LEFT_FOLDED, RIGHT_FOLDED); }
 
-    // Fold only the visual overhang; neither interaction shape depends on the neighbours.
-    private static BlockState adjustHandle(BlockState state, Direction side, BlockState neighbor) {
+    // Fold only when the neighboring block actually presents a sturdy face obstructing the 1px handle overhang.
+    private static BlockState adjustHandle(BlockState state, Direction side, BlockState neighbor,
+                                           BlockGetter level, BlockPos neighborPos) {
         Direction facing = state.getValue(FACING);
         if (side.getAxis() == facing.getAxis() || !side.getAxis().isHorizontal()) return state;
         var property = side == facing.getCounterClockWise() ? LEFT_FOLDED : RIGHT_FOLDED;
-        return state.setValue(property, !neighbor.isAir());
+        return state.setValue(property, neighbor.isFaceSturdy(level, neighborPos, side.getOpposite()));
     }
 
     public static BlockState withHandles(BlockState state, Level level, BlockPos pos) {
@@ -76,7 +77,7 @@ public final class WokBlock extends BaseEntityBlock {
         for (Direction side : new Direction[]{left, left.getOpposite()}) {
             BlockPos next = pos.relative(side);
             if (LoadedChunks.contains(level, next))
-                state = adjustHandle(state, side, level.getBlockState(next));
+                state = adjustHandle(state, side, level.getBlockState(next), level, next);
         }
         return state;
     }
@@ -88,7 +89,7 @@ public final class WokBlock extends BaseEntityBlock {
 
     @Override protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                                                LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        return adjustHandle(state, side, neighbor);
+        return adjustHandle(state, side, neighbor, level, neighborPos);
     }
 
     @Override protected BlockState rotate(BlockState state, Rotation rotation) {

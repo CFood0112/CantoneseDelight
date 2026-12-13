@@ -45,7 +45,7 @@ public final class ModCreativeTabs {
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.CREATIVE_MODE_TAB);
     public static final RegistrySupplier<CreativeModeTab> MAIN = TABS.register("main", () -> CreativeTabRegistry.create(builder -> builder
         .title(Component.translatable("itemGroup.cantonesedelight"))
-        .icon(() -> new ItemStack(ModItems.WOK.get()))
+        .icon(() -> new ItemStack(ModItems.CANTONESE_COOKBOOK.get()))
         .displayItems((parameters, output) -> {
             var all = new LinkedHashSet<String>();
             for (String id : ORDERED_IDS) {

@@ -12,7 +12,7 @@
 [![Loaders](https://img.shields.io/badge/Loaders-Fabric%20%7C%20NeoForge-3B82F6?style=flat-square)](https://github.com/CFood0112/CantoneseDelight)
 [![Farmer's Delight](https://img.shields.io/badge/Addon-Farmer's%20Delight-D97706?style=flat-square)](https://modrinth.com/mod/farmers-delight-refabricated)
 [![JEI](https://img.shields.io/badge/Compat-JEI%20Optional-8B5CF6?style=flat-square)](https://www.curseforge.com/minecraft/mc-mods/jei)
-[![Version](https://img.shields.io/badge/Release-v1.0.0-DC2626?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Release-v1.0.1-DC2626?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-4B5563?style=flat-square)](LICENSE)
 
 [中文介绍](#中文介绍) · [English Overview](#english-overview) · [安装与依赖](#安装与依赖) · [更新日志](CHANGELOG.md)
@@ -72,7 +72,7 @@
 
 ### 安装与依赖
 
-请前往 [Releases](https://github.com/CFood0112/CantoneseDelight/releases) 下载对应加载器的 `cantonesedelight-<loader>-1.0.0.jar` 并放入 `.minecraft/mods` 目录：
+请前往 [Releases](https://github.com/CFood0112/CantoneseDelight/releases) 下载对应加载器的 `cantonesedelight-<loader>-1.0.1.jar` 并放入 `.minecraft/mods` 目录：
 
 | 加载器 | Minecraft | 前置依赖（必需） | 推荐搭配（可选） |
 | :--- | :--- | :--- | :--- |
@@ -111,8 +111,8 @@
 - **JDK**: Java 21（构建验证使用 Amazon Corretto `21.0.5`）
 - **架构**: Architectury `13.0.11` · Fabric (`0.20.1` / API `0.116.17+1.21.1`) · NeoForge (`21.1.265`) · Gradle `9.5.0`
 - **构建产物（分发时请排除 `-dev` 与 `-sources`）**:
-  - `fabric/build/libs/cantonesedelight-fabric-1.0.0.jar`
-  - `neoforge/build/libs/cantonesedelight-neoforge-1.0.0.jar`
+  - `fabric/build/libs/cantonesedelight-fabric-1.0.1.jar`
+  - `neoforge/build/libs/cantonesedelight-neoforge-1.0.1.jar`
 
 ```bash
 # 设置 JAVA_HOME 指向 JDK 21 后执行严格生产构建
