@@ -105,30 +105,18 @@
 ---
 
 <details>
-<summary><strong>开发者构建、校验与历史审计文档索引（点击展开）</strong></summary>
+<summary><strong>开发者构建指南（点击展开）</strong></summary>
 
-### 1. 环境要求与严格生产构建
+### 环境要求与生产构建
 - **JDK**: Java 21（构建验证使用 Amazon Corretto `21.0.5`）
 - **架构**: Architectury `13.0.11` · Fabric (`0.20.1` / API `0.116.17+1.21.1`) · NeoForge (`21.1.265`) · Gradle `9.5.0`
 - **构建产物（分发时请排除 `-dev` 与 `-sources`）**:
   - `fabric/build/libs/cantonesedelight-fabric-1.0.0.jar`
   - `neoforge/build/libs/cantonesedelight-neoforge-1.0.0.jar`
 
-```powershell
-# 设置 JAVA_HOME / JAVA21_HOME 指向 JDK 21 后执行严格生产构建（禁止附加 -Pgate1Audit）
+```bash
+# 设置 JAVA_HOME 指向 JDK 21 后执行严格生产构建
 ./gradlew clean :fabric:build :neoforge:build --warning-mode all --console=plain
-
-# 发布包、模型与音效完整性校验
-./tools/Verify-ReleaseJars.ps1
-./tools/Verify-ImportedModelJars.ps1
-./tools/Verify-SoundJars.ps1
-node tools/Verify-ModelInteractions.cjs
 ```
-
-### 2. 本地测试客户端与审计文档
-- Windows 快捷脚本：`Start-Fabric-Client.cmd`、`Start-NeoForge-Client.cmd`、`Start-Client.cmd`、`Start-Sound-Review.cmd`
-- 历史开发与审计档案：
-  - [AntiGravity 交接指南](docs/ANTIGRAVITY_HANDOFF.md) · [V1 规格书](docs/CANTONESE_DELIGHT_V1_SPEC.md) · [生存获取途径](docs/SURVIVAL_ACQUISITION.md)
-  - [冻结总审计](audit/CODE_FREEZE_AUDIT.md) · [批次 2 复核](audit/BATCH_2_VERIFICATION.md) · [最终回归报告](audit/FINAL_REGRESSION_ab23fdf.md)
 
 </details>

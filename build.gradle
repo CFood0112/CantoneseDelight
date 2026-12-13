@@ -5,7 +5,7 @@ plugins {
 
 architectury { minecraft = minecraft_version }
 if (JavaVersion.current() != JavaVersion.VERSION_21) {
-    throw new GradleException('Run Gradle with Java 21. On Windows use tools/gradle21.ps1.')
+    throw new GradleException('Run Gradle with Java 21 (set JAVA_HOME to JDK 21).')
 }
 
 allprojects {
