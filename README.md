@@ -39,7 +39,7 @@
 
 #### 2. 28 道地道广府名菜
 
-![二十二道岭南名菜](docs/screenshots/22_cantonese_dishes_showcase.png)
+![二十八道岭南名菜](docs/screenshots/28_cantonese_dishes_showcase.png)
 
 - **猛火小炒（9 道）**：干炒牛河、滑蛋虾仁、菠萝咕噜肉、豉油皇大虾、豉油皇炒面、姜葱炒牛肉、虾酱炒通菜、腐乳炒通菜、清炒芥兰
 - **暖胃砂煲（6 道）**：啫啫鸡煲、客家酿豆腐煲、腊味煲仔饭、腐乳焖鸡煲、鲜虾粥、蒜蓉粉丝虾煲
