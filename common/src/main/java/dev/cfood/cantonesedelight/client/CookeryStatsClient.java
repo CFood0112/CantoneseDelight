@@ -1,31 +1,29 @@
 package dev.cfood.cantonesedelight.client;
 
-import dev.cfood.cantonesedelight.world.CookeryStats;
+import dev.cfood.cantonesedelight.world.CookeryStats.CookbookStats;
+import java.util.UUID;
 
-/**
- * Last cookery snapshot sent by the server for the local player. The screen only ever
- * renders this cache; with no packet yet it shows a loading placeholder instead of
- * trying to read server-side data on the client.
- */
-public final class CookeryStatsClient {
-    private CookeryStatsClient() {}
+/** One request per open book. Never reuse a snapshot or a request ID across screens. */
+final class CookeryStatsClient {
+    private final UUID requestId = UUID.randomUUID();
+    private final UUID owner;
+    private CookbookStats snapshot;
 
-    private static volatile CookeryStats.CookbookStats current;
-
-    public static void set(net.minecraft.world.entity.player.Player recipient, CookeryStats.CookbookStats stats) {
-        if (recipient == null || recipient != net.minecraft.client.Minecraft.getInstance().player) return;
-        current = stats;
+    CookeryStatsClient(UUID owner) {
+        this.owner = owner;
     }
 
-    public static CookeryStats.CookbookStats get() {
-        return current;
+    UUID requestId() {
+        return requestId;
     }
 
-    public static boolean received() {
-        return current != null;
+    void accept(UUID replyId, UUID recipient, CookbookStats stats) {
+        if (snapshot == null && requestId.equals(replyId) && owner.equals(recipient)) {
+            snapshot = stats;
+        }
     }
 
-    public static void clear() {
-        current = null;
+    CookbookStats get() {
+        return snapshot;
     }
 }

@@ -4,6 +4,9 @@ import dev.cfood.cantonesedelight.CantoneseDelight;
 import dev.cfood.cantonesedelight.cookbook.CookbookContent;
 import dev.cfood.cantonesedelight.cookbook.CookbookContent.*;
 import dev.cfood.cantonesedelight.registry.ModItems;
+import dev.cfood.cantonesedelight.network.CookeryStatsRequest;
+import dev.cfood.cantonesedelight.world.CookeryStats.CookbookStats;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -29,6 +32,32 @@ public final class CookbookScreen extends Screen {
     private boolean alternatives;
     private record Section(String titleKey,List<IngredientNote> ingredients,String noteKey){}
     private boolean tattered;
+    private ClientPacketListener recordsConnection;
+    private CookeryStatsClient records;
+
+    // Run once on open, not on widget rebuilds, page changes or window resizes.
+    void requestRecords() {
+        var client = Minecraft.getInstance();
+        if (tattered || records != null || client.player == null || client.getConnection() == null) return;
+        recordsConnection = client.getConnection();
+        records = new CookeryStatsClient(client.player.getUUID());
+        new CookeryStatsRequest(records.requestId()).sendToServer();
+    }
+
+    public static void receiveRecords(UUID requestId, UUID owner, CookbookStats stats) {
+        var client = Minecraft.getInstance();
+        if (client.screen instanceof CookbookScreen book && book.records != null
+                && client.getConnection() == book.recordsConnection
+                && client.player != null && client.player.getUUID().equals(owner)) {
+            book.records.accept(requestId, owner, stats);
+        }
+    }
+
+    @Override public void removed() {
+        records = null;
+        recordsConnection = null;
+        super.removed();
+    }
 
     /** The inventory key also closes the book, matching the familiar open/close rhythm. */
     @Override public boolean keyPressed(int keyCode,int scanCode,int modifiers){
@@ -176,8 +205,8 @@ public final class CookbookScreen extends Screen {
     private void renderRecords(GuiGraphics g){
         drawHeader(g,text("records"),left+4,y+26,pageWidth-8);
         drawHeader(g,text("records.more"),right+4,y+26,pageWidth-22);
-        var stats=CookeryStatsClient.get();
-        if(!CookeryStatsClient.received()||stats==null){
+        var stats=records==null ? null : records.get();
+        if(stats==null){
             paragraph(g,text("records.loading"),left+4,y+52,pageWidth-8,40,MUTED_INK);
             return;
         }

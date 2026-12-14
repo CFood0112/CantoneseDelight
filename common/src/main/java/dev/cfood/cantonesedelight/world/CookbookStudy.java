@@ -1,7 +1,6 @@
 package dev.cfood.cantonesedelight.world;
 
 import dev.cfood.cantonesedelight.registry.ModItems;
-import dev.cfood.cantonesedelight.network.CookeryStatsNet;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -180,7 +179,6 @@ public final class CookbookStudy {
             }
             upgrade(player);
         }
-        CookeryStatsNet.sendTo(player);
     }
 
     private static Pending pending(MinecraftServer server) {

@@ -6,13 +6,12 @@ import net.minecraft.client.renderer.RenderType;
 public final class ClientSetup {
     public static void init(){
         dev.cfood.cantonesedelight.block.entity.WokBlockEntity.installClientEffects(WokEffects::new);
-        dev.architectury.event.events.client.ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> {
-            PinnedRecipeHud.clear();
-            CookeryStatsClient.clear();
-        });
+        dev.architectury.event.events.client.ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> PinnedRecipeHud.clear());
         dev.cfood.cantonesedelight.item.CantoneseCookbookItem.setClientOpener(tattered -> {
-            if (!tattered) CookeryStatsClient.clear();
-            net.minecraft.client.Minecraft.getInstance().setScreen(new CookbookScreen(tattered));
+            var client = net.minecraft.client.Minecraft.getInstance();
+            var screen = new CookbookScreen(tattered);
+            client.setScreen(screen);
+            if (client.screen == screen) screen.requestRecords();
         });
         // NeoForge screens use the native registration event; Fabric calls registerScreens below.
         dev.architectury.registry.client.rendering.RenderTypeRegistry.register(RenderType.cutout(),ModBlocks.all().toArray(net.minecraft.world.level.block.Block[]::new));

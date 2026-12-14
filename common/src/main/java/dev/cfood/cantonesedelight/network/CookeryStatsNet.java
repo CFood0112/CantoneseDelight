@@ -6,8 +6,6 @@ import dev.architectury.networking.simple.SimpleNetworkManager;
 import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
 import dev.cfood.cantonesedelight.CantoneseDelight;
-import dev.cfood.cantonesedelight.world.CookeryStats;
-import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
 
@@ -16,8 +14,9 @@ public final class CookeryStatsNet {
     private CookeryStatsNet() {}
 
     private static final SimpleNetworkManager NETWORK = SimpleNetworkManager.create(CantoneseDelight.MOD_ID);
+    static final MessageType REQUEST = NETWORK.registerC2S("cookery_stats_request", CookeryStatsRequest::new);
     /** {@code registerS2C} installs the client receiver when running on a physical client. */
-    public static final MessageType STATS = NETWORK.registerS2C("cookery_stats", CookeryStatsS2C::new);
+    public static final MessageType STATS = NETWORK.registerS2C("cookery_stats_reply", CookeryStatsS2C::new);
 
     public static void init() {
         // On a dedicated server the simple manager skips registration entirely, yet the
@@ -30,11 +29,5 @@ public final class CookeryStatsNet {
     @SuppressWarnings({"removal", "deprecation"})
     private static void registerOutboundPayloadType() {
         NetworkManager.registerS2CPayloadType(STATS.getId(), List.of());
-    }
-
-    /** Sends the player's current snapshot; a no-op only when there is no player to send to. */
-    public static void sendTo(ServerPlayer player) {
-        if (player == null) return;
-        new CookeryStatsS2C(CookeryStats.snapshot(player)).sendTo(player);
     }
 }
