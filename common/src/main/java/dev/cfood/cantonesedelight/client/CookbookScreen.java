@@ -224,15 +224,12 @@ public final class CookbookScreen extends Screen {
             paragraph(g,Component.translatable("cookbook.cantonesedelight.records.count",dishName(stats.bestDish()),stats.bestCount()),rx,y+59,rw,20,INK);
         g.drawString(font,text("records.first_learned"),rx,y+84,MUTED_INK,false);
         if(stats.firstLearned().isEmpty())
-            paragraph(g,text("records.unrecorded"),rx,y+95,rw,20,MUTED_INK);
+            paragraph(g,text("records.none"),rx,y+95,rw,20,MUTED_INK);
         else
             paragraph(g,dishName(stats.firstLearned()),rx,y+95,rw,20,INK);
         g.drawString(font,text("records.started"),rx,y+120,MUTED_INK,false);
         // The ledger stores a 0-based game day; show the familiar "Day N" (day 1 is the first day).
         paragraph(g,Component.translatable("cookbook.cantonesedelight.records.day",stats.startedDay()+1),rx,y+131,rw,20,INK);
-        if(stats.legacyStart())paragraph(g,text("records.legacy"),rx,y+154,rw,34,TITLE_INK);
-        // Footer note only when the full-height page leaves room below the legacy warning.
-        if(bookHeight>=228)paragraph(g,text("records.pure"),rx,y+186,rw,24,MUTED_INK);
     }
     private void recordRow(GuiGraphics g,Component label,Component value,int px,int py,int maxWidth){
         g.drawString(font,label,px,py,MUTED_INK,false);

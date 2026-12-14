@@ -39,6 +39,7 @@ public final class GooseEntity extends Animal {
     private static final EntityDataAccessor<Integer> BEHAVIOR=SynchedEntityData.defineId(GooseEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DOMESTIC=SynchedEntityData.defineId(GooseEntity.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SPLASHING=SynchedEntityData.defineId(GooseEntity.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> PECKING=SynchedEntityData.defineId(GooseEntity.class,EntityDataSerializers.BOOLEAN);
     public static final int CHASE_TICKS=200;
     public static final double GROUP_RADIUS=10,CHASE_RADIUS=12;
     private static final int EGG_MIN_TICKS=6000,EGG_MAX_TICKS=12000;
@@ -50,11 +51,13 @@ public final class GooseEntity extends Animal {
         super(type,level);setPathfindingMalus(PathType.WATER,0);setPathfindingMalus(PathType.WATER_BORDER,0);
     }
     public static AttributeSupplier.Builder attributes(){return Animal.createMobAttributes().add(Attributes.MAX_HEALTH,10).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.FOLLOW_RANGE,16).add(Attributes.ATTACK_DAMAGE,2).add(Attributes.ATTACK_KNOCKBACK,.2);}
-    @Override protected void defineSynchedData(SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(BEHAVIOR,0);builder.define(DOMESTIC,false);builder.define(SPLASHING,false);}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(BEHAVIOR,0);builder.define(DOMESTIC,false);builder.define(SPLASHING,false);builder.define(PECKING,false);}
     public Behavior behavior(){return Behavior.values()[Math.clamp(entityData.get(BEHAVIOR),0,2)];}
     public boolean isDomestic(){return entityData.get(DOMESTIC);}
     public void setDomestic(boolean domestic){entityData.set(DOMESTIC,domestic);}
     public boolean isSplashing(){return entityData.get(SPLASHING);}
+    public boolean isPecking(){return entityData.get(PECKING);}
+    private void setPecking(boolean pecking){entityData.set(PECKING,pecking);}
     public boolean protectingYoung(){return protectingYoung;}
     public int remainingChaseTicks(){return attackTicks;}
     public double warningRadius(){return protectingYoung?5:isDomestic()?2:3;}
@@ -206,18 +209,19 @@ public final class GooseEntity extends Animal {
             food=level().getEntitiesOfClass(ItemEntity.class,getBoundingBox().inflate(RANGE),item->peckable(item)&&distanceToSqr(item)<=RANGE*RANGE).stream().min(Comparator.comparingDouble(GooseEntity.this::distanceToSqr)).orElse(null);
             return food!=null;
         }
-        public void start(){remaining=160;peckTicks=0;nextPath=0;navigation.moveTo(food,1);}
+        public void start(){remaining=160;peckTicks=0;nextPath=0;setPecking(false);navigation.moveTo(food,1);}
         public boolean canContinueToUse(){return behavior()==Behavior.CALM&&food!=null&&peckable(food)&&distanceToSqr(food)<=RANGE*RANGE&&--remaining>0;}
         public boolean requiresUpdateEveryTick(){return true;}
         public void tick(){
             if(food==null)return;
             getLookControl().setLookAt(food,30,30);
-            if(distanceToSqr(food)>2.25){peckTicks=0;if(--nextPath<=0){navigation.moveTo(food,1);nextPath=20;}return;}
+            if(distanceToSqr(food)>2.25){setPecking(false);peckTicks=0;if(--nextPath<=0){navigation.moveTo(food,1);nextPath=20;}return;}
             navigation.stop();
-            if(++peckTicks<8)return;
+            if(++peckTicks<8){setPecking(true);return;}
+            setPecking(false);
             eatPeckable(food);food=null;cooldown=40+random.nextInt(40);
         }
-        public void stop(){navigation.stop();if(food!=null)cooldown=Math.max(cooldown,40);food=null;peckTicks=0;}
+        public void stop(){navigation.stop();setPecking(false);if(food!=null)cooldown=Math.max(cooldown,40);food=null;peckTicks=0;}
     }
     private final class WaterAndShoreGoal extends Goal {
         private net.minecraft.world.level.pathfinder.Path path;private int remaining;

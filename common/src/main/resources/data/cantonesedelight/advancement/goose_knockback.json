@@ -22,32 +22,12 @@
         "player": {
           "equipment": {
             "mainhand": {
-              "items": "cantonesedelight:wok_spatula",
-              "predicates": {
-                "minecraft:enchantments": [
-                  {
-                    "enchantments": "minecraft:knockback",
-                    "levels": {
-                      "min": 1
-                    }
-                  }
-                ]
-              }
+              "items": "cantonesedelight:wok_spatula"
             }
           }
         },
         "entity": {
           "type": "cantonesedelight:goose"
-        },
-        "damage": {
-          "taken": {
-            "min": 0.001
-          },
-          "type": {
-            "direct_entity": {
-              "type": "minecraft:player"
-            }
-          }
         }
       }
     }
