@@ -1,5 +1,5 @@
 {
-  "parent": "cantonesedelight:root",
+  "parent": "cantonesedelight:study_page",
   "display": {
     "icon": {
       "id": "cantonesedelight:cantonese_cookbook"
@@ -15,6 +15,7 @@
     "announce_to_chat": true,
     "hidden": false
   },
+  "rewards": { "experience": 500 },
   "criteria": {
     "beef_chow_fun": {
       "trigger": "minecraft:impossible"
@@ -80,6 +81,24 @@
       "trigger": "minecraft:impossible"
     },
     "stuffed_bell_pepper": {
+      "trigger": "minecraft:impossible"
+    },
+    "roast_goose_rice": {
+      "trigger": "minecraft:impossible"
+    },
+    "crispy_roast_pork_rice": {
+      "trigger": "minecraft:impossible"
+    },
+    "roast_chicken_rice": {
+      "trigger": "minecraft:impossible"
+    },
+    "sorrowful_soul_rice": {
+      "trigger": "minecraft:impossible"
+    },
+    "stir_fried_chinese_kale": {
+      "trigger": "minecraft:impossible"
+    },
+    "siu_mei_double_rice": {
       "trigger": "minecraft:impossible"
     }
   }

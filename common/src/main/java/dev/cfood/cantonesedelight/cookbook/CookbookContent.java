@@ -18,8 +18,9 @@ public final class CookbookContent {
     public record IngredientNote(Ingredient ingredient,int count){
         public IngredientNote{Objects.requireNonNull(ingredient);if(count<1)throw new IllegalArgumentException("Display count must be positive");}
     }
-    public record IngredientGroup(String titleKey,List<IngredientNote> ingredients,String noteKey){
-        public IngredientGroup(String titleKey,List<IngredientNote> ingredients){this(titleKey,ingredients,"");}
+    public record IngredientGroup(String titleKey,List<IngredientNote> ingredients,String noteKey,boolean checkable){
+        public IngredientGroup(String titleKey,List<IngredientNote> ingredients,String noteKey){this(titleKey,ingredients,noteKey,true);}
+        public IngredientGroup(String titleKey,List<IngredientNote> ingredients){this(titleKey,ingredients,"",true);}
         public IngredientGroup{Objects.requireNonNull(titleKey);ingredients=List.copyOf(ingredients);Objects.requireNonNull(noteKey);}
     }
     public record Entry(ResourceLocation id,Category category,String titleKey,ItemStack result,String methodKey,List<IngredientGroup> groups,String descriptionKey,List<ResourceLocation> sourceRecipes){

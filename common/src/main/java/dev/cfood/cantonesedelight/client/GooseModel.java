@@ -21,10 +21,11 @@ public final class GooseModel extends EntityModel<GooseEntity> {
         rightLeg = goose.getChild("right_leg");
     }
     @Override public void setupAnim(GooseEntity goose,float limbSwing,float limbAmount,float time,float yaw,float pitch){
-        boolean warning=goose.behavior()==GooseEntity.Behavior.WARNING,attack=goose.behavior()==GooseEntity.Behavior.ATTACK;
+        boolean warning=goose.behavior()==GooseEntity.Behavior.WARNING,attack=goose.behavior()==GooseEntity.Behavior.ATTACK,splashing=goose.isSplashing();
         head.yRot=yaw*Mth.DEG_TO_RAD;head.xRot=pitch*Mth.DEG_TO_RAD+(attack?.2F:0);
         leftLeg.xRot=Mth.cos(limbSwing*.6662F)*1.2F*limbAmount;rightLeg.xRot=Mth.cos(limbSwing*.6662F+Mth.PI)*1.2F*limbAmount;
-        leftWing.zRot=warning?-.8F-Mth.sin(time*.8F)*.15F:attack?-.45F:-.05F;rightWing.zRot=-leftWing.zRot;
+        // Warning and attack poses keep priority; the water splash is a faster paddle-like beat.
+        leftWing.zRot=warning?-.8F-Mth.sin(time*.8F)*.15F:attack?-.45F:splashing?-.55F-Mth.sin(time*1.6F)*.3F:-.05F;rightWing.zRot=-leftWing.zRot;
     }
     @Override public void renderToBuffer(PoseStack pose,VertexConsumer vertices,int light,int overlay,int color){
         root.render(pose,vertices,light,overlay,color);

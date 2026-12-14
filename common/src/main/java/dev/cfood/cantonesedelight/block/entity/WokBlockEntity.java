@@ -1,5 +1,6 @@
 package dev.cfood.cantonesedelight.block.entity;
 
+import dev.cfood.cantonesedelight.world.CookeryCompletion;
 import dev.cfood.cantonesedelight.world.CookbookStudy;
 
 import dev.cfood.cantonesedelight.world.LoadedChunks;
@@ -13,6 +14,7 @@ import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
@@ -20,12 +22,15 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
-/** Server-owned Wok, preserving the Gate 11.0 state names and ordered ingredient storage. */
+/** Server-owned Wok, preserving persisted state names and ordered ingredient storage. */
 public final class WokBlockEntity extends BlockEntity {
     public enum Phase {
         IDLE, STAGE_1, STAGE_2, DONE, OVERCOOKING, BURNT;
@@ -54,13 +59,25 @@ public final class WokBlockEntity extends BlockEntity {
     private final List<ItemStack> remainders=new ArrayList<>();
     private boolean contentsReleased;
     private int removalOil;
-    // Presentation cadence only: never saved, never contributes to cooking progress.
-    private int ambienceTicks;
+    // Installed during physical client setup. No client classes or global position map on the server.
+    private static java.util.function.Function<WokBlockEntity,Runnable> clientEffects;
+    private Runnable effects;
+    public static void installClientEffects(java.util.function.Function<WokBlockEntity,Runnable> factory) {
+        clientEffects = factory;
+    }
+    public static void clientTick(Level level, BlockPos pos, BlockState state, WokBlockEntity wok) {
+        if (wok.effects == null && clientEffects != null && (wok.oilCharges > 0 || wok.phase != Phase.IDLE))
+            wok.effects = clientEffects.apply(wok);
+        if (wok.effects != null) wok.effects.run();
+    }
+
     private long lastTossFeedbackTick=Long.MIN_VALUE;
     private long clientStirTick=Long.MIN_VALUE;
     private int clientStirCount;
     private Object checkedRecipes,checkedSetup;
     private boolean firstStageMismatch;
+    // Fire Aspect self-ignition and the one-time Fortune bonus belong to the current batch only.
+    private boolean selfHeated,externalHeatSeen,bonusPortion;
 
     public WokBlockEntity(BlockPos pos,BlockState state){super(ModBlockEntities.WOK.get(),pos,state);}
     public Phase phase(){return phase;}
@@ -78,7 +95,7 @@ public final class WokBlockEntity extends BlockEntity {
     public int clientStirCount(){return clientStirCount;}
     public int stageOneIngredientCount(){return stageOneIngredientCount;}
     public ResourceLocation recipeId(){return recipeId;}
-    public boolean heated(){return level!=null&&WokHeat.present(level,worldPosition);}
+    public boolean heated(){return level!=null&&(selfHeated||WokHeat.present(level,worldPosition));}
     private boolean live(){return level!=null&&!level.isClientSide&&!isRemoved()&&!contentsReleased&&level.getBlockEntity(worldPosition)==this;}
     private boolean preparingSecond(){return phase==Phase.STAGE_2&&stageOneStirred&&!stageTwoStirred&&batchParameters!=null;}
     private void sync(){if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);}
@@ -93,20 +110,29 @@ public final class WokBlockEntity extends BlockEntity {
             // Incomplete legacy snapshots do not mint a result; breaking remains the safe recovery path.
             if(phase!=Phase.BURNT&&result.isEmpty())return;
             var output=phase==Phase.BURNT?new ItemStack(ModItems.BURNT_MESS.get()):result.copy();
+            if(phase!=Phase.BURNT&&bonusPortion)output.setCount(2);
+            if (phase == Phase.BURNT && player.getUUID().equals(chef))
+                CookeryCompletion.award(player, "burnt_taboo", "has_burnt_mess");
             boolean cookedDish=phase!=Phase.BURNT&&!output.is(ModItems.BURNT_MESS.get());
             boolean ownDish = cookedDish && player.getUUID().equals(chef);
             boolean selfTaught = ownDish && cookedWithoutBook;
+            boolean selfHeatedDish = ownDish && selfHeated && !externalHeatSeen;
+            if (ownDish && output.getCount() == 2) CookeryCompletion.award(player, "lucky_wok");
             resetBatch();setChanged();sync();give(player,output);
             if (ownDish && player instanceof ServerPlayer sp) {
                 awardWokHei(sp); // Also covers a chef who was offline when the dish finished.
                 if (selfTaught) awardSelfTaughtChef(sp);
+                if (selfHeatedDish) CookeryCompletion.award(sp, "self_heated_wok");
             }
             return;
         }
         if(held.isEmpty()){
             if (!player.isShiftKeyDown() || ingredients.isEmpty()) return;
             if (phase != Phase.IDLE && phase != Phase.STAGE_1
-                    && !(preparingSecond() && ingredients.size() > stageOneIngredientCount)) return;
+                    && !(preparingSecond() && ingredients.size() > stageOneIngredientCount)) {
+                hint(player,"cannot_withdraw");
+                return;
+            }
 
             var returned = ingredients.removeLast();
             firstStageMismatch = false;
@@ -133,8 +159,25 @@ public final class WokBlockEntity extends BlockEntity {
             if(phase!=Phase.IDLE)return;
             var setup=WokRuntime.setup(level.getServer());if(setup.isEmpty())return;
             var p=setup.get().parameters();
-            if(oilCharges>p.maxOilCharges()-p.chargesPerBottle())return;
-            held.shrink(1);oilCharges+=p.chargesPerBottle();setChanged();give(player,new ItemStack(Items.GLASS_BOTTLE));feedback(SoundEvents.BOTTLE_EMPTY,false);return;
+            if(oilCharges>p.maxOilCharges()-p.chargesPerBottle()){hint(player,"oil_full");return;}
+            held.shrink(1);oilCharges+=p.chargesPerBottle();setChanged();sync();
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                "message.cantonesedelight.wok.oil_added",oilCharges,p.maxOilCharges()),true);
+            give(player,new ItemStack(Items.GLASS_BOTTLE));feedback(SoundEvents.BOTTLE_EMPTY,false);return;
+        }
+        // A single garlic now starts kale. Before the first stir, keep garlic-first
+        // water spinach valid too, reserving no additional oil for the enlarged batch.
+        if (phase == Phase.STAGE_1 && !stageOneStirred && ingredients.size() < 16 && batchParameters != null) {
+            var extended = new java.util.ArrayList<>(ingredients());
+            extended.add(held.copyWithCount(1));
+            if (WokRuntime.setup(level.getServer()).map(setup -> setup.stageOne().test(extended)).orElse(false)) {
+                ingredients.add(held.split(1));
+                stageOneIngredientCount = ingredients.size();
+                enter(Phase.STAGE_1, batchParameters.stageOneTicks());
+                sync();
+                feedback(SoundEvents.ITEM_PICKUP, false);
+            }
+            return;
         }
         if(phase!=Phase.IDLE&&!preparingSecond())return;
         if(ingredients.size()>=16)return; // Fixed total across both stages; legacy contents remain intact.
@@ -176,6 +219,7 @@ public final class WokBlockEntity extends BlockEntity {
     }
 
     private void stir(Player player,InteractionHand hand){
+        if(!heated()&&trySelfIgnite(player,hand))return;
         if(batchParameters==null||!heated()){
             cosmeticToss();
             if(!ingredients.isEmpty()){
@@ -203,9 +247,46 @@ public final class WokBlockEntity extends BlockEntity {
         remainders.clear();for(var input:ingredients){var remainder=RoastingFuel.remainder(input);if(!remainder.isEmpty())remainders.add(remainder);}
         if (!player.getUUID().equals(chef)) chef = null;
         cookedWithoutBook &= player instanceof ServerPlayer sp && !hasCookbook(sp);
-        stageTwoStirred=true;phaseElapsedTicks=0;setChanged();player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));lastTossFeedbackTick=level.getGameTime();triggerStirVisual();feedback(ModSounds.WOK_STIR.get(),false);sync();
+        stageTwoStirred=true;phaseElapsedTicks=0;setChanged();
+        int fortune=fortuneLevel(player.getItemInHand(hand));
+        bonusPortion=fortune>0&&level.random.nextDouble()<Math.min(3,fortune)*.05D;
+        if(bonusPortion&&level instanceof ServerLevel server)server.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1F,.82F,.25F),1F),worldPosition.getX()+.5,worldPosition.getY()+.28,worldPosition.getZ()+.5,10,.22,.08,.22,0);
+        player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));lastTossFeedbackTick=level.getGameTime();triggerStirVisual();feedback(ModSounds.WOK_STIR.get(),false);sync();
         // This interaction only locks/starts stage two. Its timer can advance only on subsequent ticks.
     }
+
+    /** Fire Aspect lets the spatula light the wok when it holds oil and a complete stage-one batch. */
+    private boolean trySelfIgnite(Player player,InteractionHand hand){
+        if(level==null||level.isClientSide||heated())return false;
+        var held=player.getItemInHand(hand);
+        if(!held.is(ModItems.WOK_SPATULA.get()))return false;
+        int fire=fireAspectLevel(held);
+        if(fire<=0)return false;
+        if(phase==Phase.IDLE){
+            var setup=WokRuntime.setup(level.getServer());if(setup.isEmpty())return false;
+            var p=setup.get().parameters();
+            if(ingredients.isEmpty()||oilCharges<p.chargesPerBatch()||!setup.get().stageOne().test(ingredients()))return false;
+            batchParameters=p;stageOneIngredientCount=ingredients.size();stageOneStirred=stageTwoStirred=false;
+            recipeId=null;result=ItemStack.EMPTY;remainders.clear();bonusPortion=false;
+            oilCharges-=p.chargesPerBatch();reservedOil=p.chargesPerBatch();
+            externalHeatSeen=false;selfHeated=true;firstStageMismatch=false;
+            enter(Phase.STAGE_1,p.stageOneTicks());setChanged();
+        }else if(batchParameters!=null&&(phase==Phase.STAGE_1||phase==Phase.STAGE_2)
+                &&reservedOil==batchParameters.chargesPerBatch()&&!ingredients.isEmpty()){
+            selfHeated=true;
+        }else return false;
+        held.hurtAndBreak(fire>=2?1:2,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
+        level.playSound(null,worldPosition,SoundEvents.FLINTANDSTEEL_USE,SoundSource.BLOCKS,.9F,1.1F);
+        if(level instanceof ServerLevel server)server.sendParticles(ParticleTypes.FLAME,worldPosition.getX()+.5,worldPosition.getY()+.18,worldPosition.getZ()+.5,8,.18,.05,.18,.01);
+        hint(player,"self_ignite");sync();
+        return true;
+    }
+    private int enchantLevel(ItemStack stack,ResourceKey<Enchantment> enchantment){
+        if(level==null)return 0;
+        return EnchantmentHelper.getItemEnchantmentLevel(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(enchantment),stack);
+    }
+    private int fireAspectLevel(ItemStack stack){return enchantLevel(stack,Enchantments.FIRE_ASPECT);}
+    private int fortuneLevel(ItemStack stack){return enchantLevel(stack,Enchantments.FORTUNE);}
 
     // Existing placements have no handle flags. Recheck once per load, including after structure placement.
     private boolean handlesChecked;
@@ -218,7 +299,9 @@ public final class WokBlockEntity extends BlockEntity {
             if (adjusted != state) level.setBlock(pos, adjusted, 2);
         }
         if(wok.phase==Phase.IDLE&&wok.ingredients.isEmpty())return;
-        boolean heated=wok.heated();wok.ambientFeedback(heated);
+        boolean external=WokHeat.present(level,pos);
+        if(wok.batchParameters!=null&&(wok.phase==Phase.STAGE_1||wok.phase==Phase.STAGE_2)&&external)wok.externalHeatSeen=true;
+        boolean heated=external||wok.selfHeated;
         if(!heated)return;
         if(wok.phase==Phase.IDLE){
             var generation=level.getRecipeManager().getRecipes();var override=WokRuntime.override(level.getServer());
@@ -231,7 +314,8 @@ public final class WokBlockEntity extends BlockEntity {
             }
             wok.batchParameters=p;wok.stageOneIngredientCount=wok.ingredients.size();wok.stageOneStirred=wok.stageTwoStirred=false;
             wok.recipeId=null;wok.result=ItemStack.EMPTY;wok.remainders.clear();wok.oilCharges-=p.chargesPerBatch();wok.reservedOil=p.chargesPerBatch();
-            wok.enter(Phase.STAGE_1,p.stageOneTicks());return;
+            wok.externalHeatSeen=external;wok.bonusPortion=false;
+            wok.enter(Phase.STAGE_1,p.stageOneTicks());wok.sync();return;
         }
         if(wok.batchParameters==null||wok.phase==Phase.BURNT||wok.phaseDurationTicks<=0)return;
         if(wok.phase==Phase.STAGE_2&&!wok.stageTwoStirred)return;
@@ -240,7 +324,7 @@ public final class WokBlockEntity extends BlockEntity {
         wok.setChanged();
         if(wok.phaseElapsedTicks<wok.phaseDurationTicks)return;
         switch(wok.phase){
-            case STAGE_1 -> wok.feedback(ModSounds.WOK_STAGE_READY.get(),false); // Wait for the first deliberate stir.
+            case STAGE_1 -> {wok.sync();wok.feedback(ModSounds.WOK_STAGE_READY.get(),false);} // Wait for the first deliberate stir.
             case STAGE_2 -> {
                 if(!wok.stageOneStirred||!wok.stageTwoStirred||wok.result.isEmpty())return;
                 var returns=wok.remainders.stream().map(ItemStack::copy).toList();
@@ -249,39 +333,30 @@ public final class WokBlockEntity extends BlockEntity {
                 if (wok.chef != null && !wok.result.is(ModItems.BURNT_MESS.get())) {
                     CookbookStudy.finish(level, wok.chef, wok.result);
                     var cook = level.getServer().getPlayerList().getPlayer(wok.chef);
-                    if (cook != null) awardWokHei(cook);
+                    if (cook != null) {
+                        awardWokHei(cook);
+                        if (wok.selfHeated && !wok.externalHeatSeen) CookeryCompletion.award(cook, "self_heated_wok");
+                    }
                 }
             }
-            case DONE -> {wok.enter(Phase.OVERCOOKING,wok.batchParameters.overcookTicks());wok.sync();wok.feedback(ModSounds.WOK_OVERCOOK.get(),true);wok.ambienceTicks=1;}
-            case OVERCOOKING -> {wok.result=ItemStack.EMPTY;wok.enter(Phase.BURNT,0);wok.sync();wok.feedback(ModSounds.WOK_BURNT.get(),true);}
+            case DONE -> {wok.enter(Phase.OVERCOOKING,wok.batchParameters.overcookTicks());wok.sync();}
+            case OVERCOOKING -> {
+                wok.result=ItemStack.EMPTY;wok.bonusPortion=false;wok.selfHeated=false;wok.externalHeatSeen=false;wok.enter(Phase.BURNT,0);wok.sync();wok.feedback(ModSounds.WOK_BURNT.get(),true);
+                if (wok.chef != null) CookeryCompletion.award(level.getServer().getPlayerList().getPlayer(wok.chef),
+                    "burnt_taboo", "has_burnt_mess");
+            }
             default -> {}
         }
     }
     private void enter(Phase next,long duration){phase=next;phaseElapsedTicks=0;phaseDurationTicks=duration;setChanged();}
-    private void ambientFeedback(boolean heated){
-        if(!heated||batchParameters==null||phase==Phase.IDLE||!(level instanceof ServerLevel server)){
-            ambienceTicks=0;
-            return;
-        }
-        // Keep the pan audible between steps. Only active cooking produces frequent steam.
-        int tick=ambienceTicks++;
-        double x=worldPosition.getX()+.5,y=worldPosition.getY()+.23,z=worldPosition.getZ()+.5;
-        if(phase==Phase.OVERCOOKING){
-            if(tick%24==0)level.playSound(null,worldPosition,ModSounds.WOK_OVERCOOK.get(),SoundSource.BLOCKS,.78F,1F);
-            if(tick%6==0)server.sendParticles(ParticleTypes.SMOKE,x,y,z,2,.12,.025,.12,.012);
-            return;
-        }
-        if(tick%24==0)level.playSound(null,worldPosition,ModSounds.WOK_SIZZLE.get(),SoundSource.BLOCKS,.55F,.96F+level.random.nextFloat()*.08F);
-        boolean cooking=phaseElapsedTicks<phaseDurationTicks&&(phase==Phase.STAGE_1||(phase==Phase.STAGE_2&&stageTwoStirred));
-        if(cooking&&tick%8==0)server.sendParticles(ParticleTypes.CLOUD,x,y,z,1,.10,.015,.10,.004);
-        if(phase==Phase.DONE&&tick%48==24)server.sendParticles(ParticleTypes.CLOUD,x,y,z,1,.055,.01,.055,.003);
-    }
     private void feedback(SoundEvent sound,boolean smoke){
         float volume=sound==ModSounds.WOK_STIR.get()?0.95F:(sound==ModSounds.WOK_STAGE_READY.get()||sound==ModSounds.WOK_DISH_READY.get()||sound==ModSounds.WOK_BURNT.get()||sound==ModSounds.WOK_OVERCOOK.get()?0.90F:0.65F);
         float pitch=sound==ModSounds.WOK_STIR.get()?(0.95F+level.random.nextFloat()*0.10F):1.0F;
         level.playSound(null,worldPosition,sound,SoundSource.BLOCKS,volume,pitch);
         if(level instanceof ServerLevel server){
             int count=smoke?7:(sound==ModSounds.WOK_STIR.get()?3:(sound==ModSounds.WOK_DISH_READY.get()?2:0));
+            if (sound == SoundEvents.ITEM_PICKUP && heated() && oilForDrop() > 0) count = 2;
+            if (sound == ModSounds.WOK_DISH_READY.get()) count = 5;
             if(count>0)server.sendParticles(smoke?ParticleTypes.SMOKE:ParticleTypes.CLOUD,worldPosition.getX()+.5,worldPosition.getY()+.23,worldPosition.getZ()+.5,count,.12,.025,.12,smoke?.015:.005);
         }
     }
@@ -319,18 +394,19 @@ public final class WokBlockEntity extends BlockEntity {
     private void resetBatch(){
         chef = null;
         cookedWithoutBook = false;
-        phase=Phase.IDLE;phaseElapsedTicks=phaseDurationTicks=0;stageOneStirred=stageTwoStirred=false;ambienceTicks=0;
+        phase=Phase.IDLE;phaseElapsedTicks=phaseDurationTicks=0;stageOneStirred=stageTwoStirred=false;
         ingredients.clear();stageOneIngredientCount=0;recipeId=null;batchParameters=null;reservedOil=0;result=ItemStack.EMPTY;remainders.clear();
+        selfHeated=externalHeatSeen=bonusPortion=false;
     }
     /** Oil is retained on the single dropped Wok, including unconsumed escrow for an interrupted batch. */
     public int oilForDrop(){return contentsReleased?removalOil:(int)Math.min(Integer.MAX_VALUE,(long)oilCharges+reservedOil);}
-    public void restorePlacedOil(int charges){if(live()&&phase==Phase.IDLE&&ingredients.isEmpty()){oilCharges=Math.max(0,charges);setChanged();}}
+    public void restorePlacedOil(int charges){if(live()&&phase==Phase.IDLE&&ingredients.isEmpty()){oilCharges=Math.max(0,charges);setChanged();sync();}}
     public void releaseOnRemoval(){
         if(level==null||level.isClientSide||contentsReleased)return;
         var returns=new ArrayList<ItemStack>();
         if(phase==Phase.IDLE||phase==Phase.STAGE_1||phase==Phase.STAGE_2)ingredients.forEach(s->returns.add(s.copy()));
         else if(phase==Phase.BURNT)returns.add(new ItemStack(ModItems.BURNT_MESS.get()));
-        else if(!result.isEmpty())returns.add(result.copy());
+        else if(!result.isEmpty()){var dropped=result.copy();if(bonusPortion)dropped.setCount(2);returns.add(dropped);}
         removalOil=oilForDrop();contentsReleased=true;resetBatch();oilCharges=0;setChanged();returns.forEach(this::drop);
     }
 
@@ -346,6 +422,7 @@ public final class WokBlockEntity extends BlockEntity {
         if(recipeId!=null)tag.putString("Recipe",recipeId.toString());
         if(batchParameters!=null)tag.put("BatchParameters",batchParameters.save());tag.putInt("ReservedOil",reservedOil);
         if(!result.isEmpty())tag.put("Result",result.save(lookup));var rest=new ListTag();remainders.forEach(s->rest.add(s.save(lookup)));tag.put("Remainders",rest);
+        tag.putBoolean("SelfHeated",selfHeated);tag.putBoolean("ExternalHeatSeen",externalHeatSeen);tag.putBoolean("BonusPortion",bonusPortion);
     }
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
         super.loadAdditional(tag,lookup);phase=Phase.parse(tag.getString("Phase"));phaseElapsedTicks=Math.max(0L,tag.getLong("PhaseElapsedTicks"));phaseDurationTicks=Math.max(0L,tag.getLong("PhaseDurationTicks"));
@@ -357,6 +434,7 @@ public final class WokBlockEntity extends BlockEntity {
         batchParameters=tag.contains("BatchParameters",Tag.TAG_COMPOUND)?WokParameters.load(tag.getCompound("BatchParameters")):null;
         reservedOil=Math.max(0,tag.getInt("ReservedOil"));result=ItemStack.parseOptional(lookup,tag.getCompound("Result"));
         remainders.clear();for(var entry:tag.getList("Remainders",Tag.TAG_COMPOUND))ItemStack.parse(lookup,entry).ifPresent(remainders::add);
+        selfHeated=tag.getBoolean("SelfHeated");externalHeatSeen=tag.getBoolean("ExternalHeatSeen");bonusPortion=tag.getBoolean("BonusPortion");
         boolean terminal=phase==Phase.DONE||phase==Phase.OVERCOOKING;
         boolean active=phase==Phase.STAGE_1||phase==Phase.STAGE_2;
         boolean validActive=batchParameters!=null&&phaseDurationTicks==(phase==Phase.STAGE_1?batchParameters.stageOneTicks():batchParameters.stageTwoTicks())
@@ -377,8 +455,10 @@ public final class WokBlockEntity extends BlockEntity {
             oilCharges=(int)Math.min(Integer.MAX_VALUE,(long)oilCharges+refundable);
             resetBatch();ingredients.addAll(physical);
         }else if(terminal){reservedOil=0;remainders.clear();}
+        if(batchParameters==null||phase==Phase.IDLE||phase==Phase.BURNT){selfHeated=false;externalHeatSeen=false;bonusPortion=false;}
+        else{externalHeatSeen&=selfHeated;bonusPortion&=stageTwoStirred;}
         firstStageMismatch=false;checkedSetup=checkedRecipes=null;
-        contentsReleased=false;removalOil=0;ambienceTicks=0;
+        contentsReleased=false;removalOil=0;
         // Client updates arrive through loadAdditional. Never expose live inventory to the renderer.
         if (level == null || level.isClientSide) {
             renderIngredients = ingredients();

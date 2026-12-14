@@ -20,6 +20,11 @@ public final class ModRecipes {
     public static final RegistrySupplier<RecipeSerializer<FermentingRecipe>> SERIALIZER=SERIALIZERS.register("fermenting",FermentingRecipe.Serializer::new);
     public static final RegistrySupplier<RecipeType<dev.cfood.cantonesedelight.recipe.OilPressingRecipe>> OIL_PRESSING=TYPES.register("oil_pressing",()->new RecipeType<>(){public String toString(){return "cantonesedelight:oil_pressing";}});
     public static final RegistrySupplier<RecipeSerializer<dev.cfood.cantonesedelight.recipe.OilPressingRecipe>> OIL_SERIALIZER=SERIALIZERS.register("oil_pressing",dev.cfood.cantonesedelight.recipe.OilPressingRecipe.Serializer::new);
+    public static final RegistrySupplier<RecipeSerializer<dev.cfood.cantonesedelight.recipe.RiceBowlRecipe>> RICE_BOWL =
+        SERIALIZERS.register("rice_bowl", dev.cfood.cantonesedelight.recipe.RiceBowlRecipe.Serializer::new);
+    // v1.2: the double rice bowl needs a component, which a plain shapeless recipe cannot attach.
+    public static final RegistrySupplier<RecipeSerializer<dev.cfood.cantonesedelight.recipe.SiuMeiDoubleRiceRecipe>> SIU_MEI_DOUBLE_RICE_SERIALIZER=SERIALIZERS.register("siu_mei_double_rice",
+        ()->new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(dev.cfood.cantonesedelight.recipe.SiuMeiDoubleRiceRecipe::new));
     public static void register(){TYPES.register();SERIALIZERS.register();}
     private ModRecipes(){}
 }

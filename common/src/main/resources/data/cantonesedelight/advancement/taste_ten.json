@@ -1,0 +1,23 @@
+{
+  "parent": "cantonesedelight:root",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:char_siu_portion"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.taste_ten.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.taste_ten.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "taste_ten": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

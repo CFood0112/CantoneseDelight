@@ -12,7 +12,7 @@ public final class VillageFarmCrops {
         static RuleProcessor create(){
             var rules=new ArrayList<ProcessorRule>();
             for(var vanilla:new Block[]{Blocks.WHEAT,Blocks.CARROTS,Blocks.POTATOES,Blocks.BEETROOTS})
-                for(String crop:new String[]{"soybean","scallion","garlic"})
+                for(String crop:new String[]{"soybean","scallion","garlic","chinese_kale"})
                     rules.add(new ProcessorRule(new RandomBlockMatchTest(vanilla,0.02F),AlwaysTrueTest.INSTANCE,
                         ((CropBlock)ModBlocks.crop(crop).get()).getStateForAge(1)));
             return new RuleProcessor(rules);

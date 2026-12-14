@@ -1,0 +1,23 @@
+{
+  "parent": "cantonesedelight:wok_hei",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:wok_spatula"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.lucky_wok.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.lucky_wok.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lucky_wok": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

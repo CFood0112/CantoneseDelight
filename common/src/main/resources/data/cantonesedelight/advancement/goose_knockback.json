@@ -1,0 +1,55 @@
+{
+  "parent": "cantonesedelight:wok_hei",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:wok_spatula"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.goose_knockback.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.goose_knockback.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "goose_knockback": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "items": "cantonesedelight:wok_spatula",
+              "predicates": {
+                "minecraft:enchantments": [
+                  {
+                    "enchantments": "minecraft:knockback",
+                    "levels": {
+                      "min": 1
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "entity": {
+          "type": "cantonesedelight:goose"
+        },
+        "damage": {
+          "taken": {
+            "min": 0.001
+          },
+          "type": {
+            "direct_entity": {
+              "type": "minecraft:player"
+            }
+          }
+        }
+      }
+    }
+  }
+}

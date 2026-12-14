@@ -2,7 +2,7 @@
   "parent": "cantonesedelight:root",
   "display": {
     "icon": {
-      "id": "cantonesedelight:raw_goose"
+      "id": "cantonesedelight:goose_egg"
     },
     "title": {
       "translate": "advancement.cantonesedelight.dont_provoke_goose.title"

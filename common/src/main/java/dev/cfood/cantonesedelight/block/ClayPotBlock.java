@@ -31,5 +31,19 @@ public final class ClayPotBlock extends BaseEntityBlock {
     @Override protected ItemInteractionResult useItemOn(ItemStack held,BlockState s,Level l,BlockPos p,Player player,InteractionHand hand,BlockHitResult hit){if(!l.isClientSide&&l.getBlockEntity(p) instanceof ClayPotBlockEntity pot)pot.interact(player,hand);return ItemInteractionResult.sidedSuccess(l.isClientSide);}
     @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos p,Player player,BlockHitResult hit){if(!l.isClientSide&&l.getBlockEntity(p) instanceof ClayPotBlockEntity pot)pot.interact(player,InteractionHand.MAIN_HAND);return InteractionResult.sidedSuccess(l.isClientSide);}
     @Override protected void onRemove(BlockState s,Level l,BlockPos p,BlockState next,boolean moving){if(!s.is(next.getBlock())&&!l.isClientSide&&l.getBlockEntity(p) instanceof ClayPotBlockEntity pot)pot.dropContents();super.onRemove(s,l,p,next,moving);}
-    @Override public void animateTick(BlockState s,Level l,BlockPos p,RandomSource r){if(s.getValue(STAGE)==Stage.COOKING&&r.nextInt(5)==0)l.addParticle(ParticleTypes.CLOUD,p.getX()+(10+r.nextDouble())/16,p.getY()+8.1/16,p.getZ()+(7+r.nextDouble())/16,0,.012,0);}
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof ClayPotBlockEntity machine
+            ? machine.comparatorOutput() : 0;
+    }
+
+    @Override public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        var stage = state.getValue(STAGE);
+        if (stage != Stage.COOKING && stage != Stage.READY) return;
+        if (random.nextInt(stage == Stage.COOKING ? 2 : 7) != 0) return;
+        if (!(level.getBlockEntity(pos) instanceof ClayPotBlockEntity pot) || !pot.heated()) return;
+        level.addParticle(ParticleTypes.CLOUD, pos.getX()+.65, pos.getY()+.51,
+            pos.getZ()+.47, random.triangle(0,.012), .024, 0);
+    }
 }

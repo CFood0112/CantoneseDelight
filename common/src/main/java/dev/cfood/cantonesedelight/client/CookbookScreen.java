@@ -28,6 +28,12 @@ public final class CookbookScreen extends Screen {
     private boolean alternatives;
     private record Section(String titleKey,List<IngredientNote> ingredients,String noteKey){}
     private boolean tattered;
+
+    /** The inventory key also closes the book, matching the familiar open/close rhythm. */
+    @Override public boolean keyPressed(int keyCode,int scanCode,int modifiers){
+        if(Minecraft.getInstance().options.keyInventory.matches(keyCode,scanCode)){onClose();return true;}
+        return super.keyPressed(keyCode,scanCode,modifiers);
+    }
     public CookbookScreen(){this(false);}
     public CookbookScreen(boolean tattered){this(CookbookContent.release(Objects.requireNonNull(Minecraft.getInstance().level).getRecipeManager(),Minecraft.getInstance().level.registryAccess()));this.tattered=tattered;}
     public CookbookScreen(CookbookContent content){super(text("title"));this.content=Objects.requireNonNull(content);}

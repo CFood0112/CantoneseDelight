@@ -1,0 +1,14 @@
+{
+  "type": "cantonesedelight:rice_bowl",
+  "category": "misc",
+  "ingredients": [
+    { "item": "cantonesedelight:char_siu_portion" },
+    { "item": "farmersdelight:cooked_rice" },
+    { "item": "farmersdelight:fried_egg" },
+    { "item": "farmersdelight:onion" }
+  ],
+  "result": {
+    "id": "cantonesedelight:sorrowful_soul_rice",
+    "count": 1
+  }
+}

@@ -4,7 +4,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-/** Generated from models/blockbench/goose.bbmodel by tools/Export-GooseModel.cjs. */
+/** Goose model geometry in Blockbench coordinates. */
 final class GooseGeometry {
     private GooseGeometry() {}
     static ModelPart createRoot() {

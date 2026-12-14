@@ -17,14 +17,7 @@
   },
   "criteria": {
     "has_burnt_mess": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "cantonesedelight:burnt_mess"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }

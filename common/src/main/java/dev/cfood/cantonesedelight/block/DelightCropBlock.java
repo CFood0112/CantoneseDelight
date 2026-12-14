@@ -32,7 +32,7 @@ public final class DelightCropBlock extends CropBlock {
     public final CropKind kind;
     public DelightCropBlock(CropKind kind, Properties properties) { super(properties); this.kind=kind; registerDefaultState(defaultBlockState().setValue(PlantHalves.HALF,DoubleBlockHalf.LOWER)); }
     @Override public MapCodec<DelightCropBlock> codec() { return simpleCodec(p -> new DelightCropBlock(kind,p)); }
-    @Override protected ItemLike getBaseSeedId() { return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("cantonesedelight",kind.id)); }
+    @Override protected ItemLike getBaseSeedId() { return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("cantonesedelight",kind.seedId())); }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){super.createBlockStateDefinition(b);b.add(PlantHalves.HALF);}
     @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return PlantGeometry.shape(kind,getAge(s),PlantHalves.upper(s));}

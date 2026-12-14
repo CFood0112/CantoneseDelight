@@ -19,7 +19,7 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.ITEM);
     private static final Map<String, RegistrySupplier<Item>> ENTRIES = new LinkedHashMap<>();
     public static final RegistrySupplier<Item> GROCERY_SHELF=add("grocery_shelf",()->new net.minecraft.world.item.BlockItem(ModBlocks.GROCERY_SHELF.get(),new Item.Properties()));
-    // Gate 11.3: Owner-frozen Wok food balance, shared consumption path.
+    // Wok food balance, shared consumption path.
     public static final RegistrySupplier<Item> BEEF_CHOW_FUN=nourishingFood("beef_chow_fun",7,.8F,6000,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,600);
     public static final RegistrySupplier<Item> SHRIMP_SCRAMBLED_EGGS=nourishingFood("shrimp_scrambled_eggs",5,.8F,4800,net.minecraft.world.effect.MobEffects.REGENERATION,100);
     public static final RegistrySupplier<Item> PINEAPPLE_SWEET_AND_SOUR_PORK=nourishingFood("pineapple_sweet_and_sour_pork",7,.8F,6000,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,400);
@@ -50,9 +50,27 @@ public final class ModItems {
     public static final RegistrySupplier<Item> ROAST_CHICKEN_PORTION = portion("roast_chicken_portion",5,3600,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,600);
     public static final RegistrySupplier<Item> CRISPY_ROAST_PORK_PORTION = portion("crispy_roast_pork_portion",5,3600,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,400);
     public static final RegistrySupplier<Item> CHAR_SIU_PORTION = portion("char_siu_portion",4,3600,net.minecraft.world.effect.MobEffects.DIG_SPEED,900);
+    // v1.2 rice bowls: each inherits the exact buff of the siu mei portion it is built from.
+    public static final RegistrySupplier<Item> ROAST_GOOSE_RICE = riceDish("roast_goose_rice",8,.8F,6000,net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,600);
+    public static final RegistrySupplier<Item> CRISPY_ROAST_PORK_RICE = riceDish("crispy_roast_pork_rice",7,.8F,3600,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,400);
+    public static final RegistrySupplier<Item> ROAST_CHICKEN_RICE = riceDish("roast_chicken_rice",7,.8F,3600,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,600);
+    public static final RegistrySupplier<Item> SORROWFUL_SOUL_RICE = add("sorrowful_soul_rice",()->{
+        var food=new FoodProperties.Builder().nutrition(9).saturationModifier(1F)
+            .effect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION,200,0),1F)
+            .effect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,600,0),1F);
+        return new dev.cfood.cantonesedelight.item.DelightFoodItem(bowlFood(food),dev.cfood.cantonesedelight.item.DelightFoodItem.NOURISHMENT,6000);
+    });
+    public static final RegistrySupplier<Item> GOOSE_EGG = add("goose_egg",()->new dev.cfood.cantonesedelight.item.GooseEggItem(new Item.Properties().stacksTo(16)));
+    /** Buffs are derived from the two recorded portions, never from this item's own food data. */
+    public static final RegistrySupplier<Item> SIU_MEI_DOUBLE_RICE = add("siu_mei_double_rice",()->new dev.cfood.cantonesedelight.item.SiuMeiRiceItem(
+        bowlFood(new FoodProperties.Builder().nutrition(7).saturationModifier(.8F))));
     public static final RegistrySupplier<Item> FERMENTATION_CROCK = add("fermentation_crock", () -> new net.minecraft.world.item.BlockItem(ModBlocks.CROCK.get(),new Item.Properties()));
     public static final RegistrySupplier<Item> MANUAL_OIL_PRESS = add("manual_oil_press", () -> new net.minecraft.world.item.BlockItem(ModBlocks.OIL_PRESS.get(),new Item.Properties()));
 
+    public static final RegistrySupplier<Item> CHINESE_KALE = add("chinese_kale", () -> new Item(new Item.Properties().food(nutrition(1))));
+    public static final RegistrySupplier<Item> CHINESE_KALE_SEEDS = add("chinese_kale_seeds", () ->
+        new net.minecraft.world.item.ItemNameBlockItem(ModBlocks.crop("chinese_kale").get(), new Item.Properties()));
+    public static final RegistrySupplier<Item> STIR_FRIED_CHINESE_KALE = comfortFood("stir_fried_chinese_kale",6,.7F,3600,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,600);
     public static final RegistrySupplier<Item> SOYBEAN = crop("soybean", 1);
     public static final RegistrySupplier<Item> BEAN_SPROUTS = food("bean_sprouts", 1);
     public static final RegistrySupplier<Item> SCALLION = crop("scallion", 1);
@@ -96,13 +114,19 @@ public final class ModItems {
     public static final RegistrySupplier<Item> TATTERED_COOKBOOK = add("tattered_cookbook", () -> new dev.cfood.cantonesedelight.item.CantoneseCookbookItem(new Item.Properties().stacksTo(1), true));
     public static final RegistrySupplier<Item> COOKBOOK_TORN_PAGE = add("cookbook_torn_page", () -> new dev.cfood.cantonesedelight.item.CookbookPageItem(new Item.Properties()));
     public static final RegistrySupplier<Item> CANTONESE_COOKBOOK = add("cantonese_cookbook", () -> new dev.cfood.cantonesedelight.item.CantoneseCookbookItem(new Item.Properties().stacksTo(1)));
-    public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new Item(new Item.Properties().durability(256)) {
-        @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {
-            tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.cantonesedelight.wok_spatula").withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
-        }
-    });
+    public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new dev.cfood.cantonesedelight.item.WokSpatulaItem(
+        new Item.Properties().durability(256).attributes(dev.cfood.cantonesedelight.item.WokSpatulaItem.createAttributes())));
 
     private static FoodProperties nutrition(int amount) { return new FoodProperties.Builder().nutrition(amount).saturationModifier(0.2F).build(); }
+    /** Bowl food: stack of 16 and the empty bowl is returned, matching Farmers' Delight meals. */
+    private static Item.Properties bowlFood(FoodProperties.Builder food){return new Item.Properties().stacksTo(16).food(food.usingConvertsTo(Items.BOWL).build());}
+    private static RegistrySupplier<Item> riceDish(String id,int amount,float saturation,int nourishmentTicks,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,int effectTicks){
+        return add(id,()->{
+            var food=new FoodProperties.Builder().nutrition(amount).saturationModifier(saturation);
+            if(effect!=null)food.effect(new net.minecraft.world.effect.MobEffectInstance(effect,effectTicks,0),1F);
+            return new dev.cfood.cantonesedelight.item.DelightFoodItem(bowlFood(food),dev.cfood.cantonesedelight.item.DelightFoodItem.NOURISHMENT,nourishmentTicks);
+        });
+    }
     private static RegistrySupplier<Item> portion(String id,int amount,int nourishmentTicks,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,int effectTicks){
         return nourishingFood(id,amount,.8F,nourishmentTicks,effect,effectTicks);
     }
@@ -135,10 +159,8 @@ public final class ModItems {
     private ModItems() {}
 
     public static void register(java.util.function.Supplier<Item> eggFactory) {
-        var egg = add("goose_spawn_egg", eggFactory);
+        add("goose_spawn_egg", eggFactory);
         ITEMS.register();
-        ENTRIES.values().forEach(item -> CreativeTabRegistry.appendStack(
-            item == egg ? CreativeModeTabs.SPAWN_EGGS : CreativeModeTabs.INGREDIENTS,
-            () -> new net.minecraft.world.item.ItemStack(item.get())));
+        // v1.2: every item lives only in the Cantonese Delight tab; vanilla tabs stay untouched.
     }
 }

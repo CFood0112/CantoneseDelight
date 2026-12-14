@@ -1,5 +1,7 @@
 package dev.cfood.cantonesedelight.block;
 
+import net.minecraft.core.particles.ParticleTypes;
+
 import com.mojang.serialization.MapCodec;
 import dev.cfood.cantonesedelight.block.entity.FermentationCrockBlockEntity;
 import dev.cfood.cantonesedelight.registry.ModBlockEntities;
@@ -43,5 +45,19 @@ public final class FermentationCrockBlock extends BaseEntityBlock {
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState replacement,boolean moving){
         if(!state.is(replacement.getBlock())&&!level.isClientSide&&level.getBlockEntity(pos) instanceof FermentationCrockBlockEntity crock)crock.dropContents();
         super.onRemove(state,level,pos,replacement,moving);
+    }
+
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof FermentationCrockBlockEntity machine
+            ? machine.comparatorOutput() : 0;
+    }
+
+    @Override public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (state.getValue(STAGE) != Stage.SEALED || random.nextInt(7)!=0) return;
+        double a = random.nextDouble()*Math.PI*2;
+        level.addParticle(ParticleTypes.BUBBLE_POP,pos.getX()+.5+.24*Math.cos(a),pos.getY()+.82,
+            pos.getZ()+.5+.24*Math.sin(a),0,.01,0);
     }
 }

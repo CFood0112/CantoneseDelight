@@ -32,7 +32,7 @@ public final class AcquisitionTrades {
     private static Item item(Entry entry){return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(NaturalAcquisition.id(entry.item));}
     public static MerchantOffer create(Entry entry){return new MerchantOffer(new ItemCost(Items.EMERALD,entry.price),new ItemStack(item(entry),entry.count),12,entry.level*2,0.05F);}
     private static boolean legacyCrop(MerchantOffer offer){
-        // Migrate only the exact signature of our Gate 3 crop offers; never clear a profession's list.
+        // Migrate only the exact signature of legacy crop offers; never clear a profession's list.
         return ENTRIES.stream().filter(e->e.profession==VillagerProfession.FARMER&&!e.item.equals("pineapple"))
             .anyMatch(e->offer.getResult().is(item(e))&&offer.getResult().getCount()==e.count
                 &&offer.getBaseCostA().is(Items.EMERALD)&&offer.getBaseCostA().getCount()==e.price&&offer.getCostB().isEmpty()

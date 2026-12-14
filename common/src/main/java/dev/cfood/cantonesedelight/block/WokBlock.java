@@ -111,7 +111,7 @@ public final class WokBlock extends BaseEntityBlock {
         return state.getValue(FACING).getAxis() == Direction.Axis.X ? WOK_EW : ModelInteractionShapes.WOK;
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new WokBlockEntity(pos, state); }
-    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide?null:createTickerHelper(type,ModBlockEntities.WOK.get(),WokBlockEntity::tick);}
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return createTickerHelper(type,ModBlockEntities.WOK.get(),level.isClientSide?WokBlockEntity::clientTick:WokBlockEntity::tick);}
     @Override protected ItemInteractionResult useItemOn(ItemStack held,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         if(!level.isClientSide&&level.getBlockEntity(pos) instanceof WokBlockEntity wok)wok.interact(player,hand);
         return ItemInteractionResult.sidedSuccess(level.isClientSide);

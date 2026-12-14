@@ -1,5 +1,5 @@
 architectury {
-    // Gate 1 has no @ExpectPlatform bridges; avoid unused generated injectables.
+    // The common module has no @ExpectPlatform bridges; avoid unused generated injectables.
     injectInjectables = false
     common 'fabric', 'neoforge'
 }

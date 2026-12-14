@@ -1,0 +1,13 @@
+{
+  "type": "cantonesedelight:rice_bowl",
+  "category": "misc",
+  "ingredients": [
+    { "item": "cantonesedelight:crispy_roast_pork_portion" },
+    { "item": "farmersdelight:cooked_rice" },
+    { "item": "cantonesedelight:chinese_kale" }
+  ],
+  "result": {
+    "id": "cantonesedelight:crispy_roast_pork_rice",
+    "count": 1
+  }
+}

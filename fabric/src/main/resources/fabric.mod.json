@@ -10,7 +10,7 @@
     "sources": "https://github.com/CFood0112/CantoneseDelight",
     "issues": "https://github.com/CFood0112/CantoneseDelight/issues"
   },
-  "license": "All-Rights-Reserved",
+  "license": "MIT",
   "icon": "assets/cantonesedelight/icon.png",
   "environment": "*",
   "entrypoints": {

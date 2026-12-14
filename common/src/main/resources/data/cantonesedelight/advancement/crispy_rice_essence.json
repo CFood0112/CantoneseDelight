@@ -1,5 +1,5 @@
 {
-  "parent": "cantonesedelight:cantonese_steam",
+  "parent": "cantonesedelight:clay_pot_served",
   "display": {
     "icon": {
       "id": "cantonesedelight:crispy_rice"
@@ -10,21 +10,14 @@
     "description": {
       "translate": "advancement.cantonesedelight.crispy_rice_essence.description"
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
     "has_crispy_rice": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "cantonesedelight:crispy_rice"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }

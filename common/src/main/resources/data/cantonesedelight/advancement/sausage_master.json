@@ -1,5 +1,5 @@
 {
-  "parent": "cantonesedelight:first_seasonings",
+  "parent": "cantonesedelight:root",
   "display": {
     "icon": {
       "id": "cantonesedelight:cantonese_sausage"
@@ -17,14 +17,7 @@
   },
   "criteria": {
     "has_sausage": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "cantonesedelight:cantonese_sausage"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }

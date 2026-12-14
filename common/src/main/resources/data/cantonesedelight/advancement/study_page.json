@@ -1,0 +1,23 @@
+{
+  "parent": "cantonesedelight:cookbook_in_hand",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:cookbook_torn_page"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.study_page.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.study_page.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "study_page": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

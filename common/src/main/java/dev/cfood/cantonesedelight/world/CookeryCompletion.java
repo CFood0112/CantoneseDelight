@@ -22,10 +22,38 @@ public final class CookeryCompletion {
     private static final List<ResourceLocation> REQUIRED = List.of(
         "root", "first_seasonings", "sausage_master", "cookbook_in_hand",
         "wok_hei", "self_taught_chef", "burnt_taboo", "cantonese_steam",
+        "first_ferment", "study_page", "clay_pot_served", "double_rice", "taste_ten",
+        "lucky_wok", "self_heated_wok",
         "crispy_rice_essence", "siu_mei_chop", "dont_provoke_goose", "god_of_cookery", "master_chef"
     ).stream().map(path -> ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID, path)).toList();
 
     private CookeryCompletion() {}
+
+    public static void award(net.minecraft.world.entity.player.Player player, String id, String criterion) {
+        if (!(player instanceof ServerPlayer serverPlayer) || player.isSpectator()) return;
+        var goal = serverPlayer.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID, id));
+        if (goal != null) serverPlayer.getAdvancements().award(goal, criterion);
+    }
+
+    public static void award(net.minecraft.world.entity.player.Player player, String id) {
+        award(player, id, id);
+    }
+
+    // Reuse the vanilla consume_item criteria, including progress made before this milestone existed.
+    public static void checkTastings(net.minecraft.world.entity.LivingEntity eater) {
+        if (!(eater instanceof ServerPlayer player)) return;
+        var manager = player.server.getAdvancements();
+        var target = manager.get(ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID, "taste_ten"));
+        var all = manager.get(ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID, "god_of_cookery"));
+        if (target == null || all == null || player.getAdvancements().getOrStartProgress(target).isDone()) return;
+        int count = 0;
+        for (var ignored : player.getAdvancements().getOrStartProgress(all).getCompletedCriteria()) {
+            if (++count == 10) {
+                award(player, "taste_ten");
+                return;
+            }
+        }
+    }
 
     private static final class Overflow extends SavedData {
         private final HashSet<UUID> players = new HashSet<>();

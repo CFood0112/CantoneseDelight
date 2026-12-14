@@ -71,8 +71,26 @@ public final class SteamerBlock extends BaseEntityBlock {
         super.onRemove(state,level,pos,replacement,moving);
         if(!state.is(replacement.getBlock()))SteamerMenu.closeChanged(level);
     }
-    @Override public void animateTick(BlockState state,Level level,BlockPos pos,RandomSource random){
-        int count=state.getValue(LAYERS);
-        if(state.getValue(STEAMING)&&random.nextInt(5)<count)level.addParticle(ParticleTypes.CLOUD,pos.getX()+.38+random.nextDouble()*.24,pos.getY()+OUTLINE[count-1].max(Direction.Axis.Y),pos.getZ()+.38+random.nextDouble()*.24,0,.018,0);
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof SteamerBlockEntity machine
+            ? machine.comparatorOutput() : 0;
+    }
+
+    @Override public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (!state.getValue(STEAMING)) return;
+        int count = state.getValue(LAYERS);
+        double top = pos.getY() + OUTLINE[count-1].max(Direction.Axis.Y);
+        if (random.nextInt(5) <= count)
+            level.addParticle(ParticleTypes.CLOUD, pos.getX()+.5+random.triangle(0,.19),top,
+                pos.getZ()+.5+random.triangle(0,.19),0,.027,0);
+        if (count < 2 || random.nextInt(4) != 0) return;
+        int seam = 1 + random.nextInt(count-1);
+        double angle = random.nextDouble()*Math.PI*2;
+        double dx = Math.cos(angle), dz = Math.sin(angle);
+        level.addParticle(ParticleTypes.CLOUD, pos.getX()+.5+.38*dx,
+            pos.getY()+seam*ModelInteractionShapes.STEAMER_OPEN.max(Direction.Axis.Y),
+            pos.getZ()+.5+.38*dz,.019*dx,.008,.019*dz);
     }
 }

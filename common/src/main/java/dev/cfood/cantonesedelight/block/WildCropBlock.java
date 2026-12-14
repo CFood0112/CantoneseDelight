@@ -51,6 +51,6 @@ public final class WildCropBlock extends BushBlock {
     }
     @Override protected void onRemove(BlockState s,Level l,BlockPos p,BlockState next,boolean moving){PlantHalves.removed(s,l,p,next);super.onRemove(s,l,p,next,moving);}
     @Override public ItemStack getCloneItemStack(LevelReader level,BlockPos pos,BlockState state){
-        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("cantonesedelight",kind.id)));
+        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("cantonesedelight",kind.seedId())));
     }
 }

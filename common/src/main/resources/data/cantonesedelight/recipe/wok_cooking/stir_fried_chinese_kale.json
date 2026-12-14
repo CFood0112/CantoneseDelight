@@ -1,0 +1,23 @@
+{
+  "type": "cantonesedelight:wok_cooking",
+  "stage_one": [
+    {
+      "item": "cantonesedelight:garlic"
+    }
+  ],
+  "stage_two": [
+    {
+      "item": "cantonesedelight:chinese_kale"
+    },
+    {
+      "item": "cantonesedelight:chinese_kale"
+    },
+    {
+      "item": "cantonesedelight:salt"
+    }
+  ],
+  "result": {
+    "id": "cantonesedelight:stir_fried_chinese_kale",
+    "count": 1
+  }
+}

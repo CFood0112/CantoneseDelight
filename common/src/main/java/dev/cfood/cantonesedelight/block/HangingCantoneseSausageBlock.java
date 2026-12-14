@@ -1,5 +1,6 @@
 package dev.cfood.cantonesedelight.block;
 
+import dev.cfood.cantonesedelight.world.CookeryCompletion;
 import dev.cfood.cantonesedelight.world.LoadedChunks;
 import com.mojang.serialization.MapCodec;
 import dev.cfood.cantonesedelight.block.entity.HangingCantoneseSausageBlockEntity;
@@ -46,9 +47,20 @@ public final class HangingCantoneseSausageBlock extends BaseEntityBlock implemen
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
         return level.isClientSide?null:createTickerHelper(type,ModBlockEntities.HANGING_SAUSAGE.get(),HangingCantoneseSausageBlockEntity::tick);
     }
+    @Override public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
+                                        BlockEntity blockEntity, net.minecraft.world.item.ItemStack tool) {
+        super.playerDestroy(level, player, pos, state, blockEntity, tool);
+        if (state.getValue(AGE) == 3) CookeryCompletion.award(player, "sausage_master", "has_sausage");
+    }
     @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
         if(state.getValue(AGE)!=3||player.isSpectator())return InteractionResult.PASS;
-        if(!level.isClientSide&&level.getBlockState(pos).is(this))level.destroyBlock(pos,true,player);
+        if(level instanceof net.minecraft.server.level.ServerLevel server && level.getBlockState(pos).is(this)
+                && level.destroyBlock(pos,true,player)) {
+            CookeryCompletion.award(player, "sausage_master", "has_sausage");
+            server.sendParticles(new net.minecraft.core.particles.ItemParticleOption(
+                net.minecraft.core.particles.ParticleTypes.ITEM, new net.minecraft.world.item.ItemStack(ModItems.CANTONESE_SAUSAGE.get())),
+                pos.getX()+.5,pos.getY()+.52,pos.getZ()+.5,3,.05,.05,.05,.015);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

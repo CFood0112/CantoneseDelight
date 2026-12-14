@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Three independent single-item lanes, one shared fire, deliberately no sided automation. */
-public final class RoastingOvenBlockEntity extends BlockEntity implements WorldlyContainer,MenuProvider {
+public final class RoastingOvenBlockEntity extends KitchenBlockEntity implements WorldlyContainer,MenuProvider {
     private final NonNullList<ItemStack> items=NonNullList.withSize(7,ItemStack.EMPTY);
     private final int[] progress=new int[3],duration=new int[3];
     private int burnTime,totalBurnTime;
@@ -159,5 +159,15 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     }
     @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket(){
         return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public int comparatorOutput() {
+        int output = 0;
+        for (int i = 3; i < 6; i++) if (!items.get(i).isEmpty()) output += 5;
+        return output;
+    }
+
+    @Override protected boolean reportsAbove() {
+        return true;
     }
 }

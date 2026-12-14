@@ -1,5 +1,7 @@
 package dev.cfood.cantonesedelight.block;
 
+import net.minecraft.core.particles.ParticleTypes;
+
 import com.mojang.serialization.MapCodec;
 import dev.cfood.cantonesedelight.block.entity.RoastingOvenBlockEntity;
 import dev.cfood.cantonesedelight.registry.ModBlockEntities;
@@ -110,5 +112,24 @@ public final class RoastingOvenBlock extends BaseEntityBlock {
             }else if(lower(level.getBlockState(pos.below())))level.destroyBlock(pos.below(),true);
         }
         super.onRemove(state,level,pos,replacement,moving);
+    }
+
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(lowerPosition(pos, state)) instanceof RoastingOvenBlockEntity machine
+            ? machine.comparatorOutput() : 0;
+    }
+
+    @Override public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (!state.getValue(LIT) || state.getValue(HALF) != DoubleBlockHalf.LOWER) return;
+        var facing = state.getValue(FACING);
+        int dx = facing.getStepX(), dz = facing.getStepZ();
+        double x = pos.getX()+.5, z = pos.getZ()+.5;
+        double across = random.triangle(0,.24);
+        level.addParticle(random.nextInt(4)==0 ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME,
+            x+.44*dx+across*dz,pos.getY()+.14,z+.44*dz-across*dx,dx*.008,.012,dz*.008);
+        if (random.nextBoolean())
+            level.addParticle(ParticleTypes.SMOKE,x-.12*dx,pos.getY()+2.01,z-.12*dz,0,.032,0);
     }
 }

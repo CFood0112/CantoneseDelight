@@ -1,5 +1,5 @@
 {
-  "parent": "cantonesedelight:cantonese_steam",
+  "parent": "cantonesedelight:root",
   "display": {
     "icon": {
       "id": "cantonesedelight:roast_goose_portion"
@@ -17,19 +17,7 @@
   },
   "criteria": {
     "has_roast_portion": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "cantonesedelight:roast_goose_portion",
-              "cantonesedelight:roast_chicken_portion",
-              "cantonesedelight:crispy_roast_pork_portion",
-              "cantonesedelight:char_siu_portion"
-            ]
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }

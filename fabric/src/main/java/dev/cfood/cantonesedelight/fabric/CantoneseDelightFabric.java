@@ -19,6 +19,8 @@ public final class CantoneseDelightFabric implements ModInitializer {
         ItemStorage.SIDED.registerForBlockEntity((oven,side)->Storage.empty(),ModBlockEntities.ROASTING_OVEN.get());
         ItemStorage.SIDED.registerForBlockEntity((press,side)->InventoryStorage.of(press,side==null?Direction.UP:side),ModBlockEntities.OIL_PRESS.get());
         net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY.register((key,builder,source,registries)->{
+            if(dev.cfood.cantonesedelight.world.CookbookPageLoot.targets(key.location()))
+                builder.pool(dev.cfood.cantonesedelight.world.CookbookPageLoot.pool());
             if(key.equals(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING_FISH)){
                 var added=new java.util.concurrent.atomic.AtomicBoolean();
                 builder.modifyPools(pool->{

@@ -2,6 +2,9 @@ package dev.cfood.cantonesedelight.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.level.block.Blocks;
 import dev.cfood.cantonesedelight.block.entity.WokBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -21,6 +24,8 @@ public final class WokRenderer implements BlockEntityRenderer<WokBlockEntity> {
         var level = wok.getLevel();
         if (level == null) return;
 
+        int charges = wok.oilForDrop();
+        if (charges > 0) renderOil(pose, buffers, packedLight, charges, level.getGameTime(), partialTick, wok.heated());
         var items = wok.renderIngredients();
         var finished = wok.renderResult();
         if (items.isEmpty() && finished.isEmpty()) return;
@@ -85,6 +90,32 @@ public final class WokRenderer implements BlockEntityRenderer<WokBlockEntity> {
             pose.scale(scale, scale, scale);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, packedOverlay, pose, buffers, level, seedBase + i + 1);
             pose.popPose();
+        }
+    }
+
+    // Pixel-stepped surface follows the central recess and stays below the first ingredient.
+    private static void renderOil(PoseStack pose, MultiBufferSource buffers, int light, int charges,
+                                  long ticks, float partialTick, boolean hot) {
+        var sprite = Minecraft.getInstance().getBlockRenderer().getBlockModel(Blocks.WHITE_CONCRETE.defaultBlockState())
+            .getParticleIcon();
+        var out = buffers.getBuffer(RenderType.entityTranslucent(sprite.atlasLocation()));
+        int amount = Math.min(4, charges);
+        float y = (amount == 1 ? 1.88F : 2F + .022F * amount) / 16F;
+        float half = amount == 1 ? 1.85F : 2.3F + .35F * (amount - 2);
+        float pulse = hot ? (float)Math.sin(((ticks % 2400) + partialTick) * .21) : 0F;
+        var matrix = pose.last();
+        float u = sprite.getU(.5F), v = sprite.getV(.5F);
+        for (int i = -2; i <= 2; i++) {
+            float width = half * (Math.abs(i) == 2 ? .48F : Math.abs(i) == 1 ? .82F : 1F);
+            float z = .5F + (i-.5F) * half * .4F / 16F;
+            float step = half * .4F / 16F;
+            float left = .5F - width / 16F, right = .5F + width / 16F;
+            int sheen = i == -1 ? Math.round(30 + 14*pulse) : 0;
+            for (int n = 0; n < 4; n++) {
+                out.addVertex(matrix, n < 2 ? left : right, y, n==1 || n==2 ? z+step : z)
+                    .setColor(255, 175+sheen, 36+sheen, 87+amount*12+sheen)
+                    .setUv(u,v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(matrix,0,1,0);
+            }
         }
     }
 }

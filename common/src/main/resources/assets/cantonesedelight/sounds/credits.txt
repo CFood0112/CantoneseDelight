@@ -10,4 +10,4 @@ Retrieved 2026-11-09. These are public high-quality MP3 preview copies linked by
 
 License: https://creativecommons.org/publicdomain/zero/1.0/
 
-The generated goose assets are mono, filtered, trimmed, faded and gain/pitch adjusted excerpts or combinations of these recordings; warning hiss includes original procedural noise. Kitchen sounds are original procedural sound designs from tools/Generate-SoundAssets.cjs. Source MP3 files and authoring tools are outside production resources; only the finished Ogg Vorbis assets and credits are packaged. These are an initial listening-review revision, not an Owner final-art approval.
+The generated goose assets are mono, filtered, trimmed, faded and gain/pitch adjusted excerpts or combinations of these recordings; warning hiss includes original procedural noise. Kitchen sounds are original procedural sound designs.

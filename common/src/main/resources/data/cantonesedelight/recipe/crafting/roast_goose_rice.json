@@ -1,0 +1,13 @@
+{
+  "type": "cantonesedelight:rice_bowl",
+  "category": "misc",
+  "ingredients": [
+    { "item": "cantonesedelight:roast_goose_portion" },
+    { "item": "farmersdelight:cooked_rice" },
+    { "item": "cantonesedelight:chinese_kale" }
+  ],
+  "result": {
+    "id": "cantonesedelight:roast_goose_rice",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "cantonesedelight:wok_hei",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:wok_spatula"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.self_heated_wok.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.self_heated_wok.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "self_heated_wok": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

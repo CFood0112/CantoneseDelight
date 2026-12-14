@@ -41,7 +41,25 @@ public final class CookbookStudy {
         "steamed_egg_custard",
         "steamed_garlic_vermicelli_shrimp",
         "steamed_sea_bass",
-        "stuffed_bell_pepper");
+        "stuffed_bell_pepper",
+        // v1.2 extension: the five siu mei rice bowls, appended so the original indices never move.
+        "roast_goose_rice",
+        "crispy_roast_pork_rice",
+        "roast_chicken_rice",
+        "sorrowful_soul_rice",
+        "siu_mei_double_rice",
+        "stir_fried_chinese_kale");
+
+    /**
+     * The first 22 entries are the v1.1.0 set and must never be reordered: they alone still
+     * transfigure a Tattered Cookbook, exactly as they did before the five bowls were added.
+     */
+    public static final int TRANSFIGURATION_SIZE = 22;
+
+    private static boolean transfigured(AdvancementProgress progress) {
+        for (int i = 0; i < TRANSFIGURATION_SIZE; i++) if (!known(progress, DISHES.get(i))) return false;
+        return true;
+    }
 
     public static int index(ItemStack result) {
         var id = BuiltInRegistries.ITEM.getKey(result.getItem());
@@ -81,20 +99,29 @@ public final class CookbookStudy {
         return learn(player, missing.get(player.getRandom().nextInt(missing.size())));
     }
 
+    public static void learnBowl(Player player, ItemStack dish) {
+        if (!(player instanceof ServerPlayer serverPlayer)) return;
+        if (dish.is(ModItems.ROAST_GOOSE_RICE.get()) || dish.is(ModItems.ROAST_CHICKEN_RICE.get())
+            || dish.is(ModItems.CRISPY_ROAST_PORK_RICE.get()) || dish.is(ModItems.SORROWFUL_SOUL_RICE.get())
+            || dish.is(ModItems.SIU_MEI_DOUBLE_RICE.get())) {
+            learn(serverPlayer, BuiltInRegistries.ITEM.getKey(dish.getItem()).getPath());
+        }
+    }
+
     private static boolean learn(ServerPlayer player, String dish) {
         var goal = player.server.getAdvancements().get(MASTER);
         if (goal == null || !player.getAdvancements().award(goal, dish)) return false;
         var progress = player.getAdvancements().getOrStartProgress(goal);
         var item = BuiltInRegistries.ITEM.get(MASTER.withPath(dish));
         player.displayClientMessage(Component.translatable("message.cantonesedelight.learned",
-            item.getDescription(), DISHES.stream().filter(d -> known(progress, d)).count()), true);
-        if (progress.isDone()) upgrade(player);
+            item.getDescription(), DISHES.stream().filter(d -> known(progress, d)).count(), DISHES.size()), true);
+        if (transfigured(progress)) upgrade(player);
         return true;
     }
 
     public static void upgrade(ServerPlayer player) {
         var progress = progress(player);
-        if (progress == null || !progress.isDone()) return;
+        if (progress == null || !transfigured(progress)) return;
         var inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             var book = inv.getItem(i);
@@ -119,6 +146,7 @@ public final class CookbookStudy {
     }
 
     public static void onJoin(ServerPlayer player) {
+        CookeryCompletion.checkTastings(player);
         var pending = pending(player.server);
         if (player.server.getAdvancements().get(MASTER) == null) return;
         var dishes = pending.entries.remove(player.getUUID());
