@@ -4,6 +4,9 @@ import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.recipe.RoastingFuel;
 import dev.cfood.cantonesedelight.registry.*;
 import dev.cfood.cantonesedelight.block.WokBlock;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.*;
@@ -28,6 +31,7 @@ public final class WokBlockEntity extends BlockEntity {
         static Phase parse(String value){try{return valueOf(value.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ignored){return IDLE;}}
     }
     private static final ResourceLocation SELF_TAUGHT_CHEF=ResourceLocation.fromNamespaceAndPath("cantonesedelight","self_taught_chef");
+    private static final TagKey<Item> COOKING_INGREDIENTS=TagKey.create(Registries.ITEM,ResourceLocation.parse("cantonesedelight:cooking_ingredients"));
     private Phase phase=Phase.IDLE;
     private long phaseElapsedTicks,phaseDurationTicks;
     private int oilCharges;
@@ -113,11 +117,28 @@ public final class WokBlockEntity extends BlockEntity {
         }
         if(phase!=Phase.IDLE&&!preparingSecond())return;
         if(ingredients.size()>=16)return; // Fixed total across both stages; legacy contents remain intact.
-        firstStageMismatch=false;ingredients.add(held.split(1));setChanged();sync();feedback(SoundEvents.ITEM_PICKUP,false);
-        if(phase==Phase.IDLE){
-            if(!heated())hint(player,"no_heat");
-            else if(oilCharges<=0)hint(player,"no_oil");
+        var added=held.split(1);
+        firstStageMismatch=false;ingredients.add(added);setChanged();sync();feedback(SoundEvents.ITEM_PICKUP,false);
+        if(!isWokIngredient(added)){
+            if(oilCharges>0)hint(player,"non_ingredient");
+        }else if(phase==Phase.IDLE&&!heated()){
+            hint(player,"no_heat");
         }
+    }
+
+    private boolean isWokIngredient(ItemStack stack){
+        if(stack.has(DataComponents.FOOD)||stack.is(COOKING_INGREDIENTS))return true;
+        if(level==null)return false;
+        for(var holder:level.getRecipeManager().getAllRecipesFor(ModRecipes.WOK_COOKING.get())){
+            for(var ing:holder.value().stageOne())if(ing.test(stack))return true;
+            for(var ing:holder.value().stageTwo())if(ing.test(stack))return true;
+        }
+        return false;
+    }
+
+    private boolean hasNonIngredient(){
+        for(var stack:ingredients)if(!isWokIngredient(stack))return true;
+        return false;
     }
 
     private static void hint(Player player,String key){
@@ -137,7 +158,8 @@ public final class WokBlockEntity extends BlockEntity {
         if(batchParameters==null||!heated()){
             cosmeticToss();
             if(!ingredients.isEmpty()){
-                if(!heated())hint(player,"no_heat");
+                if(hasNonIngredient())hint(player,"non_ingredient");
+                else if(!heated())hint(player,"no_heat");
                 else if(phase==Phase.IDLE&&oilCharges<=0)hint(player,"no_oil");
             }
             return;
@@ -155,7 +177,7 @@ public final class WokBlockEntity extends BlockEntity {
         var setup=WokRuntime.setup(level.getServer());if(setup.isEmpty()){cosmeticToss();return;}
         var copy=ingredients();
         var match=setup.get().stageTwo().apply(copy.subList(0,stageOneIngredientCount),copy.subList(stageOneIngredientCount,copy.size()));
-        if(match.isEmpty()){cosmeticToss();hint(player,"stage_two_mismatch");return;}
+        if(match.isEmpty()){cosmeticToss();hint(player,hasNonIngredient()?"non_ingredient":"stage_two_mismatch");return;}
         recipeId=match.get().recipe();result=match.get().result();
         remainders.clear();for(var input:ingredients){var remainder=RoastingFuel.remainder(input);if(!remainder.isEmpty())remainders.add(remainder);}
         if (!player.getUUID().equals(chef)) chef = null;
