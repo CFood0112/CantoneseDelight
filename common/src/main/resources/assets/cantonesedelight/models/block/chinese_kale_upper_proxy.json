@@ -1,0 +1,8 @@
+{
+  "textures": {
+    "crop": "cantonesedelight:block/chinese_kale_crop_4",
+    "particle": "cantonesedelight:block/chinese_kale_crop_4"
+  },
+  "elements": [],
+  "ambientocclusion": false
+}

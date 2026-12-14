@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "cantonesedelight:item/shrimp_paste_water_spinach"
+    "layer0": "cantonesedelight:item/stir_fried_chinese_kale"
   }
 }

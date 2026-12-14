@@ -69,7 +69,8 @@ public final class SiuMeiRiceItem extends Item {
     }
 
     private static net.minecraft.network.chat.Component nameOf(ResourceLocation id) {
-        return new ItemStack(BuiltInRegistries.ITEM.get(id)).getHoverName();
+        // The combo line names the two roasts, not the portion items ("烧鸡 · 烧鹅", not "例牌烧鸡 · 例牌烧鹅").
+        return net.minecraft.network.chat.Component.translatable("tooltip.cantonesedelight.siu_mei." + id.getPath());
     }
 
     @Override

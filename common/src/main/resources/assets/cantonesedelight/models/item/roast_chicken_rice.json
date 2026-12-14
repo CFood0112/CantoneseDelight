@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "cantonesedelight:item/roast_chicken_portion"
+    "layer0": "cantonesedelight:item/roast_chicken_rice"
   }
 }
