@@ -52,6 +52,7 @@ public final class CookeryStatsS2C extends BaseS2CMessage {
     @Override public void handle(NetworkManager.PacketContext context) {
         // The simple manager already queues decode/handle on the client thread; queueing
         // again keeps the cache write on the client thread even if that ever changes.
-        context.queue(() -> CookeryStatsClient.set(stats));
+        var recipient = context.getPlayer();
+        context.queue(() -> CookeryStatsClient.set(recipient, stats));
     }
 }

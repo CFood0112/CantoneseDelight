@@ -12,7 +12,8 @@ public final class CookeryStatsClient {
 
     private static volatile CookeryStats.CookbookStats current;
 
-    public static void set(CookeryStats.CookbookStats stats) {
+    public static void set(net.minecraft.world.entity.player.Player recipient, CookeryStats.CookbookStats stats) {
+        if (recipient == null || recipient != net.minecraft.client.Minecraft.getInstance().player) return;
         current = stats;
     }
 

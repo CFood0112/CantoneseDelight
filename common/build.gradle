@@ -9,10 +9,5 @@ dependencies {
     compileOnly "mezz.jei:jei-1.21.1-common-api:19.21.0.247"
     // Jade is an optional integration. The NeoForge artifact uses Mojang mappings, which also
     // match the shared/common sources; Fabric consumers resolve the Fabric Jade artifact at runtime.
-    def localJade = rootProject.file('local/jade/Jade-1.21.1-NeoForge-15.10.5.jar')
-    if (localJade.exists()) {
-        compileOnly files(localJade)
-    } else {
-        compileOnly "maven.modrinth:jade:${rootProject.jade_version}+neoforge"
-    }
+    compileOnly "maven.modrinth:jade:${rootProject.jade_version}"
 }

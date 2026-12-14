@@ -137,11 +137,12 @@ public final class GooseEntity extends Animal {
         return stack.getRarity()==Rarity.COMMON&&!stack.isEnchanted()&&!stack.has(DataComponents.CUSTOM_NAME)&&!stack.has(DataComponents.ITEM_NAME)&&!stack.has(DataComponents.CUSTOM_DATA);
     }
     private void eatPeckable(ItemEntity entity){
+        if(!peckable(entity))return;
         var stack=entity.getItem();
         if(level() instanceof ServerLevel server)server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM,stack.copy()),entity.getX(),entity.getY()+.15,entity.getZ(),8,.12,.1,.12,.05);
         playSound(SoundEvents.GENERIC_EAT,.35F,.75F+random.nextFloat()*.15F);
-        stack.shrink(1);
-        if(stack.isEmpty())entity.discard();
+        if(stack.getCount()==1)entity.discard();
+        else entity.setItem(stack.copyWithCount(stack.getCount()-1));
     }
     private boolean eligible(Player player){return player!=null&&player.isAlive()&&!player.isCreative()&&!player.isSpectator()&&player.level()==level()&&canAttack(player);}
     private boolean holdsFood(Player player){return isFood(player.getMainHandItem())||isFood(player.getOffhandItem());}
@@ -196,21 +197,22 @@ public final class GooseEntity extends Animal {
         public void stop(){navigation.stop();neighbor=null;}
     }
     private final class PeckFoodGoal extends Goal {
+        private static final int RANGE=8;
         private ItemEntity food;private int remaining,cooldown,peckTicks,nextPath;
         PeckFoodGoal(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
         public boolean canUse(){
             if(cooldown>0){cooldown--;return false;}
             if(behavior()!=Behavior.CALM||tickCount%10!=0)return false;
-            food=level().getEntitiesOfClass(ItemEntity.class,getBoundingBox().inflate(8),GooseEntity.this::peckable).stream().min(Comparator.comparingDouble(GooseEntity.this::distanceToSqr)).orElse(null);
+            food=level().getEntitiesOfClass(ItemEntity.class,getBoundingBox().inflate(RANGE),item->peckable(item)&&distanceToSqr(item)<=RANGE*RANGE).stream().min(Comparator.comparingDouble(GooseEntity.this::distanceToSqr)).orElse(null);
             return food!=null;
         }
         public void start(){remaining=160;peckTicks=0;nextPath=0;navigation.moveTo(food,1);}
-        public boolean canContinueToUse(){return behavior()==Behavior.CALM&&food!=null&&peckable(food)&&distanceToSqr(food)<=36&&--remaining>0;}
+        public boolean canContinueToUse(){return behavior()==Behavior.CALM&&food!=null&&peckable(food)&&distanceToSqr(food)<=RANGE*RANGE&&--remaining>0;}
         public boolean requiresUpdateEveryTick(){return true;}
         public void tick(){
             if(food==null)return;
             getLookControl().setLookAt(food,30,30);
-            if(distanceToSqr(food)>2.25){if(--nextPath<=0){navigation.moveTo(food,1);nextPath=20;}return;}
+            if(distanceToSqr(food)>2.25){peckTicks=0;if(--nextPath<=0){navigation.moveTo(food,1);nextPath=20;}return;}
             navigation.stop();
             if(++peckTicks<8)return;
             eatPeckable(food);food=null;cooldown=40+random.nextInt(40);

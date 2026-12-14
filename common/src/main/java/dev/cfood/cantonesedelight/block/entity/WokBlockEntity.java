@@ -278,6 +278,7 @@ public final class WokBlockEntity extends BlockEntity {
         }else if(batchParameters!=null&&(phase==Phase.STAGE_1||phase==Phase.STAGE_2)
                 &&reservedOil==batchParameters.chargesPerBatch()&&!ingredients.isEmpty()){
             selfHeated=true;
+            setChanged();
         }else return false;
         held.hurtAndBreak(fire>=2?1:2,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
         level.playSound(null,worldPosition,SoundEvents.FLINTANDSTEEL_USE,SoundSource.BLOCKS,.9F,1.1F);
@@ -304,7 +305,10 @@ public final class WokBlockEntity extends BlockEntity {
         }
         if(wok.phase==Phase.IDLE&&wok.ingredients.isEmpty())return;
         boolean external=WokHeat.present(level,pos);
-        if(wok.batchParameters!=null&&(wok.phase==Phase.STAGE_1||wok.phase==Phase.STAGE_2)&&external)wok.externalHeatSeen=true;
+        if(external&&!wok.externalHeatSeen&&wok.batchParameters!=null&&(wok.phase==Phase.STAGE_1||wok.phase==Phase.STAGE_2)){
+            wok.externalHeatSeen=true;
+            wok.setChanged();
+        }
         boolean heated=external||wok.selfHeated;
         if(!heated)return;
         if(wok.phase==Phase.IDLE){
@@ -441,7 +445,10 @@ public final class WokBlockEntity extends BlockEntity {
         batchParameters=tag.contains("BatchParameters",Tag.TAG_COMPOUND)?WokParameters.load(tag.getCompound("BatchParameters")):null;
         reservedOil=Math.max(0,tag.getInt("ReservedOil"));result=ItemStack.parseOptional(lookup,tag.getCompound("Result"));
         remainders.clear();for(var entry:tag.getList("Remainders",Tag.TAG_COMPOUND))ItemStack.parse(lookup,entry).ifPresent(remainders::add);
-        selfHeated=tag.getBoolean("SelfHeated");externalHeatSeen=tag.getBoolean("ExternalHeatSeen");bonusPortion=tag.getBoolean("BonusPortion");
+        selfHeated=tag.getBoolean("SelfHeated");
+        // Only a known, exclusively self-heated batch qualifies after a reload.
+        externalHeatSeen=!selfHeated||!tag.contains("ExternalHeatSeen",Tag.TAG_BYTE)||tag.getBoolean("ExternalHeatSeen");
+        bonusPortion=tag.getBoolean("BonusPortion");
         boolean terminal=phase==Phase.DONE||phase==Phase.OVERCOOKING;
         boolean active=phase==Phase.STAGE_1||phase==Phase.STAGE_2;
         boolean validActive=batchParameters!=null&&phaseDurationTicks==(phase==Phase.STAGE_1?batchParameters.stageOneTicks():batchParameters.stageTwoTicks())
@@ -463,7 +470,7 @@ public final class WokBlockEntity extends BlockEntity {
             resetBatch();ingredients.addAll(physical);
         }else if(terminal){reservedOil=0;remainders.clear();}
         if(batchParameters==null||phase==Phase.IDLE||phase==Phase.BURNT){selfHeated=false;externalHeatSeen=false;bonusPortion=false;}
-        else{externalHeatSeen&=selfHeated;bonusPortion&=stageTwoStirred;}
+        else bonusPortion&=stageTwoStirred;
         firstStageMismatch=false;checkedSetup=checkedRecipes=null;
         contentsReleased=false;removalOil=0;
         // Client updates arrive through loadAdditional. Never expose live inventory to the renderer.

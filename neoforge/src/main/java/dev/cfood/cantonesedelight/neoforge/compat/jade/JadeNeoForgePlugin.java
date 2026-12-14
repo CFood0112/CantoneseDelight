@@ -1,4 +1,6 @@
-package dev.cfood.cantonesedelight.compat.jade;
+package dev.cfood.cantonesedelight.neoforge.compat.jade;
+
+import dev.cfood.cantonesedelight.compat.jade.CantoneseJadePlugin;
 
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;

@@ -15,6 +15,8 @@ public final class CantoneseDelightFabric implements ModInitializer {
         CantoneseDelight.init(() -> new net.minecraft.world.item.SpawnEggItem(
             dev.cfood.cantonesedelight.registry.ModEntities.GOOSE.get(),
             0xF3F0E4, 0xE49030, new net.minecraft.world.item.Item.Properties()));
+        net.minecraft.world.level.block.DispenserBlock.registerProjectileBehavior(
+            dev.cfood.cantonesedelight.registry.ModItems.GOOSE_EGG.get());
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register(dev.cfood.cantonesedelight.block.PairedBlocks::checkChunk);
         ItemStorage.SIDED.registerForBlockEntity((oven,side)->Storage.empty(),ModBlockEntities.ROASTING_OVEN.get());
         ItemStorage.SIDED.registerForBlockEntity((press,side)->InventoryStorage.of(press,side==null?Direction.UP:side),ModBlockEntities.OIL_PRESS.get());

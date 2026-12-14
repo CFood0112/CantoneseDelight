@@ -33,8 +33,12 @@ final class ManualOilPressJade {
             // While pressing, the active batch sits in escrow; merge it with anything still in the visible slots.
             writeOverview(tag, "Source", merge(press.getItem(0), press.lockedSource()), accessor);
             writeOverview(tag, "Bottle", merge(press.getItem(1), press.lockedBottle()), accessor);
-            writeOverview(tag, "Oil", merge(press.getItem(2), press.lockedOil()), accessor);
-            writeOverview(tag, "Meal", merge(press.getItem(3), press.lockedMeal()), accessor);
+            writeOverview(tag, "Oil", press.getItem(2), accessor);
+            writeOverview(tag, "Meal", press.getItem(3), accessor);
+            if (press.isProcessing()) {
+                writeOverview(tag, "PendingOil", press.lockedOil(), accessor);
+                writeOverview(tag, "PendingMeal", press.lockedMeal(), accessor);
+            }
             serverData.put(JadeData.ROOT, tag);
         }
 
@@ -83,6 +87,8 @@ final class ManualOilPressJade {
             addOverview(tooltip, accessor, data, "Bottle", "gui.cantonesedelight.oil_press.bottle");
             addOverview(tooltip, accessor, data, "Oil", "gui.cantonesedelight.oil_press.oil");
             addOverview(tooltip, accessor, data, "Meal", "gui.cantonesedelight.oil_press.meal");
+            addOverview(tooltip, accessor, data, "PendingOil", "jade.cantonesedelight.oil_press.pending_oil");
+            addOverview(tooltip, accessor, data, "PendingMeal", "jade.cantonesedelight.oil_press.pending_meal");
         }
 
         private static void addOverview(ITooltip tooltip, BlockAccessor accessor, CompoundTag data, String key, String labelKey) {

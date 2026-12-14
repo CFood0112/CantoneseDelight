@@ -401,6 +401,8 @@
     "jade.cantonesedelight.oil_press.phase.idle":  "閒置",
     "jade.cantonesedelight.oil_press.phase.pressing":  "榨緊",
     "jade.cantonesedelight.oil_press.progress":  "進度：%s%%（仲有 %s 秒）",
+    "jade.cantonesedelight.oil_press.pending_oil":  "預計出油",
+    "jade.cantonesedelight.oil_press.pending_meal":  "預計豆粕",
     "jade.cantonesedelight.oil_press.entry":  "%s：%s",
     "jade.cantonesedelight.sausage.progress":  "晾曬進度：%s / %s",
     "jade.cantonesedelight.sausage.age":  "晾曬階段：%s/3",

@@ -17,6 +17,9 @@ public final class CantoneseDelightNeoForge {
         CantoneseDelight.init(() -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
             dev.cfood.cantonesedelight.registry.ModEntities.GOOSE,
             0xF3F0E4, 0xE49030, new net.minecraft.world.item.Item.Properties()));
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) ->
+            event.enqueueWork(() -> net.minecraft.world.level.block.DispenserBlock.registerProjectileBehavior(
+                dev.cfood.cantonesedelight.registry.ModItems.GOOSE_EGG.get())));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.ChunkEvent.Load event)->{
             if(event.getLevel() instanceof net.minecraft.server.level.ServerLevel level&&event.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk chunk)
                 dev.cfood.cantonesedelight.block.PairedBlocks.checkChunk(level,chunk);

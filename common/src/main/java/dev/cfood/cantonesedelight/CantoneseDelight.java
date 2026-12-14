@@ -19,7 +19,6 @@ public final class CantoneseDelight {
         ModBlocks.register();
         dev.cfood.cantonesedelight.registry.ModEntities.register();
         ModItems.register(gooseEgg);
-        net.minecraft.world.level.block.DispenserBlock.registerProjectileBehavior(ModItems.GOOSE_EGG.get());
         dev.cfood.cantonesedelight.registry.ModCreativeTabs.register();
         dev.cfood.cantonesedelight.registry.ModVillagers.register();
         dev.cfood.cantonesedelight.registry.ModBlockEntities.register();

@@ -163,7 +163,7 @@ public final class CookbookStudy {
         if (player != null) learn(player, DISHES.get(id));
         else {
             var pending = pending(server);
-            if (pending.entries.computeIfAbsent(cook, key -> new HashSet<>()).add(DISHES.get(id))) pending.setDirty();
+            if (pending.entries.computeIfAbsent(cook, key -> new LinkedHashSet<>()).add(DISHES.get(id))) pending.setDirty();
         }
     }
 
@@ -198,7 +198,7 @@ public final class CookbookStudy {
                 var entry = (CompoundTag) row;
                 String dish = entry.getString("Dish");
                 if (entry.hasUUID("Cook") && DISHES.contains(dish))
-                    data.entries.computeIfAbsent(entry.getUUID("Cook"), key -> new HashSet<>()).add(dish);
+                    data.entries.computeIfAbsent(entry.getUUID("Cook"), key -> new LinkedHashSet<>()).add(dish);
             }
             return data;
         }
