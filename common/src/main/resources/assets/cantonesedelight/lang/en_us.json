@@ -396,7 +396,6 @@
     "jade.cantonesedelight.crock.phase.ready":  "Ready to collect",
     "jade.cantonesedelight.crock.time":  "Time left: %s d / %s d",
     "jade.cantonesedelight.crock.time_remaining":  "Time left: %s d",
-    "jade.cantonesedelight.crock.water":  "Water: %s/1",
     "jade.cantonesedelight.oil_press.phase":  "State: %s",
     "jade.cantonesedelight.oil_press.phase.idle":  "Idle",
     "jade.cantonesedelight.oil_press.phase.pressing":  "Pressing",

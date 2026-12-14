@@ -396,7 +396,6 @@
     "jade.cantonesedelight.crock.phase.ready":  "可以开坛取用",
     "jade.cantonesedelight.crock.time":  "剩余时间：%s 天 / %s 天",
     "jade.cantonesedelight.crock.time_remaining":  "剩余时间：%s 天",
-    "jade.cantonesedelight.crock.water":  "水量：%s/1",
     "jade.cantonesedelight.oil_press.phase":  "状态：%s",
     "jade.cantonesedelight.oil_press.phase.idle":  "空闲",
     "jade.cantonesedelight.oil_press.phase.pressing":  "压榨中",

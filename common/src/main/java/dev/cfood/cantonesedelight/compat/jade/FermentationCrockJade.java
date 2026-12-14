@@ -5,13 +5,17 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IComponentProvider;
 import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
+import java.util.ArrayList;
 
-/** Fermentation Crock: stage, remaining/total time, contents, water and output. */
+/** Fermentation Crock: stage, remaining/total time, contents (water shown as a water bottle) and output. */
 final class FermentationCrockJade {
     private FermentationCrockJade() {}
     static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath("cantonesedelight", "fermentation_crock");
@@ -28,8 +32,9 @@ final class FermentationCrockJade {
             tag.putString("Stage", crock.stage().name());
             tag.putInt("Remaining", crock.remainingTicks());
             tag.putInt("Duration", crock.duration());
-            tag.putInt("Water", crock.waterCharge());
-            JadeData.writeStacks(tag, "Inputs", crock.ingredients(), accessor);
+            var contents = new ArrayList<>(crock.ingredients());
+            if (crock.waterCharge() > 0) contents.add(PotionContents.createItemStack(Items.POTION, Potions.WATER));
+            JadeData.writeStacks(tag, "Inputs", contents, accessor);
             JadeData.writeResult(tag, JadeData.viewer(accessor), crock.pendingResult(), accessor);
             serverData.put(JadeData.ROOT, tag);
         }
@@ -67,7 +72,6 @@ final class FermentationCrockJade {
                     tooltip.add(Component.translatable("jade.cantonesedelight.contents"));
                     JadeData.appendItems(tooltip, inputs, MAX_CONTENT_ICONS);
                 }
-                tooltip.add(Component.translatable("jade.cantonesedelight.crock.water", data.getInt("Water")));
             }
         }
 
