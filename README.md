@@ -57,7 +57,7 @@
 - **渐进式学菜与自由探索**：不锁配方，既可通过杂货商与探险收集「泛黄食谱残页」研读，也能照着口诀亲手做菜自动领悟；学齐名菜后《残破的食谱》自动蜕变为附魔金辉《食神食谱》并解锁个人**厨艺记录**页。
 - **食谱便签钉选 HUD**：在详情页固定便签，游戏内及容器界面左上角悬浮岭南宣纸清单并实时标绿勾 `✓`，彻底告别做菜中途反复翻书。
 - **重构的 22 节点独立进度页**：按厨具与成长路线排布，内含趣味彩蛋与双终极挑战。
-- **完整三语 & 强烈推荐搭配 Jade / JEI**：内置 `zh_cn` / `zh_hk` / `en_us` 完整词条；安装 **Jade** 可直接准星查看全 7 种厨具实时进度、油量/水量与状态，安装 **JEI** 自动展示全部厨具配方（未安装均零报错独立运行）。
+- **完整三语 & 强烈推荐搭配 Jade / JEI**：内置 `zh_cn` / `zh_hk` / `en_us` 完整词条；安装 **Jade** 可直接准星查看全部 7 类设备（6 大厨具与悬挂腊肠）的实时进度、油量/水量与状态，安装 **JEI** 自动展示全部厨具配方（未安装均零报错独立运行）。
 
 ---
 
@@ -79,8 +79,8 @@
 
 | 加载器 | Minecraft | 前置依赖（必需） | 推荐搭配（可选） |
 | :--- | :--- | :--- | :--- |
-| **Fabric** | `1.21.1` | Fabric Loader `>=0.16.0` · Fabric API · Architectury API `>=13.0.0` · **Farmer's Delight Refabricated** (`>=1.21.1-3.3.6`) | **Jade** (`1.21.1`) · **JEI** (`1.21.1`) |
-| **NeoForge** | `1.21.1` | NeoForge `>=21.1.0` · Architectury API `>=13.0.0` · **Farmer's Delight** (`>=1.3.4`) | **Jade** (`1.21.1`) · **JEI** (`1.21.1`) |
+| **Fabric** | `1.21.1` | Fabric Loader `>=0.20.1` · Fabric API `>=0.116.17+1.21.1` · Architectury API `>=13.0.11` · **Farmer's Delight Refabricated** (`>=1.21.1-3.3.6`) | **Jade** (`1.21.1`) · **JEI** (`1.21.1`) |
+| **NeoForge** | `1.21.1` | NeoForge `>=21.1.265` · Architectury API `>=13.0.11` · **Farmer's Delight** (`>=1.3.4`) | **Jade** (`1.21.1`) · **JEI** (`1.21.1`) |
 
 ---
 
@@ -114,8 +114,8 @@
 - **JDK**: Java 21（构建验证使用 Amazon Corretto `21.0.5`）
 - **架构**: Architectury `13.0.11` · Fabric (`0.20.1` / API `0.116.17+1.21.1`) · NeoForge (`21.1.265`) · Gradle `9.5.0`
 - **构建产物（分发时请排除 `-dev` 与 `-sources`）**:
-  - `fabric/build/libs/cantonesedelight-fabric-1.0.1.jar`
-  - `neoforge/build/libs/cantonesedelight-neoforge-1.0.1.jar`
+  - `fabric/build/libs/cantonesedelight-fabric-1.2.0.jar`
+  - `neoforge/build/libs/cantonesedelight-neoforge-1.2.0.jar`
 
 ```bash
 # 设置 JAVA_HOME 指向 JDK 21 后执行严格生产构建
