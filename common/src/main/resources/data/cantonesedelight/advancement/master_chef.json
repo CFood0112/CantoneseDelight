@@ -1,0 +1,86 @@
+{
+  "parent": "cantonesedelight:root",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:cantonese_cookbook"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.master_chef.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.master_chef.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "beef_chow_fun": {
+      "trigger": "minecraft:impossible"
+    },
+    "cantonese_sausage_claypot_rice": {
+      "trigger": "minecraft:impossible"
+    },
+    "char_siu": {
+      "trigger": "minecraft:impossible"
+    },
+    "crispy_roast_pork": {
+      "trigger": "minecraft:impossible"
+    },
+    "fermented_bean_curd_chicken": {
+      "trigger": "minecraft:impossible"
+    },
+    "fermented_bean_curd_water_spinach": {
+      "trigger": "minecraft:impossible"
+    },
+    "garlic_vermicelli_shrimp_claypot": {
+      "trigger": "minecraft:impossible"
+    },
+    "ginger_scallion_beef": {
+      "trigger": "minecraft:impossible"
+    },
+    "hakka_stuffed_tofu_claypot": {
+      "trigger": "minecraft:impossible"
+    },
+    "pineapple_sweet_and_sour_pork": {
+      "trigger": "minecraft:impossible"
+    },
+    "roast_chicken": {
+      "trigger": "minecraft:impossible"
+    },
+    "roast_goose": {
+      "trigger": "minecraft:impossible"
+    },
+    "shrimp_congee": {
+      "trigger": "minecraft:impossible"
+    },
+    "shrimp_paste_water_spinach": {
+      "trigger": "minecraft:impossible"
+    },
+    "shrimp_scrambled_eggs": {
+      "trigger": "minecraft:impossible"
+    },
+    "sizzling_chicken_claypot": {
+      "trigger": "minecraft:impossible"
+    },
+    "soy_sauce_fried_noodles": {
+      "trigger": "minecraft:impossible"
+    },
+    "soy_sauce_shrimp": {
+      "trigger": "minecraft:impossible"
+    },
+    "steamed_egg_custard": {
+      "trigger": "minecraft:impossible"
+    },
+    "steamed_garlic_vermicelli_shrimp": {
+      "trigger": "minecraft:impossible"
+    },
+    "steamed_sea_bass": {
+      "trigger": "minecraft:impossible"
+    },
+    "stuffed_bell_pepper": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

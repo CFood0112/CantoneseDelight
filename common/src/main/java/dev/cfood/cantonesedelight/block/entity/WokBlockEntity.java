@@ -1,5 +1,7 @@
 package dev.cfood.cantonesedelight.block.entity;
 
+import dev.cfood.cantonesedelight.world.CookbookStudy;
+
 import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.recipe.RoastingFuel;
 import dev.cfood.cantonesedelight.registry.*;
@@ -245,6 +247,7 @@ public final class WokBlockEntity extends BlockEntity {
                 wok.remainders.clear();wok.ingredients.clear();wok.stageOneIngredientCount=0;wok.reservedOil=0;
                 wok.enter(Phase.DONE,wok.batchParameters.safeTicks());wok.sync();returns.forEach(wok::drop);wok.feedback(ModSounds.WOK_DISH_READY.get(),false);
                 if (wok.chef != null && !wok.result.is(ModItems.BURNT_MESS.get())) {
+                    CookbookStudy.finish(level, wok.chef, wok.result);
                     var cook = level.getServer().getPlayerList().getPlayer(wok.chef);
                     if (cook != null) awardWokHei(cook);
                 }
@@ -284,9 +287,10 @@ public final class WokBlockEntity extends BlockEntity {
     }
     private static boolean hasCookbook(ServerPlayer player){
         var book=ModItems.CANTONESE_COOKBOOK.get();
-        if(player.containerMenu!=null&&player.containerMenu.getCarried().is(book))return true;
+        var tattered=ModItems.TATTERED_COOKBOOK.get();
+        if(player.containerMenu!=null&&(player.containerMenu.getCarried().is(book)||player.containerMenu.getCarried().is(tattered)))return true;
         var inv=player.getInventory();
-        for(int i=0;i<inv.getContainerSize();i++)if(inv.getItem(i).is(book))return true;
+        for(int i=0;i<inv.getContainerSize();i++)if(inv.getItem(i).is(book)||inv.getItem(i).is(tattered))return true;
         return false;
     }
     private static void awardWokHei(ServerPlayer player) {

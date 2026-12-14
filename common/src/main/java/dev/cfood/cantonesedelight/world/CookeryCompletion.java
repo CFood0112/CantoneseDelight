@@ -22,7 +22,7 @@ public final class CookeryCompletion {
     private static final List<ResourceLocation> REQUIRED = List.of(
         "root", "first_seasonings", "sausage_master", "cookbook_in_hand",
         "wok_hei", "self_taught_chef", "burnt_taboo", "cantonese_steam",
-        "crispy_rice_essence", "siu_mei_chop", "dont_provoke_goose", "god_of_cookery"
+        "crispy_rice_essence", "siu_mei_chop", "dont_provoke_goose", "god_of_cookery", "master_chef"
     ).stream().map(path -> ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID, path)).toList();
 
     private CookeryCompletion() {}

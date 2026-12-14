@@ -28,7 +28,7 @@ public final class PinnedRecipeHud {
 
     public static void toggle(CookbookContent.Entry entry) {
         if (entry == null || isPinned(entry)) pinned = null;
-        else pinned = entry;
+        else if (CookbookKnowledge.accessible(entry)) pinned = entry;
     }
 
     public static void clear() {
@@ -43,6 +43,7 @@ public final class PinnedRecipeHud {
         var mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.screen != null || mc.player == null || mc.level == null) return;
 
+        if (!CookbookKnowledge.accessible(entry)) { clear(); return; }
         var font = mc.font;
         var groups = entry.groups().stream().filter(gr -> !gr.ingredients().isEmpty()).toList();
         if (groups.isEmpty()) return;

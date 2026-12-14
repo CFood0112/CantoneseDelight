@@ -17,7 +17,7 @@ import java.util.List;
 public final class ModCreativeTabs {
     private static final List<String> ORDERED_IDS = List.of(
         // 1. Cookbook, Cookware & Workstations
-        "cantonese_cookbook", "wok", "wok_spatula", "clay_pot", "steamer",
+        "tattered_cookbook", "cookbook_torn_page", "cantonese_cookbook", "wok", "wok_spatula", "clay_pot", "steamer",
         "roasting_oven", "fermentation_crock", "manual_oil_press", "grocery_shelf",
         // 2. Wok Dishes (8)
         "beef_chow_fun", "shrimp_scrambled_eggs", "pineapple_sweet_and_sour_pork", "soy_sauce_shrimp",

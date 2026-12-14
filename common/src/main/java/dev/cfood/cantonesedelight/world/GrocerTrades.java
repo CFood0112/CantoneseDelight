@@ -1,6 +1,7 @@
 package dev.cfood.cantonesedelight.world;
 
 import dev.cfood.cantonesedelight.registry.ModVillagers;
+import dev.cfood.cantonesedelight.registry.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerTrades;
@@ -9,7 +10,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.trading.*;
 import java.util.*;
 
-/** Gate 12.1 Owner-frozen sales; no Expert/Master additions, bulk discounts or buybacks in V1. */
+/** Fixed seasoning listings plus a starter barter and level-scaled page stock. */
 public final class GrocerTrades {
     private static final Map<Product,VillagerTrades.ItemListing> registeredSales=new LinkedHashMap<>();
     public enum Tier {
@@ -26,7 +27,7 @@ public final class GrocerTrades {
     private static Product product(Tier tier,String id){return new Product(tier,NaturalAcquisition.id(id));}
     public static final List<Product> PRODUCTS=List.of(
         product(Tier.NOVICE,"salt"),product(Tier.NOVICE,"white_vinegar"),product(Tier.NOVICE,"soy_sauce"),
-        product(Tier.APPRENTICE,"oyster_sauce"),product(Tier.APPRENTICE,"fermented_bean_curd"),product(Tier.APPRENTICE,"cantonese_cookbook"),
+        product(Tier.APPRENTICE,"oyster_sauce"),product(Tier.APPRENTICE,"fermented_bean_curd"),
         product(Tier.JOURNEYMAN,"maltose"),product(Tier.JOURNEYMAN,"shrimp_paste"),product(Tier.JOURNEYMAN,"five_spice_powder"));
     private static final Map<ResourceLocation,SaleTerms> APPROVED_TERMS=Map.of(
         NaturalAcquisition.id("salt"),new SaleTerms(1,4,16,1,.05F),
@@ -34,7 +35,6 @@ public final class GrocerTrades {
         NaturalAcquisition.id("soy_sauce"),new SaleTerms(2,1,12,1,.05F),
         NaturalAcquisition.id("oyster_sauce"),new SaleTerms(2,1,10,5,.05F),
         NaturalAcquisition.id("fermented_bean_curd"),new SaleTerms(2,1,10,5,.05F),
-        NaturalAcquisition.id("cantonese_cookbook"),new SaleTerms(6,1,4,10,.05F),
         NaturalAcquisition.id("maltose"),new SaleTerms(2,1,8,10,.05F),
         NaturalAcquisition.id("shrimp_paste"),new SaleTerms(3,1,8,10,.05F),
         NaturalAcquisition.id("five_spice_powder"),new SaleTerms(2,1,8,10,.05F));
@@ -64,13 +64,37 @@ public final class GrocerTrades {
     /** Include every approved reached-tier good, bypassing Vanilla's two-random-candidates limit. */
     public static void append(Villager villager,MerchantOffers offers){
         if(villager.level().isClientSide||villager.getVillagerData().getProfession()!=ModVillagers.GROCER.get())return;
+        offers.removeIf(o -> o.getResult().is(ModItems.CANTONESE_COOKBOOK.get())
+            && o.getBaseCostA().is(Items.EMERALD) && o.getBaseCostA().getCount()==6
+            && o.getCostB().isEmpty() && o.getMaxUses()==4 && o.getXp()==10);
         var existing=new HashSet<Item>();
         for(var offer:offers)existing.add(offer.getResult().getItem());
         int level=villager.getVillagerData().getLevel();
+        if (!existing.contains(ModItems.TATTERED_COOKBOOK.get())) {
+            offers.add(new MerchantOffer(new ItemCost(Items.PAPER, 3), Optional.of(new ItemCost(ModItems.SOYBEAN.get(), 5)),
+                new ItemStack(ModItems.TATTERED_COOKBOOK.get()), 4, 2, 0F));
+        }
+        int stock = 2 * level;
+        if (!existing.contains(ModItems.COOKBOOK_TORN_PAGE.get())) {
+            offers.add(pageOffer(0, stock));
+        } else {
+            for (int i = 0; i < offers.size(); i++) {
+                var sale = offers.get(i);
+                if (sale.getResult().is(ModItems.COOKBOOK_TORN_PAGE.get()) && sale.getMaxUses() < stock
+                        && sale.getBaseCostA().is(Items.EMERALD) && sale.getBaseCostA().getCount() == 3 && sale.getCostB().isEmpty()) {
+                    offers.set(i, pageOffer(sale.getUses(), stock));
+                    break;
+                }
+            }
+        }
         registeredSales.forEach((product,listing)->{
             if(product.tier().level<=level&&existing.add(BuiltInRegistries.ITEM.get(product.item())))
                 offers.add(listing.getOffer(villager,villager.getRandom()));
         });
+    }
+    private static MerchantOffer pageOffer(int used, int stock) {
+        return new MerchantOffer(new ItemCost(Items.EMERALD, 3), Optional.empty(),
+            new ItemStack(ModItems.COOKBOOK_TORN_PAGE.get()), used, stock, 5, 0F);
     }
     private GrocerTrades(){}
 }

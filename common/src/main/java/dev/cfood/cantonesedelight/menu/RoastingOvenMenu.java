@@ -18,6 +18,11 @@ public final class RoastingOvenMenu extends AbstractContainerMenu {
         for(int i=0;i<6;i++){
             final int n=i;
             addSlot(new Slot(container,i,i<3?44:116,31+i%3*24){
+                @Override public void set(ItemStack stack) {
+                    super.set(stack);
+                    if (n < 3 && !stack.isEmpty() && container instanceof RoastingOvenBlockEntity oven && getItem() == stack)
+                        oven.placedBy(n, inventory.player.getUUID());
+                }
                 @Override public int getMaxStackSize(){return 1;}
                 @Override public int getMaxStackSize(ItemStack stack){return 1;}
                 @Override public boolean mayPlace(ItemStack stack){return n<3&&RoastingOvenBlockEntity.recipe(inventory.player.level(),stack)!=null;}

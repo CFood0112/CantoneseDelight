@@ -11,16 +11,22 @@ import java.util.Objects;
 
 /** Dedicated-safe item: the callback is installed exclusively by existing client initialization. */
 public final class CantoneseCookbookItem extends Item {
-    private static Runnable clientOpener=()->{};
-    public CantoneseCookbookItem(Properties properties){super(properties);}
-    @Override public boolean isFoil(ItemStack stack){return true;}
-    @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> tooltip,TooltipFlag flag){
-        tooltip.add(Component.translatable("tooltip.cantonesedelight.cantonese_cookbook").withStyle(ChatFormatting.GOLD,ChatFormatting.ITALIC));
+    private static java.util.function.Consumer<Boolean> clientOpener = tattered -> {};
+    private final boolean tattered;
+    public CantoneseCookbookItem(Properties properties){this(properties, false);}
+    public CantoneseCookbookItem(Properties properties, boolean tattered){super(properties);this.tattered=tattered;}
+    @Override public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity owner, int slot, boolean selected) {
+        if (tattered && owner instanceof net.minecraft.server.level.ServerPlayer player && player.tickCount % 20 == 0)
+            dev.cfood.cantonesedelight.world.CookbookStudy.upgrade(player);
     }
-    public static void setClientOpener(Runnable opener){clientOpener=Objects.requireNonNull(opener);}
+    @Override public boolean isFoil(ItemStack stack){return !tattered;}
+    @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> tooltip,TooltipFlag flag){
+        tooltip.add(Component.translatable(tattered ? "tooltip.cantonesedelight.tattered_cookbook" : "tooltip.cantonesedelight.cantonese_cookbook").withStyle(ChatFormatting.GOLD,ChatFormatting.ITALIC));
+    }
+    public static void setClientOpener(java.util.function.Consumer<Boolean> opener){clientOpener=Objects.requireNonNull(opener);}
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
         var stack=player.getItemInHand(hand);
-        if(level.isClientSide)clientOpener.run();
+        if(level.isClientSide)clientOpener.accept(tattered);
         return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
     }
 }

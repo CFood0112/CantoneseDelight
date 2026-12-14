@@ -93,6 +93,8 @@ public final class ModItems {
     public static final RegistrySupplier<Item> RAW_CHAR_SIU = plain("raw_char_siu");
     public static final RegistrySupplier<Item> CRISPY_RICE = add("crispy_rice",()->new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(.6F).build())));
     public static final RegistrySupplier<Item> BURNT_MESS = add("burnt_mess", () -> new BurntMessItem(new Item.Properties()));
+    public static final RegistrySupplier<Item> TATTERED_COOKBOOK = add("tattered_cookbook", () -> new dev.cfood.cantonesedelight.item.CantoneseCookbookItem(new Item.Properties().stacksTo(1), true));
+    public static final RegistrySupplier<Item> COOKBOOK_TORN_PAGE = add("cookbook_torn_page", () -> new dev.cfood.cantonesedelight.item.CookbookPageItem(new Item.Properties()));
     public static final RegistrySupplier<Item> CANTONESE_COOKBOOK = add("cantonese_cookbook", () -> new dev.cfood.cantonesedelight.item.CantoneseCookbookItem(new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> WOK_SPATULA = add("wok_spatula", () -> new Item(new Item.Properties().durability(256)) {
         @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {

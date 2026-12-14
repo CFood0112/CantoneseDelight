@@ -21,7 +21,10 @@
       "conditions": {
         "items": [
           {
-            "items": "cantonesedelight:cantonese_cookbook"
+            "items": [
+              "cantonesedelight:cantonese_cookbook",
+              "cantonesedelight:tattered_cookbook"
+            ]
           }
         ]
       }

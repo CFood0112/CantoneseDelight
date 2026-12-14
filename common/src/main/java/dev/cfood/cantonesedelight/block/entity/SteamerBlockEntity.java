@@ -1,5 +1,7 @@
 package dev.cfood.cantonesedelight.block.entity;
 
+import dev.cfood.cantonesedelight.world.CookbookStudy;
+
 import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.block.SteamerBlock;
 import dev.cfood.cantonesedelight.menu.SteamerMenu;
@@ -53,6 +55,10 @@ public final class SteamerBlockEntity extends BlockEntity implements MenuProvide
         private ResourceLocation recipeId;
         private int progress,duration;
         private boolean locked;
+        private java.util.UUID cook;
+        public void placedBy(java.util.UUID player) {
+            if (!locked) { cook = player; setChanged(); }
+        }
         public SteamerBlockEntity owner(){return SteamerBlockEntity.this;}
         public int progress(){return progress;}
         public int duration(){return duration;}
@@ -87,29 +93,36 @@ public final class SteamerBlockEntity extends BlockEntity implements MenuProvide
                     var r=SteamerWater.remainder(reserved.get(i));items.set(i,r.isEmpty()?ItemStack.EMPTY:r.copyWithCount(1));
                     if(r.getCount()>1)Containers.dropItemStack(level,worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5,r.copyWithCount(r.getCount()-1));
                 }
-                items.set(6,result.copy());locked=false;progress=duration=0;recipeId=null;result=ItemStack.EMPTY;reserved.clear();
+                items.set(6,result.copy());
+                CookbookStudy.finish(level, cook, result);
+                cook=null;
+                locked=false;progress=duration=0;recipeId=null;result=ItemStack.EMPTY;reserved.clear();
             }setChanged();
         }
         public ItemStack getItem(int slot){return locked&&slot<6?items.get(slot).copy():items.get(slot);}
-        public ItemStack removeItem(int slot,int count){if(locked&&slot<6)return ItemStack.EMPTY;var s=ContainerHelper.removeItem(items,slot,count);if(!s.isEmpty())setChanged();return s;}
-        public ItemStack removeItemNoUpdate(int slot){if(locked&&slot<6)return ItemStack.EMPTY;var s=ContainerHelper.takeItem(items,slot);if(!s.isEmpty())setChanged();return s;}
+        public ItemStack removeItem(int slot,int count){if(locked&&slot<6)return ItemStack.EMPTY;var s=ContainerHelper.removeItem(items,slot,count);if(!s.isEmpty()){if(slot<6)cook=null;setChanged();}return s;}
+        public ItemStack removeItemNoUpdate(int slot){if(locked&&slot<6)return ItemStack.EMPTY;var s=ContainerHelper.takeItem(items,slot);if(!s.isEmpty()){if(slot<6)cook=null;setChanged();}return s;}
         public void setItem(int slot,ItemStack stack){
             if(locked&&slot<6)return;
             if(!stack.isEmpty()){
                 if(stack.getCount()>1)return;
                 if(slot==6&&(!ItemStack.isSameItemSameComponents(stack,items.get(slot))||stack.getCount()>items.get(slot).getCount()))return;
                 if(slot==7&&SteamerWater.charge(stack)==0)return;
-            }items.set(slot,stack);setChanged();
+            }
+            if(slot<6) cook=null;
+            items.set(slot,stack);setChanged();
         }
         public boolean canPlaceItem(int slot,ItemStack stack){return slot<6?!locked:slot==7&&SteamerWater.charge(stack)>0;}
         private void save(CompoundTag t,HolderLookup.Provider lookup){
             ContainerHelper.saveAllItems(t,items,lookup);
+            if(cook!=null)t.putUUID("Cook",cook);
             if(!locked)return;
             t.putInt("Progress",progress);t.putInt("Duration",duration);t.putString("Recipe",recipeId.toString());
             t.put("Result",result.save(lookup));
             t.put("Reserved",ContainerHelper.saveAllItems(new CompoundTag(),reserved,lookup));
         }
         private void load(CompoundTag t,HolderLookup.Provider lookup){
+            cook=t.hasUUID("Cook")?t.getUUID("Cook"):null;
             noMatch=false;matchedGeneration=null;items.clear();ContainerHelper.loadAllItems(t,items,lookup);
             reserved.clear();ContainerHelper.loadAllItems(t.getCompound("Reserved"),reserved,lookup);
             duration=t.getInt("Duration");progress=t.getInt("Progress");

@@ -27,7 +27,9 @@ public final class CookbookScreen extends Screen {
     private ItemStack hovered=ItemStack.EMPTY;
     private boolean alternatives;
     private record Section(String titleKey,List<IngredientNote> ingredients,String noteKey){}
-    public CookbookScreen(){this(CookbookContent.release(Objects.requireNonNull(Minecraft.getInstance().level).getRecipeManager(),Minecraft.getInstance().level.registryAccess()));}
+    private boolean tattered;
+    public CookbookScreen(){this(false);}
+    public CookbookScreen(boolean tattered){this(CookbookContent.release(Objects.requireNonNull(Minecraft.getInstance().level).getRecipeManager(),Minecraft.getInstance().level.registryAccess()));this.tattered=tattered;}
     public CookbookScreen(CookbookContent content){super(text("title"));this.content=Objects.requireNonNull(content);}
     private static Component text(String key){return Component.translatable("cookbook.cantonesedelight."+key);}
     public View view(){return view;}
@@ -71,7 +73,9 @@ public final class CookbookScreen extends Screen {
             }
         }
     }
+    private boolean locked(){return tattered && entry!=null && !CookbookKnowledge.learned(entry);}
     private List<Section> sections(){
+        if(locked())return List.of();
         var result=new ArrayList<Section>();
         for(var group:entry.groups()){
             if(group.ingredients().isEmpty())continue;
@@ -110,7 +114,7 @@ public final class CookbookScreen extends Screen {
         hovered=ItemStack.EMPTY;alternatives=false;
         if(view==View.HOME){
             drawHeader(g,title,left+4,y+26,pageWidth-8);
-            drawMedallion(g,left+pageWidth/2,y+76,new ItemStack(ModItems.CANTONESE_COOKBOOK.get()));
+            drawMedallion(g,left+pageWidth/2,y+76,new ItemStack(tattered?ModItems.TATTERED_COOKBOOK.get():ModItems.CANTONESE_COOKBOOK.get()));
             paragraph(g,text("intro"),left+4,y+106,pageWidth-8,bookHeight-136,INK);
             drawHeader(g,text("categories"),right+4,y+26,pageWidth-22);
         }else if(view==View.ENTRIES){
@@ -126,7 +130,7 @@ public final class CookbookScreen extends Screen {
             g.fill(left+4,y+114,left+pageWidth-4,y+115,RULE_COL);
             paragraph(g,Component.translatable(entry.descriptionKey()),left+4,y+120,pageWidth-8,bookHeight-168,INK);
             var sections=sections();
-            if(sections.isEmpty())paragraph(g,text("no_ingredients"),right+4,y+68,pageWidth-8,80,MUTED_INK);
+            if(sections.isEmpty())paragraph(g,text(locked()?"locked":"no_ingredients"),right+4,y+68,pageWidth-8,80,MUTED_INK);
             else{
                 var section=sections.get(detailPage);
                 drawHeader(g,Component.translatable(section.titleKey()),right+4,y+26,pageWidth-22);

@@ -1,5 +1,7 @@
 package dev.cfood.cantonesedelight.block.entity;
 
+import dev.cfood.cantonesedelight.world.CookbookStudy;
+
 import dev.cfood.cantonesedelight.block.RoastingOvenBlock;
 import dev.cfood.cantonesedelight.menu.RoastingOvenMenu;
 import dev.cfood.cantonesedelight.recipe.*;
@@ -87,7 +89,9 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
             oven.burnTime--;
             boolean completed=false;
             for(int i=0;i<3;i++)if(recipes[i]!=null&&++oven.progress[i]>=oven.duration[i]){
-                oven.items.set(i,ItemStack.EMPTY);oven.items.set(i+3,recipes[i].result().copy());oven.reset(i);recipes[i]=null;completed=true;
+                oven.items.set(i,ItemStack.EMPTY);oven.items.set(i+3,recipes[i].result().copy());
+                CookbookStudy.finish(level, oven.cooks[i], oven.items.get(i+3));
+                oven.reset(i);recipes[i]=null;completed=true;
             }
             oven.setChanged();
             if(completed)oven.sync();
@@ -98,7 +102,14 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     @Override public int getContainerSize(){return 7;}
     @Override public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}
     @Override public ItemStack getItem(int slot){return items.get(slot);}
-    private void reset(int slot){if(slot<3){progress[slot]=duration[slot]=0;laneRecipes[slot]=null;laneInputs[slot]=checkedInputs[slot]=ItemStack.EMPTY;cachedRecipes[slot]=null;}setChanged();}
+    private final java.util.UUID[] cooks = new java.util.UUID[3];
+    public void placedBy(int slot, java.util.UUID player) {
+        if (slot >= 0 && slot < 3 && !items.get(slot).isEmpty()) {
+            cooks[slot] = player;
+            setChanged();
+        }
+    }
+    private void reset(int slot){if(slot<3){cooks[slot]=null;progress[slot]=duration[slot]=0;laneRecipes[slot]=null;laneInputs[slot]=checkedInputs[slot]=ItemStack.EMPTY;cachedRecipes[slot]=null;}setChanged();}
     @Override public ItemStack removeItem(int slot,int count){var removed=ContainerHelper.removeItem(items,slot,count);if(!removed.isEmpty()){reset(slot);if(slot<6)sync();}return removed;}
     @Override public ItemStack removeItemNoUpdate(int slot){var removed=ContainerHelper.takeItem(items,slot);if(!removed.isEmpty()){reset(slot);if(slot<6)sync();}return removed;}
     @Override public void setItem(int slot,ItemStack stack){
@@ -112,7 +123,7 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     }
     @Override public boolean canPlaceItem(int slot,ItemStack stack){return slot<3?recipe(level,stack)!=null:slot==6&&RoastingFuel.duration(stack)>0;}
     @Override public boolean stillValid(Player player){return Container.stillValidBlockEntity(this,player);}
-    @Override public void clearContent(){items.clear();java.util.Arrays.fill(progress,0);java.util.Arrays.fill(duration,0);setChanged();sync();}
+    @Override public void clearContent(){java.util.Arrays.fill(cooks,null);items.clear();java.util.Arrays.fill(progress,0);java.util.Arrays.fill(duration,0);setChanged();sync();}
     @Override public int[] getSlotsForFace(Direction face){return new int[0];}
     @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction face){return false;}
     @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction face){return false;}
@@ -120,12 +131,16 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     @Override public Component getDisplayName(){return Component.translatable("block.cantonesedelight.roasting_oven");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return new RoastingOvenMenu(id,inventory,this,data);}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);
+        super.saveAdditional(tag,lookup);
+        for(int i=0;i<3;i++)if(cooks[i]!=null)tag.putUUID("Cook"+i,cooks[i]);
+        ContainerHelper.saveAllItems(tag,items,lookup);
         for(int i=0;i<3;i++)if(laneRecipes[i]!=null){tag.putString("Recipe"+i,laneRecipes[i].toString());tag.put("Input"+i,laneInputs[i].save(lookup));}
         tag.putIntArray("Progress",progress);tag.putIntArray("Duration",duration);tag.putInt("BurnTime",burnTime);tag.putInt("TotalBurnTime",totalBurnTime);
     }
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);
+        super.loadAdditional(tag,lookup);
+        for(int i=0;i<3;i++)cooks[i]=tag.hasUUID("Cook"+i)?tag.getUUID("Cook"+i):null;
+        items.clear();ContainerHelper.loadAllItems(tag,items,lookup);
         int[] p=tag.getIntArray("Progress"),d=tag.getIntArray("Duration");
         for(int i=0;i<3;i++){duration[i]=d.length>i?Math.max(0,d[i]):0;progress[i]=p.length>i?Math.clamp(p[i],0,duration[i]):0;}
         generation=null;

@@ -3,5 +3,6 @@
   "package": "dev.cfood.cantonesedelight.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["VillagerTradesMixin", "PoiTypesInvoker", "GrocerTradesMixin", "VillageFarmTemplateMixin", "LootPoolAccess", "LootTableAccess", "LootItemAccess", "BottleItemMixin", "SaltFurnaceMixin", "PairedBlockBreakMixin"],
+  "client": ["client.ClientAdvancementsAccess"],
   "injectors": {"defaultRequire": 1}
 }

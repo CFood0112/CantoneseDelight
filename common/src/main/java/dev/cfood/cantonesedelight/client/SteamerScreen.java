@@ -13,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -249,6 +248,10 @@ public final class SteamerScreen extends AbstractContainerScreen<SteamerMenu> {
         List<Component> lines = new ArrayList<>();
         lines.add(recipe.result().getHoverName().copy().withStyle(ChatFormatting.GOLD));
 
+        if (!CookbookKnowledge.accessible(recipe.result())) {
+            lines.add(Component.translatable("cookbook.cantonesedelight.locked").withStyle(ChatFormatting.GRAY));
+            return lines;
+        }
         int[] slotCounts = snapshotPlayerSlotCounts();
         int machineStart = menu.machineSlots();
         for (SteamingRecipe.Input input : recipe.ingredients()) {
@@ -359,42 +362,15 @@ public final class SteamerScreen extends AbstractContainerScreen<SteamerMenu> {
     }
 
     private boolean canCraftFromInventory(SteamingRecipe recipe) {
-        int[] counts = snapshotPlayerSlotCounts();
-        int machineStart = menu.machineSlots();
-        for (SteamingRecipe.Input input : recipe.ingredients()) {
-            if (takeMatchingSlot(input, counts, machineStart) < 0) {
-                return false;
-            }
-        }
-        return true;
+        return CookbookKnowledge.accessible(recipe.result()) && menu.plan(recipe)!=null;
     }
 
     private void tryAutoFill(SteamingRecipe recipe) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.gameMode == null) return;
-        if (!menu.getCarried().isEmpty()) return;
-
-        int layer = findFirstEmptyLayer();
-        if (layer < 0) return;
-
-        int[] counts = snapshotPlayerSlotCounts();
-        int machineStart = menu.machineSlots();
-        int[] sourceSlots = new int[recipe.ingredients().size()];
-        for (int i = 0; i < recipe.ingredients().size(); i++) {
-            int src = takeMatchingSlot(recipe.ingredients().get(i), counts, machineStart);
-            if (src < 0) return;
-            sourceSlots[i] = src;
-        }
-
-        for (int i = 0; i < sourceSlots.length; i++) {
-            int srcSlot = sourceSlots[i];
-            int dstSlot = layer * 7 + i;
-            mc.gameMode.handleInventoryMouseClick(menu.containerId, srcSlot, 0, ClickType.PICKUP, mc.player);
-            mc.gameMode.handleInventoryMouseClick(menu.containerId, dstSlot, 1, ClickType.PICKUP, mc.player);
-            if (!menu.getCarried().isEmpty()) {
-                mc.gameMode.handleInventoryMouseClick(menu.containerId, srcSlot, 0, ClickType.PICKUP, mc.player);
-            }
-        }
+        if (mc.player == null || mc.gameMode == null || !menu.getCarried().isEmpty()) return;
+        int id = dev.cfood.cantonesedelight.world.CookbookStudy.index(recipe.result());
+        if (id < 0 || findFirstEmptyLayer() < 0 || !canCraftFromInventory(recipe)) return;
+        mc.gameMode.handleInventoryButtonClick(menu.containerId, id);
         playClickSound();
     }
 

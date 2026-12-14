@@ -1,5 +1,7 @@
 package dev.cfood.cantonesedelight.block.entity;
 
+import dev.cfood.cantonesedelight.world.CookbookStudy;
+
 import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.block.ClayPotBlock;
 import dev.cfood.cantonesedelight.block.ClayPotBlock.Stage;
@@ -62,6 +64,7 @@ public final class ClayPotBlockEntity extends BlockEntity {
         changed();
     }
     private ResourceLocation recipeId;
+    private java.util.UUID cook;
     private ItemStack result=ItemStack.EMPTY;
     public ClayPotBlockEntity(BlockPos pos,BlockState state){super(ModBlockEntities.CLAY_POT.get(),pos,state);}
     public Stage stage(){return stage;}
@@ -101,17 +104,17 @@ public final class ClayPotBlockEntity extends BlockEntity {
             return;
         }
         if(held.isEmpty()){
-            if(player.isShiftKeyDown()&&!inputs.isEmpty()){give(player,inputs.removeLast());changed();}
+            if(player.isShiftKeyDown()&&!inputs.isEmpty()){give(player,inputs.removeLast());cook=null;changed();}
             else if(!inputs.isEmpty()&&!heated())player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.cantonesedelight.clay_pot.no_heat"),true);
             return;
         }
         int charge=SteamerWater.charge(held);
         if(charge>0){
             if(water==3)return;
-            boolean bucket=held.is(Items.WATER_BUCKET);water=bucket?3:water+1;held.shrink(1);give(player,new ItemStack(bucket?Items.BUCKET:Items.GLASS_BOTTLE));changed();sound(bucket?SoundEvents.BUCKET_EMPTY:SoundEvents.BOTTLE_EMPTY);return;
+            boolean bucket=held.is(Items.WATER_BUCKET);water=bucket?3:water+1;if(!inputs.isEmpty())cook=player.getUUID();held.shrink(1);give(player,new ItemStack(bucket?Items.BUCKET:Items.GLASS_BOTTLE));changed();sound(bucket?SoundEvents.BUCKET_EMPTY:SoundEvents.BOTTLE_EMPTY);return;
         }
         if(inputs.size()>=8||!accepts(held))return;
-        inputs.add(held.split(1));changed();sound(SoundEvents.ITEM_PICKUP);
+        inputs.add(held.split(1));cook=player.getUUID();changed();sound(SoundEvents.ITEM_PICKUP);
         if(!heated())player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.cantonesedelight.clay_pot.no_heat"),true);
     }
     private void give(Player p,ItemStack stack){if(!p.getInventory().add(stack))p.drop(stack,false);}
@@ -154,16 +157,18 @@ public final class ClayPotBlockEntity extends BlockEntity {
         pot.stage=Stage.COOKING;
         if(++pot.progress>=pot.duration){
             // State and remainder queue are cleared before emitting, so reload cannot run completion twice.
-            var returns=new ArrayList<>(pot.remainders);pot.remainders.clear();pot.inputs.clear();pot.stage=Stage.READY;pot.changed();returns.forEach(pot::drop);
+            var returns=new ArrayList<>(pot.remainders);pot.remainders.clear();pot.inputs.clear();pot.stage=Stage.READY;pot.changed();
+            CookbookStudy.finish(level, pot.cook, pot.result);
+            pot.cook=null;returns.forEach(pot::drop);
         }else pot.changed();
     }
     private void changed(){invalidateMatch();setChanged();if(level!=null&&!level.isClientSide&&getBlockState().getValue(ClayPotBlock.STAGE)!=stage)level.setBlock(worldPosition,getBlockState().setValue(ClayPotBlock.STAGE,stage),3);}
     private boolean validReady(){return servings>0&&!result.isEmpty()&&inputs.isEmpty();}
     private void cancelUnverifiedServing(){
         // Inputs are physical items. A contradictory result or remainder is only a prediction.
-        stage=Stage.IDLE;remainders.clear();result=ItemStack.EMPTY;recipeId=null;progress=duration=servings=batchTotal=alreadyServed=0;checkReadyOnLoad=false;crispy=false;
+        cook=null;stage=Stage.IDLE;remainders.clear();result=ItemStack.EMPTY;recipeId=null;progress=duration=servings=batchTotal=alreadyServed=0;checkReadyOnLoad=false;crispy=false;
     }
-    private void resetBatch(){inputs.clear();remainders.clear();stage=Stage.IDLE;result=ItemStack.EMPTY;recipeId=null;progress=duration=servings=batchTotal=alreadyServed=0;checkReadyOnLoad=false;crispy=false;}
+    private void resetBatch(){cook=null;inputs.clear();remainders.clear();stage=Stage.IDLE;result=ItemStack.EMPTY;recipeId=null;progress=duration=servings=batchTotal=alreadyServed=0;checkReadyOnLoad=false;crispy=false;}
     private void drop(ItemStack stack){
         if(stack.isEmpty())return;
         BlockPos target=worldPosition;
@@ -180,7 +185,9 @@ public final class ClayPotBlockEntity extends BlockEntity {
         resetBatch();water=0;setChanged();
     }
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.saveAdditional(tag,lookup);var in=new ListTag();inputs.forEach(s->in.add(s.save(lookup)));tag.put("Inputs",in);if(!verifyLoadedRecipe&&(stage==Stage.COOKING||stage==Stage.PAUSED))tag.put("LockedInputs",in.copy());var re=new ListTag();remainders.forEach(s->re.add(s.save(lookup)));tag.put("Remainders",re);
+        super.saveAdditional(tag,lookup);
+        if(cook!=null)tag.putUUID("Cook",cook);
+        var in=new ListTag();inputs.forEach(s->in.add(s.save(lookup)));tag.put("Inputs",in);if(!verifyLoadedRecipe&&(stage==Stage.COOKING||stage==Stage.PAUSED))tag.put("LockedInputs",in.copy());var re=new ListTag();remainders.forEach(s->re.add(s.save(lookup)));tag.put("Remainders",re);
         if (batchTotal > 0) {
             tag.putInt("BatchTotal", batchTotal);
             tag.putInt("AlreadyServed", alreadyServed);
@@ -188,7 +195,9 @@ public final class ClayPotBlockEntity extends BlockEntity {
         tag.putString("Stage",stage.getSerializedName());tag.putInt("Water",water);tag.putInt("Progress",progress);tag.putInt("Duration",duration);tag.putInt("Servings",servings);tag.putBoolean("Crispy",crispy);if(recipeId!=null)tag.putString("Recipe",recipeId.toString());if(!result.isEmpty())tag.put("Result",result.save(lookup));
     }
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.loadAdditional(tag,lookup);inputs.clear();remainders.clear();for(var t:tag.getList("Inputs",Tag.TAG_COMPOUND))ItemStack.parse(lookup,t).ifPresent(inputs::add);for(var t:tag.getList("Remainders",Tag.TAG_COMPOUND))ItemStack.parse(lookup,t).ifPresent(remainders::add);
+        super.loadAdditional(tag,lookup);
+        cook=tag.hasUUID("Cook")?tag.getUUID("Cook"):null;
+        inputs.clear();remainders.clear();for(var t:tag.getList("Inputs",Tag.TAG_COMPOUND))ItemStack.parse(lookup,t).ifPresent(inputs::add);for(var t:tag.getList("Remainders",Tag.TAG_COMPOUND))ItemStack.parse(lookup,t).ifPresent(remainders::add);
         try{stage=Stage.valueOf(tag.getString("Stage").toUpperCase(Locale.ROOT));}catch(IllegalArgumentException e){stage=Stage.IDLE;}water=Math.clamp(tag.getInt("Water"),0,3);duration=Math.max(0,tag.getInt("Duration"));progress=Math.clamp(tag.getInt("Progress"),0,duration);servings=Math.clamp(tag.getInt("Servings"),0,64);crispy=tag.getBoolean("Crispy");recipeId=ResourceLocation.tryParse(tag.getString("Recipe"));result=ItemStack.parseOptional(lookup,tag.getCompound("Result"));
         invalidateMatch();
         boolean active=stage==Stage.COOKING||stage==Stage.PAUSED;

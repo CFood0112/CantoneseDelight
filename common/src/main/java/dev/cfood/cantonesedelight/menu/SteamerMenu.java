@@ -1,6 +1,10 @@
 package dev.cfood.cantonesedelight.menu;
 
 import dev.cfood.cantonesedelight.world.LoadedChunks;
+import dev.cfood.cantonesedelight.world.CookbookStudy;
+import dev.cfood.cantonesedelight.registry.ModRecipes;
+import dev.cfood.cantonesedelight.recipe.SteamingRecipe;
+import net.minecraft.server.level.ServerPlayer;
 import dev.cfood.cantonesedelight.block.entity.*;
 import dev.cfood.cantonesedelight.registry.ModMenus;
 import net.minecraft.core.BlockPos;
@@ -34,6 +38,11 @@ public final class SteamerMenu extends AbstractContainerMenu {
         for(int layer=0;layer<count;layer++)for(int i=0;i<7;i++){
             final int l=layer,slot=i;
             addSlot(new Slot(container,layer*7+i,i<6?8+18*i:152,26+30*layer){
+                @Override public void set(ItemStack stack) {
+                    super.set(stack);
+                    if (slot < 6 && !layers.isEmpty() && !stack.isEmpty() && getItem() == stack)
+                        layers.get(l).placedBy(inventory.player.getUUID());
+                }
                 @Override public int getMaxStackSize(){return 1;}
                 @Override public int getMaxStackSize(ItemStack stack){return 1;}
                 @Override public boolean mayPlace(ItemStack stack){return slot<6&&!locked(l);}
@@ -69,6 +78,46 @@ public final class SteamerMenu extends AbstractContainerMenu {
         for(var player:level.players())if(player instanceof net.minecraft.server.level.ServerPlayer sp&&sp.containerMenu instanceof SteamerMenu m&&!m.topologyValid())sp.closeContainer();
     }
     @Override public boolean stillValid(Player player){return player.level()==level&&(level.isClientSide||layers.getFirst().owner().getLevel()==player.level()&&topologyValid()&&player.distanceToSqr(rootPos.getX()+.5,rootPos.getY()+.5,rootPos.getZ()+.5)<=64);}
+    // Plan the entire transfer before touching either inventory. Never trust client slot numbers.
+    public int[] plan(SteamingRecipe recipe) {
+        int[] remaining = new int[36];
+        for (int i=0; i<36; i++) remaining[i]=getSlot(machineSlots()+i).getItem().getCount();
+        int[] sources = new int[recipe.ingredients().size()];
+        for (int n=0; n<sources.length; n++) {
+            int slot=0;
+            while (slot<36 && (remaining[slot]==0 ||
+                    !recipe.ingredients().get(n).test(getSlot(machineSlots()+slot).getItem()))) slot++;
+            if (slot==36) return null;
+            remaining[slot]--;
+            sources[n]=machineSlots()+slot;
+        }
+        return sources;
+    }
+
+    @Override public boolean clickMenuButton(Player player, int id) {
+        if (!(player instanceof ServerPlayer sp) || player.containerMenu != this || player.isSpectator()
+                || !stillValid(player) || !getCarried().isEmpty() || !CookbookStudy.mayFill(sp,id)) return false;
+        var recipes=level.getRecipeManager().getAllRecipesFor(ModRecipes.STEAMING.get()).stream()
+            .filter(h -> CookbookStudy.index(h.value().result())==id).limit(2).toList();
+        if (recipes.size()!=1) return false;
+        int[] sources=plan(recipes.getFirst().value());
+        if (sources==null) return false;
+        for (int source : sources) if (!getSlot(source).mayPickup(player)) return false;
+        tray: for (int layer=0; layer<count; layer++) {
+            if (layers.get(layer).locked()) continue;
+            int start=layer*7;
+            for (int i=0; i<7; i++) if (getSlot(start+i).hasItem()) continue tray;
+            for (int i=0; i<sources.length; i++) {
+                var source=getSlot(sources[i]);
+                getSlot(start+i).setByPlayer(source.remove(1));
+                source.setChanged();
+            }
+            broadcastChanges();
+            return true;
+        }
+        return false;
+    }
+
     @Override public void clicked(int slot,int button,ClickType type,Player player){
         if(!stillValid(player))return;clickActive=true;moved=false;try{super.clicked(slot,button,type,player);}finally{clickActive=false;moved=false;}
     }
