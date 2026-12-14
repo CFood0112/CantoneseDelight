@@ -26,7 +26,6 @@ final class SteamerJade {
 
         @Override public void appendServerData(CompoundTag serverData, BlockAccessor accessor) {
             if (!(accessor.getBlockEntity() instanceof SteamerBlockEntity steamer)) return;
-            var player = JadeData.viewer(accessor);
             var tag = new CompoundTag();
             tag.putInt("Water", steamer.water());
             tag.putInt("WaterMax", SteamerWater.CAPACITY);
@@ -46,7 +45,7 @@ final class SteamerJade {
                 entry.putString("State", state);
                 entry.putInt("Progress", locked ? layer.progress() : 0);
                 entry.putInt("Duration", locked ? layer.duration() : 0);
-                JadeData.writeResult(entry, player, result, accessor);
+                JadeData.writeResult(entry, result, accessor);
                 layers.add(entry);
             }
             tag.put("Layers", layers);

@@ -35,7 +35,7 @@ final class FermentationCrockJade {
             var contents = new ArrayList<>(crock.ingredients());
             if (crock.waterCharge() > 0) contents.add(PotionContents.createItemStack(Items.POTION, Potions.WATER));
             JadeData.writeStacks(tag, "Inputs", contents, accessor);
-            JadeData.writeResult(tag, JadeData.viewer(accessor), crock.pendingResult(), accessor);
+            JadeData.writeResult(tag, crock.pendingResult(), accessor);
             serverData.put(JadeData.ROOT, tag);
         }
     }

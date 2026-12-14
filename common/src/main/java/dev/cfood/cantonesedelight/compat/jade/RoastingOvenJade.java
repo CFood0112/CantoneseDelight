@@ -35,7 +35,6 @@ final class RoastingOvenJade {
             if (!(be instanceof RoastingOvenBlockEntity oven)) return;
             var state = accessor.getBlockState();
             boolean lit = state.hasProperty(RoastingOvenBlock.LIT) && state.getValue(RoastingOvenBlock.LIT);
-            var player = JadeData.viewer(accessor);
             var tag = new CompoundTag();
             tag.putBoolean("Lit", lit);
             tag.putInt("BurnTime", oven.burnTime());
@@ -54,7 +53,7 @@ final class RoastingOvenJade {
                 entry.putString("State", laneState);
                 entry.putInt("Progress", progress);
                 entry.putInt("Duration", duration);
-                JadeData.writeResult(entry, player, oven.displayResult(lane), accessor);
+                JadeData.writeResult(entry, oven.displayResult(lane), accessor);
                 lanes.add(entry);
             }
             tag.put("Lanes", lanes);

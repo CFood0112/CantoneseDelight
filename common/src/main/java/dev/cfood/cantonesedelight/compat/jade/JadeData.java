@@ -1,11 +1,9 @@
 package dev.cfood.cantonesedelight.compat.jade;
 
-import dev.cfood.cantonesedelight.world.CookbookStudy;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec2;
 import snownee.jade.api.BlockAccessor;
@@ -19,8 +17,8 @@ import java.util.List;
  * Wire format and tooltip helpers shared by the server data providers and the client components.
  * Server providers only use the NBT/result helpers; every {@link IElementHelper} call lives in a client component.
  *
- * <p>An undiscovered dish's item id is never written to the network payload: the server sends only
- * {@code HasResult}/{@code Learned} flags and omits {@code Result}, so the client can only draw a placeholder.
+ * <p>Result stacks are sent as-is; Jade always shows the real dish name. Cookbook progress is not a
+ * visibility gate (the dish icon and serving UI already reveal it).
  */
 final class JadeData {
     private JadeData() {}
@@ -29,32 +27,16 @@ final class JadeData {
     static final String ROOT = "cantonesedelight";
 
     static final String HAS_RESULT = "HasResult";
-    static final String LEARNED = "Learned";
     static final String RESULT = "Result";
 
-    static ServerPlayer viewer(BlockAccessor accessor) {
-        return accessor.getPlayer() instanceof ServerPlayer player ? player : null;
-    }
-
-    /**
-     * Whether this viewer may see the output's name. Processing goods (soy sauce, oil, burnt mess, crispy rice...)
-     * are not cookbook dishes and are never gated. Dishes follow the cookbook: learned, or carrying the full book.
-     */
-    static boolean reveals(ServerPlayer player, ItemStack result) {
-        if (result.isEmpty() || CookbookStudy.index(result) < 0) return true;
-        return player != null && (CookbookStudy.knows(player, result) || CookbookStudy.carriesFullBook(player));
-    }
-
-    static void writeResult(CompoundTag tag, ServerPlayer player, ItemStack result, BlockAccessor accessor) {
+    static void writeResult(CompoundTag tag, ItemStack result, BlockAccessor accessor) {
         if (result.isEmpty()) return;
         tag.putBoolean(HAS_RESULT, true);
-        boolean learned = reveals(player, result);
-        tag.putBoolean(LEARNED, learned);
-        if (learned) tag.put(RESULT, result.save(accessor.getLevel().registryAccess()));
+        tag.put(RESULT, result.save(accessor.getLevel().registryAccess()));
     }
 
     static ItemStack readResult(BlockAccessor accessor, CompoundTag tag) {
-        if (!tag.getBoolean(HAS_RESULT) || !tag.getBoolean(LEARNED)) return ItemStack.EMPTY;
+        if (!tag.getBoolean(HAS_RESULT)) return ItemStack.EMPTY;
         return ItemStack.parseOptional(accessor.getLevel().registryAccess(), tag.getCompound(RESULT));
     }
 
@@ -88,22 +70,16 @@ final class JadeData {
         return result;
     }
 
-    /** Adds the output row: item icon + name when learned, otherwise only the generic placeholder. */
+    /** Adds the output row: item icon + real name. */
     static void addResult(ITooltip tooltip, BlockAccessor accessor, CompoundTag tag) {
         if (!tag.getBoolean(HAS_RESULT)) return;
-        if (tag.getBoolean(LEARNED)) {
-            var result = readResult(accessor, tag);
-            if (!result.isEmpty()) {
-                var helper = IElementHelper.get();
-                // smallItem + text is Jade's own proven inline pattern (Lectern / Brewing Stand): same 9px line height.
-                tooltip.add(helper.smallItem(result));
-                tooltip.append(helper.spacer(4, 0));
-                tooltip.append(helper.text(Component.translatable("jade.cantonesedelight.result", counted(result))));
-                return;
-            }
-        }
-        tooltip.add(Component.translatable("jade.cantonesedelight.result",
-            Component.translatable("jade.cantonesedelight.unknown_dish")));
+        var result = readResult(accessor, tag);
+        if (result.isEmpty()) return;
+        var helper = IElementHelper.get();
+        // smallItem + text is Jade's own proven inline pattern (Lectern / Brewing Stand): same 9px line height.
+        tooltip.add(helper.smallItem(result));
+        tooltip.append(helper.spacer(4, 0));
+        tooltip.append(helper.text(Component.translatable("jade.cantonesedelight.result", counted(result))));
     }
 
     static Component counted(ItemStack stack) {

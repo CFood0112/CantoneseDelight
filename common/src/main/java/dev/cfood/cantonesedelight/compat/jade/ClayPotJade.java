@@ -37,7 +37,7 @@ final class ClayPotJade {
             if (result.isEmpty() && pot.stage() == ClayPotBlock.Stage.CRISPY_RICE_READY) {
                 result = new ItemStack(ModItems.CRISPY_RICE.get());
             }
-            JadeData.writeResult(tag, JadeData.viewer(accessor), result, accessor);
+            JadeData.writeResult(tag, result, accessor);
             serverData.put(JadeData.ROOT, tag);
         }
     }

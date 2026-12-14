@@ -44,7 +44,7 @@ final class WokJade {
             tag.putInt("OilMax", parameters.maxOilCharges());
             tag.putInt("BatchOil", parameters.chargesPerBatch());
             JadeData.writeStacks(tag, "Ingredients", wok.ingredients(), accessor);
-            JadeData.writeResult(tag, JadeData.viewer(accessor), wok.displayResult(), accessor);
+            JadeData.writeResult(tag, wok.displayResult(), accessor);
             serverData.put(JadeData.ROOT, tag);
         }
     }
