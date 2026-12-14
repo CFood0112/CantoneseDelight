@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    "#cantonesedelight:goose_food",
+    "cantonesedelight:soybean",
+    "cantonesedelight:scallion",
+    "cantonesedelight:ginger",
+    "cantonesedelight:garlic",
+    "cantonesedelight:water_spinach",
+    "cantonesedelight:bell_pepper",
+    "cantonesedelight:chinese_kale",
+    "minecraft:beetroot",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:wheat",
+    {
+      "id": "farmersdelight:cabbage",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cabbage_leaf",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:onion",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:tomato",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice",
+      "required": false
+    }
+  ]
+}

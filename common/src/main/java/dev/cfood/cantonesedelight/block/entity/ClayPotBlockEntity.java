@@ -1,5 +1,6 @@
 package dev.cfood.cantonesedelight.block.entity;
 
+import dev.cfood.cantonesedelight.world.CookeryCompletion;
 import dev.cfood.cantonesedelight.world.CookbookStudy;
 
 import dev.cfood.cantonesedelight.world.LoadedChunks;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import java.util.*;
 
 /** Pure world interaction: deliberately not a Container or fluid/capability provider. */
-public final class ClayPotBlockEntity extends BlockEntity {
+public final class ClayPotBlockEntity extends KitchenBlockEntity {
     public static final TagKey<Item> COOKING_INGREDIENTS=TagKey.create(Registries.ITEM,ResourceLocation.parse("cantonesedelight:cooking_ingredients"));
     private final List<ItemStack> inputs=new ArrayList<>(),remainders=new ArrayList<>();
     private Stage stage=Stage.IDLE;
@@ -74,6 +75,9 @@ public final class ClayPotBlockEntity extends BlockEntity {
     public int servings(){return servings;}
     public ResourceLocation recipeId(){return recipeId;}
     public List<ItemStack> ingredients(){return inputs.stream().map(ItemStack::copy).toList();}
+    /** Read-only views for optional display integrations; never expose live stacks. */
+    public ItemStack displayResult(){return result.copy();}
+    public boolean crispy(){return crispy;}
     public static boolean accepts(ItemStack stack){return !stack.isEmpty()&&(stack.has(DataComponents.FOOD)||stack.is(COOKING_INGREDIENTS));}
     public boolean heated(){var below=worldPosition.below();if(level==null||!LoadedChunks.contains(level,below))return false;var s=level.getBlockState(below);return SteamerBlockEntity.heatSource(s)&&(!s.hasProperty(BlockStateProperties.LIT)||s.getValue(BlockStateProperties.LIT));}
     public void interact(Player player,InteractionHand hand){
@@ -94,7 +98,14 @@ public final class ClayPotBlockEntity extends BlockEntity {
                     else resetBatch();
                 }
             }
-            changed();give(player,serving);return;
+            boolean crust = serving.is(ModItems.CRISPY_RICE.get());
+            changed();give(player,serving);
+            if (crust) CookeryCompletion.award(player, "crispy_rice_essence", "has_crispy_rice");
+            else CookeryCompletion.award(player, "clay_pot_served");
+            if (level instanceof net.minecraft.server.level.ServerLevel server)
+                server.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD,worldPosition.getX()+.5,
+                    worldPosition.getY()+.52,worldPosition.getZ()+.5,3,.09,.02,.09,.009);
+            return;
         }
         if(stage!=Stage.IDLE){
             if(held.isEmpty()){
@@ -154,13 +165,16 @@ public final class ClayPotBlockEntity extends BlockEntity {
         if(pot.stage==Stage.IDLE){if(!heat||!pot.start())return;}
         if(pot.stage!=Stage.COOKING&&pot.stage!=Stage.PAUSED)return;
         if(!heat){if(pot.stage!=Stage.PAUSED){pot.stage=Stage.PAUSED;pot.changed();}return;}
-        pot.stage=Stage.COOKING;
+        if (state.getValue(ClayPotBlock.STAGE) != Stage.COOKING) {
+            pot.stage=Stage.COOKING;
+            pot.changed();
+        }
         if(++pot.progress>=pot.duration){
             // State and remainder queue are cleared before emitting, so reload cannot run completion twice.
             var returns=new ArrayList<>(pot.remainders);pot.remainders.clear();pot.inputs.clear();pot.stage=Stage.READY;pot.changed();
             CookbookStudy.finish(level, pot.cook, pot.result);
             pot.cook=null;returns.forEach(pot::drop);
-        }else pot.changed();
+        }else pot.setChanged();
     }
     private void changed(){invalidateMatch();setChanged();if(level!=null&&!level.isClientSide&&getBlockState().getValue(ClayPotBlock.STAGE)!=stage)level.setBlock(worldPosition,getBlockState().setValue(ClayPotBlock.STAGE,stage),3);}
     private boolean validReady(){return servings>0&&!result.isEmpty()&&inputs.isEmpty();}
@@ -220,5 +234,9 @@ public final class ClayPotBlockEntity extends BlockEntity {
             ||(stage==Stage.CRISPY_RICE_READY&&(!inputs.isEmpty()||!crispy||servings!=0||!result.isEmpty()));
         verifyLoadedRecipe=active&&valid&&(!tag.contains("LockedInputs")||batchTotal==0);
         if(repairReadyState)cancelUnverifiedServing();
+    }
+
+    @Override public int comparatorOutput() {
+        return stage == Stage.READY ? Math.clamp(servings, 0, 15) : 0;
     }
 }

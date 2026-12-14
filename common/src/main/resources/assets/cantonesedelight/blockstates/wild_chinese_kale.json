@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "cantonesedelight:block/wild_chinese_kale"
+    },
+    "half=upper": {
+      "model": "cantonesedelight:block/chinese_kale_upper_proxy"
+    }
+  }
+}

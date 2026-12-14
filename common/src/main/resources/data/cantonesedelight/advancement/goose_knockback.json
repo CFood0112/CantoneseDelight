@@ -1,0 +1,35 @@
+{
+  "parent": "cantonesedelight:dont_provoke_goose",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:wok_spatula"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.goose_knockback.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.goose_knockback.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "goose_knockback": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "items": "cantonesedelight:wok_spatula"
+            }
+          }
+        },
+        "entity": {
+          "type": "cantonesedelight:goose"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "cantonesedelight:root",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:clay_pot"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.clay_pot_served.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.clay_pot_served.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "clay_pot_served": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Four visible slots; the consumed batch is held separately until atomic dual-output settlement. */
-public final class ManualOilPressBlockEntity extends BlockEntity implements WorldlyContainer,MenuProvider {
+public final class ManualOilPressBlockEntity extends KitchenBlockEntity implements WorldlyContainer,MenuProvider {
     public static final int MAX_BOTTLES_PER_PRESS=5;
     private final NonNullList<ItemStack> items=NonNullList.withSize(4,ItemStack.EMPTY);
     private ItemStack batchSource=ItemStack.EMPTY,batchBottle=ItemStack.EMPTY,oil=ItemStack.EMPTY,meal=ItemStack.EMPTY;
@@ -28,6 +28,13 @@ public final class ManualOilPressBlockEntity extends BlockEntity implements Worl
     public float handleHeight(float partialTick){return processing?net.minecraft.util.Mth.lerp(Math.clamp(partialTick,0F,1F),previousHandleHeight,handleHeight):1F;}
     public static void clientTick(Level level,BlockPos pos,BlockState state,ManualOilPressBlockEntity press){
         if(press.processing&&press.visualInitialized&&press.progress<press.duration)press.progress++;
+        if (press.processing && press.progress < press.duration && press.progress % 12 == 0) {
+            var front = state.getValue(ManualOilPressBlock.FACING);
+            level.addParticle(new net.minecraft.core.particles.DustParticleOptions(
+                new org.joml.Vector3f(1F,.69F,.11F),.43F),
+                pos.getX()+.5+.31*front.getStepX(),pos.getY()+.19,pos.getZ()+.5+.31*front.getStepZ(),
+                .01*front.getStepX(),-.035,.01*front.getStepZ());
+        }
         float target=press.processing&&press.duration>0?(float)press.progress/press.duration:1F;
         press.previousHandleHeight=press.visualInitialized?press.handleHeight:target;
         press.handleHeight=target;press.visualInitialized=true;
@@ -38,26 +45,45 @@ public final class ManualOilPressBlockEntity extends BlockEntity implements Worl
         public int getCount(){return 3;}
     };
     public ManualOilPressBlockEntity(BlockPos pos,BlockState state){super(ModBlockEntities.OIL_PRESS.get(),pos,state);}
+    public boolean outputBlocked() {
+        return processing && progress >= duration && (!fits(2,oil) || !fits(3,meal));
+    }
+
     public boolean isProcessing(){return processing;}
     public int progress(){return progress;}
     public int duration(){return duration;}
     public ItemStack lockedSource(){return batchSource.copy();}
     public ItemStack lockedBottle(){return batchBottle.copy();}
+    /** Read-only escrow views for optional display integrations; empty when no batch is held. */
+    public ItemStack lockedOil(){return oil.copy();}
+    public ItemStack lockedMeal(){return meal.copy();}
     public static boolean isOilSource(ItemStack stack){return dev.cfood.cantonesedelight.recipe.OilPressingRecipe.isOilSource(stack);}
+    private boolean cannotStart(Player player) {
+        if (level != null && !level.isClientSide) {
+            player.displayClientMessage(Component.translatable(outputBlocked()
+                ? "message.cantonesedelight.oil_press.blocked"
+                : "message.cantonesedelight.oil_press.cannot_start"), true);
+        }
+        return false;
+    }
+
     public boolean tryStart(Player player){
-        if(level==null||level.isClientSide||processing||!batchSource.isEmpty()||!batchBottle.isEmpty()||!stillValid(player)||!isOilSource(items.get(0))||!items.get(1).is(Items.GLASS_BOTTLE))return false;
+        if(level==null||level.isClientSide||processing||!batchSource.isEmpty()||!batchBottle.isEmpty()||!stillValid(player)||!isOilSource(items.get(0))||!items.get(1).is(Items.GLASS_BOTTLE))return cannotStart(player);
         var matches=level.getRecipeManager().getAllRecipesFor(ModRecipes.OIL_PRESSING.get()).stream()
             .filter(h->h.value().matches(new SingleRecipeInput(items.get(0)),level)).toList();
-        if(matches.size()!=1)return false;
+        if(matches.size()!=1)return cannotStart(player);
         var recipe=matches.getFirst().value();
         // V1 bottles are one-for-one. A malformed data pack cannot mint extra containers.
         if(!recipe.oil().is(ModItems.COOKING_OIL.get())||recipe.oil().getCount()!=1
-            ||(!recipe.byproduct().isEmpty()&&(!items.get(0).is(ModItems.SOYBEAN.get())||!recipe.byproduct().is(ModItems.SOYBEAN_MEAL.get()))))return false;
+            ||(!recipe.byproduct().isEmpty()&&(!items.get(0).is(ModItems.SOYBEAN.get())||!recipe.byproduct().is(ModItems.SOYBEAN_MEAL.get()))))return cannotStart(player);
         int portions=Math.min(MAX_BOTTLES_PER_PRESS,Math.min(items.get(0).getCount()/recipe.ingredientCount(),items.get(1).getCount()));
         // Reserve the largest complete batch that fits both outputs. Never consume a partial portion.
         while(portions>0&&(!fits(2,recipe.oil().copyWithCount(portions))
             ||!fits(3,recipe.byproduct().isEmpty()?ItemStack.EMPTY:recipe.byproduct().copyWithCount(recipe.byproduct().getCount()*portions))))portions--;
-        if(portions==0)return false;
+        if(portions==0){
+            player.displayClientMessage(Component.translatable("message.cantonesedelight.oil_press.blocked"),true);
+            return false;
+        }
         batchSource=items.get(0).split(recipe.ingredientCount()*portions);batchBottle=items.get(1).split(portions);
         oil=recipe.oil().copyWithCount(portions);
         meal=recipe.byproduct().isEmpty()?ItemStack.EMPTY:recipe.byproduct().copyWithCount(recipe.byproduct().getCount()*portions);
@@ -81,11 +107,18 @@ public final class ManualOilPressBlockEntity extends BlockEntity implements Worl
             }else if(state.getValue(ManualOilPressBlock.PROCESSING))press.changed();
             return;
         }
-        if(press.progress>=press.duration&&(!press.fits(2,press.oil)||!press.fits(3,press.meal)))return;
+        if(press.outputBlocked())return;
         if(press.progress<press.duration)press.progress++;
         if(press.progress>=press.duration&&press.fits(2,press.oil)&&press.fits(3,press.meal)){
             // Both capacities checked before either output changes; inputs leave escrow once only.
             press.addOutput(2,press.oil);press.addOutput(3,press.meal);
+            if (!press.meal.isEmpty() && level instanceof net.minecraft.server.level.ServerLevel server) {
+                var front = state.getValue(ManualOilPressBlock.FACING);
+                server.sendParticles(new net.minecraft.core.particles.ItemParticleOption(
+                    net.minecraft.core.particles.ParticleTypes.ITEM,press.meal.copyWithCount(1)),
+                    pos.getX()+.5+.24*front.getStepX(),pos.getY()+.32,pos.getZ()+.5+.24*front.getStepZ(),
+                    3,.06+.01*Math.abs(front.getStepZ()),.02,.06+.01*Math.abs(front.getStepX()),.018);
+            }
             press.batchSource=press.batchBottle=press.oil=press.meal=ItemStack.EMPTY;
             press.processing=false;press.progress=press.duration=0;press.changed();
         }else {press.setChanged();if(press.progress==press.duration||press.progress%80==0)press.syncVisual();}
@@ -171,5 +204,10 @@ public final class ManualOilPressBlockEntity extends BlockEntity implements Worl
             &&(!tag.contains("MealCount")||tag.contains("MealCount",net.minecraft.nbt.Tag.TAG_INT)&&tag.getInt("MealCount")==meal.getCount())
             &&(meal.isEmpty()||batchSource.is(ModItems.SOYBEAN.get())&&meal.is(ModItems.SOYBEAN_MEAL.get())&&meal.getCount()%bottles==0);
         if(!valid){processing=false;duration=progress=0;oil=meal=ItemStack.EMPTY;}
+    }
+
+    @Override public int comparatorOutput() {
+        if (processing) return progressSignal(progress, duration);
+        return items.get(2).isEmpty() && items.get(3).isEmpty() ? 0 : 15;
     }
 }

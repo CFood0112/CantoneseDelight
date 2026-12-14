@@ -1,6 +1,6 @@
 package dev.cfood.cantonesedelight.block.entity;
 
-/** Owner-frozen Gate 11.2 parameters; active batches retain their saved parameter snapshot. */
+/** Wok timing and oil parameters; active batches retain their saved parameter snapshot. */
 public record WokParameters(int chargesPerBottle, int chargesPerBatch, int maxOilCharges,
                             long stageOneTicks, long stageTwoTicks, long safeTicks, long overcookTicks) {
     public static final WokParameters RELEASE=new WokParameters(4,1,8,160,160,300,200);

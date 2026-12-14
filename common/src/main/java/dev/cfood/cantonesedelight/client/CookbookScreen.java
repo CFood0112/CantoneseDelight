@@ -4,10 +4,14 @@ import dev.cfood.cantonesedelight.CantoneseDelight;
 import dev.cfood.cantonesedelight.cookbook.CookbookContent;
 import dev.cfood.cantonesedelight.cookbook.CookbookContent.*;
 import dev.cfood.cantonesedelight.registry.ModItems;
+import dev.cfood.cantonesedelight.network.CookeryStatsRequest;
+import dev.cfood.cantonesedelight.world.CookeryStats.CookbookStats;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +19,7 @@ import java.util.*;
 
 /** A read-only Cantonese culinary tome; all state belongs to this Screen instance, never to an ItemStack/world. */
 public final class CookbookScreen extends Screen {
-    public enum View {HOME,ENTRIES,DETAIL}
+    public enum View {HOME,ENTRIES,DETAIL,RECORDS}
     private static final ResourceLocation BOOK_BG=ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID,"textures/gui/cookbook_bg.png");
     private static final int PAGE_SIZE=5,DETAIL_PAGE_SIZE=5;
     private static final int INK=0xFF472F1C,TITLE_INK=0xFF8C2418,MUTED_INK=0xFF7D603B,RULE_COL=0xFFC8A972;
@@ -28,6 +32,38 @@ public final class CookbookScreen extends Screen {
     private boolean alternatives;
     private record Section(String titleKey,List<IngredientNote> ingredients,String noteKey){}
     private boolean tattered;
+    private ClientPacketListener recordsConnection;
+    private CookeryStatsClient records;
+
+    // Run once on open, not on widget rebuilds, page changes or window resizes.
+    void requestRecords() {
+        var client = Minecraft.getInstance();
+        if (tattered || records != null || client.player == null || client.getConnection() == null) return;
+        recordsConnection = client.getConnection();
+        records = new CookeryStatsClient(client.player.getUUID());
+        new CookeryStatsRequest(records.requestId()).sendToServer();
+    }
+
+    public static void receiveRecords(UUID requestId, UUID owner, CookbookStats stats) {
+        var client = Minecraft.getInstance();
+        if (client.screen instanceof CookbookScreen book && book.records != null
+                && client.getConnection() == book.recordsConnection
+                && client.player != null && client.player.getUUID().equals(owner)) {
+            book.records.accept(requestId, owner, stats);
+        }
+    }
+
+    @Override public void removed() {
+        records = null;
+        recordsConnection = null;
+        super.removed();
+    }
+
+    /** The inventory key also closes the book, matching the familiar open/close rhythm. */
+    @Override public boolean keyPressed(int keyCode,int scanCode,int modifiers){
+        if(Minecraft.getInstance().options.keyInventory.matches(keyCode,scanCode)){onClose();return true;}
+        return super.keyPressed(keyCode,scanCode,modifiers);
+    }
     public CookbookScreen(){this(false);}
     public CookbookScreen(boolean tattered){this(CookbookContent.release(Objects.requireNonNull(Minecraft.getInstance().level).getRecipeManager(),Minecraft.getInstance().level.registryAccess()));this.tattered=tattered;}
     public CookbookScreen(CookbookContent content){super(text("title"));this.content=Objects.requireNonNull(content);}
@@ -52,23 +88,29 @@ public final class CookbookScreen extends Screen {
             for(var value:Category.values()){
                 addRenderableWidget(new PaperButton(right+2,y+52+n++*26,pageWidth-4,22,value.title(),b->{category=value;view=View.ENTRIES;listPage=0;rebuildWidgets();}));
             }
+            if(!tattered){
+                // Personal cookery records are a bonus chapter of the complete tome only.
+                addRenderableWidget(new PaperButton(left+2,y+bookHeight-42,pageWidth-4,20,text("records"),b->{view=View.RECORDS;rebuildWidgets();}));
+            }
         }else{
             int backW=Math.min(54,pageWidth/2-4);
             addRenderableWidget(new PaperButton(left+2,y+bookHeight-42,backW,18,text("back"),b->{if(view==View.DETAIL){view=View.ENTRIES;entry=null;detailPage=0;}else{view=View.HOME;category=null;}rebuildWidgets();}));
-            if(view==View.DETAIL&&entry!=null&&!sections().isEmpty()){
-                boolean pinned=PinnedRecipeHud.isPinned(entry);
-                int pinW=pageWidth-backW-8;
-                addRenderableWidget(new PaperButton(left+backW+6,y+bookHeight-42,pinW,18,text(pinned?"unpin":"pin"),b->{PinnedRecipeHud.toggle(entry);rebuildWidgets();}));
-            }
-            int pages=pageCount();int current=pageIndex();
-            int navW=(pageWidth-6)/2;
-            var previous=new PaperButton(right+1,y+bookHeight-42,navW,18,text("previous"),b->turn(-1));previous.active=current>0;addRenderableWidget(previous);
-            var next=new PaperButton(right+pageWidth-navW-1,y+bookHeight-42,navW,18,text("next"),b->turn(1));next.active=current+1<pages;addRenderableWidget(next);
-            if(view==View.ENTRIES){
-                var entries=content.entries(category);int from=listPage*PAGE_SIZE;
-                for(int i=from;i<Math.min(entries.size(),from+PAGE_SIZE);i++){
-                    var value=entries.get(i);
-                    addRenderableWidget(new PaperButton(right+2,y+48+(i-from)*23,pageWidth-4,20,value.title(),b->{entry=value;detailPage=0;view=View.DETAIL;rebuildWidgets();}));
+            if(view!=View.RECORDS){
+                if(view==View.DETAIL&&entry!=null&&!sections().isEmpty()){
+                    boolean pinned=PinnedRecipeHud.isPinned(entry);
+                    int pinW=pageWidth-backW-8;
+                    addRenderableWidget(new PaperButton(left+backW+6,y+bookHeight-42,pinW,18,text(pinned?"unpin":"pin"),b->{PinnedRecipeHud.toggle(entry);rebuildWidgets();}));
+                }
+                int pages=pageCount();int current=pageIndex();
+                int navW=(pageWidth-6)/2;
+                var previous=new PaperButton(right+1,y+bookHeight-42,navW,18,text("previous"),b->turn(-1));previous.active=current>0;addRenderableWidget(previous);
+                var next=new PaperButton(right+pageWidth-navW-1,y+bookHeight-42,navW,18,text("next"),b->turn(1));next.active=current+1<pages;addRenderableWidget(next);
+                if(view==View.ENTRIES){
+                    var entries=content.entries(category);int from=listPage*PAGE_SIZE;
+                    for(int i=from;i<Math.min(entries.size(),from+PAGE_SIZE);i++){
+                        var value=entries.get(i);
+                        addRenderableWidget(new PaperButton(right+2,y+48+(i-from)*23,pageWidth-4,20,value.title(),b->{entry=value;detailPage=0;view=View.DETAIL;rebuildWidgets();}));
+                    }
                 }
             }
         }
@@ -83,8 +125,8 @@ public final class CookbookScreen extends Screen {
         }
         return result;
     }
-    private int pageCount(){return view==View.DETAIL?Math.max(1,sections().size()):Math.max(1,(content.entries(category).size()+PAGE_SIZE-1)/PAGE_SIZE);}
-    private void turn(int delta){if(view==View.DETAIL)detailPage=Math.clamp(detailPage+delta,0,pageCount()-1);else listPage=Math.clamp(listPage+delta,0,pageCount()-1);rebuildWidgets();}
+    private int pageCount(){return view==View.RECORDS?1:view==View.DETAIL?Math.max(1,sections().size()):Math.max(1,(content.entries(category).size()+PAGE_SIZE-1)/PAGE_SIZE);}
+    private void turn(int delta){if(view==View.RECORDS)return;if(view==View.DETAIL)detailPage=Math.clamp(detailPage+delta,0,pageCount()-1);else listPage=Math.clamp(listPage+delta,0,pageCount()-1);rebuildWidgets();}
     private void paragraph(GuiGraphics g,Component value,int px,int py,int maxWidth,int maxHeight,int color){
         int row=0;for(var line:font.split(value,maxWidth)){if((row+1)*(font.lineHeight+1)>maxHeight)break;g.drawString(font,line,px,py+row++*(font.lineHeight+1),color,false);}
     }
@@ -122,6 +164,8 @@ public final class CookbookScreen extends Screen {
             paragraph(g,text("category_intro"),left+4,y+54,pageWidth-8,110,INK);
             drawHeader(g,text("entries"),right+4,y+26,pageWidth-22);
             if(content.entries(category).isEmpty())paragraph(g,text("empty"),right+4,y+76,pageWidth-8,70,MUTED_INK);
+        }else if(view==View.RECORDS){
+            renderRecords(g);
         }else{
             drawHeader(g,entry.title(),left+4,y+26,pageWidth-8);
             drawMedallion(g,left+pageWidth/2,y+64,entry.result());
@@ -147,7 +191,7 @@ public final class CookbookScreen extends Screen {
                 }
             }
         }
-        if(view!=View.HOME){
+        if(view==View.ENTRIES||view==View.DETAIL){
             var pageLabel=Component.translatable("cookbook.cantonesedelight.page",pageIndex()+1,pageCount());
             g.drawString(font,pageLabel,right+(pageWidth-font.width(pageLabel))/2,y+bookHeight-54,MUTED_INK,false);
         }
@@ -156,6 +200,46 @@ public final class CookbookScreen extends Screen {
             if(alternatives)g.renderComponentTooltip(font,List.of(hovered.getHoverName(),text("alternatives")),mouseX,mouseY);
             else g.renderTooltip(font,hovered,mouseX,mouseY);
         }
+    }
+    /** Personal cookery record: counters on the left page, favourites and provenance on the right. */
+    private void renderRecords(GuiGraphics g){
+        drawHeader(g,text("records"),left+4,y+26,pageWidth-8);
+        drawHeader(g,text("records.more"),right+4,y+26,pageWidth-22);
+        var stats=records==null ? null : records.get();
+        if(stats==null){
+            paragraph(g,text("records.loading"),left+4,y+52,pageWidth-8,40,MUTED_INK);
+            return;
+        }
+        int lx=left+4,lw=pageWidth-8;
+        recordRow(g,text("records.mastered"),Component.translatable("cookbook.cantonesedelight.records.out_of",stats.mastered(),stats.totalAvailable()),lx,y+48,lw);
+        recordRow(g,text("records.total"),Component.literal(Integer.toString(stats.totalDishes())),lx,y+74,lw);
+        recordRow(g,text("records.stirs"),Component.literal(Integer.toString(stats.stirs())),lx,y+100,lw);
+        recordRow(g,text("records.siu_mei"),Component.literal(Integer.toString(stats.siuMei())),lx,y+126,lw);
+        recordRow(g,text("records.burnt"),Component.literal(Integer.toString(stats.burnt())),lx,y+152,lw);
+        int rx=right+4,rw=pageWidth-8;
+        g.drawString(font,text("records.favorite"),rx,y+48,MUTED_INK,false);
+        if(stats.bestDish().isEmpty()||stats.bestCount()<=0)
+            paragraph(g,text("records.none"),rx,y+59,rw,20,MUTED_INK);
+        else
+            paragraph(g,Component.translatable("cookbook.cantonesedelight.records.count",dishName(stats.bestDish()),stats.bestCount()),rx,y+59,rw,20,INK);
+        g.drawString(font,text("records.first_learned"),rx,y+84,MUTED_INK,false);
+        if(stats.firstLearned().isEmpty())
+            paragraph(g,text("records.none"),rx,y+95,rw,20,MUTED_INK);
+        else
+            paragraph(g,dishName(stats.firstLearned()),rx,y+95,rw,20,INK);
+        g.drawString(font,text("records.started"),rx,y+120,MUTED_INK,false);
+        // The ledger stores a 0-based game day; show the familiar "Day N" (day 1 is the first day).
+        paragraph(g,Component.translatable("cookbook.cantonesedelight.records.day",stats.startedDay()+1),rx,y+131,rw,20,INK);
+    }
+    private void recordRow(GuiGraphics g,Component label,Component value,int px,int py,int maxWidth){
+        g.drawString(font,label,px,py,MUTED_INK,false);
+        paragraph(g,value,px,py+11,maxWidth,20,TITLE_INK);
+    }
+    private static Component dishName(String id){
+        if(id==null||id.isEmpty())return text("records.none");
+        var key=ResourceLocation.fromNamespaceAndPath(CantoneseDelight.MOD_ID,id);
+        if(BuiltInRegistries.ITEM.containsKey(key))return BuiltInRegistries.ITEM.get(key).getDescription();
+        return Component.literal(id);
     }
     /** Handcrafted beveled parchment button matching the Lingnan culinary tome palette. */
     private static final class PaperButton extends Button {

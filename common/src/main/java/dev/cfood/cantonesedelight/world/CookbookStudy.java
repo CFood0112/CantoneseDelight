@@ -41,7 +41,25 @@ public final class CookbookStudy {
         "steamed_egg_custard",
         "steamed_garlic_vermicelli_shrimp",
         "steamed_sea_bass",
-        "stuffed_bell_pepper");
+        "stuffed_bell_pepper",
+        // v1.2 extension: the five siu mei rice bowls, appended so the original indices never move.
+        "roast_goose_rice",
+        "crispy_roast_pork_rice",
+        "roast_chicken_rice",
+        "sorrowful_soul_rice",
+        "siu_mei_double_rice",
+        "stir_fried_chinese_kale");
+
+    /**
+     * The first 22 entries are the v1.1.0 set and must never be reordered: they alone still
+     * transfigure a Tattered Cookbook, exactly as they did before the five bowls were added.
+     */
+    public static final int TRANSFIGURATION_SIZE = 22;
+
+    private static boolean transfigured(AdvancementProgress progress) {
+        for (int i = 0; i < TRANSFIGURATION_SIZE; i++) if (!known(progress, DISHES.get(i))) return false;
+        return true;
+    }
 
     public static int index(ItemStack result) {
         var id = BuiltInRegistries.ITEM.getKey(result.getItem());
@@ -70,6 +88,21 @@ public final class CookbookStudy {
             && (known(progress(player), DISHES.get(index)) || carriesFullBook(player));
     }
 
+    /** Number of dishes this player has learned; used by the cookbook statistics page and Jade. */
+    public static int knownCount(ServerPlayer player) {
+        var progress = progress(player);
+        return progress == null ? 0 : (int) DISHES.stream().filter(dish -> known(progress, dish)).count();
+    }
+
+    public static boolean knows(ServerPlayer player, String dish) {
+        return known(progress(player), dish);
+    }
+
+    public static boolean knows(ServerPlayer player, ItemStack dish) {
+        int id = index(dish);
+        return id >= 0 && knows(player, DISHES.get(id));
+    }
+
     public static boolean studyPage(ServerPlayer player) {
         var progress = progress(player);
         if (progress == null) return false;
@@ -81,20 +114,34 @@ public final class CookbookStudy {
         return learn(player, missing.get(player.getRandom().nextInt(missing.size())));
     }
 
+    public static void learnBowl(Player player, ItemStack dish) {
+        if (!(player instanceof ServerPlayer serverPlayer)) return;
+        if (dish.is(ModItems.ROAST_GOOSE_RICE.get()) || dish.is(ModItems.ROAST_CHICKEN_RICE.get())
+            || dish.is(ModItems.CRISPY_ROAST_PORK_RICE.get()) || dish.is(ModItems.SORROWFUL_SOUL_RICE.get())
+            || dish.is(ModItems.SIU_MEI_DOUBLE_RICE.get())) {
+            learn(serverPlayer, BuiltInRegistries.ITEM.getKey(dish.getItem()).getPath());
+        }
+    }
+
     private static boolean learn(ServerPlayer player, String dish) {
         var goal = player.server.getAdvancements().get(MASTER);
-        if (goal == null || !player.getAdvancements().award(goal, dish)) return false;
+        if (goal == null) return false;
+        // Ensure the ledger exists before the award so an old-save start flag stays accurate.
+        CookeryStats.ensure(player);
+        int knownBefore = knownCount(player);
+        if (!player.getAdvancements().award(goal, dish)) return false;
+        CookeryStats.onLearned(player, dish, knownBefore);
         var progress = player.getAdvancements().getOrStartProgress(goal);
         var item = BuiltInRegistries.ITEM.get(MASTER.withPath(dish));
         player.displayClientMessage(Component.translatable("message.cantonesedelight.learned",
-            item.getDescription(), DISHES.stream().filter(d -> known(progress, d)).count()), true);
-        if (progress.isDone()) upgrade(player);
+            item.getDescription(), DISHES.stream().filter(d -> known(progress, d)).count(), DISHES.size()), true);
+        if (transfigured(progress)) upgrade(player);
         return true;
     }
 
     public static void upgrade(ServerPlayer player) {
         var progress = progress(player);
-        if (progress == null || !progress.isDone()) return;
+        if (progress == null || !transfigured(progress)) return;
         var inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             var book = inv.getItem(i);
@@ -110,23 +157,28 @@ public final class CookbookStudy {
         int id = index(dish);
         if (id < 0) return;
         var server = level.getServer();
+        CookeryStats.onDishFinished(level, cook, DISHES.get(id));
         var player = server.getPlayerList().getPlayer(cook);
         if (player != null) learn(player, DISHES.get(id));
         else {
             var pending = pending(server);
-            if (pending.entries.computeIfAbsent(cook, key -> new HashSet<>()).add(DISHES.get(id))) pending.setDirty();
+            if (pending.entries.computeIfAbsent(cook, key -> new LinkedHashSet<>()).add(DISHES.get(id))) pending.setDirty();
         }
     }
 
     public static void onJoin(ServerPlayer player) {
-        var pending = pending(player.server);
-        if (player.server.getAdvancements().get(MASTER) == null) return;
-        var dishes = pending.entries.remove(player.getUUID());
-        if (dishes != null) {
-            pending.setDirty();
-            dishes.forEach(dish -> learn(player, dish));
+        CookeryCompletion.checkTastings(player);
+        // Create the cookery ledger (and mark old-save start) before pending awards replay.
+        CookeryStats.onJoin(player);
+        if (player.server.getAdvancements().get(MASTER) != null) {
+            var pending = pending(player.server);
+            var dishes = pending.entries.remove(player.getUUID());
+            if (dishes != null) {
+                pending.setDirty();
+                dishes.forEach(dish -> learn(player, dish));
+            }
+            upgrade(player);
         }
-        upgrade(player);
     }
 
     private static Pending pending(MinecraftServer server) {
@@ -144,7 +196,7 @@ public final class CookbookStudy {
                 var entry = (CompoundTag) row;
                 String dish = entry.getString("Dish");
                 if (entry.hasUUID("Cook") && DISHES.contains(dish))
-                    data.entries.computeIfAbsent(entry.getUUID("Cook"), key -> new HashSet<>()).add(dish);
+                    data.entries.computeIfAbsent(entry.getUUID("Cook"), key -> new LinkedHashSet<>()).add(dish);
             }
             return data;
         }

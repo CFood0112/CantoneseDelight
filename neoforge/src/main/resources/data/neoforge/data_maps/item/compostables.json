@@ -1,6 +1,38 @@
 {
   "replace": false,
   "values": {
-    "cantonesedelight:soybean_meal": { "chance": 0.65 }
+    "cantonesedelight:chinese_kale": {
+      "chance": 0.65
+    },
+    "cantonesedelight:chinese_kale_seeds": {
+      "chance": 0.3
+    },
+    "cantonesedelight:soybean_meal": {
+      "chance": 0.65
+    },
+    "cantonesedelight:soybean": {
+      "chance": 0.3
+    },
+    "cantonesedelight:scallion": {
+      "chance": 0.65
+    },
+    "cantonesedelight:ginger": {
+      "chance": 0.65
+    },
+    "cantonesedelight:garlic": {
+      "chance": 0.65
+    },
+    "cantonesedelight:water_spinach": {
+      "chance": 0.65
+    },
+    "cantonesedelight:bell_pepper": {
+      "chance": 0.65
+    },
+    "cantonesedelight:pineapple": {
+      "chance": 0.65
+    },
+    "cantonesedelight:bean_sprouts": {
+      "chance": 0.3
+    }
   }
 }

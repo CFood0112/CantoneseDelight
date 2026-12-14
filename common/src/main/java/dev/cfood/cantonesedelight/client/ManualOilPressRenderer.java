@@ -1,6 +1,8 @@
 package dev.cfood.cantonesedelight.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import dev.cfood.cantonesedelight.block.ManualOilPressBlock;
 import dev.cfood.cantonesedelight.block.entity.ManualOilPressBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -22,7 +24,19 @@ public final class ManualOilPressRenderer implements BlockEntityRenderer<ManualO
     }
     @Override public void render(ManualOilPressBlockEntity press,float partialTick,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         float height=press.handleHeight(partialTick);
-        pose.pushPose();pose.translate(0,-4F*(1-height)/16F,0);draw(HANDLE,pose,buffers,light,overlay);pose.popPose();
-        pose.pushPose();pose.translate(0,9F/16F,0);pose.scale(1,.2F+.8F*height,1);pose.translate(0,-9F/16F,0);draw(SHAFT,pose,buffers,light,overlay);pose.popPose();
+        var facing = press.getBlockState().getValue(ManualOilPressBlock.FACING);
+        pose.pushPose();
+        pose.translate(.5, 0, .5);
+        pose.mulPose(Axis.YN.rotationDegrees(facing.getOpposite().toYRot()));
+        pose.translate(-.5, 0, -.5);
+        pose.pushPose();
+        pose.translate(0, -4F*(1-height)/16F, 0);
+        draw(HANDLE,pose,buffers,light,overlay);
+        pose.popPose();
+        pose.translate(0,9F/16F,0);
+        pose.scale(1,.2F+.8F*height,1);
+        pose.translate(0,-9F/16F,0);
+        draw(SHAFT,pose,buffers,light,overlay);
+        pose.popPose();
     }
 }

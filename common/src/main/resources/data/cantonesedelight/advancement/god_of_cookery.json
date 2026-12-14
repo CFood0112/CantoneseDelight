@@ -1,5 +1,5 @@
 {
-  "parent": "cantonesedelight:root",
+  "parent": "cantonesedelight:taste_ten",
   "display": {
     "icon": {
       "id": "cantonesedelight:beef_chow_fun"
@@ -15,9 +15,7 @@
     "announce_to_chat": true,
     "hidden": false
   },
-  "rewards": {
-    "experience": 100
-  },
+  "rewards": { "experience": 500 },
   "criteria": {
     "beef_chow_fun": {
       "trigger": "minecraft:consume_item",
@@ -106,6 +104,30 @@
     "char_siu_portion": {
       "trigger": "minecraft:consume_item",
       "conditions": { "item": { "items": "cantonesedelight:char_siu_portion" } }
+    },
+    "roast_goose_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:roast_goose_rice" } }
+    },
+    "crispy_roast_pork_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:crispy_roast_pork_rice" } }
+    },
+    "roast_chicken_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:roast_chicken_rice" } }
+    },
+    "sorrowful_soul_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:sorrowful_soul_rice" } }
+    },
+    "stir_fried_chinese_kale": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:stir_fried_chinese_kale" } }
+    },
+    "siu_mei_double_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:siu_mei_double_rice" } }
     }
   }
 }

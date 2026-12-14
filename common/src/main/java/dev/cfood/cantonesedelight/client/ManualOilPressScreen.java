@@ -31,7 +31,7 @@ public final class ManualOilPressScreen extends AbstractContainerScreen<ManualOi
         for (int i = 0; i < 4; i++) {
             g.drawString(font, Component.translatable("gui.cantonesedelight.oil_press." + new String[]{"source", "bottle", "oil", "meal"}[i]), new int[]{20, 50, 116, 140}[i], 20, 0xFF404040, false);
         }
-        g.drawString(font, Component.translatable("gui.cantonesedelight.oil_press.handle"), 8, 63, 0xFF555555, false);
+        g.drawString(font, Component.translatable(menu.outputBlocked() ? "message.cantonesedelight.oil_press.blocked" : "gui.cantonesedelight.oil_press.handle"), 8, 63, 0xFF555555, false);
     }
 
     @Override

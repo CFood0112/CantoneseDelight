@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Three independent single-item lanes, one shared fire, deliberately no sided automation. */
-public final class RoastingOvenBlockEntity extends BlockEntity implements WorldlyContainer,MenuProvider {
+public final class RoastingOvenBlockEntity extends KitchenBlockEntity implements WorldlyContainer,MenuProvider {
     private final NonNullList<ItemStack> items=NonNullList.withSize(7,ItemStack.EMPTY);
     private final int[] progress=new int[3],duration=new int[3];
     private int burnTime,totalBurnTime;
@@ -42,6 +42,17 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     public ItemStack displayItem(int lane){
         if(lane<0||lane>=3)return ItemStack.EMPTY;
         return !items.get(lane).isEmpty()?items.get(lane):items.get(lane+3);
+    }
+    /** Read-only view for optional display integrations: finished output, or the recipe result for the current input. */
+    public ItemStack displayResult(int lane){
+        if(lane<0||lane>=3)return ItemStack.EMPTY;
+        if(!items.get(lane+3).isEmpty())return items.get(lane+3).copy();
+        var recipe=cachedRecipes[lane];
+        if(recipe==null&&level!=null&&!items.get(lane).isEmpty()){
+            var holder=match(level,items.get(lane));
+            if(holder!=null)recipe=holder.value();
+        }
+        return recipe==null||items.get(lane).isEmpty()?ItemStack.EMPTY:recipe.result().copy();
     }
     private void sync(){
         if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);
@@ -159,5 +170,15 @@ public final class RoastingOvenBlockEntity extends BlockEntity implements Worldl
     }
     @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket(){
         return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public int comparatorOutput() {
+        int output = 0;
+        for (int i = 3; i < 6; i++) if (!items.get(i).isEmpty()) output += 5;
+        return output;
+    }
+
+    @Override protected boolean reportsAbove() {
+        return true;
     }
 }

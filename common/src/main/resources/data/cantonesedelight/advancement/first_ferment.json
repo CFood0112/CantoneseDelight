@@ -1,0 +1,23 @@
+{
+  "parent": "cantonesedelight:root",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:fermentation_crock"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.first_ferment.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.first_ferment.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "first_ferment": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import java.util.*;
 
 /** One block owns the water reserve and all installed trays. Only the menu adapts it to Container. */
-public final class SteamerBlockEntity extends BlockEntity implements MenuProvider {
+public final class SteamerBlockEntity extends KitchenBlockEntity implements MenuProvider {
     private final List<Layer> trays=List.of(new Layer(true),new Layer(false),new Layer(false));
     private int water,nextLayer;
     public SteamerBlockEntity(BlockPos pos,BlockState state){super(ModBlockEntities.STEAMER.get(),pos,state);}
@@ -36,6 +36,24 @@ public final class SteamerBlockEntity extends BlockEntity implements MenuProvide
         super.setBlockState(state);
     }
     public int water(){return water;}
+
+    /** Each advance of one tray consumes one unit from the shared tank. */
+    public long waterNeeded() {
+        long required = 0;
+        for (var tray : layers()) {
+            if (tray.locked) required += (long) tray.duration - tray.progress;
+            else {
+                var next = tray.pendingRecipe();
+                if (next != null) required += next.value().cookingTime();
+            }
+        }
+        return required;
+    }
+
+    public int waterStatus() {
+        long needed = waterNeeded();
+        return needed == 0 ? 0 : water >= needed ? 1 : -1;
+    }
     public static boolean heatSource(BlockState state){return state.is(BlockTags.CAMPFIRES)||state.is(TagKey.create(Registries.BLOCK,ResourceLocation.parse("farmersdelight:heat_sources")));}
     public boolean heated(){
         var p=worldPosition.below();if(level==null||!LoadedChunks.contains(level,p))return false;var state=level.getBlockState(p);
@@ -64,20 +82,50 @@ public final class SteamerBlockEntity extends BlockEntity implements MenuProvide
         public int duration(){return duration;}
         public boolean locked(){return locked;}
         public ResourceLocation recipeId(){return recipeId;}
+        /** Read-only views for optional display integrations: locked result, finished output, or pending recipe result. */
+        public ItemStack displayResult(){
+            if(locked)return result.copy();
+            if(!items.get(6).isEmpty())return items.get(6).copy();
+            var holder=pendingRecipe();
+            return holder==null?ItemStack.EMPTY:holder.value().result().copy();
+        }
+        /** True when any ingredient slot holds an item; used only by display integrations. */
+        public boolean hasIngredients(){
+            for(int i=0;i<6;i++)if(!items.get(i).isEmpty())return true;
+            return false;
+        }
         private RecipeInput input(){return new RecipeInput(){public int size(){return 6;}public ItemStack getItem(int i){return items.get(i);}};}
         private Object matchedGeneration;
-        private boolean noMatch;
-        private boolean start(){
-            if(locked||!items.get(6).isEmpty())return false;
-            if(items.subList(0,6).stream().allMatch(ItemStack::isEmpty))return false;
-            var generation=level.getRecipeManager().getRecipes();
-            if(noMatch&&generation==matchedGeneration&&sameInputs())return false;
-            var recipes=level.getRecipeManager().getAllRecipesFor(ModRecipes.STEAMING.get()).stream().filter(h->h.value().matches(input(),level)).limit(2).toList();if(recipes.size()!=1){
-                for(int i=0;i<6;i++)reserved.set(i,items.get(i).copy());
-                noMatch=true;matchedGeneration=generation;return false;
+        private RecipeHolder<dev.cfood.cantonesedelight.recipe.SteamingRecipe> pending;
+
+        // Preview a cold or dry tray without locking its inputs. A cached miss is valid
+        // only for this recipe generation and this exact six-slot snapshot.
+        private RecipeHolder<dev.cfood.cantonesedelight.recipe.SteamingRecipe> pendingRecipe() {
+            if (locked || !items.get(6).isEmpty() || level == null) return null;
+            var manager = level.getRecipeManager();
+            var generation = manager.getRecipes();
+            if (generation == matchedGeneration && sameInputs()) return pending;
+            boolean empty = true;
+            for (int i = 0; i < 6; i++) {
+                reserved.set(i, items.get(i).copy());
+                if (!items.get(i).isEmpty()) empty = false;
             }
-            noMatch=false;matchedGeneration=null;
-            var holder=recipes.getFirst();var recipe=holder.value();recipeId=holder.id();duration=recipe.cookingTime();progress=0;result=recipe.result().copy();locked=true;
+            matchedGeneration = generation;
+            pending = null;
+            if (!empty) {
+                var matches = manager.getAllRecipesFor(ModRecipes.STEAMING.get()).stream()
+                    .filter(h -> h.value().matches(input(), level)).limit(2).toList();
+                if (matches.size() == 1) pending = matches.getFirst();
+            }
+            return pending;
+        }
+
+        private boolean start(){
+            var holder = pendingRecipe();
+            if (holder == null) return false;
+            pending = null;
+            matchedGeneration = null;
+            var recipe=holder.value();recipeId=holder.id();duration=recipe.cookingTime();progress=0;result=recipe.result().copy();locked=true;
             for(int i=0;i<6;i++){
                 // Detach all references acquired before the batch locked. Locked getItem() also returns copies.
                 items.set(i,items.get(i).copy());reserved.set(i,items.get(i).copy());
@@ -123,7 +171,7 @@ public final class SteamerBlockEntity extends BlockEntity implements MenuProvide
         }
         private void load(CompoundTag t,HolderLookup.Provider lookup){
             cook=t.hasUUID("Cook")?t.getUUID("Cook"):null;
-            noMatch=false;matchedGeneration=null;items.clear();ContainerHelper.loadAllItems(t,items,lookup);
+            pending=null;matchedGeneration=null;items.clear();ContainerHelper.loadAllItems(t,items,lookup);
             reserved.clear();ContainerHelper.loadAllItems(t.getCompound("Reserved"),reserved,lookup);
             duration=t.getInt("Duration");progress=t.getInt("Progress");
             recipeId=t.getString("Recipe").isBlank()?null:ResourceLocation.tryParse(t.getString("Recipe"));result=ItemStack.parseOptional(lookup,t.getCompound("Result"));
@@ -166,5 +214,16 @@ public final class SteamerBlockEntity extends BlockEntity implements MenuProvide
         var layers=layers();for(int i=0;i<layers.size();i++)layers.get(i).load(list.getCompound(i),lookup);
         water=Math.clamp(tag.getInt("Water"),0,SteamerWater.CAPACITY);
         nextLayer=Math.floorMod(tag.getInt("NextLayer"),layers.size());
+    }
+
+    @Override public int comparatorOutput() {
+        int sum = 0, occupied = 0;
+        for (var tray : layers()) {
+            if (tray.locked) sum += progressSignal(tray.progress, tray.duration);
+            else if (!tray.items.get(6).isEmpty()) sum += 15;
+            else continue;
+            occupied++;
+        }
+        return occupied == 0 ? 0 : sum / occupied;
     }
 }

@@ -17,19 +17,7 @@
   },
   "criteria": {
     "has_steamed_dish": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "cantonesedelight:steamed_sea_bass",
-              "cantonesedelight:stuffed_bell_pepper",
-              "cantonesedelight:steamed_garlic_vermicelli_shrimp",
-              "cantonesedelight:steamed_egg_custard"
-            ]
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "cantonesedelight:water_spinach",
+    "cantonesedelight:bean_sprouts",
+    {
+      "id": "farmersdelight:cabbage",
+      "required": false
+    },
+    "cantonesedelight:chinese_kale"
+  ]
+}

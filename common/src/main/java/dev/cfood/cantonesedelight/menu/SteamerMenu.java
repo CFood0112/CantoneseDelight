@@ -1,5 +1,6 @@
 package dev.cfood.cantonesedelight.menu;
 
+import dev.cfood.cantonesedelight.world.CookeryCompletion;
 import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.world.CookbookStudy;
 import dev.cfood.cantonesedelight.registry.ModRecipes;
@@ -26,7 +27,7 @@ public final class SteamerMenu extends AbstractContainerMenu {
     private final int count,revision;
     private boolean clickActive,moved;
     public SteamerMenu(int id,Inventory inventory,FriendlyByteBuf buf){this(id,inventory,buf.readBlockPos(),buf.readVarInt());}
-    private SteamerMenu(int id,Inventory inventory,BlockPos pos,int count){this(id,inventory,pos,count,new SimpleContainer(checked(count)*7+1),new SimpleContainerData(count*5+1),List.of());}
+    private SteamerMenu(int id,Inventory inventory,BlockPos pos,int count){this(id,inventory,pos,count,new SimpleContainer(checked(count)*7+1),new SimpleContainerData(count*5+2),List.of());}
     public SteamerMenu(int id,Inventory inventory,SteamerBlockEntity root){
         this(id,inventory,root.getBlockPos(),root.layers().size(),new TowerInventory(root,root.layers()),new TowerData(root,root.layers()),root.layers());
     }
@@ -34,7 +35,7 @@ public final class SteamerMenu extends AbstractContainerMenu {
     private SteamerMenu(int id,Inventory inventory,BlockPos pos,int count,Container container,ContainerData data,List<SteamerBlockEntity.Layer> layers){
         super(ModMenus.STEAMER.get(),id);this.count=checked(count);this.level=inventory.player.level();this.rootPos=pos;this.layers=layers;this.container=container;this.data=data;
         revision=layers.isEmpty()?0:layers.getFirst().owner().topologyRevision();
-        checkContainerSize(container,count*7+1);checkContainerDataCount(data,count*5+1);
+        checkContainerSize(container,count*7+1);checkContainerDataCount(data,count*5+2);
         for(int layer=0;layer<count;layer++)for(int i=0;i<7;i++){
             final int l=layer,slot=i;
             addSlot(new Slot(container,layer*7+i,i<6?8+18*i:152,26+30*layer){
@@ -47,6 +48,11 @@ public final class SteamerMenu extends AbstractContainerMenu {
                 @Override public int getMaxStackSize(ItemStack stack){return 1;}
                 @Override public boolean mayPlace(ItemStack stack){return slot<6&&!locked(l);}
                 @Override public boolean mayPickup(Player p){return slot==6||!locked(l);}
+                @Override public void onTake(Player player, ItemStack taken) {
+                    super.onTake(player, taken);
+                    if (slot == 6 && CookbookStudy.index(taken) >= 0)
+                        CookeryCompletion.award(player, "cantonese_steam", "has_steamed_dish");
+                }
             });
         }
         addSlot(new Slot(container,count*7,8,waterY()){
@@ -65,6 +71,7 @@ public final class SteamerMenu extends AbstractContainerMenu {
     public int progress(int layer){return counter(layer*5);}
     public int duration(int layer){return counter(layer*5+2);}
     public boolean locked(int layer){return data.get(layer*5+4)!=0;}
+    public int waterStatus(){return data.get(count*5+1);}
     public int water(){return data.get(count*5);}
     public int progressPixels(int layer){return duration(layer)>0?Math.clamp((long)progress(layer)*24/duration(layer),0,24):0;}
     public int waterPixels(){return Math.clamp((long)water()*132/SteamerWater.CAPACITY,0,132);}
@@ -132,11 +139,12 @@ public final class SteamerMenu extends AbstractContainerMenu {
             if(target<0)for(int i=0;i<count*7;i++)if(i%7<6&&!getSlot(i).hasItem()&&getSlot(i).mayPlace(stack)){target=i;break;}
             if(target<0)return ItemStack.EMPTY;getSlot(target).setByPlayer(stack.split(1));moved=true;
         }
-        if(stack.isEmpty())slot.setByPlayer(ItemStack.EMPTY);else slot.setChanged();slot.onTake(player,stack);return original;
+        if(stack.isEmpty())slot.setByPlayer(ItemStack.EMPTY);else slot.setChanged();slot.onTake(player,original);return original;
     }
     private record TowerData(SteamerBlockEntity root,List<SteamerBlockEntity.Layer> layers) implements ContainerData {
-        public int getCount(){return layers.size()*5+1;}
+        public int getCount(){return layers.size()*5+2;}
         public int get(int index){
+            if(index==layers.size()*5+1)return root.waterStatus();
             if(index==layers.size()*5)return root.water();var layer=layers.get(index/5);int part=index%5;
             if(part==4)return layer.locked()?1:0;int value=part<2?layer.progress():layer.duration();return (value>>>((part%2)*16))&65535;
         }

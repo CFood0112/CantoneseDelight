@@ -27,17 +27,17 @@ allprojects {
     }
 }
 
-configurations { gate1Artifacts { transitive = false } }
+configurations { pinnedModArtifacts { transitive = false } }
 dependencies {
-    gate1Artifacts "dev.architectury:architectury-fabric:${architectury_version}"
-    gate1Artifacts "dev.architectury:architectury-neoforge:${architectury_version}"
-    gate1Artifacts "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
-    gate1Artifacts "maven.modrinth:farmers-delight-refabricated:${fd_fabric_version}"
-    gate1Artifacts "maven.modrinth:farmers-delight:${fd_neoforge_version}"
+    pinnedModArtifacts "dev.architectury:architectury-fabric:${architectury_version}"
+    pinnedModArtifacts "dev.architectury:architectury-neoforge:${architectury_version}"
+    pinnedModArtifacts "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    pinnedModArtifacts "maven.modrinth:farmers-delight-refabricated:${fd_fabric_version}"
+    pinnedModArtifacts "maven.modrinth:farmers-delight:${fd_neoforge_version}"
 }
 tasks.register('verifyPinnedModArtifacts') {
     description = 'Verify resolved third-party mods match the audited local environment.'
-    inputs.files configurations.gate1Artifacts
+    inputs.files configurations.pinnedModArtifacts
     doLast {
         def expected = [
             'architectury-fabric': '659016af3d85f3cf68bafe0e28bc80036779ff3d346f8c632d1e738075745678',
@@ -46,7 +46,7 @@ tasks.register('verifyPinnedModArtifacts') {
             'farmers-delight-refabricated': 'c719a1e92f1e16f953265069afa9b5d52f2119b434e1f6e0ad4d7a1e449941dc',
             'farmers-delight': '139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c'
         ]
-        def records = configurations.gate1Artifacts.resolvedConfiguration.resolvedArtifacts.collect { artifact ->
+        def records = configurations.pinnedModArtifacts.resolvedConfiguration.resolvedArtifacts.collect { artifact ->
             def hash = java.security.MessageDigest.getInstance('SHA-256').digest(artifact.file.bytes).encodeHex().toString()
             if (hash != expected[artifact.name]) throw new GradleException("Artifact hash mismatch: ${artifact.moduleVersion.id}")
             logger.lifecycle("PINNED MOD PASS ${artifact.moduleVersion.id} SHA256=${hash}")
@@ -81,127 +81,11 @@ subprojects {
         minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
         mappings loom.officialMojangMappings()
     }
-    if (rootProject.hasProperty('gate1Audit')) {
-        sourceSets.main.java.srcDir 'src/audit/java'
-        sourceSets.main.resources.srcDir 'src/audit/resources'
-        loom.runs.configureEach {
-            vmArg '-Dcantonesedelight.auditStop=true'
-            if (rootProject.hasProperty('modelBehaviorReload')) { vmArg '-Dcantonesedelight.modelBehaviorReload=true' }
-            if (rootProject.hasProperty('outlineAudit')) { vmArg '-Dcantonesedelight.outlineAudit=true' }
-            if (rootProject.hasProperty('oilPressBatchAudit')) { vmArg '-Dcantonesedelight.oilPressBatchAudit=true' }
-            if (rootProject.hasProperty('modelBehaviorAudit')) { vmArg '-Dcantonesedelight.modelBehaviorAudit=true' }
-            if (rootProject.hasProperty('soundParticleAudit')) { vmArg '-Dcantonesedelight.soundParticleAudit=true' }
-            if (rootProject.hasProperty('soundParticleClientAudit')) { vmArg '-Dcantonesedelight.soundParticleClientAudit=true' }
-            if (rootProject.hasProperty('modelImportClientAudit')) { vmArg '-Dcantonesedelight.modelImportClientAudit=true' }
-            if (rootProject.hasProperty('gate14ax3Audit')) { vmArg '-Dcantonesedelight.gate14ax3Audit=true' }
-            if (rootProject.hasProperty('twoBlockOvenAudit')) { vmArg '-Dcantonesedelight.twoBlockOvenAudit=true' }
-            if (rootProject.hasProperty('twoBlockOvenClientAudit')) { vmArg '-Dcantonesedelight.twoBlockOvenClientAudit=true' }
-            if (rootProject.hasProperty('twoBlockOvenReload')) { vmArg '-Dcantonesedelight.twoBlockOvenReload=true' }
-            if (rootProject.hasProperty('redteamAudit')) { vmArg '-Dcantonesedelight.redteamAudit=true' }
-            if (rootProject.hasProperty('gate140Audit')) { vmArg '-Dcantonesedelight.gate140Audit=true' }
-            if (rootProject.hasProperty('gate1401Audit')) { vmArg '-Dcantonesedelight.gate1401Audit=true' }
-            if (rootProject.hasProperty('gate1401Reload')) { vmArg '-Dcantonesedelight.gate1401Reload=true' }
-            if (rootProject.hasProperty('gate131Audit')) { vmArg '-Dcantonesedelight.gate131Audit=true' }
-            if (rootProject.hasProperty('gate131ClientServer')) { vmArg '-Dcantonesedelight.gate131ClientServer=true' }
-            if (rootProject.hasProperty('gate130Audit')) { vmArg '-Dcantonesedelight.gate130Audit=true' }
-            if (rootProject.hasProperty('gate130ClientServer')) { vmArg '-Dcantonesedelight.gate130ClientServer=true' }
-            if (rootProject.hasProperty('gate121Audit')) { vmArg '-Dcantonesedelight.gate121Audit=true' }
-            if (rootProject.hasProperty('gate120Audit')) { vmArg '-Dcantonesedelight.gate120Audit=true' }
-            if (rootProject.hasProperty('gate113Quick')) { vmArg '-Dcantonesedelight.gate113Quick=true' }
-            if (rootProject.hasProperty('gate112Audit')) { vmArg '-Dcantonesedelight.gate112Audit=true' }
-            if (rootProject.hasProperty('gate112Reload')) { vmArg '-Dcantonesedelight.gate112Reload=true' }
-            if (rootProject.hasProperty('gate111Audit')) { vmArg '-Dcantonesedelight.gate111Audit=true' }
-            if (rootProject.hasProperty('gate111Reload')) { vmArg '-Dcantonesedelight.gate111Reload=true' }
-            if (rootProject.hasProperty('gate110Audit')) { vmArg '-Dcantonesedelight.gate110Audit=true' }
-            if (rootProject.hasProperty('gate110Reload')) { vmArg '-Dcantonesedelight.gate110Reload=true' }
-            if (rootProject.hasProperty('gate10Audit')) { vmArg '-Dcantonesedelight.gate10Audit=true' }
-            if (rootProject.hasProperty('gate10Edges')) { vmArg '-Dcantonesedelight.gate10Edges=true' }
-            if (rootProject.hasProperty('gate10BottleReload')) { vmArg '-Dcantonesedelight.gate10BottleReload=true' }
-            if (rootProject.hasProperty('gate10Reload')) { vmArg '-Dcantonesedelight.gate10Reload=true' }
-            if (rootProject.hasProperty('gate10ClientServer')) { vmArg '-Dcantonesedelight.gate10ClientServer=true' }
-            if (rootProject.hasProperty('gate91Quick')) { vmArg '-Dcantonesedelight.gate91Quick=true' }
-            if (rootProject.hasProperty('gate101Quick')) { vmArg '-Dcantonesedelight.gate101Quick=true' }
-            if (rootProject.hasProperty('gate9Audit')) { vmArg '-Dcantonesedelight.gate9Audit=true' }
-            if (rootProject.hasProperty('gate9Reload')) { vmArg '-Dcantonesedelight.gate9Reload=true' }
-            if (rootProject.hasProperty('gate9ClientServer')) { vmArg '-Dcantonesedelight.gate9ClientServer=true' }
-            if (rootProject.hasProperty('gate81Audit')) { vmArg '-Dcantonesedelight.gate81Audit=true' }
-            if (rootProject.hasProperty('gate81ClientServer')) { vmArg '-Dcantonesedelight.gate81ClientServer=true' }
-            if (rootProject.hasProperty('gate8Audit')) { vmArg '-Dcantonesedelight.gate8Audit=true' }
-            if (rootProject.hasProperty('gate8Reload')) { vmArg '-Dcantonesedelight.gate8Reload=true' }
-            if (rootProject.hasProperty('gate8ClientServer')) { vmArg '-Dcantonesedelight.gate8ClientServer=true' }
-            if (rootProject.hasProperty('baconPreflight')) { vmArg '-Dcantonesedelight.baconPreflight=true' }
-            if (rootProject.hasProperty('mincedPorkAudit')) { vmArg '-Dcantonesedelight.mincedPorkAudit=true' }
-            if (rootProject.hasProperty('gate2Preflight')) { vmArg '-Dcantonesedelight.gate2Preflight=true' }
-            if (rootProject.hasProperty('gate2Audit')) { vmArg '-Dcantonesedelight.gate2Audit=true' }
-            if (rootProject.hasProperty('gate3Audit')) { vmArg '-Dcantonesedelight.gate3Audit=true' }
-            if (rootProject.hasProperty('gate3Reload')) { vmArg '-Dcantonesedelight.gate3Reload=true' }
-            if (rootProject.hasProperty('gate4Audit')) { vmArg '-Dcantonesedelight.gate4Audit=true' }
-            if (rootProject.hasProperty('gate4Reload')) { vmArg '-Dcantonesedelight.gate4Reload=true' }
-            if (rootProject.hasProperty('beanCurdAudit')) { vmArg '-Dcantonesedelight.beanCurdAudit=true' }
-            if (rootProject.hasProperty('gate5Audit')) { vmArg '-Dcantonesedelight.gate5Audit=true' }
-            if (rootProject.hasProperty('gate5Reload')) { vmArg '-Dcantonesedelight.gate5Reload=true' }
-            if (rootProject.hasProperty('gate5UiServer')) { vmArg '-Dcantonesedelight.gate5UiServer=true' }
-            if (rootProject.hasProperty('gate6Audit')) { vmArg '-Dcantonesedelight.gate6Audit=true' }
-            if (rootProject.hasProperty('gate6Reload')) { vmArg '-Dcantonesedelight.gate6Reload=true' }
-            if (rootProject.hasProperty('gate6ClientServer')) { vmArg '-Dcantonesedelight.gate6ClientServer=true' }
-            if (rootProject.hasProperty('gate6PlacementAudit')) { vmArg '-Dcantonesedelight.gate6PlacementAudit=true' }
-            if (rootProject.hasProperty('gate7Audit')) { vmArg '-Dcantonesedelight.gate7Audit=true' }
-            if (rootProject.hasProperty('gate7Reload')) { vmArg '-Dcantonesedelight.gate7Reload=true' }
-            if (rootProject.hasProperty('gate7ClientServer')) { vmArg '-Dcantonesedelight.gate7ClientServer=true' }
-            if (rootProject.hasProperty('gate7FoodAudit')) { vmArg '-Dcantonesedelight.gate7FoodAudit=true' }
-            if (rootProject.hasProperty('gooseMeatAudit')) { vmArg '-Dcantonesedelight.gooseMeatAudit=true' }
-            if (name == 'server') { runDir 'run/server-audit' }
-            if (name == 'server' && rootProject.hasProperty('outlineAudit')) { runDir 'run/oil-batch-audit' }
-            if (name == 'server' && rootProject.hasProperty('oilPressBatchAudit')) { runDir 'run/oil-batch-audit' }
-            if (name == 'server' && rootProject.hasProperty('modelBehaviorAudit')) { runDir 'run/model-behavior-audit' }
-            if (name == 'server' && rootProject.hasProperty('soundParticleAudit')) { runDir 'run/sound-particle-audit' }
-            if (name == 'server' && rootProject.hasProperty('twoBlockOvenAudit')) { runDir 'run/oven-two-block-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate14ax3Audit')) { runDir 'run/gate14ax3-audit' }
-            if (name == 'server' && rootProject.hasProperty('redteamAudit')) { runDir 'run/redteam-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate140Audit')) { runDir 'run/gate140-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate1401Audit')) { runDir 'run/gate1401-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate131Audit')) { runDir 'run/gate131-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate130Audit')) { runDir 'run/gate130-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate121Audit')) { runDir 'run/gate121-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate120Audit')) { runDir 'run/gate120-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate113Quick')) { runDir 'run/gate113-quick' }
-            if (name == 'server' && rootProject.hasProperty('gate112Audit')) { runDir 'run/gate112-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate111Audit')) { runDir 'run/gate111-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate110Audit')) { runDir 'run/gate110-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate10Audit')) { runDir 'run/gate10-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate91Quick')) { runDir 'run/gate91-quick' }
-            if (name == 'server' && rootProject.hasProperty('gate101Quick')) { runDir 'run/gate101-quick' }
-            if (name == 'server' && rootProject.hasProperty('gate9Audit')) { runDir 'run/gate9-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate81Audit')) { runDir 'run/gate81-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate8Audit')) { runDir 'run/gate8-audit' }
-            if (name == 'server' && (rootProject.hasProperty('gate3Audit') || rootProject.hasProperty('gate4Audit'))) { runDir 'run/gate3-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate5Audit')) { runDir 'run/gate5-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate6Audit')) { runDir 'run/gate6-audit' }
-            if (name == 'server' && rootProject.hasProperty('gate7Audit')) { runDir 'run/gate7-audit' }
-            if (name == 'server' && rootProject.hasProperty('gooseMeatAudit')) { runDir 'run/goose-meat-audit' }
-        }
-    }
     def resourceVersion = project.version.toString()
     tasks.withType(ProcessResources).configureEach {
-        inputs.property 'gate1Audit', rootProject.hasProperty('gate1Audit')
         inputs.property 'version', resourceVersion
         filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
             expand version: resourceVersion
-        }
-        if (project.name == 'fabric' && rootProject.hasProperty('gate1Audit')) {
-            doLast {
-                def metadata = new File(destinationDir, 'fabric.mod.json')
-                def json = new groovy.json.JsonSlurper().parse(metadata)
-                json.entrypoints.main.add('dev.cfood.cantonesedelight.audit.Gate1Fabric')
-                json.entrypoints.client.add('dev.cfood.cantonesedelight.audit.Gate1FabricClient')
-                json.mixins.add('cantonesedelight-gate1-audit.mixins.json')
-                metadata.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
-            }
-        }
-        if (project.name == 'neoforge' && rootProject.hasProperty('gate1Audit')) {
-            doLast {
-                new File(destinationDir, 'META-INF/neoforge.mods.toml').append('\n[[mixins]]\nconfig="cantonesedelight-gate1-audit.mixins.json"\n')
-            }
         }
     }
 }

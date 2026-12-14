@@ -1,5 +1,7 @@
 package dev.cfood.cantonesedelight.block;
 
+import net.minecraft.core.particles.ParticleTypes;
+
 import com.mojang.serialization.MapCodec;
 import dev.cfood.cantonesedelight.block.entity.RoastingOvenBlockEntity;
 import dev.cfood.cantonesedelight.registry.ModBlockEntities;
@@ -22,20 +24,19 @@ import net.minecraft.world.phys.shapes.*;
 import java.util.List;
 
 /** One two-block appliance: only the lower half owns inventory and ticks. */
-public final class RoastingOvenBlock extends BaseEntityBlock {
+public final class RoastingOvenBlock extends FacingKitchenBlock {
     public static final BooleanProperty LIT=BlockStateProperties.LIT;
-    public static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<DoubleBlockHalf> HALF=BlockStateProperties.DOUBLE_BLOCK_HALF;
     public RoastingOvenBlock(Properties properties){
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(LIT,false).setValue(FACING,Direction.NORTH).setValue(HALF,DoubleBlockHalf.LOWER));
+        registerDefaultState(defaultBlockState().setValue(LIT,false).setValue(HALF,DoubleBlockHalf.LOWER));
     }
     @Override public MapCodec<RoastingOvenBlock> codec(){return simpleCodec(RoastingOvenBlock::new);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(LIT,FACING,HALF);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){
         var level=context.getLevel();var pos=context.getClickedPos();
         if(pos.getY()>=level.getMaxBuildHeight()-1||!level.getBlockState(pos.above()).canBeReplaced(context))return null;
-        var state=defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());
+        var state=super.getStateForPlacement(context);
         var collision=context.getPlayer()==null?CollisionContext.empty():CollisionContext.of(context.getPlayer());
         return level.isUnobstructed(state.setValue(HALF,DoubleBlockHalf.UPPER),pos.above(),collision)?state:null;
     }
@@ -110,5 +111,24 @@ public final class RoastingOvenBlock extends BaseEntityBlock {
             }else if(lower(level.getBlockState(pos.below())))level.destroyBlock(pos.below(),true);
         }
         super.onRemove(state,level,pos,replacement,moving);
+    }
+
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(lowerPosition(pos, state)) instanceof RoastingOvenBlockEntity machine
+            ? machine.comparatorOutput() : 0;
+    }
+
+    @Override public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (!state.getValue(LIT) || state.getValue(HALF) != DoubleBlockHalf.LOWER) return;
+        var facing = state.getValue(FACING);
+        int dx = facing.getStepX(), dz = facing.getStepZ();
+        double x = pos.getX()+.5, z = pos.getZ()+.5;
+        double across = random.triangle(0,.24);
+        level.addParticle(random.nextInt(4)==0 ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME,
+            x+.44*dx+across*dz,pos.getY()+.14,z+.44*dz-across*dx,dx*.008,.012,dz*.008);
+        if (random.nextBoolean())
+            level.addParticle(ParticleTypes.SMOKE,x-.12*dx,pos.getY()+2.01,z-.12*dz,0,.032,0);
     }
 }

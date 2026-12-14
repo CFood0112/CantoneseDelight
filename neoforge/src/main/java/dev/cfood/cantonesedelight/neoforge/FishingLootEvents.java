@@ -13,13 +13,20 @@ public final class FishingLootEvents {
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void load(LootTableLoadEvent event){
         if(event.getName().equals(BuiltInLootTables.FISHING_FISH.location())){
-            var found=FishingCandidates.findPool(event.getTable());
+            var table=event.getTable();
+            if(table.isFrozen()){
+                if(lastFrozen.get()==table)return;
+                lastFrozen=new java.lang.ref.WeakReference<>(table);
+                dev.cfood.cantonesedelight.CantoneseDelight.LOGGER.warn("Frozen fishing table preserved during loot reload");
+                return;
+            }
+            var found=FishingCandidates.findPool(table);
             if(found.isEmpty()){FishingCandidates.skipped();return;}
             var pool=found.get();
             // This event is emitted once for this table in each loot reload.
             if(pool.isFrozen()){
-                if(lastFrozen.get()==event.getTable())return;
-                lastFrozen=new java.lang.ref.WeakReference<>(event.getTable());
+                if(lastFrozen.get()==table)return;
+                lastFrozen=new java.lang.ref.WeakReference<>(table);
                 dev.cfood.cantonesedelight.CantoneseDelight.LOGGER.warn("Frozen fishing/fish pool preserved during loot reload");
                 return;
             }

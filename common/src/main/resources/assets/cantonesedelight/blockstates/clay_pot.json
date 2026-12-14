@@ -1,19 +1,24 @@
 {
   "variants": {
-    "stage=idle": {
-      "model": "cantonesedelight:block/clay_pot"
-    },
-    "stage=cooking": {
-      "model": "cantonesedelight:block/clay_pot_closed"
-    },
-    "stage=paused": {
-      "model": "cantonesedelight:block/clay_pot_closed"
-    },
-    "stage=ready": {
-      "model": "cantonesedelight:block/clay_pot_closed"
-    },
-    "stage=crispy_rice_ready": {
-      "model": "cantonesedelight:block/clay_pot"
-    }
+    "facing=north,stage=idle": {"model": "cantonesedelight:block/clay_pot", "y": 0},
+    "facing=north,stage=cooking": {"model": "cantonesedelight:block/clay_pot_closed", "y": 0},
+    "facing=north,stage=paused": {"model": "cantonesedelight:block/clay_pot_closed", "y": 0},
+    "facing=north,stage=ready": {"model": "cantonesedelight:block/clay_pot_closed", "y": 0},
+    "facing=north,stage=crispy_rice_ready": {"model": "cantonesedelight:block/clay_pot", "y": 0},
+    "facing=east,stage=idle": {"model": "cantonesedelight:block/clay_pot", "y": 90},
+    "facing=east,stage=cooking": {"model": "cantonesedelight:block/clay_pot_closed", "y": 90},
+    "facing=east,stage=paused": {"model": "cantonesedelight:block/clay_pot_closed", "y": 90},
+    "facing=east,stage=ready": {"model": "cantonesedelight:block/clay_pot_closed", "y": 90},
+    "facing=east,stage=crispy_rice_ready": {"model": "cantonesedelight:block/clay_pot", "y": 90},
+    "facing=south,stage=idle": {"model": "cantonesedelight:block/clay_pot", "y": 180},
+    "facing=south,stage=cooking": {"model": "cantonesedelight:block/clay_pot_closed", "y": 180},
+    "facing=south,stage=paused": {"model": "cantonesedelight:block/clay_pot_closed", "y": 180},
+    "facing=south,stage=ready": {"model": "cantonesedelight:block/clay_pot_closed", "y": 180},
+    "facing=south,stage=crispy_rice_ready": {"model": "cantonesedelight:block/clay_pot", "y": 180},
+    "facing=west,stage=idle": {"model": "cantonesedelight:block/clay_pot", "y": 270},
+    "facing=west,stage=cooking": {"model": "cantonesedelight:block/clay_pot_closed", "y": 270},
+    "facing=west,stage=paused": {"model": "cantonesedelight:block/clay_pot_closed", "y": 270},
+    "facing=west,stage=ready": {"model": "cantonesedelight:block/clay_pot_closed", "y": 270},
+    "facing=west,stage=crispy_rice_ready": {"model": "cantonesedelight:block/clay_pot", "y": 270}
   }
 }

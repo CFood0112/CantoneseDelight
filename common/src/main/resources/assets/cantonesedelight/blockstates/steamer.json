@@ -1,13 +1,16 @@
 {
   "variants": {
-    "layers=1": {
-      "model": "cantonesedelight:block/steamer"
-    },
-    "layers=2": {
-      "model": "cantonesedelight:block/steamer_2"
-    },
-    "layers=3": {
-      "model": "cantonesedelight:block/steamer_3"
-    }
+    "facing=north,layers=1": {"model": "cantonesedelight:block/steamer", "y": 0},
+    "facing=north,layers=2": {"model": "cantonesedelight:block/steamer_2", "y": 0},
+    "facing=north,layers=3": {"model": "cantonesedelight:block/steamer_3", "y": 0},
+    "facing=east,layers=1": {"model": "cantonesedelight:block/steamer", "y": 90},
+    "facing=east,layers=2": {"model": "cantonesedelight:block/steamer_2", "y": 90},
+    "facing=east,layers=3": {"model": "cantonesedelight:block/steamer_3", "y": 90},
+    "facing=south,layers=1": {"model": "cantonesedelight:block/steamer", "y": 180},
+    "facing=south,layers=2": {"model": "cantonesedelight:block/steamer_2", "y": 180},
+    "facing=south,layers=3": {"model": "cantonesedelight:block/steamer_3", "y": 180},
+    "facing=west,layers=1": {"model": "cantonesedelight:block/steamer", "y": 270},
+    "facing=west,layers=2": {"model": "cantonesedelight:block/steamer_2", "y": 270},
+    "facing=west,layers=3": {"model": "cantonesedelight:block/steamer_3", "y": 270}
   }
 }

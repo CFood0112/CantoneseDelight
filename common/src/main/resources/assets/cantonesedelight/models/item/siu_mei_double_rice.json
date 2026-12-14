@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cantonesedelight:item/siu_mei_double_rice"
+  }
+}

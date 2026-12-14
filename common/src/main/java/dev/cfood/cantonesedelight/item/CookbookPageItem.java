@@ -1,5 +1,6 @@
 package dev.cfood.cantonesedelight.item;
 
+import dev.cfood.cantonesedelight.world.CookeryCompletion;
 import dev.cfood.cantonesedelight.world.CookbookStudy;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,8 +19,10 @@ public final class CookbookPageItem extends Item {
 
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         var stack = player.getItemInHand(hand);
-        if (player instanceof ServerPlayer serverPlayer && CookbookStudy.studyPage(serverPlayer))
+        if (player instanceof ServerPlayer serverPlayer && CookbookStudy.studyPage(serverPlayer)) {
             stack.consume(1, player);
+            CookeryCompletion.award(player, "study_page");
+        }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 }

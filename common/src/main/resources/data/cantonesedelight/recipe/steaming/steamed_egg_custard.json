@@ -2,7 +2,7 @@
   "type": "cantonesedelight:steaming",
   "ingredients": [
     {
-      "item": "minecraft:egg"
+      "tag": "c:eggs"
     },
     {
       "water_bottle": true

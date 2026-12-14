@@ -1,13 +1,16 @@
 {
   "variants": {
-    "stage=open": {
-      "model": "cantonesedelight:block/fermentation_crock_open"
-    },
-    "stage=sealed": {
-      "model": "cantonesedelight:block/fermentation_crock_sealed"
-    },
-    "stage=ready": {
-      "model": "cantonesedelight:block/fermentation_crock_ready"
-    }
+    "facing=north,stage=open": {"model": "cantonesedelight:block/fermentation_crock_open", "y": 0},
+    "facing=north,stage=sealed": {"model": "cantonesedelight:block/fermentation_crock_sealed", "y": 0},
+    "facing=north,stage=ready": {"model": "cantonesedelight:block/fermentation_crock_ready", "y": 0},
+    "facing=east,stage=open": {"model": "cantonesedelight:block/fermentation_crock_open", "y": 90},
+    "facing=east,stage=sealed": {"model": "cantonesedelight:block/fermentation_crock_sealed", "y": 90},
+    "facing=east,stage=ready": {"model": "cantonesedelight:block/fermentation_crock_ready", "y": 90},
+    "facing=south,stage=open": {"model": "cantonesedelight:block/fermentation_crock_open", "y": 180},
+    "facing=south,stage=sealed": {"model": "cantonesedelight:block/fermentation_crock_sealed", "y": 180},
+    "facing=south,stage=ready": {"model": "cantonesedelight:block/fermentation_crock_ready", "y": 180},
+    "facing=west,stage=open": {"model": "cantonesedelight:block/fermentation_crock_open", "y": 270},
+    "facing=west,stage=sealed": {"model": "cantonesedelight:block/fermentation_crock_sealed", "y": 270},
+    "facing=west,stage=ready": {"model": "cantonesedelight:block/fermentation_crock_ready", "y": 270}
   }
 }

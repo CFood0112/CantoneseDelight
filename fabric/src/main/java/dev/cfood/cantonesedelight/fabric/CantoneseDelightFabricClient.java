@@ -9,5 +9,6 @@ public final class CantoneseDelightFabricClient implements ClientModInitializer 
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(dev.cfood.cantonesedelight.registry.ModBlockEntities.ROASTING_OVEN.get(),dev.cfood.cantonesedelight.client.RoastingOvenRenderer::new);
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(dev.cfood.cantonesedelight.registry.ModBlockEntities.WOK.get(),dev.cfood.cantonesedelight.client.WokRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(dev.cfood.cantonesedelight.registry.ModEntities.GOOSE.get(),dev.cfood.cantonesedelight.client.GooseRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(dev.cfood.cantonesedelight.registry.ModEntities.THROWN_GOOSE_EGG.get(),net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
     }
 }

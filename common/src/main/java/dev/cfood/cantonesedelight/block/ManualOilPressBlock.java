@@ -18,11 +18,11 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
 
-public final class ManualOilPressBlock extends BaseEntityBlock {
+public final class ManualOilPressBlock extends FacingKitchenBlock {
     public static final BooleanProperty PROCESSING=BooleanProperty.create("processing");
-    public ManualOilPressBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(PROCESSING,false));}
+    public ManualOilPressBlock(Properties properties){super(properties);registerDefaultState(defaultBlockState().setValue(PROCESSING,false));}
     @Override public MapCodec<ManualOilPressBlock> codec(){return simpleCodec(ManualOilPressBlock::new);}
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(PROCESSING);}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING,PROCESSING);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.block();}
     @Override protected VoxelShape getCollisionShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.block();}
@@ -38,7 +38,7 @@ public final class ManualOilPressBlock extends BaseEntityBlock {
     private InteractionResult interact(Level level,BlockPos pos,Player player,BlockHitResult hit){
         if(!level.isClientSide&&player instanceof ServerPlayer serverPlayer&&level.getBlockEntity(pos) instanceof ManualOilPressBlockEntity press){
             if(isHandle(level,pos,hit)){
-                if(!player.isSpectator()&&!press.tryStart(player))player.displayClientMessage(Component.translatable("message.cantonesedelight.oil_press.cannot_start"),true);
+                if(!player.isSpectator())press.tryStart(player);
             }else dev.architectury.registry.menu.MenuRegistry.openMenu(serverPlayer,press);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -48,5 +48,12 @@ public final class ManualOilPressBlock extends BaseEntityBlock {
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState replacement,boolean moving){
         if(!state.is(replacement.getBlock())&&!level.isClientSide&&level.getBlockEntity(pos) instanceof ManualOilPressBlockEntity press)press.dropContents();
         super.onRemove(state,level,pos,replacement,moving);
+    }
+
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof ManualOilPressBlockEntity machine
+            ? machine.comparatorOutput() : 0;
     }
 }

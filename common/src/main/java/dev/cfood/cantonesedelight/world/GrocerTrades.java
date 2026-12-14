@@ -10,7 +10,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.trading.*;
 import java.util.*;
 
-/** Fixed seasoning listings plus a starter barter and level-scaled page stock. */
+/** Seed and seasoning listings plus a starter barter and level-scaled page stock. */
 public final class GrocerTrades {
     private static final Map<Product,VillagerTrades.ItemListing> registeredSales=new LinkedHashMap<>();
     public enum Tier {
@@ -27,9 +27,10 @@ public final class GrocerTrades {
     private static Product product(Tier tier,String id){return new Product(tier,NaturalAcquisition.id(id));}
     public static final List<Product> PRODUCTS=List.of(
         product(Tier.NOVICE,"salt"),product(Tier.NOVICE,"white_vinegar"),product(Tier.NOVICE,"soy_sauce"),
-        product(Tier.APPRENTICE,"oyster_sauce"),product(Tier.APPRENTICE,"fermented_bean_curd"),
+        product(Tier.APPRENTICE,"chinese_kale_seeds"),product(Tier.APPRENTICE,"oyster_sauce"),product(Tier.APPRENTICE,"fermented_bean_curd"),
         product(Tier.JOURNEYMAN,"maltose"),product(Tier.JOURNEYMAN,"shrimp_paste"),product(Tier.JOURNEYMAN,"five_spice_powder"));
     private static final Map<ResourceLocation,SaleTerms> APPROVED_TERMS=Map.of(
+        NaturalAcquisition.id("chinese_kale_seeds"),new SaleTerms(1,4,16,1,.05F),
         NaturalAcquisition.id("salt"),new SaleTerms(1,4,16,1,.05F),
         NaturalAcquisition.id("white_vinegar"),new SaleTerms(1,1,12,1,.05F),
         NaturalAcquisition.id("soy_sauce"),new SaleTerms(2,1,12,1,.05F),

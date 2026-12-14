@@ -1,5 +1,5 @@
 architectury {
-    // Gate 1 has no @ExpectPlatform bridges; avoid unused generated injectables.
+    // The common module has no @ExpectPlatform bridges; avoid unused generated injectables.
     injectInjectables = false
     common 'fabric', 'neoforge'
 }
@@ -7,4 +7,7 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
     modApi "dev.architectury:architectury:${rootProject.architectury_version}"
     compileOnly "mezz.jei:jei-1.21.1-common-api:19.21.0.247"
+    // Jade is an optional integration. The NeoForge artifact uses Mojang mappings, which also
+    // match the shared/common sources; Fabric consumers resolve the Fabric Jade artifact at runtime.
+    compileOnly "maven.modrinth:jade:${rootProject.jade_version}"
 }

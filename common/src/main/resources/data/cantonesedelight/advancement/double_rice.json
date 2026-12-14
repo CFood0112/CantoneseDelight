@@ -1,0 +1,23 @@
+{
+  "parent": "cantonesedelight:siu_mei_chop",
+  "display": {
+    "icon": {
+      "id": "cantonesedelight:siu_mei_double_rice"
+    },
+    "title": {
+      "translate": "advancement.cantonesedelight.double_rice.title"
+    },
+    "description": {
+      "translate": "advancement.cantonesedelight.double_rice.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "double_rice": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

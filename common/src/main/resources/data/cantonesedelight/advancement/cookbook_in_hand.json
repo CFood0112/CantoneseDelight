@@ -1,8 +1,8 @@
 {
-  "parent": "cantonesedelight:first_seasonings",
+  "parent": "cantonesedelight:root",
   "display": {
     "icon": {
-      "id": "cantonesedelight:cantonese_cookbook"
+      "id": "cantonesedelight:tattered_cookbook"
     },
     "title": {
       "translate": "advancement.cantonesedelight.cookbook_in_hand.title"

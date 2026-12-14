@@ -209,7 +209,12 @@ public final class SteamerScreen extends AbstractContainerScreen<SteamerMenu> {
         int wx = leftPos + 33, wy = topPos + menu.waterY() + 2;
         if (mouseX >= wx && mouseX < wx + 134 && mouseY >= wy && mouseY < wy + 12) {
             int pct = Math.clamp(Math.round(menu.water() * 100.0F / 7200.0F), 0, 100);
-            g.renderTooltip(font, Component.translatable("gui.cantonesedelight.steamer.water_level", pct), mouseX, mouseY);
+            var water = Component.translatable("gui.cantonesedelight.steamer.water_level", pct);
+            int status = menu.waterStatus();
+            if (status == 0) g.renderTooltip(font, water, mouseX, mouseY);
+            else g.renderComponentTooltip(font, List.of(water, Component.translatable(
+                "gui.cantonesedelight.steamer." + (status > 0 ? "sufficient" : "insufficient"))
+                .withStyle(status > 0 ? ChatFormatting.GREEN : ChatFormatting.RED)), mouseX, mouseY);
             return;
         }
 
