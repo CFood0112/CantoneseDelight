@@ -283,13 +283,13 @@
     "item.cantonesedelight.sorrowful_soul_rice":  "Sorrowful Soul Rice",
     "item.cantonesedelight.goose_egg":  "Goose Egg",
     "item.cantonesedelight.siu_mei_double_rice":  "Siu Mei Double Rice",
-    "cookbook.cantonesedelight.category.siu_mei":  "Siu Mei Rice Bowls",
-    "cookbook.cantonesedelight.method.siu_mei":  "Siu Mei Rice Bowl",
     "cookbook.cantonesedelight.dish.roast_goose_rice":  "Lay a Roast Goose portion over hot rice with a handful of greens.",
     "cookbook.cantonesedelight.dish.crispy_roast_pork_rice":  "Crackling pork cut over hot rice, with greens to cut the richness.",
     "cookbook.cantonesedelight.dish.roast_chicken_rice":  "A Roast Chicken portion over rice: plain, savory and filling.",
     "cookbook.cantonesedelight.dish.sorrowful_soul_rice":  "Char siu, fried egg and onion over rice. One bite and you will understand the name.",
     "cookbook.cantonesedelight.dish.siu_mei_double_rice":  "Any two different siu mei portions over rice, inheriting both their buffs at full strength.",
     "cookbook.cantonesedelight.group.siu_mei_pick":  "Pick Two Different Portions",
-    "cookbook.cantonesedelight.note.siu_mei_pick":  "Two identical portions cannot be paired; the order you place them does not matter."
+    "cookbook.cantonesedelight.note.siu_mei_pick":  "Two identical portions cannot be paired; the order you place them does not matter.",
+    "cookbook.cantonesedelight.method.rice":  "Siu Mei Rice Bowl",
+    "tooltip.cantonesedelight.double_rice":  "%s · %s"
 }

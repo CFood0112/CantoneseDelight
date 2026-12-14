@@ -22,6 +22,10 @@ public final class DelightFoodItem extends Item {
     @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> tooltip,TooltipFlag flag){
         String key=effect.equals(COMFORT)?"tooltip.cantonesedelight.dish.comfort":"tooltip.cantonesedelight.dish.nourishment";
         tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY,ChatFormatting.ITALIC));
+        if(!FoodEffectTooltip.enabled())return;
+        // Read the real food data so data packs and future edits stay authoritative.
+        FoodEffectTooltip.append(tooltip,stack.get(net.minecraft.core.component.DataComponents.FOOD));
+        FoodEffectTooltip.appendKey(tooltip,effect,effectTicks);
     }
     @Override public ItemStack finishUsingItem(ItemStack stack,Level level,LivingEntity consumer){
         var result=super.finishUsingItem(stack,level,consumer);

@@ -66,7 +66,7 @@ public final class FormalCookbookContent {
     private Entry grocer(){var groups=new ArrayList<IngredientGroup>();groups.add(input("shelf","crafting/grocery_shelf",""));for(var tier:List.of(GrocerTrades.Tier.NOVICE,GrocerTrades.Tier.APPRENTICE,GrocerTrades.Tier.JOURNEYMAN)){var goods=GrocerTrades.products(tier).stream().filter(p->Set.of("white_vinegar","oyster_sauce","maltose","shrimp_paste","five_spice_powder").contains(p.item().getPath())).map(p->note(stack(p.item().toString(),GrocerTrades.approvedTerms().get(p.item()).count()))).toList();groups.add(group("grocer_"+tier.name().toLowerCase(Locale.ROOT),goods,""));}groups.add(group("convenience",List.of(note(stack("salt",4)),note(stack("soy_sauce",1)),note(stack("fermented_bean_curd",1))),""));return entry("grocer",Category.PROCESSING,stack("grocery_shelf",1),"grocer",groups,"grocer_summary","crafting/grocery_shelf");}
     private Entry taboo(){var burnt=stack("burnt_mess",1);return entry("culinary_taboo",Category.PROCESSING,burnt,"taboo",List.of(group("taboo_warning",List.of(note(burnt)),"")),"taboo_summary");}
     /** v1.2 rice bowls: plain shapeless crafting, so the ingredients come straight from the recipe file. */
-    private Entry rice(String name){String path="crafting/"+name;var r=source(path);return entry(name,Category.SIU_MEI,r.getResultItem(lookup),"siu_mei",List.of(input("ingredients",path,"")),"dish."+name,path);}
+    private Entry rice(String name){String path="crafting/"+name;var r=source(path);return entry(name,Category.ROASTING_OVEN,r.getResultItem(lookup),"rice",List.of(input("ingredients",path,"")),"dish."+name,path);}
     /** The pair is chosen at the crafting grid, so the entry lists every legal portion instead of one recipe. */
     private Entry doubleRice(){
         var portions=new ArrayList<IngredientNote>();
@@ -74,7 +74,7 @@ public final class FormalCookbookContent {
         var extras=new ArrayList<IngredientNote>();
         extras.add(note(stack("farmersdelight:cooked_rice",1)));
         extras.add(new IngredientNote(Ingredient.of(TagKey.create(Registries.ITEM,ResourceLocation.parse("c:vegetables"))),1));
-        return entry("siu_mei_double_rice",Category.SIU_MEI,new ItemStack(dev.cfood.cantonesedelight.registry.ModItems.SIU_MEI_DOUBLE_RICE.get()),"siu_mei",
+        return entry("siu_mei_double_rice",Category.ROASTING_OVEN,new ItemStack(dev.cfood.cantonesedelight.registry.ModItems.SIU_MEI_DOUBLE_RICE.get()),"rice",
             List.of(group("siu_mei_pick",portions,"siu_mei_pick"),group("ingredients",extras,"")),"dish.siu_mei_double_rice","crafting/siu_mei_double_rice");
     }
     public static CookbookContent create(RecipeManager manager,HolderLookup.Provider lookup){var b=new FormalCookbookContent(manager,lookup);

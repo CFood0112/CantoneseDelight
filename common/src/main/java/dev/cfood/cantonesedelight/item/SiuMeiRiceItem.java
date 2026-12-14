@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 import java.util.Set;
@@ -45,6 +46,27 @@ public final class SiuMeiRiceItem extends Item {
         var stack = new ItemStack(ModItems.SIU_MEI_DOUBLE_RICE.get());
         stack.set(ModDataComponents.SIU_MEI_PAIR.get(), pair);
         return stack;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> tooltip, TooltipFlag flag) {
+        var pair = stack.get(ModDataComponents.SIU_MEI_PAIR.get());
+        if (pair == null) return;
+        tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.cantonesedelight.double_rice",
+            nameOf(pair.first()), nameOf(pair.second())).withStyle(net.minecraft.ChatFormatting.GOLD));
+        if (!FoodEffectTooltip.enabled()) return;
+        for (var id : pair.ids()) {
+            if (!PORTIONS.contains(id)) continue;
+            var item = BuiltInRegistries.ITEM.get(id);
+            FoodEffectTooltip.append(tooltip, new ItemStack(item).get(DataComponents.FOOD));
+            if (item instanceof DelightFoodItem delight) {
+                FoodEffectTooltip.appendKey(tooltip, delight.delightEffect(), delight.delightEffectTicks());
+            }
+        }
+    }
+
+    private static net.minecraft.network.chat.Component nameOf(ResourceLocation id) {
+        return new ItemStack(BuiltInRegistries.ITEM.get(id)).getHoverName();
     }
 
     @Override

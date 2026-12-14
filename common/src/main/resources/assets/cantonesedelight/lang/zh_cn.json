@@ -283,13 +283,13 @@
     "item.cantonesedelight.sorrowful_soul_rice":  "黯然销魂饭",
     "item.cantonesedelight.goose_egg":  "鹅蛋",
     "item.cantonesedelight.siu_mei_double_rice":  "烧味双拼饭",
-    "cookbook.cantonesedelight.category.siu_mei":  "明炉烧味",
-    "cookbook.cantonesedelight.method.siu_mei":  "明炉烧味",
     "cookbook.cantonesedelight.dish.roast_goose_rice":  "烧鹅例牌铺在热饭上，配一把青菜，是茶餐厅的经典。",
     "cookbook.cantonesedelight.dish.crispy_roast_pork_rice":  "脆皮烧肉切件铺饭，配青菜解腻。",
     "cookbook.cantonesedelight.dish.roast_chicken_rice":  "烧鸡例牌铺饭，简单而香。",
     "cookbook.cantonesedelight.dish.sorrowful_soul_rice":  "叉烧、煎蛋与洋葱铺在热饭上，吃一口就明白名字的意思。",
     "cookbook.cantonesedelight.dish.siu_mei_double_rice":  "任意两种不同烧味铺饭，两者的专属增益完整继承、互不削减。",
     "cookbook.cantonesedelight.group.siu_mei_pick":  "任选两种不同例牌",
-    "cookbook.cantonesedelight.note.siu_mei_pick":  "两种例牌不能相同，放入顺序不影响成品。"
+    "cookbook.cantonesedelight.note.siu_mei_pick":  "两种例牌不能相同，放入顺序不影响成品。",
+    "cookbook.cantonesedelight.method.rice":  "烧味碟头饭",
+    "tooltip.cantonesedelight.double_rice":  "%s · %s"
 }

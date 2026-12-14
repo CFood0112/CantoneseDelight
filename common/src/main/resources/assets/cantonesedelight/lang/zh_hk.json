@@ -283,13 +283,13 @@
     "item.cantonesedelight.sorrowful_soul_rice":  "黯然銷魂飯",
     "item.cantonesedelight.goose_egg":  "鵝蛋",
     "item.cantonesedelight.siu_mei_double_rice":  "燒味雙拼飯",
-    "cookbook.cantonesedelight.category.siu_mei":  "明爐燒味",
-    "cookbook.cantonesedelight.method.siu_mei":  "明爐燒味",
     "cookbook.cantonesedelight.dish.roast_goose_rice":  "燒鵝例牌鋪在熱飯上，配一把青菜，係茶餐廳嘅經典。",
     "cookbook.cantonesedelight.dish.crispy_roast_pork_rice":  "脆皮燒肉切件鋪飯，配青菜解膩。",
     "cookbook.cantonesedelight.dish.roast_chicken_rice":  "燒雞例牌鋪飯，簡單而香。",
     "cookbook.cantonesedelight.dish.sorrowful_soul_rice":  "叉燒、煎蛋同洋蔥鋪在熱飯上，食一啖就明白個名嘅意思。",
     "cookbook.cantonesedelight.dish.siu_mei_double_rice":  "任意兩種唔同燒味鋪飯，兩者嘅專屬增益完整繼承、互不削減。",
     "cookbook.cantonesedelight.group.siu_mei_pick":  "任選兩種唔同例牌",
-    "cookbook.cantonesedelight.note.siu_mei_pick":  "兩種例牌唔可以相同，放入次序唔影響成品。"
+    "cookbook.cantonesedelight.note.siu_mei_pick":  "兩種例牌唔可以相同，放入次序唔影響成品。",
+    "cookbook.cantonesedelight.method.rice":  "燒味碟頭飯",
+    "tooltip.cantonesedelight.double_rice":  "%s · %s"
 }
