@@ -8,6 +8,8 @@ import dev.cfood.cantonesedelight.recipe.*;
 import dev.cfood.cantonesedelight.world.GrocerTrades;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.*;
@@ -63,11 +65,25 @@ public final class FormalCookbookContent {
     private Entry sausage(){return entry("cantonese_sausage",Category.PROCESSING,stack("cantonese_sausage",1),"sausage",List.of(cutting("bacon","farmersdelight:cutting/porkchop",""),cutting("minced_pork","cutting/bacon",""),input("sausage_blank","crafting/raw_cantonese_sausage",""),group("hanging",List.of(note(stack("raw_cantonese_sausage",1))),"")),"sausage_summary","farmersdelight:cutting/porkchop","cutting/bacon","crafting/raw_cantonese_sausage");}
     private Entry grocer(){var groups=new ArrayList<IngredientGroup>();groups.add(input("shelf","crafting/grocery_shelf",""));for(var tier:List.of(GrocerTrades.Tier.NOVICE,GrocerTrades.Tier.APPRENTICE,GrocerTrades.Tier.JOURNEYMAN)){var goods=GrocerTrades.products(tier).stream().filter(p->Set.of("white_vinegar","oyster_sauce","maltose","shrimp_paste","five_spice_powder").contains(p.item().getPath())).map(p->note(stack(p.item().toString(),GrocerTrades.approvedTerms().get(p.item()).count()))).toList();groups.add(group("grocer_"+tier.name().toLowerCase(Locale.ROOT),goods,""));}groups.add(group("convenience",List.of(note(stack("salt",4)),note(stack("soy_sauce",1)),note(stack("fermented_bean_curd",1))),""));return entry("grocer",Category.PROCESSING,stack("grocery_shelf",1),"grocer",groups,"grocer_summary","crafting/grocery_shelf");}
     private Entry taboo(){var burnt=stack("burnt_mess",1);return entry("culinary_taboo",Category.PROCESSING,burnt,"taboo",List.of(group("taboo_warning",List.of(note(burnt)),"")),"taboo_summary");}
+    /** v1.2 rice bowls: plain shapeless crafting, so the ingredients come straight from the recipe file. */
+    private Entry rice(String name){String path="crafting/"+name;var r=source(path);return entry(name,Category.SIU_MEI,r.getResultItem(lookup),"siu_mei",List.of(input("ingredients",path,"")),"dish."+name,path);}
+    /** The pair is chosen at the crafting grid, so the entry lists every legal portion instead of one recipe. */
+    private Entry doubleRice(){
+        var portions=new ArrayList<IngredientNote>();
+        for(var id:List.of("roast_goose_portion","roast_chicken_portion","crispy_roast_pork_portion","char_siu_portion"))portions.add(note(stack(id,1)));
+        var extras=new ArrayList<IngredientNote>();
+        extras.add(note(stack("farmersdelight:cooked_rice",1)));
+        extras.add(new IngredientNote(Ingredient.of(TagKey.create(Registries.ITEM,ResourceLocation.parse("c:vegetables"))),1));
+        return entry("siu_mei_double_rice",Category.SIU_MEI,new ItemStack(dev.cfood.cantonesedelight.registry.ModItems.SIU_MEI_DOUBLE_RICE.get()),"siu_mei",
+            List.of(group("siu_mei_pick",portions,"siu_mei_pick"),group("ingredients",extras,"")),"dish.siu_mei_double_rice","crafting/siu_mei_double_rice");
+    }
     public static CookbookContent create(RecipeManager manager,HolderLookup.Provider lookup){var b=new FormalCookbookContent(manager,lookup);
         for(String name:List.of("beef_chow_fun","shrimp_scrambled_eggs","pineapple_sweet_and_sour_pork","soy_sauce_shrimp","soy_sauce_fried_noodles","ginger_scallion_beef","shrimp_paste_water_spinach","fermented_bean_curd_water_spinach"))b.add(name,()->b.wok(name));
         for(String name:List.of("sizzling_chicken_claypot","hakka_stuffed_tofu_claypot","cantonese_sausage_claypot_rice","fermented_bean_curd_chicken","shrimp_congee","garlic_vermicelli_shrimp_claypot"))b.add(name,()->b.clay(name));
         for(String name:List.of("steamed_sea_bass","stuffed_bell_pepper","steamed_garlic_vermicelli_shrimp","steamed_egg_custard"))b.add(name,()->b.steamed(name));
         for(String name:List.of("roast_goose","roast_chicken","crispy_roast_pork","char_siu"))b.add(name,()->b.roast(name));
-        b.add("salt",b::salt);b.add("cooking_oil",b::oil);b.add("soy_sauce",b::sauce);b.add("fermented_bean_curd",b::curd);b.add("cantonese_sausage",b::sausage);b.add("grocer",b::grocer);b.add("culinary_taboo",b::taboo);return new CookbookContent(b.entries);
+        b.add("salt",b::salt);b.add("cooking_oil",b::oil);b.add("soy_sauce",b::sauce);b.add("fermented_bean_curd",b::curd);b.add("cantonese_sausage",b::sausage);b.add("grocer",b::grocer);b.add("culinary_taboo",b::taboo);
+        for(String name:List.of("roast_goose_rice","crispy_roast_pork_rice","roast_chicken_rice","sorrowful_soul_rice"))b.add(name,()->b.rice(name));
+        b.add("siu_mei_double_rice",b::doubleRice);return new CookbookContent(b.entries);
     }
 }

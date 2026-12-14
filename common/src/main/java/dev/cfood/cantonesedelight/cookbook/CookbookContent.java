@@ -9,7 +9,7 @@ import java.util.*;
 /** Display-only editorial data; never executes or matches gameplay recipes. */
 public final class CookbookContent {
     public enum Category {
-        WOK("wok"),CLAY_POT("clay_pot"),STEAMER("steamer"),ROASTING_OVEN("roasting_oven"),PROCESSING("processing");
+        WOK("wok"),CLAY_POT("clay_pot"),STEAMER("steamer"),ROASTING_OVEN("roasting_oven"),SIU_MEI("siu_mei"),PROCESSING("processing");
         private final String id;
         Category(String id){this.id=id;}
         public String translationKey(){return "cookbook.cantonesedelight.category."+id;}

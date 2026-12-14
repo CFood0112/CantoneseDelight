@@ -106,6 +106,26 @@
     "char_siu_portion": {
       "trigger": "minecraft:consume_item",
       "conditions": { "item": { "items": "cantonesedelight:char_siu_portion" } }
+    },
+    "roast_goose_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:roast_goose_rice" } }
+    },
+    "crispy_roast_pork_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:crispy_roast_pork_rice" } }
+    },
+    "roast_chicken_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:roast_chicken_rice" } }
+    },
+    "sorrowful_soul_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:sorrowful_soul_rice" } }
+    },
+    "siu_mei_double_rice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": { "item": { "items": "cantonesedelight:siu_mei_double_rice" } }
     }
   }
 }

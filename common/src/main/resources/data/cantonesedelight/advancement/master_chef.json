@@ -81,6 +81,21 @@
     },
     "stuffed_bell_pepper": {
       "trigger": "minecraft:impossible"
+    },
+    "roast_goose_rice": {
+      "trigger": "minecraft:impossible"
+    },
+    "crispy_roast_pork_rice": {
+      "trigger": "minecraft:impossible"
+    },
+    "roast_chicken_rice": {
+      "trigger": "minecraft:impossible"
+    },
+    "sorrowful_soul_rice": {
+      "trigger": "minecraft:impossible"
+    },
+    "siu_mei_double_rice": {
+      "trigger": "minecraft:impossible"
     }
   }
 }
