@@ -50,6 +50,20 @@ public final class ModItems {
     public static final RegistrySupplier<Item> ROAST_CHICKEN_PORTION = portion("roast_chicken_portion",5,3600,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,600);
     public static final RegistrySupplier<Item> CRISPY_ROAST_PORK_PORTION = portion("crispy_roast_pork_portion",5,3600,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,400);
     public static final RegistrySupplier<Item> CHAR_SIU_PORTION = portion("char_siu_portion",4,3600,net.minecraft.world.effect.MobEffects.DIG_SPEED,900);
+    // v1.2 rice bowls: each inherits the exact buff of the siu mei portion it is built from.
+    public static final RegistrySupplier<Item> ROAST_GOOSE_RICE = riceDish("roast_goose_rice",8,.8F,6000,net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,600);
+    public static final RegistrySupplier<Item> CRISPY_ROAST_PORK_RICE = riceDish("crispy_roast_pork_rice",7,.8F,3600,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,400);
+    public static final RegistrySupplier<Item> ROAST_CHICKEN_RICE = riceDish("roast_chicken_rice",7,.8F,3600,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,600);
+    public static final RegistrySupplier<Item> SORROWFUL_SOUL_RICE = add("sorrowful_soul_rice",()->{
+        var food=new FoodProperties.Builder().nutrition(9).saturationModifier(1F)
+            .effect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION,200,0),1F)
+            .effect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,600,0),1F);
+        return new dev.cfood.cantonesedelight.item.DelightFoodItem(bowlFood(food),dev.cfood.cantonesedelight.item.DelightFoodItem.NOURISHMENT,6000);
+    });
+    public static final RegistrySupplier<Item> GOOSE_EGG = add("goose_egg",()->new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(.3F).build())));
+    /** Buffs are derived from the two recorded portions, never from this item's own food data. */
+    public static final RegistrySupplier<Item> SIU_MEI_DOUBLE_RICE = add("siu_mei_double_rice",()->new dev.cfood.cantonesedelight.item.SiuMeiRiceItem(
+        bowlFood(new FoodProperties.Builder().nutrition(7).saturationModifier(.8F))));
     public static final RegistrySupplier<Item> FERMENTATION_CROCK = add("fermentation_crock", () -> new net.minecraft.world.item.BlockItem(ModBlocks.CROCK.get(),new Item.Properties()));
     public static final RegistrySupplier<Item> MANUAL_OIL_PRESS = add("manual_oil_press", () -> new net.minecraft.world.item.BlockItem(ModBlocks.OIL_PRESS.get(),new Item.Properties()));
 
@@ -103,6 +117,15 @@ public final class ModItems {
     });
 
     private static FoodProperties nutrition(int amount) { return new FoodProperties.Builder().nutrition(amount).saturationModifier(0.2F).build(); }
+    /** Bowl food: stack of 16 and the empty bowl is returned, matching Farmers' Delight meals. */
+    private static Item.Properties bowlFood(FoodProperties.Builder food){return new Item.Properties().stacksTo(16).craftRemainder(Items.BOWL).food(food.build());}
+    private static RegistrySupplier<Item> riceDish(String id,int amount,float saturation,int nourishmentTicks,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,int effectTicks){
+        return add(id,()->{
+            var food=new FoodProperties.Builder().nutrition(amount).saturationModifier(saturation);
+            if(effect!=null)food.effect(new net.minecraft.world.effect.MobEffectInstance(effect,effectTicks,0),1F);
+            return new dev.cfood.cantonesedelight.item.DelightFoodItem(bowlFood(food),dev.cfood.cantonesedelight.item.DelightFoodItem.NOURISHMENT,nourishmentTicks);
+        });
+    }
     private static RegistrySupplier<Item> portion(String id,int amount,int nourishmentTicks,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,int effectTicks){
         return nourishingFood(id,amount,.8F,nourishmentTicks,effect,effectTicks);
     }

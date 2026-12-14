@@ -276,5 +276,11 @@
     "cookbook.cantonesedelight.unpin":  "取消固定",
     "gui.cantonesedelight.steamer.recipes":  "蒸籠菜譜",
     "gui.cantonesedelight.steamer.recipes_hint":  "點擊一鍵填入空閒蒸籠層",
-    "gui.cantonesedelight.steamer.no_empty_layer":  "沒有空閒的蒸籠層"
+    "gui.cantonesedelight.steamer.no_empty_layer":  "沒有空閒的蒸籠層",
+    "item.cantonesedelight.roast_goose_rice":  "燒鵝飯",
+    "item.cantonesedelight.crispy_roast_pork_rice":  "脆皮燒肉飯",
+    "item.cantonesedelight.roast_chicken_rice":  "燒雞飯",
+    "item.cantonesedelight.sorrowful_soul_rice":  "黯然銷魂飯",
+    "item.cantonesedelight.goose_egg":  "鵝蛋",
+    "item.cantonesedelight.siu_mei_double_rice":  "燒味雙拼飯"
 }

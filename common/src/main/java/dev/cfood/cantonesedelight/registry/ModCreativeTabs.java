@@ -29,6 +29,8 @@ public final class ModCreativeTabs {
         "steamed_sea_bass", "stuffed_bell_pepper", "steamed_garlic_vermicelli_shrimp", "steamed_egg_custard",
         // 5. Siu Mei Portions (4) & Burnt Mess
         "roast_goose_portion", "roast_chicken_portion", "crispy_roast_pork_portion", "char_siu_portion", "burnt_mess",
+        // 5b. Siu Mei Rice Bowls (v1.2)
+        "roast_goose_rice", "crispy_roast_pork_rice", "roast_chicken_rice", "sorrowful_soul_rice", "siu_mei_double_rice",
         // 6. Whole Roasts, Raw Blanks & Cantonese Sausage
         "roast_goose", "roast_chicken", "crispy_roast_pork", "char_siu",
         "raw_roast_goose", "raw_roast_chicken", "raw_crispy_roast_pork", "raw_char_siu",
@@ -39,7 +41,7 @@ public final class ModCreativeTabs {
         "tofu", "starch", "rice_noodles", "vermicelli", "soybean_meal", "minced_pork",
         // 8. Crops, Produce, Seafood, Goose & Spawn Egg
         "soybean", "bean_sprouts", "scallion", "ginger", "garlic", "water_spinach", "bell_pepper", "pineapple",
-        "shrimp", "peeled_shrimp", "sea_bass", "raw_goose", "raw_goose_meat", "cooked_goose_meat", "goose_spawn_egg"
+        "shrimp", "peeled_shrimp", "sea_bass", "raw_goose", "raw_goose_meat", "cooked_goose_meat", "goose_egg", "goose_spawn_egg"
     );
 
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(CantoneseDelight.MOD_ID, Registries.CREATIVE_MODE_TAB);

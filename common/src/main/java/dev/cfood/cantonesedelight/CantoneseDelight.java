@@ -15,6 +15,7 @@ public final class CantoneseDelight {
 
     public static void init(java.util.function.Supplier<net.minecraft.world.item.Item> gooseEgg) {
         dev.cfood.cantonesedelight.registry.ModSounds.register();
+        dev.cfood.cantonesedelight.registry.ModDataComponents.register();
         ModBlocks.register();
         dev.cfood.cantonesedelight.registry.ModEntities.register();
         ModItems.register(gooseEgg);

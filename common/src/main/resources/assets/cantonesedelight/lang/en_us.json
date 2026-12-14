@@ -276,5 +276,11 @@
     "cookbook.cantonesedelight.unpin":  "Unpin",
     "gui.cantonesedelight.steamer.recipes":  "Recipes",
     "gui.cantonesedelight.steamer.recipes_hint":  "Click to fill an empty tier",
-    "gui.cantonesedelight.steamer.no_empty_layer":  "No empty steamer tier"
+    "gui.cantonesedelight.steamer.no_empty_layer":  "No empty steamer tier",
+    "item.cantonesedelight.roast_goose_rice":  "Roast Goose Rice",
+    "item.cantonesedelight.crispy_roast_pork_rice":  "Crispy Roast Pork Rice",
+    "item.cantonesedelight.roast_chicken_rice":  "Roast Chicken Rice",
+    "item.cantonesedelight.sorrowful_soul_rice":  "Sorrowful Soul Rice",
+    "item.cantonesedelight.goose_egg":  "Goose Egg",
+    "item.cantonesedelight.siu_mei_double_rice":  "Siu Mei Double Rice"
 }

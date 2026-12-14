@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "cantonesedelight:roast_chicken_portion" },
+    { "item": "farmersdelight:cooked_rice" },
+    { "tag": "c:vegetables" }
+  ],
+  "result": {
+    "id": "cantonesedelight:roast_chicken_rice",
+    "count": 1
+  }
+}

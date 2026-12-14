@@ -51,3 +51,7 @@ desktop.ini
 .env
 .env.*
 !.env.example
+
+# Local release artifacts (untracked on purpose)
+release-pack/
+release-v1.1.0/
