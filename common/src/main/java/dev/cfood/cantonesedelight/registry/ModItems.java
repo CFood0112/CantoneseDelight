@@ -158,10 +158,8 @@ public final class ModItems {
     private ModItems() {}
 
     public static void register(java.util.function.Supplier<Item> eggFactory) {
-        var egg = add("goose_spawn_egg", eggFactory);
+        add("goose_spawn_egg", eggFactory);
         ITEMS.register();
-        ENTRIES.values().forEach(item -> CreativeTabRegistry.appendStack(
-            item == egg ? CreativeModeTabs.SPAWN_EGGS : CreativeModeTabs.INGREDIENTS,
-            () -> new net.minecraft.world.item.ItemStack(item.get())));
+        // v1.2: every item lives only in the Cantonese Delight tab; vanilla tabs stay untouched.
     }
 }

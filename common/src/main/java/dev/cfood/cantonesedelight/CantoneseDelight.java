@@ -24,7 +24,19 @@ public final class CantoneseDelight {
         dev.cfood.cantonesedelight.registry.ModBlockEntities.register();
         dev.cfood.cantonesedelight.registry.ModRecipes.register();
         dev.cfood.cantonesedelight.registry.ModMenus.register();
-        dev.architectury.event.events.common.LifecycleEvent.SETUP.register(()->net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.put(ModItems.SOYBEAN_MEAL.get(),.65F));
+        dev.architectury.event.events.common.LifecycleEvent.SETUP.register(()->{
+            // v1.2: crops, fruit and bean meal are compostable so farm surplus has a use.
+            var compost=net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES;
+            compost.put(ModItems.SOYBEAN_MEAL.get(),.65F);
+            compost.put(ModItems.SOYBEAN.get(),.3F);
+            compost.put(ModItems.SCALLION.get(),.65F);
+            compost.put(ModItems.GINGER.get(),.65F);
+            compost.put(ModItems.GARLIC.get(),.65F);
+            compost.put(ModItems.WATER_SPINACH.get(),.65F);
+            compost.put(ModItems.BELL_PEPPER.get(),.65F);
+            compost.put(ModItems.PINEAPPLE.get(),.65F);
+            compost.put(ModItems.BEAN_SPROUTS.get(),.3F);
+        });
         NaturalAcquisition.init();
         dev.architectury.event.events.common.PlayerEvent.PLAYER_JOIN.register(dev.cfood.cantonesedelight.world.CookbookStudy::onJoin);
         dev.architectury.event.events.common.PlayerEvent.PLAYER_ADVANCEMENT.register(dev.cfood.cantonesedelight.world.CookeryCompletion::onAward);
