@@ -102,9 +102,28 @@ public final class WokBlockEntity extends BlockEntity {
             return;
         }
         if(held.isEmpty()){
-            if(player.isShiftKeyDown()&&((phase==Phase.IDLE&&!ingredients.isEmpty())||(preparingSecond()&&ingredients.size()>stageOneIngredientCount))){
-                firstStageMismatch=false;var returned=ingredients.removeLast();setChanged();sync();give(player,returned);
+            if (!player.isShiftKeyDown() || ingredients.isEmpty()) return;
+            if (phase != Phase.IDLE && phase != Phase.STAGE_1
+                    && !(preparingSecond() && ingredients.size() > stageOneIngredientCount)) return;
+
+            var returned = ingredients.removeLast();
+            firstStageMismatch = false;
+            if (phase == Phase.STAGE_1) {
+                boolean matches = !ingredients.isEmpty() && WokRuntime.setup(level.getServer())
+                    .map(setup -> setup.stageOne().test(ingredients())).orElse(false);
+                if (matches) {
+                    stageOneIngredientCount = ingredients.size();
+                } else {
+                    // Cancel only the batch. The remaining physical inputs stay in the wok.
+                    var remaining = new ArrayList<>(ingredients);
+                    oilCharges = (int)Math.min(Integer.MAX_VALUE, (long)oilCharges + reservedOil);
+                    resetBatch();
+                    ingredients.addAll(remaining);
+                }
             }
+            setChanged();
+            sync();
+            give(player, returned);
             return;
         }
         if(held.is(ModItems.WOK_SPATULA.get())){stir(player,hand);return;}

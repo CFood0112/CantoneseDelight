@@ -38,6 +38,9 @@
 | **手动榨油器** | 投入黄豆、南瓜种子或西瓜种子与空瓶，按下压柄批量压榨**食用油**（黄豆还附产可喂鹅的**豆粕**）。 |
 
 #### 2. 22 道地道广府名菜
+
+![二十二道岭南名菜](docs/screenshots/22_cantonese_dishes_showcase.png)
+
 - **猛火小炒（8 道）**：干炒牛河、滑蛋虾仁、菠萝咕噜肉、豉油皇大虾、豉油皇炒面、姜葱炒牛肉、虾酱炒通菜、腐乳炒通菜
 - **暖胃砂煲（6 道）**：啫啫鸡煲、客家酿豆腐煲、腊味煲仔饭、腐乳焖鸡煲、鲜虾粥、蒜蓉粉丝虾煲
 - **清鲜蒸点（4 道）**：清蒸海鲈鱼、酿甜椒、蒜蓉粉丝蒸虾、嫩滑蒸水蛋
@@ -100,7 +103,7 @@
 
 ## 许可协议 · License
 
-本项目采用 [MIT License](LICENSE) 开源协议；欢迎自由收录至整合包、二次开发或提交 PR。音效素材来源与署名详见 `common/src/main/resources/assets/cantonesedelight/sounds/CREDITS.txt`。
+本项目采用 [MIT License](LICENSE) 开源协议；欢迎自由收录至整合包、二次开发或提交 PR。音效素材来源与署名详见 `common/src/main/resources/assets/cantonesedelight/sounds/credits.txt`。
 
 ---
 

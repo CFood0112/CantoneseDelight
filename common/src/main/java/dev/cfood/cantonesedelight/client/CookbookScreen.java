@@ -51,7 +51,13 @@ public final class CookbookScreen extends Screen {
                 addRenderableWidget(new PaperButton(right+2,y+52+n++*26,pageWidth-4,22,value.title(),b->{category=value;view=View.ENTRIES;listPage=0;rebuildWidgets();}));
             }
         }else{
-            addRenderableWidget(new PaperButton(left+2,y+bookHeight-42,Math.min(72,pageWidth-4),18,text("back"),b->{if(view==View.DETAIL){view=View.ENTRIES;entry=null;detailPage=0;}else{view=View.HOME;category=null;}rebuildWidgets();}));
+            int backW=Math.min(54,pageWidth/2-4);
+            addRenderableWidget(new PaperButton(left+2,y+bookHeight-42,backW,18,text("back"),b->{if(view==View.DETAIL){view=View.ENTRIES;entry=null;detailPage=0;}else{view=View.HOME;category=null;}rebuildWidgets();}));
+            if(view==View.DETAIL&&entry!=null&&!sections().isEmpty()){
+                boolean pinned=PinnedRecipeHud.isPinned(entry);
+                int pinW=pageWidth-backW-8;
+                addRenderableWidget(new PaperButton(left+backW+6,y+bookHeight-42,pinW,18,text(pinned?"unpin":"pin"),b->{PinnedRecipeHud.toggle(entry);rebuildWidgets();}));
+            }
             int pages=pageCount();int current=pageIndex();
             int navW=(pageWidth-6)/2;
             var previous=new PaperButton(right+1,y+bookHeight-42,navW,18,text("previous"),b->turn(-1));previous.active=current>0;addRenderableWidget(previous);

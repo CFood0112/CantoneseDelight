@@ -8,6 +8,7 @@ public final class ClientSetup {
         dev.cfood.cantonesedelight.item.CantoneseCookbookItem.setClientOpener(()->net.minecraft.client.Minecraft.getInstance().setScreen(new CookbookScreen()));
         // NeoForge screens use the native registration event; Fabric calls registerScreens below.
         dev.architectury.registry.client.rendering.RenderTypeRegistry.register(RenderType.cutout(),ModBlocks.all().toArray(net.minecraft.world.level.block.Block[]::new));
+        dev.architectury.event.events.client.ClientGuiEvent.RENDER_HUD.register(PinnedRecipeHud::render);
     }
     public static void registerScreens(){dev.architectury.registry.menu.MenuRegistry.registerScreenFactory(dev.cfood.cantonesedelight.registry.ModMenus.OIL_PRESS.get(),ManualOilPressScreen::new);dev.architectury.registry.menu.MenuRegistry.registerScreenFactory(dev.cfood.cantonesedelight.registry.ModMenus.ROASTING_OVEN.get(),RoastingOvenScreen::new);dev.architectury.registry.menu.MenuRegistry.registerScreenFactory(dev.cfood.cantonesedelight.registry.ModMenus.STEAMER.get(),SteamerScreen::new);}
 }
