@@ -16,7 +16,8 @@
   "entrypoints": {
     "main": ["dev.cfood.cantonesedelight.fabric.CantoneseDelightFabric"],
     "client": ["dev.cfood.cantonesedelight.fabric.CantoneseDelightFabricClient"],
-    "jei_mod_plugin": ["dev.cfood.cantonesedelight.compat.jei.CantoneseJeiPlugin"]
+    "jei_mod_plugin": ["dev.cfood.cantonesedelight.compat.jei.CantoneseJeiPlugin"],
+    "jade": ["dev.cfood.cantonesedelight.compat.jade.JadeFabricPlugin"]
   },
   "mixins": ["cantonesedelight.mixins.json"],
   "depends": {
@@ -26,5 +27,8 @@
     "fabric-api": ">=0.116.17+1.21.1",
     "architectury": ">=13.0.11",
     "farmersdelight": ">=1.21.1-3.3.6"
+  },
+  "suggests": {
+    "jade": "*"
   }
 }

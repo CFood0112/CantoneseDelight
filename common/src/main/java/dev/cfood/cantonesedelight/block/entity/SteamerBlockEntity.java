@@ -82,6 +82,18 @@ public final class SteamerBlockEntity extends KitchenBlockEntity implements Menu
         public int duration(){return duration;}
         public boolean locked(){return locked;}
         public ResourceLocation recipeId(){return recipeId;}
+        /** Read-only views for optional display integrations: locked result, finished output, or pending recipe result. */
+        public ItemStack displayResult(){
+            if(locked)return result.copy();
+            if(!items.get(6).isEmpty())return items.get(6).copy();
+            var holder=pendingRecipe();
+            return holder==null?ItemStack.EMPTY:holder.value().result().copy();
+        }
+        /** True when any ingredient slot holds an item; used only by display integrations. */
+        public boolean hasIngredients(){
+            for(int i=0;i<6;i++)if(!items.get(i).isEmpty())return true;
+            return false;
+        }
         private RecipeInput input(){return new RecipeInput(){public int size(){return 6;}public ItemStack getItem(int i){return items.get(i);}};}
         private Object matchedGeneration;
         private RecipeHolder<dev.cfood.cantonesedelight.recipe.SteamingRecipe> pending;

@@ -2,6 +2,7 @@ package dev.cfood.cantonesedelight.block.entity;
 
 import dev.cfood.cantonesedelight.world.CookeryCompletion;
 import dev.cfood.cantonesedelight.world.CookbookStudy;
+import dev.cfood.cantonesedelight.world.CookeryStats;
 
 import dev.cfood.cantonesedelight.world.LoadedChunks;
 import dev.cfood.cantonesedelight.recipe.RoastingFuel;
@@ -232,7 +233,9 @@ public final class WokBlockEntity extends BlockEntity {
         if(phase==Phase.STAGE_1&&!stageOneStirred&&phaseElapsedTicks>=phaseDurationTicks){
             chef = player.getUUID();
             cookedWithoutBook = player instanceof ServerPlayer sp && !hasCookbook(sp);
-            stageOneStirred=true;enter(Phase.STAGE_2,batchParameters.stageTwoTicks());player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));lastTossFeedbackTick=level.getGameTime();triggerStirVisual();feedback(ModSounds.WOK_STIR.get(),false);sync();return;
+            stageOneStirred=true;enter(Phase.STAGE_2,batchParameters.stageTwoTicks());player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));lastTossFeedbackTick=level.getGameTime();triggerStirVisual();feedback(ModSounds.WOK_STIR.get(),false);sync();
+            CookeryStats.onStir(player);
+            return;
         }
         if(phase!=Phase.STAGE_2||!stageOneStirred||stageTwoStirred){
             cosmeticToss();
@@ -252,6 +255,7 @@ public final class WokBlockEntity extends BlockEntity {
         bonusPortion=fortune>0&&level.random.nextDouble()<Math.min(3,fortune)*.05D;
         if(bonusPortion&&level instanceof ServerLevel server)server.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1F,.82F,.25F),1F),worldPosition.getX()+.5,worldPosition.getY()+.28,worldPosition.getZ()+.5,10,.22,.08,.22,0);
         player.getItemInHand(hand).hurtAndBreak(1,player,net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));lastTossFeedbackTick=level.getGameTime();triggerStirVisual();feedback(ModSounds.WOK_STIR.get(),false);sync();
+        CookeryStats.onStir(player);
         // This interaction only locks/starts stage two. Its timer can advance only on subsequent ticks.
     }
 
@@ -342,8 +346,11 @@ public final class WokBlockEntity extends BlockEntity {
             case DONE -> {wok.enter(Phase.OVERCOOKING,wok.batchParameters.overcookTicks());wok.sync();}
             case OVERCOOKING -> {
                 wok.result=ItemStack.EMPTY;wok.bonusPortion=false;wok.selfHeated=false;wok.externalHeatSeen=false;wok.enter(Phase.BURNT,0);wok.sync();wok.feedback(ModSounds.WOK_BURNT.get(),true);
-                if (wok.chef != null) CookeryCompletion.award(level.getServer().getPlayerList().getPlayer(wok.chef),
-                    "burnt_taboo", "has_burnt_mess");
+                if (wok.chef != null) {
+                    CookeryStats.onBurnt(level, wok.chef);
+                    CookeryCompletion.award(level.getServer().getPlayerList().getPlayer(wok.chef),
+                        "burnt_taboo", "has_burnt_mess");
+                }
             }
             default -> {}
         }

@@ -39,5 +39,7 @@ public final class DelightFoodItem extends Item {
     @Override public void onCraftedBy(ItemStack stack, Level level, net.minecraft.world.entity.player.Player player) {
         super.onCraftedBy(stack, level, player);
         dev.cfood.cantonesedelight.world.CookbookStudy.learnBowl(player, stack);
+        // Crafted dishes (the rice bowls) count as made once here; eating or taking them never counts again.
+        dev.cfood.cantonesedelight.world.CookeryStats.onCrafted(player, stack);
     }
 }

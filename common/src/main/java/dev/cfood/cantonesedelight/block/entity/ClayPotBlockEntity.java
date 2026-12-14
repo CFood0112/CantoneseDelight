@@ -75,6 +75,9 @@ public final class ClayPotBlockEntity extends KitchenBlockEntity {
     public int servings(){return servings;}
     public ResourceLocation recipeId(){return recipeId;}
     public List<ItemStack> ingredients(){return inputs.stream().map(ItemStack::copy).toList();}
+    /** Read-only views for optional display integrations; never expose live stacks. */
+    public ItemStack displayResult(){return result.copy();}
+    public boolean crispy(){return crispy;}
     public static boolean accepts(ItemStack stack){return !stack.isEmpty()&&(stack.has(DataComponents.FOOD)||stack.is(COOKING_INGREDIENTS));}
     public boolean heated(){var below=worldPosition.below();if(level==null||!LoadedChunks.contains(level,below))return false;var s=level.getBlockState(below);return SteamerBlockEntity.heatSource(s)&&(!s.hasProperty(BlockStateProperties.LIT)||s.getValue(BlockStateProperties.LIT));}
     public void interact(Player player,InteractionHand hand){

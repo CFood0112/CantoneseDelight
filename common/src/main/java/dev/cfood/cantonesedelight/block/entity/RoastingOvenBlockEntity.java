@@ -43,6 +43,17 @@ public final class RoastingOvenBlockEntity extends KitchenBlockEntity implements
         if(lane<0||lane>=3)return ItemStack.EMPTY;
         return !items.get(lane).isEmpty()?items.get(lane):items.get(lane+3);
     }
+    /** Read-only view for optional display integrations: finished output, or the recipe result for the current input. */
+    public ItemStack displayResult(int lane){
+        if(lane<0||lane>=3)return ItemStack.EMPTY;
+        if(!items.get(lane+3).isEmpty())return items.get(lane+3).copy();
+        var recipe=cachedRecipes[lane];
+        if(recipe==null&&level!=null&&!items.get(lane).isEmpty()){
+            var holder=match(level,items.get(lane));
+            if(holder!=null)recipe=holder.value();
+        }
+        return recipe==null||items.get(lane).isEmpty()?ItemStack.EMPTY:recipe.result().copy();
+    }
     private void sync(){
         if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);
     }

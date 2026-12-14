@@ -42,6 +42,7 @@ public final class CantoneseDelight {
             compost.put(ModItems.BEAN_SPROUTS.get(),.3F);
         });
         NaturalAcquisition.init();
+        dev.cfood.cantonesedelight.network.CookeryStatsNet.init();
         dev.architectury.event.events.common.PlayerEvent.PLAYER_JOIN.register(dev.cfood.cantonesedelight.world.CookbookStudy::onJoin);
         dev.architectury.event.events.common.PlayerEvent.PLAYER_ADVANCEMENT.register(dev.cfood.cantonesedelight.world.CookeryCompletion::onAward);
         dev.cfood.cantonesedelight.world.GooseSpawning.init();

@@ -106,5 +106,7 @@ public final class SiuMeiRiceItem extends Item {
         super.onCraftedBy(stack, level, player);
         if (stack.has(ModDataComponents.SIU_MEI_PAIR.get())) CookeryCompletion.award(player, "double_rice");
         dev.cfood.cantonesedelight.world.CookbookStudy.learnBowl(player, stack);
+        // Plated rice bowls count as one crafted dish; they never add to the whole-roast siu mei count.
+        dev.cfood.cantonesedelight.world.CookeryStats.onCrafted(player, stack);
     }
 }

@@ -51,6 +51,9 @@ public final class ManualOilPressBlockEntity extends KitchenBlockEntity implemen
     public int duration(){return duration;}
     public ItemStack lockedSource(){return batchSource.copy();}
     public ItemStack lockedBottle(){return batchBottle.copy();}
+    /** Read-only escrow views for optional display integrations; empty when no batch is held. */
+    public ItemStack lockedOil(){return oil.copy();}
+    public ItemStack lockedMeal(){return meal.copy();}
     public static boolean isOilSource(ItemStack stack){return dev.cfood.cantonesedelight.recipe.OilPressingRecipe.isOilSource(stack);}
     private boolean cannotStart(Player player) {
         if (level != null && !level.isClientSide) {

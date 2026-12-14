@@ -1,6 +1,7 @@
 package dev.cfood.cantonesedelight.world;
 
 import dev.cfood.cantonesedelight.registry.ModItems;
+import dev.cfood.cantonesedelight.network.CookeryStatsNet;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -125,7 +126,12 @@ public final class CookbookStudy {
 
     private static boolean learn(ServerPlayer player, String dish) {
         var goal = player.server.getAdvancements().get(MASTER);
-        if (goal == null || !player.getAdvancements().award(goal, dish)) return false;
+        if (goal == null) return false;
+        // Ensure the ledger exists before the award so an old-save start flag stays accurate.
+        CookeryStats.ensure(player);
+        int knownBefore = knownCount(player);
+        if (!player.getAdvancements().award(goal, dish)) return false;
+        CookeryStats.onLearned(player, dish, knownBefore);
         var progress = player.getAdvancements().getOrStartProgress(goal);
         var item = BuiltInRegistries.ITEM.get(MASTER.withPath(dish));
         player.displayClientMessage(Component.translatable("message.cantonesedelight.learned",
@@ -152,6 +158,7 @@ public final class CookbookStudy {
         int id = index(dish);
         if (id < 0) return;
         var server = level.getServer();
+        CookeryStats.onDishFinished(level, cook, DISHES.get(id));
         var player = server.getPlayerList().getPlayer(cook);
         if (player != null) learn(player, DISHES.get(id));
         else {
@@ -162,14 +169,18 @@ public final class CookbookStudy {
 
     public static void onJoin(ServerPlayer player) {
         CookeryCompletion.checkTastings(player);
-        var pending = pending(player.server);
-        if (player.server.getAdvancements().get(MASTER) == null) return;
-        var dishes = pending.entries.remove(player.getUUID());
-        if (dishes != null) {
-            pending.setDirty();
-            dishes.forEach(dish -> learn(player, dish));
+        // Create the cookery ledger (and mark old-save start) before pending awards replay.
+        CookeryStats.onJoin(player);
+        if (player.server.getAdvancements().get(MASTER) != null) {
+            var pending = pending(player.server);
+            var dishes = pending.entries.remove(player.getUUID());
+            if (dishes != null) {
+                pending.setDirty();
+                dishes.forEach(dish -> learn(player, dish));
+            }
+            upgrade(player);
         }
-        upgrade(player);
+        CookeryStatsNet.sendTo(player);
     }
 
     private static Pending pending(MinecraftServer server) {

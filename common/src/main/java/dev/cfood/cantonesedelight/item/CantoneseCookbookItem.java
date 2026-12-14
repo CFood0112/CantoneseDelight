@@ -27,6 +27,10 @@ public final class CantoneseCookbookItem extends Item {
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
         var stack=player.getItemInHand(hand);
         if(level.isClientSide)clientOpener.accept(tattered);
+        // The full book's records page renders a server snapshot; send it on every open so the
+        // cache is fresh even if the player cooked while the book was closed.
+        else if(!tattered&&player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+            dev.cfood.cantonesedelight.network.CookeryStatsNet.sendTo(serverPlayer);
         return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
     }
 }
