@@ -24,20 +24,19 @@ import net.minecraft.world.phys.shapes.*;
 import java.util.List;
 
 /** One two-block appliance: only the lower half owns inventory and ticks. */
-public final class RoastingOvenBlock extends BaseEntityBlock {
+public final class RoastingOvenBlock extends FacingKitchenBlock {
     public static final BooleanProperty LIT=BlockStateProperties.LIT;
-    public static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<DoubleBlockHalf> HALF=BlockStateProperties.DOUBLE_BLOCK_HALF;
     public RoastingOvenBlock(Properties properties){
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(LIT,false).setValue(FACING,Direction.NORTH).setValue(HALF,DoubleBlockHalf.LOWER));
+        registerDefaultState(defaultBlockState().setValue(LIT,false).setValue(HALF,DoubleBlockHalf.LOWER));
     }
     @Override public MapCodec<RoastingOvenBlock> codec(){return simpleCodec(RoastingOvenBlock::new);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(LIT,FACING,HALF);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){
         var level=context.getLevel();var pos=context.getClickedPos();
         if(pos.getY()>=level.getMaxBuildHeight()-1||!level.getBlockState(pos.above()).canBeReplaced(context))return null;
-        var state=defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());
+        var state=super.getStateForPlacement(context);
         var collision=context.getPlayer()==null?CollisionContext.empty():CollisionContext.of(context.getPlayer());
         return level.isUnobstructed(state.setValue(HALF,DoubleBlockHalf.UPPER),pos.above(),collision)?state:null;
     }

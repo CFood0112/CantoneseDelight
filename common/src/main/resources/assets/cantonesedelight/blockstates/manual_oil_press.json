@@ -1,10 +1,8 @@
 {
   "variants": {
-    "processing=false": {
-      "model": "cantonesedelight:block/manual_oil_press_body"
-    },
-    "processing=true": {
-      "model": "cantonesedelight:block/manual_oil_press_body"
-    }
+    "facing=north": {"model": "cantonesedelight:block/manual_oil_press_body", "y": 0},
+    "facing=east": {"model": "cantonesedelight:block/manual_oil_press_body", "y": 90},
+    "facing=south": {"model": "cantonesedelight:block/manual_oil_press_body", "y": 180},
+    "facing=west": {"model": "cantonesedelight:block/manual_oil_press_body", "y": 270}
   }
 }

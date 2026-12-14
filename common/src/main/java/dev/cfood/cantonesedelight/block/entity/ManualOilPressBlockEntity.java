@@ -29,8 +29,11 @@ public final class ManualOilPressBlockEntity extends KitchenBlockEntity implemen
     public static void clientTick(Level level,BlockPos pos,BlockState state,ManualOilPressBlockEntity press){
         if(press.processing&&press.visualInitialized&&press.progress<press.duration)press.progress++;
         if (press.processing && press.progress < press.duration && press.progress % 12 == 0) {
+            var front = state.getValue(ManualOilPressBlock.FACING);
             level.addParticle(new net.minecraft.core.particles.DustParticleOptions(
-                new org.joml.Vector3f(1F,.69F,.11F),.43F),pos.getX()+.5,pos.getY()+.19,pos.getZ()+.19,0,-.035,-.01);
+                new org.joml.Vector3f(1F,.69F,.11F),.43F),
+                pos.getX()+.5+.31*front.getStepX(),pos.getY()+.19,pos.getZ()+.5+.31*front.getStepZ(),
+                .01*front.getStepX(),-.035,.01*front.getStepZ());
         }
         float target=press.processing&&press.duration>0?(float)press.progress/press.duration:1F;
         press.previousHandleHeight=press.visualInitialized?press.handleHeight:target;
@@ -109,10 +112,13 @@ public final class ManualOilPressBlockEntity extends KitchenBlockEntity implemen
         if(press.progress>=press.duration&&press.fits(2,press.oil)&&press.fits(3,press.meal)){
             // Both capacities checked before either output changes; inputs leave escrow once only.
             press.addOutput(2,press.oil);press.addOutput(3,press.meal);
-            if (!press.meal.isEmpty() && level instanceof net.minecraft.server.level.ServerLevel server)
+            if (!press.meal.isEmpty() && level instanceof net.minecraft.server.level.ServerLevel server) {
+                var front = state.getValue(ManualOilPressBlock.FACING);
                 server.sendParticles(new net.minecraft.core.particles.ItemParticleOption(
                     net.minecraft.core.particles.ParticleTypes.ITEM,press.meal.copyWithCount(1)),
-                    pos.getX()+.5,pos.getY()+.32,pos.getZ()+.26,3,.07,.02,.06,.018);
+                    pos.getX()+.5+.24*front.getStepX(),pos.getY()+.32,pos.getZ()+.5+.24*front.getStepZ(),
+                    3,.06+.01*Math.abs(front.getStepZ()),.02,.06+.01*Math.abs(front.getStepX()),.018);
+            }
             press.batchSource=press.batchBottle=press.oil=press.meal=ItemStack.EMPTY;
             press.processing=false;press.progress=press.duration=0;press.changed();
         }else {press.setChanged();if(press.progress==press.duration||press.progress%80==0)press.syncVisual();}

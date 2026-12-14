@@ -18,11 +18,11 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
 
-public final class ManualOilPressBlock extends BaseEntityBlock {
+public final class ManualOilPressBlock extends FacingKitchenBlock {
     public static final BooleanProperty PROCESSING=BooleanProperty.create("processing");
-    public ManualOilPressBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(PROCESSING,false));}
+    public ManualOilPressBlock(Properties properties){super(properties);registerDefaultState(defaultBlockState().setValue(PROCESSING,false));}
     @Override public MapCodec<ManualOilPressBlock> codec(){return simpleCodec(ManualOilPressBlock::new);}
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(PROCESSING);}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING,PROCESSING);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.block();}
     @Override protected VoxelShape getCollisionShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.block();}
