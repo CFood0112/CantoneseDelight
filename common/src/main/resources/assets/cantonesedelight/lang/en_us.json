@@ -291,5 +291,6 @@
     "cookbook.cantonesedelight.group.siu_mei_pick":  "Pick Two Different Portions",
     "cookbook.cantonesedelight.note.siu_mei_pick":  "Two identical portions cannot be paired; the order you place them does not matter.",
     "cookbook.cantonesedelight.method.rice":  "Siu Mei Rice Bowl",
-    "tooltip.cantonesedelight.double_rice":  "%s · %s"
+    "tooltip.cantonesedelight.double_rice":  "%s · %s",
+    "message.cantonesedelight.sorrowful_soul":  "Why am I crying? ...Ah. The onion."
 }

@@ -291,5 +291,6 @@
     "cookbook.cantonesedelight.group.siu_mei_pick":  "任選兩種唔同例牌",
     "cookbook.cantonesedelight.note.siu_mei_pick":  "兩種例牌唔可以相同，放入次序唔影響成品。",
     "cookbook.cantonesedelight.method.rice":  "燒味碟頭飯",
-    "tooltip.cantonesedelight.double_rice":  "%s · %s"
+    "tooltip.cantonesedelight.double_rice":  "%s · %s",
+    "message.cantonesedelight.sorrowful_soul":  "點解我會喊嘅？原來係洋蔥……"
 }

@@ -58,7 +58,7 @@ public final class ModItems {
         var food=new FoodProperties.Builder().nutrition(9).saturationModifier(1F)
             .effect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION,200,0),1F)
             .effect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,600,0),1F);
-        return new dev.cfood.cantonesedelight.item.DelightFoodItem(bowlFood(food),dev.cfood.cantonesedelight.item.DelightFoodItem.NOURISHMENT,6000);
+        return new dev.cfood.cantonesedelight.item.DelightFoodItem(bowlFood(food),dev.cfood.cantonesedelight.item.DelightFoodItem.NOURISHMENT,6000,"message.cantonesedelight.sorrowful_soul");
     });
     public static final RegistrySupplier<Item> GOOSE_EGG = add("goose_egg",()->new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(.3F).build())));
     /** Buffs are derived from the two recorded portions, never from this item's own food data. */
