@@ -12,6 +12,13 @@ dependencies {
     // its literal Mixin selector as a symbolic method reference a second time.
     implementation "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
     modImplementation "maven.modrinth:farmers-delight:${rootProject.fd_neoforge_version}"
+    // Optional Jade integration (compile-time only; the plugin loads through @WailaPlugin).
+    def localJade = rootProject.file('local/jade/Jade-1.21.1-NeoForge-15.10.5.jar')
+    if (localJade.exists()) {
+        compileOnly files(localJade)
+    } else {
+        compileOnly "maven.modrinth:jade:${rootProject.jade_version}+neoforge"
+    }
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
 }

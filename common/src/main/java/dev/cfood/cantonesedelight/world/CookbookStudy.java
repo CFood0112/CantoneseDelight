@@ -88,6 +88,21 @@ public final class CookbookStudy {
             && (known(progress(player), DISHES.get(index)) || carriesFullBook(player));
     }
 
+    /** Number of dishes this player has learned; used by the cookbook statistics page and Jade. */
+    public static int knownCount(ServerPlayer player) {
+        var progress = progress(player);
+        return progress == null ? 0 : (int) DISHES.stream().filter(dish -> known(progress, dish)).count();
+    }
+
+    public static boolean knows(ServerPlayer player, String dish) {
+        return known(progress(player), dish);
+    }
+
+    public static boolean knows(ServerPlayer player, ItemStack dish) {
+        int id = index(dish);
+        return id >= 0 && knows(player, DISHES.get(id));
+    }
+
     public static boolean studyPage(ServerPlayer player) {
         var progress = progress(player);
         if (progress == null) return false;
